@@ -15,6 +15,7 @@ Personal dotfiles for macOS (Apple Silicon / Intel), managed with Homebrew and G
   - [MacTeX](#mactex)
   - [Emacs](#emacs)
   - [gen-commit-msg.sh(コミットメッセージ生成)](#gen-commit-msgshコミットメッセージ生成)
+  - [git-bundle-create.zsh(Git bundle の作成)](#git-bundle-createzshgit-bundle-の作成)
 - [プライベートファイルの管理](#プライベートファイルの管理)
   - [macOS システム環境設定(defaults)の永続化](#macos-システム環境設定defaultsの永続化)
 - [dotfiles の自動同期とロールバック](#dotfiles-の自動同期とロールバック)
@@ -267,6 +268,21 @@ gen-commit-msg.sh --oauth --model claude-haiku-5-5   # OAuth ログイン(API �
 > **Note — 事前準備** `claude` コマンドと、環境変数 `ANTHROPIC_API_KEY`(または `apiKeyHelper`)が必要。`--bare` は通常の OAuth/キーチェーンログインを使えず API キー認証に限られる。API キーはこのリポジトリには含めず、`private/` アーカイブ側の秘匿情報として用意し、シェルに環境変数として読み込まれる状態にしておく。未設定の場合はスクリプトが実行前にエラーで案内する。
 
 > **Note — `--api` / `--oauth` では diff は Anthropic API へ送信される**(既定の Magnitude は完全にローカル)。以前はローカルの Ollama を使い完全にオフラインで完結していたが、メモリ不足による空応答などの不安定さから Claude Code に置き換えた。そのため、コミット対象の diff(最大8000文字に切り詰め)が外部へ送信される。機密を含む変更をステージしている場合は使用しないこと。生成結果の1行目が規約形式でない場合は、`--commit` を付けてもコミットせずエラー終了する。
+
+### git-bundle-create.zsh(Git bundle の作成)
+
+[.local/bin/git-bundle-create.zsh](.local/bin/git-bundle-create.zsh) は、指定した Git リポジトリ(複数可)の全ブランチ・全タグを 1 つの `.bundle` ファイルにまとめるバックアップ用スクリプト。作成直後に `git bundle verify` で検証し、失敗したファイルは削除する。
+
+```bash
+git-bundle-create.zsh ~/Projects/dotfiles                       # カレントディレクトリへ出力
+git-bundle-create.zsh -o ~/Backups/bundles ~/Projects/dotfiles ~/Projects/blog/mysite
+git-bundle-create.zsh -n ~/Projects/dotfiles                    # 作成せず対象と出力先だけ確認
+```
+
+- 出力ファイル名は `<リポジトリ名>-YYYYMMDD-HHMMSS.bundle`。出力先は `-o DIR`、省略時は環境変数 `BUNDLE_DIR`、それも未設定ならカレントディレクトリ。
+- 復元は `git clone <file>.bundle <dir>`。
+- 複数指定時は、1 件失敗しても残りを処理し、失敗があれば終了コード 1 で終わる。コミットが無いリポジトリや Git リポジトリでないパスはスキップ(失敗扱い)する。
+- `-h` は使い方を表示して終了コード 99 で終わる(他のスクリプトと同じ)。
 
 ---
 

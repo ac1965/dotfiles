@@ -312,7 +312,7 @@ star-sort.sh stale --unstar --apply    # 全件一括または 1 件ずつ確認
 
 ### pdf2org.sh(PDF を Org に変換)
 
-[.local/bin/pdf2org.sh](.local/bin/pdf2org.sh) は、テキスト埋め込み型の PDF を Org-mode ファイルに変換するスクリプト。`pdftotext -layout` の結果を整形して `.docs/` に出力する。要 `pdftotext`(`brew install poppler`)。スキャン画像の PDF(テキスト層なし)は対象外で、その場合はエラーで止まる。
+[.local/bin/pdf2org.sh](.local/bin/pdf2org.sh) は、テキスト埋め込み型の PDF を Org-mode ファイルに変換するスクリプト。`pdftohtml -xml`(位置とフォント付きのテキスト)を整形して `.docs/` に出力する。要 `pdftohtml`(`brew install poppler`)。スキャン画像の PDF(テキスト層なし)は対象外で、その場合はエラーで止まる。
 
 ```bash
 pdf2org.sh INPUT.pdf                  # .docs/<入力名>.org へ出力
@@ -322,7 +322,8 @@ pdf2org.sh INPUT.pdf -n               # 書き込まず統計(ページ数・見
 
 - 全ページの先頭に繰り返し出るランニングヘッダ、ページ末尾の単独ページ番号、ページごとの共通インデントを除去する。
 - 見出し行(既定: `Part` / `Lesson` / `Chapter` + 番号 + `:` `-` `.` など。`--heading-re` で変更可)を `* ` 見出しに変換する。先頭 15 ページ内の目次ページは見出しにせず、`- ` のリストにする。
-- 行の折り返しはそのまま残す。コードブロックや表の判別、画像の取り込みはしない。行頭の `*` と `#+` は Org の構文と衝突するため `,` を前置する。
+- 等幅フォント(Mono / Courier / Consolas / Menlo / Monaco)だけで組まれた行は `#+begin_src` ブロックにする。言語は `sh` / `c` / `asm` を簡易判定し、判定できなければ `text`。文中の等幅部分は `=...=`。ページをまたぐコードは別ブロックになる。
+- 本文の行の折り返しはそのまま残す。表の判別や画像の取り込みはしない。行頭の `*` と `#+` は Org の構文と衝突するため `,` を前置する。
 - 他人の著作物を変換する場合は、`--note` に出典とライセンスの扱いを書いておく(例: [.docs/reversing-for-everyone-tutorial.org](.docs/reversing-for-everyone-tutorial.org))。
 - `-h` は使い方を表示して終了コード 99 で終わる。
 

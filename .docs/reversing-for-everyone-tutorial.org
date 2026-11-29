@@ -3655,9 +3655,7 @@ g++ example9.cpp -o example9
 
 来週は、前置インクリメント演算子のデバッグに飛び込みます。
 
-* Part 39 – Debugging Pre-Increment
-
-演算子
+* Part 39 – Debugging Pre-Increment Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3703,9 +3701,7 @@ g++ example9.cpp -o example9
 
 来週は、前置インクリメント演算子のハックに飛び込みます。
 
-* Part 40 – Hacking Pre-Increment
-
-演算子
+* Part 40 – Hacking Pre-Increment Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3795,9 +3791,7 @@ g++ example10.cpp -o example10
 
 来週は、後置インクリメント演算子のデバッグに飛び込みます。
 
-* Part 42 – Debugging Post-Increment
-
-演算子
+* Part 42 – Debugging Post-Increment Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3830,9 +3824,7 @@ int main(void) {
 
 来週は、後置インクリメント演算子のハックに飛び込みます。
 
-* Part 43 – Hacking Post-Increment
-
-演算子
+* Part 43 – Hacking Post-Increment Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3897,9 +3889,7 @@ myNumber の値は 16 でした。前置デクリメント演算子を付けて�
 
 来週は、前置デクリメント演算子のデバッグに飛び込みます。
 
-* Part 45 – Debugging Pre-Decrement
-
-演算子
+* Part 45 – Debugging Pre-Decrement Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3933,9 +3923,7 @@ int main(void) {
 
 来週は、前置デクリメント演算子のハックに飛び込みます。
 
-* Part 46 – Hacking Pre-Decrement
-
-演算子
+* Part 46 – Hacking Pre-Decrement Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4001,9 +3989,7 @@ int main(void) {
 
 来週は、後置デクリメント演算子のデバッグに飛び込みます。
 
-* Part 48 – Debugging Post-Decrement
-
-演算子
+* Part 48 – Debugging Post-Decrement Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4033,9 +4019,7 @@ r1 が、元の値からデクリメントされた 15 を、確かに保持し�
 
 来週は、後置デクリメント演算子のハックに飛び込みます。
 
-* Part 49 – Hacking Post-Decrement
-
-演算子
+* Part 49 – Hacking Post-Decrement Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -5521,7 +5505,7 @@ std::cin >> val2;
 
 問題は、整数の代わりに「Hey  Jude」と入力したらどうなるか、です。整数を読もうとして失敗した状態になり、その時点から、取り出されるものはすべて信頼できなくなります。
 
-話が長くなってしまうつもりはありませんでしたが、素の cin を使うことは、「絶対に」してはいけない、「絶対に」だ、ということを、本当に強調したかったのです。
+話を長くするつもりはありませんでしたが、素の cin を使うことは、「絶対に」してはいけない、「絶対に」だ、ということを、本当に強調したかったのです。
 
 次のレッスンでデバッグする、基本的な入出力プログラムを見てみましょう。入力を検証する、ごく基本的な C++ プログラムです。
 
@@ -5811,9 +5795,7 @@ c がターミナルの stdout に正しくエコーされました。とても�
 
 来週は、このごく簡単な例をデバッグします。
 
-* Part 10 - Debugging Character Primitive
-
-データ型
+* Part 10 - Debugging Character Primitive Datatype
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
 https://github.com/mytechnotalent/hacking\_c-\_arm64
@@ -5881,9 +5863,7 @@ c
 
 次のレッスンでは、char を、好きな別の値にハックします。
 
-* Part 11 - Hacking Character Primitive
-
-データ型
+* Part 11 - Hacking Character Primitive Datatype
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
 https://github.com/mytechnotalent/hacking\_c-\_arm64
@@ -5987,9 +5967,7 @@ g++ -o 0x04_asm64_boolean_primitive_datatype
 
 来週は、このごく簡単な例をデバッグします。
 
-* Part 13 - Debugging Boolean Primitive
-
-データ型
+* Part 13 - Debugging Boolean Primitive Datatype
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
 https://github.com/mytechnotalent/hacking\_c-\_arm64
@@ -6055,9 +6033,7 @@ hit breakpoint at: 0x55718999bc
 
 次のレッスンでは、boolean をハックして 0 にします。
 
-* Part 14 - Hacking Boolean Primitive
-
-データ型
+* Part 14 - Hacking Boolean Primitive Datatype
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
 https://github.com/mytechnotalent/hacking\_c-\_arm64
@@ -6160,9 +6136,7 @@ g++ -o 0x05_float_primitive_datatype 0x05_float_primitive_datatype.cpp
 
 来週は、このごく簡単な例をデバッグします。
 
-* Part 16 - Debugging Float Primitive
-
-データ型
+* Part 16 - Debugging Float Primitive Datatype
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
 https://github.com/mytechnotalent/hacking\_c-\_arm64
@@ -6443,9 +6417,7 @@ g++ -o 0x06_double_primitive_datatype 0x05_double_primitive_datatype.cpp
 
 来週は、このごく簡単な例をデバッグします。
 
-* Part 19 - Debugging Double Primitive
-
-データ型
+* Part 19 - Debugging Double Primitive Datatype
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
 https://github.com/mytechnotalent/hacking\_c-\_arm64
@@ -6507,9 +6479,7 @@ w0 レジスタを d0 に移すので、d0 の値を変えなければ「なり�
 
 次のレッスンでは、この値をハックします!
 
-* Part 20 - Hacking Double Primitive
-
-データ型
+* Part 20 - Hacking Double Primitive Datatype
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
 https://github.com/mytechnotalent/hacking\_c-\_arm64
@@ -8604,10 +8574,7 @@ screen /dev/tty.usbmodem0000000000001
 
 次のレッスンでは、入力について話し始めます。
 
-* Part 17 - "ABSOLUTE POWER
-
-CORRUPTS ABSOLUTELY!", The Tragic
-Tale Of Input...
+* Part 17 - "ABSOLUTE POWER CORRUPTS ABSOLUTELY!", The Tragic Tale Of Input...
 
 「でも、僕はリバースエンジニアリングを学びに来ただけで、色気のないコーディングの部分には、全然興味がないんだ。リバースエンジニアリングという挑戦だけが欲しくて、スーパースターになりたいんだ!」
 
@@ -8699,10 +8666,7 @@ void input_proc(char type, char* p_usb_char, char* p_usb_string, const int* p_US
 
 次のレッスンでは、この天才的な作品を、きちんと分解して理解し、作り上げ、そして来たるべき未来で、最終的にリバースエンジニアリングします!
 
-* Part 18 - "FOR 800 YEARS HAVE I
-
-TRAINED JEDI!", The FORCE That IS
-Input...
+* Part 18 - "FOR 800 YEARS HAVE I TRAINED JEDI!", The FORCE That IS Input...
 
 「2021 年 7 か月目、アメリカ合衆国のガソリン 1 ガロンの平均価格は 7.51 ドルです。ほかに 4 つのアメリカのパイプラインがランサムウェアで侵害され、ファイブ・アイズが、アメリカの大都市の 1 つにある水道供給の 1 つで、侵害されたネットワークを発見しました。」
 

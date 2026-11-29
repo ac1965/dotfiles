@@ -17,6 +17,7 @@ Personal dotfiles for macOS (Apple Silicon / Intel), managed with Homebrew and G
   - [gen-commit-msg.sh(コミットメッセージ生成)](#gen-commit-msgshコミットメッセージ生成)
   - [git-bundle-create.zsh(Git bundle の作成)](#git-bundle-createzshgit-bundle-の作成)
   - [star-sort.sh(GitHub の star の整理)](#star-sortshgithub-の-star-の整理)
+  - [pdf2org.sh(PDF を Org に変換)](#pdf2orgshpdf-を-org-に変換)
 - [プライベートファイルの管理](#プライベートファイルの管理)
   - [macOS システム環境設定(defaults)の永続化](#macos-システム環境設定defaultsの永続化)
 - [dotfiles の自動同期とロールバック](#dotfiles-の自動同期とロールバック)
@@ -239,6 +240,7 @@ build-emacs-macos.sh
 | [emacs-usage-guide.org](.docs/emacs-usage-guide.org) | Emacs 31 の使いこなしガイド(新機能・設定例・キーバインド) |
 | [emacs-architecture.org](.docs/emacs-architecture.org) | GNU Emacs の内部アーキテクチャ設計書 |
 | [safari-macos-guide.org](.docs/safari-macos-guide.org) | macOS Safari の使いこなしガイド |
+| [reversing-for-everyone-tutorial.org](.docs/reversing-for-everyone-tutorial.org) | リバースエンジニアリング入門(外部 PDF を `pdf2org.sh` で Org 化したもの。出典・ライセンス注記は冒頭) |
 
 ファイル名は `<対象>-<種類>.org`(小文字・ハイフン区切り)に揃えている。
 
@@ -305,6 +307,24 @@ star-sort.sh stale --unstar --apply    # 全件一括または 1 件ずつ確認
 - お気に入りは `favorite-repos.json` の各リポジトリに付ける任意の `"favorite": true`。既存のキーは変えない。
 - `stale --unstar --apply` は GitHub 上の star を解除する。最初に `[a]全件 / [i]1 件ずつ / [q]中止` を選び、`i` では 1 件ごとに `y/N/a/q` を聞く。`--apply` なしでは何も解除しない。
 - `-j PATH` で `favorite-repos.json` を指定できる。`-h` は使い方を表示して終了コード 99 で終わる。
+
+---
+
+### pdf2org.sh(PDF を Org に変換)
+
+[.local/bin/pdf2org.sh](.local/bin/pdf2org.sh) は、テキスト埋め込み型の PDF を Org-mode ファイルに変換するスクリプト。`pdftotext -layout` の結果を整形して `.docs/` に出力する。要 `pdftotext`(`brew install poppler`)。スキャン画像の PDF(テキスト層なし)は対象外で、その場合はエラーで止まる。
+
+```bash
+pdf2org.sh INPUT.pdf                  # .docs/<入力名>.org へ出力
+pdf2org.sh INPUT.pdf -o out.org -t "タイトル" -s https://example.com/x.pdf --note "出典やライセンスの注記"
+pdf2org.sh INPUT.pdf -n               # 書き込まず統計(ページ数・見出し数)だけ表示
+```
+
+- 全ページの先頭に繰り返し出るランニングヘッダ、ページ末尾の単独ページ番号、ページごとの共通インデントを除去する。
+- 見出し行(既定: `Part` / `Lesson` / `Chapter` + 番号 + `:` `-` `.` など。`--heading-re` で変更可)を `* ` 見出しに変換する。先頭 15 ページ内の目次ページは見出しにせず、`- ` のリストにする。
+- 行の折り返しはそのまま残す。コードブロックや表の判別、画像の取り込みはしない。行頭の `*` と `#+` は Org の構文と衝突するため `,` を前置する。
+- 他人の著作物を変換する場合は、`--note` に出典とライセンスの扱いを書いておく(例: [.docs/reversing-for-everyone-tutorial.org](.docs/reversing-for-everyone-tutorial.org))。
+- `-h` は使い方を表示して終了コード 99 で終わる。
 
 ---
 

@@ -28,10 +28,11 @@
 #   - 見出し行を Org の `* ` 見出しに、目次行（末尾が 1.2.3 形式の番号）と「•」を `- ` リストに変換
 #   - 等幅フォント（Mono / Courier / Consolas / Menlo / Monaco）だけで組まれた行は
 #     `#+begin_src` ブロックにする（連続行を 1 ブロック、字下げは保持）。
-#     言語はコマンド行(sh)・C(c)・アセンブリ(asm)を簡易判定し、判定できなければ text。
+#     言語は sh / c / asm / cmake を簡易判定し、判定できなければ text。
+#     PDF の幅で折り返されたコード行は 1 行に戻し、ページをまたぐコードは 1 ブロックにまとめる。
 #     文中の等幅部分は =...= にする。
 #   - 行頭の `*` と `#+` は Org の構文と衝突するため `,` を前置してエスケープ
-#   - 通常の本文の折り返しはそのまま残す。ページをまたぐコードは別ブロックになる
+#   - 通常の本文の折り返しはそのまま残す
 #
 # 必須: pdftohtml（poppler）  任意: pdfinfo（タイトル取得）
 #   macOS: brew install poppler
@@ -72,7 +73,7 @@ default_docs_dir() {
 #   ページ区切りは \f。等幅だけの行は先頭に \001 を付ける。
 #   行間が大きいところには空行を入れる（コード同士なら \001 のみの行）。
 xml_to_layout() {
-    awk '
+    awk -v maxR="$1" '
     function decode(s) {
         gsub(/&amp;/, "\\&", s); gsub(/&lt;/, "<", s); gsub(/&gt;/, ">", s)
         gsub(/&quot;/, "\"", s); gsub(/&apos;/, "\047", s); gsub(/&#39;/, "\047", s)
@@ -87,7 +88,7 @@ xml_to_layout() {
         return ""
     }
     # 1 クラスタ（同じ行の断片）を 1 行にまとめて PT/PL/PTop/PH/PC に追加する
-    function buildline(first, cnt,    i, k, code, allblank, line, gap, pad, seg, lead, trail, core, cw) {
+    function buildline(first, cnt,    i, k, kl, code, allblank, line, gap, pad, seg, lead, trail, core, cw) {
         code = 1; allblank = 1
         for (i = 1; i <= cnt; i++) {
             k = O[first + i - 1]
@@ -124,10 +125,13 @@ xml_to_layout() {
         }
         sub(/[ ]+$/, "", line)
         k = O[first]
+        kl = O[first + cnt - 1]
         np++
-        PT[np] = line; PL[np] = CL[k]; PTop[np] = CTop[k]; PH[np] = CH[k]; PC[np] = code
+        PT[np] = line; PL[np] = CL[k]; PTop[np] = CTop[k]; PB[np] = CTop[k]; PH[np] = CH[k]; PC[np] = code
+        PR[np] = CL[kl] + CW[kl]
+        PCW[np] = (length(CT[kl]) > 0) ? CW[kl] / length(CT[kl]) : 8.4
     }
-    function flushpage(    i, j, t, a, first, cnt, modeL, best, ind, gap, out, key) {
+    function flushpage(    i, j, n2, t, w1, hard, soft, a, first, cnt, modeL, best, ind, gap, out, key) {
         # top 昇順（同値は出現順）に並べる。1 ページ数百要素なので挿入ソートで足りる
         for (i = 1; i <= nc; i++) O[i] = i
         for (i = 2; i <= nc; i++) {
@@ -148,6 +152,33 @@ xml_to_layout() {
             buildline(first, cnt)
             i = first + cnt
         }
+        # 折り返されたコード行を結合する: 直前のコード行が最大幅(maxR)付近まで伸びていて、
+        # 文の途中(; { } で終わらない)なら、PDF の幅で折り返されただけの続きとみなす。
+        n2 = 0
+        for (i = 1; i <= np; i++) {
+            if (n2 > 0 && PC[i] && PC[n2] && PT[i] != "" && PT[n2] != "" \
+                && maxR > 0 && PT[n2] !~ /[;{}][ ]*$/ \
+                && PTop[i] - PB[n2] <= 1.6 * PH[n2]) {
+                t = PT[i]; sub(/^[ ]+/, "", t)
+                w1 = t; sub(/[ ].*$/, "", w1)
+                hard = (PR[n2] >= maxR - 9)
+                soft = (length(w1) <= 40 && PR[n2] + (1 + length(w1)) * PCW[n2] > maxR + 2)
+                # 閉じ括弧で終わる完結した行や、表・プロンプトの新しい行は結合しない
+                if (PT[n2] ~ /[)]$/ || t ~ /^[0-9]+[ ]+0x/ || t ~ /^\[0x/ || t ~ /^[A-Za-z0-9_.-]+@[A-Za-z0-9_-]+:/) { hard = 0; soft = 0 }
+                if (!(hard || soft)) {
+                    n2++
+                    if (n2 != i) { PT[n2] = PT[i]; PL[n2] = PL[i]; PTop[n2] = PTop[i]; PB[n2] = PB[i]; PH[n2] = PH[i]; PC[n2] = PC[i]; PR[n2] = PR[i]; PCW[n2] = PCW[i] }
+                    continue
+                }
+                if (PT[n2] ~ /-$/ || (PT[n2] !~ / / && PT[n2] !~ /[$#>]$/)) PT[n2] = PT[n2] t
+                else PT[n2] = PT[n2] " " t
+                PR[n2] = PR[i]; PB[n2] = PB[i]
+                continue
+            }
+            n2++
+            if (n2 != i) { PT[n2] = PT[i]; PL[n2] = PL[i]; PTop[n2] = PTop[i]; PB[n2] = PB[i]; PH[n2] = PH[i]; PC[n2] = PC[i]; PR[n2] = PR[i]; PCW[n2] = PCW[i] }
+        }
+        np = n2
         # 本文の基準位置 = 最も多い left（ページ番号などの外れ値に引きずられない）
         delete cnts; best = 0; modeL = 0
         for (i = 1; i <= np; i++) if (!PC[i] && PT[i] != "") {
@@ -156,7 +187,7 @@ xml_to_layout() {
         }
         for (i = 1; i <= np; i++) {
             if (i > 1) {
-                gap = PTop[i] - PTop[i - 1]
+                gap = PTop[i] - PB[i - 1]
                 if (gap > 1.6 * PH[i - 1]) {
                     if (PC[i] && PC[i - 1]) print "\001"
                     else print ""
@@ -230,7 +261,15 @@ main() {
     trap "rm -rf -- ${(q)work}" EXIT
 
     pdftohtml -xml -i -stdout -q -enc UTF-8 "$input" > "${work}/raw.xml"
-    xml_to_layout < "${work}/raw.xml" > "${work}/raw.txt"
+    # コード行の折り返し検出用に、等幅テキストの右端の最大値を求める
+    local max_right
+    max_right="$(awk '/<fontspec /{ match($0, /id="[0-9]+"/); id = substr($0, RSTART + 4, RLENGTH - 5); mono[id] = ($0 ~ /(Mono|Courier|Consolas|Menlo|Monaco)/) }
+        /<text /{ match($0, /left="[0-9]+"/); l = substr($0, RSTART + 6, RLENGTH - 7) + 0
+                  match($0, /width="[0-9]+"/); w = substr($0, RSTART + 7, RLENGTH - 8) + 0
+                  match($0, /font="[0-9]+"/); f = substr($0, RSTART + 6, RLENGTH - 7)
+                  if (mono[f] && l + w > m) m = l + w }
+        END { print m + 0 }' "${work}/raw.xml")"
+    xml_to_layout "$max_right" < "${work}/raw.xml" > "${work}/raw.txt"
     if [[ ! -s "${work}/raw.txt" ]] || ! grep -q '[^[:space:]]' "${work}/raw.txt"; then
         log_error "テキストを抽出できませんでした（スキャン画像 PDF の可能性があります。OCR は対象外です）。"
         exit 1
@@ -257,19 +296,30 @@ main() {
 
     # 整形して Org 本文を生成
     awk -v header="$header" -v headre="$heading_re" -v tocLast="$toc_last" '
-    function codelang(    i, first, asm, cc) {
-        first = B[1]; sub(/^[ \t]+/, "", first)
-        if (first ~ /^(\$ |sudo |apt |gdb |nasm |ld |gcc |objdump |chmod |\.\/|vim |vi )/) return "sh"
-        asm = 0; cc = 0
+    function codelang(    i, first, asm, cc, nn, ln, sh, sess) {
+        first = ""
+        for (i = 1; i <= nb; i++) if (B[i] != "") { first = B[i]; break }
+        sub(/^[ \t]+/, "", first)
+        asm = 0; cc = 0; nn = 0; sess = 0
         for (i = 1; i <= nb; i++) {
-            if (B[i] ~ /^[ \t]*(mov|push|pop|call|jmp|j[a-z]+|add|sub|xor|lea|cmp|ret|inc|dec|ldr|str|bl?x?|nop|syscall|section|global|bits)([ \t]|$)/) asm++
-            if (B[i] ~ /^[ \t]*#include|;[ \t]*$|[{}][ \t]*$|^[ \t]*(int|void|char|if|for|while|return)[ (]/) cc++
+            if (B[i] == "") continue
+            nn++
+            ln = tolower(B[i]); sub(/^[ \t]+/, "", ln)
+            if (ln ~ /^cmake_minimum_required/) return "cmake"
+            if (ln ~ /^(\[0x[0-9a-f]+\]>|:>)/) sess++
+            if (ln ~ /^(mov[a-z]*|ldr[a-z]*|str[a-z]*|ls[lr]s?|asrs?|adds?|subs?|adcs?|sbcs?|cmp|cmn|fmov|push|pop|bl?x?|call|lea|xor|and|orr|eor|not|inc|dec|mul|div|cbn?z|adrp?)[ \t]+[a-z0-9{\[$%@#-]/ \
+                || ln ~ /^(jmp|je|jne|jz|jnz|jg|jge|jl|jle|ja|jae|jb|jbe|js|jns)[ \t]+[a-z0-9_.]/ \
+                || ln ~ /^(ret|nop|syscall|leave)[ \t]*(;|@|$)/ \
+                || ln ~ /^(section|global|bits)[ \t]+[.a-z0-9_]/) asm++
+            if (B[i] ~ /^[ \t]*#include|^[ \t]*#define|;[ \t]*$|[{}][ \t]*$|^[ \t]*(int|void|char|float|double|bool|const|if|for|while|else|return|std::)([ (]|$)/) cc++
         }
-        if (cc * 2 >= nb && cc > 0) return "c"
-        if (asm * 2 >= nb && asm > 0) return "asm"
+        if (sess > 0 || first ~ /^radare2 [0-9]/) return "text"
+        if (first ~ /^(\$ |sudo |apt |apt-get |gdb |arm-none-eabi-gdb |nasm |ld |as |gcc |g\+\+ |cc |make|cmake |cd |git |mkdir |cp |ls |export |vim |vi |screen |radare2 |r2 |src\/openocd |sys\/|\.\/|rm |mv |cat |python3? |pip3? |brew |chmod |objdump )/) return "sh"
+        if (nn > 0 && asm * 2 >= nn && asm >= cc) return "asm"
+        if (nn > 0 && cc * 2 >= nn) return "c"
         return "text"
     }
-    function endblock(    i, min, ind, ln) {
+    function endblock(    i, min, ind, ln, pb) {
         while (nb > 0 && B[nb] == "") nb--
         if (nb == 0) { inblock = 0; return }
         min = -1
@@ -279,16 +329,18 @@ main() {
         }
         if (!blank) print ""
         print "#+begin_src " codelang()
+        pb = 1
         for (i = 1; i <= nb; i++) {
-            ln = (B[i] == "") ? "" : substr(B[i], min + 1)
+            if (B[i] == "") { if (!pb) print ""; pb = 1; continue }
+            ln = substr(B[i], min + 1)
             if (ln ~ /^(\*|#\+)/) ln = "," ln
-            print ln
+            print ln; pb = 0
         }
         print "#+end_src"
         print ""
         blank = 1; blocks++; inblock = 0; nb = 0
     }
-    BEGIN { RS = "\f"; blank = 1; pages = 0; heads = 0; pg = 0; blocks = 0; inblock = 0; nb = 0 }
+    BEGIN { RS = "\f"; blank = 1; pages = 0; heads = 0; pg = 0; blocks = 0; inblock = 0; nb = 0; hold = "" }
     {
         pg++
         n = split($0, L, "\n")
@@ -317,12 +369,12 @@ main() {
             if (code[i]) {
                 inblock = 1; B[++nb] = L[i]; continue
             }
-            if (inblock) endblock()
             line = L[i]
             if (line == "") {
-                if (!blank) { print ""; blank = 1 }
+                if (!inblock && !blank) { print ""; blank = 1 }
                 continue
             }
+            if (inblock) endblock()
             line = substr(line, min + 1)
             t = line; sub(/^[ \t]+/, "", t)
             if (t == "") {
@@ -339,22 +391,28 @@ main() {
                 else { print "  " t; blank = 0 }
                 continue
             }
+            if (hold != "") {
+                # 折り返された見出しの 2 行目を結合する
+                print "* " hold " " t; print ""; blank = 1; hold = ""; continue
+            }
             if (t ~ headre && length(t) < 100 && t !~ /[.]$/) {
                 if (!blank) print ""
-                print "* " t; print ""; blank = 1; heads++; continue
+                heads++
+                if (t ~ /\[[^]]*$/ || t ~ /,$/) { hold = t; continue }
+                print "* " t; print ""; blank = 1; continue
             }
             if (t ~ /^(•|●|▪|◦)[ ]*/) { sub(/^(•|●|▪|◦)[ ]*/, "", t); line = "- " t }
             else if (line ~ /^[ \t]*(\*|#\+)/) { line = "," line }
             print line; blank = 0
         }
-        if (inblock) endblock()
-        if (!blank) { print ""; blank = 1 }
+        if (!inblock && !blank) { print ""; blank = 1 }
     }
     function blockline(    i) {
         for (i = 1; i <= n; i++) if (code[i]) return 1
         return 0
     }
-    END { print pages " pages, " heads " headings, " blocks " code blocks" > "/dev/stderr" }
+    END { if (inblock) endblock()
+          print pages " pages, " heads " headings, " blocks " code blocks" > "/dev/stderr" }
     ' "${work}/raw.txt" > "${work}/body.org" 2> "${work}/stats.txt"
 
     local stats; stats="$(<"${work}/stats.txt")"

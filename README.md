@@ -241,6 +241,7 @@ build-emacs-macos.sh
 | [emacs-architecture.org](.docs/emacs-architecture.org) | GNU Emacs の内部アーキテクチャ設計書 |
 | [safari-macos-guide.org](.docs/safari-macos-guide.org) | macOS Safari の使いこなしガイド |
 | [reversing-for-everyone-tutorial.org](.docs/reversing-for-everyone-tutorial.org) | リバースエンジニアリング入門(GitBook 版の markdown ソースを Org 化し、散文を日本語に訳したもの。見出し・コードは原文のまま。出典・ライセンス注記は冒頭) |
+| [assembler-avr-tutorial.org](.docs/assembler-avr-tutorial.org) | AVR マイクロコントローラで学ぶアセンブリ言語(mytechnotalent/Assembler の markdown を Org 化し、散文を日本語に訳したもの。MIT ライセンスの全文を末尾に掲載) |
 
 ファイル名は `<対象>-<種類>.org`(小文字・ハイフン区切り)に揃えている。
 

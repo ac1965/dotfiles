@@ -121,7 +121,8 @@
         {
           "owner": "rapid7",
           "repo": "metasploit-framework",
-          "url": "https://github.com/rapid7/metasploit-framework.git"
+          "url": "https://github.com/rapid7/metasploit-framework.git",
+          "favorite": true
         }
       ]
     },

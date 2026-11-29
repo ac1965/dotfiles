@@ -4,7 +4,7 @@
 #+STARTUP: overview
 
 #+begin_quote
-出典の PDF(GitBook 版、430 ページ)をテキスト抽出して Org 化したもの。図・画像・コードのスクリーンショットは含まれず、レイアウトは再現されない。PDF 自体にライセンス表記は見当たらない。本文中で参照されている著者リポジトリ mytechnotalent/Reverse-Engineering は GitHub 上で Apache-2.0 と表示されているが、この PDF が同じ内容・同じ条件であることは確認していない。再配布や引用の前に原典で確認すること。
+出典の PDF(GitBook 版、430 ページ)をテキスト抽出して Org 化したもの。コードは等幅フォントを手がかりに src ブロックへ自動変換していて、言語の指定(c / asm / sh / text)は簡易判定。図・画像・コードのスクリーンショットは含まれず、レイアウトは再現されない。PDF 自体にライセンス表記は見当たらない。本文中で参照されている著者リポジトリ mytechnotalent/Reverse-Engineering は GitHub 上で Apache-2.0 と表示されているが、この PDF が同じ内容・同じ条件であることは確認していない。再配布や引用の前に原典で確認すること。
 #+end_quote
 
 * Table of Contents
@@ -44,6 +44,7 @@
 - Part 15: Stack
 
 - Part 16: Heap
+
 - Part 17 – How To Install Linux
 
 - Part 18 - vim Text Editor
@@ -53,12 +54,15 @@
 - Part 20 - Instruction Code Handling
 
 - Part 21 - How To Compile A Program
+
 - Part 22 - ASM Program 1 [Moving Immediate Data]
 
 - Part 23 - ASM Debugging 1 [Moving Immediate Data]
+
 - Part 24 - ASM Hacking 1 [Moving Immediate Data]
 
 - Part 25 - ASM Program 2 [Moving Data Between Registers]
+
 - Part 26 - ASM Debugging 2 [Moving Data Between Registers]
 
 - Part 27 - ASM Hacking 2 [Moving Data Between Registers]
@@ -84,9 +88,9 @@
 - Part 34 - ASM Program 5 [Indirect Addressing With Registers]
 
   Part 35 - ASM Debugging 5 [Indirect Addressing With Registers]
-
-- Part 36 - ASM Hacking 5 [Indirect Addressing With Registers]
-
+  1.2.35
+  Part 36 - ASM Hacking 5 [Indirect Addressing With Registers]
+  1.2.36
 - Part 37 - ASM Program 6 [CMOV Instructions]
 
 - Part 38 - ASM Debugging 6 [CMOV Instructions]
@@ -122,6 +126,7 @@
 - Part 12 - Von Neumann Architecture
 
 - Part 13 - Instruction Pipeline
+
 - Part 14 - ADD
 
 - Part 15 - Debugging ADD
@@ -131,12 +136,15 @@
 - Part 17 - ADDS
 
 - Part 18 – Debugging ADDS
+
 - Part 19 – Hacking ADDS
 
 - Part 20 – ADC
+
 - Part 21 – Debugging ADC
 
 - Part 22 – Hacking ADC
+
 - Part 23 – SUB
 
 - Part 24 – Debugging SUB
@@ -144,6 +152,7 @@
 - Part 25 – Hacking SUB
 
 - ARM-32 Course 2
+
 - Part 1 – The Meaning Of Life Part 2
 
 - Part 2 – Number Systems
@@ -215,6 +224,7 @@
 - Part 35 – SizeOf Operator
 
 - Part 36 – Debugging SizeOf Operator
+
 - Part 37 – Hacking SizeOf Operator
 
 - Part 38 – Pre-Increment Operator
@@ -290,6 +300,7 @@
 - Part 23 - Boot Sector Basics [Part 6]
 
 - Part 24 - Boot Sector Basics [Part 7]
+
 - Part 25 - Boot Sector Basics [Part 8]
 
 - Part 26 - Boot Sector Basics [Part 9]
@@ -365,6 +376,7 @@
 - Part 17 - Hacking Float Primitive Datatype
 
 - Part 18 - Double Primitive Datatype
+
 - Part 19 - Debugging Double Primitive Datatype
 
 - Part 20 - Hacking Double Primitive Datatype
@@ -405,16 +417,19 @@
 
   Part 17 - "ABSOLUTE POWER CORRUPTS ABSOLUTELY!", The
 - Tragic Tale Of Input...
+
   Part 18 - "FOR 800 YEARS HAVE I TRAINED JEDI!", The FORCE That
 - IS Input...
+
 - Part 19 - Input
 
 - Part 20 - Debugging Input
 
   Reverse Engineering For Everyone!
-                           — by @mytechnotalent
+                    — by @mytechnotalent
 
 Wait, what's reverse engineering?
+
 Wikipedia defines it as:
 
    Reverse engineering, also called backwards engineering or back
@@ -424,7 +439,7 @@ Wikipedia defines it as:
    scientific research is conducted into a natural phenomenon.
 
 Whew, that was quite a mouthful, wasn't it? Well, it is one of the main reasons
-why this tutorial set exists. To make reverse engineering as simple as possible.
+why this tutorial set exists. To make reverse engineering as  simple  as  possible.
 
 This comprehensive set of reverse engineering tutorials covers x86, x64 as well
 as 32-bit ARM and 64-bit architectures. If you're a newbie looking to learn
@@ -441,10 +456,11 @@ versions will get updated automatically as new tutorials will be added.
 
 Download here: [ PDF | MOBI ]
 
-                     Gitbook crafted with ♡ by @0xInfection
+                  Gitbook crafted with ♡ by @0xInfection
 
 The x86 Architecture
-    Let's dive in rightaway!
+
+        Let's dive in rightaway!
 
 * Part 1: Goals
 
@@ -710,21 +726,21 @@ simple formula where b represents the base. In this case, b = 10.
 
 In binary, 42 decimal is 0010 1010 binary as follows:
 
-0x2^0=0
+0 x 2 ^ 0 = 0
 
-1x2^1=2
+1 x 2 ^ 1 = 2
 
-0x2^2=0
+0 x 2 ^ 2 = 0
 
-1x2^3=8
+1 x 2 ^ 3 = 8
 
-0x2^4=0
+0 x 2 ^ 4 = 0
 
 1 x 2 ^ 5 = 32
 
-0x2^6=0
+0 x 2 ^ 6 = 0
 
-0x2^7=0
+0 x 2 ^ 7 = 0
 
 0 + 2 + 0 + 8 + 0 + 32 + 0 + 0 = 42 decimal
 
@@ -853,6 +869,7 @@ In our next lesson we will discuss bytes and words.
 * Part 8 - Bytes, Words, Double Words,
 
 etc...
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -1893,6 +1910,7 @@ I look forward to seeing you all next week when we dive into more assembly code!
 * Part 22 - ASM Program 1 [Moving
 
 Immediate Data]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2073,6 +2091,7 @@ assembly debug!
 * Part 23 - ASM Debugging 1 [Moving
 
 Immediate Data]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2133,6 +2152,7 @@ assembly hack!
 * Part 24 - ASM Hacking 1 [Moving
 
 Immediate Data]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2173,6 +2193,7 @@ assembly program!
 * Part 25 - ASM Program 2 [Moving Data
 
 Between Registers]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2197,6 +2218,7 @@ second assembly program!
 * Part 26 - ASM Debugging 2 [Moving Data
 
 Between Registers]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2218,6 +2240,7 @@ assembly program!
 * Part 27 - ASM Hacking 2 [Moving Data
 
 Between Registers]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2250,6 +2273,7 @@ assembly program!
 * Part 28 - ASM Program 3 [Moving Data
 
 Between Memory And Registers]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2276,6 +2300,7 @@ assembly program!
 * Part 29 - ASM Debugging 3 [Moving Data
 
 Between Memory And Registers]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2298,6 +2323,7 @@ assembly program!
 * Part 30 - ASM Hacking 3 [Moving Data
 
 Between Memory And Registers]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2332,6 +2358,7 @@ assembly program!
 * Part 31 - ASM Program 4 [Moving Data
 
 Between Registers And Memory]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2369,6 +2396,7 @@ assembly program!
 * Part 32 - ASM Debugging 4 [Moving Data
 
 Between Registers And Memory]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2395,6 +2423,7 @@ assembly program!
 * Part 33 - ASM Hacking 4 [Moving Data
 
 Between Registers And Memory]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2425,6 +2454,7 @@ assembly program!
 * Part 34 - ASM Program 5 [Indirect
 
 Addressing With Registers]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2469,6 +2499,7 @@ assembly program!
 * Part 35 - ASM Debugging 5 [Indirect
 
 Addressing With Registers]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2519,6 +2550,7 @@ assembly program!
 * Part 36 - ASM Hacking 5 [Indirect
 
 Addressing With Registers]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2555,6 +2587,7 @@ sixth assembly program!
 * Part 37 - ASM Program 6 [CMOV
 
 Instructions]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2643,6 +2676,7 @@ assembly program!
 * Part 38 - ASM Debugging 6 [CMOV
 
 Instructions]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2662,6 +2696,7 @@ assembly program!
 * Part 39 - ASM Hacking 6 [CMOV
 
 Instructions]
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
@@ -2698,7 +2733,8 @@ I want to thank you all for joining me on this tutorial series and look forward 
 all making an impact in the future of tomorrow!
 
 The 32-bit ARM Architecture (Part 1)
-            Let's dive in rightaway!
+
+                     Let's dive in rightaway!
 
 * Part 1 - The Meaning Of Life
 
@@ -2845,33 +2881,41 @@ cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Binary addition can occur in one of four different fashions:
 
-  0 + 0 = 0
-  1 + 0 = 1
-  0 + 1 = 1
-  1 + 1 = 0 (1) [One Plus One Equals Zero, Carry One]
+#+begin_src text
+0 + 0 = 0
+1 + 0 = 1
+0 + 1 = 1
+1 + 1 = 0 (1) [One Plus One Equals Zero, Carry One]
+#+end_src
 
 Keep in mind the (1) means a carry bit. It very simply means an overflow.
 
 Lets take the following 4-bit nibble example:
 
-      0111
-  + 0100
-  = 1011
+#+begin_src text
+  0111
++ 0100
+= 1011
+#+end_src
 
 We see an obvious carry in the 3rd bit. If the 8th bit had a carry then this would
 generate a carry flag within the CPU.
 
 Let’s examine an 8-bit number:
 
-      01110000
-  + 01010101
-  = 11000101
+#+begin_src text
+  01110000
++ 01010101
+= 11000101
+#+end_src
 
 If we had:
 
-         11110000
-  +      11010101
-  = (1)11000101
+#+begin_src text
+     11110000
++    11010101
+= (1)11000101
+#+end_src
 
 Here we see a carry bit which would trigger the carry flag within the CPU to be 1
 or true. We will discuss the carry flag in later tutorials. Please just keep in mind
@@ -2933,10 +2977,12 @@ The lowest address in our architecture starts at 0x00000000 and goes to
 bytes. A memory address associated with the start of a word is referred to as a
 word boundary and is divisible by 4. For example here is our first word:
 
-  0x00000000
-  0x00000004
-  0x00000008
-  0x0000000C
+#+begin_src text
+0x00000000
+0x00000004
+0x00000008
+0x0000000C
+#+end_src
 
 So why is this important? There is the concept of fetching and executing to which
 the processor deals with instructions to which it must work in this fashion for
@@ -2967,23 +3013,25 @@ Registers R0 to R12 are multi-purpose registers to which R13 – R15 have a
 unique purpose as well as the CPSR. Lets take a look at a simple table to
 illustrate.
 
-  R0 GPR (General-Purpose Register)
-  R1 GPR (General-Purpose Register)
-  R2 GPR (General-Purpose Register)
-  R3 GPR (General-Purpose Register)
-  R4 GPR (General-Purpose Register)
-  R5 GPR (General-Purpose Register)
-  R6 GPR (General-Purpose Register)
-  R7 GPR (General-Purpose Register)
-  R8 GPR (General-Purpose Register)
-  R9 GPR (General-Purpose Register)
-  R10 GPR (General-Purpose Register)
-  R11 GPR (General-Purpose Register)
-  R12 GPR (General-Purpose Register)
-  R13 Stack Pointer
-  R14 Link Register
-  R15 Program Counter
-  CPSR Current Program Status Register
+#+begin_src text
+R0 GPR (General-Purpose Register)
+R1 GPR (General-Purpose Register)
+R2 GPR (General-Purpose Register)
+R3 GPR (General-Purpose Register)
+R4 GPR (General-Purpose Register)
+R5 GPR (General-Purpose Register)
+R6 GPR (General-Purpose Register)
+R7 GPR (General-Purpose Register)
+R8 GPR (General-Purpose Register)
+R9 GPR (General-Purpose Register)
+R10 GPR (General-Purpose Register)
+R11 GPR (General-Purpose Register)
+R12 GPR (General-Purpose Register)
+R13 Stack Pointer
+R14 Link Register
+R15 Program Counter
+CPSR Current Program Status Register
+#+end_src
 
 It is critical that we understand registers in a very detailed way. At this point we
 understand R0 – R12 are general purpose and will be used to manipulate data as
@@ -2997,15 +3045,17 @@ The chip we are working with is known as a load and store machine. This means
 we load a register with the contents of a register or memory location and we can
 store a register with the contents of a memory or register location. For example:
 
-  ldr, r4, [r10] @
-       load r4 with the contents of r10, if r10 had the
-  decimal value of
-       say 22, 22 would go to r4
+#+begin_src text
+ldr, r4, [r10] @
+    load r4 with the contents of r10, if r10 had the
+decimal value of
+    say 22, 22 would go to r4
 
-  str, r9, [r4] @
-       store r9 contents into location in r4, if r9 had 0x02
-  hex,
-       0x02 would be stored into location r4
+str, r9, [r4] @
+    store r9 contents into location in r4, if r9 had 0x02
+hex,
+    0x02 would be stored into location r4
+#+end_src
 
 The @ simply indicates to the compiler that what follows it on a given line is a
 comment and to be ignored.
@@ -3034,7 +3084,9 @@ executable quite easily.
 
 You can control the PC directly in code:
 
-  mov r15, 0x00000000
+#+begin_src asm
+mov r15, 0x00000000
+#+end_src
 
 I would not suggest trying that as we are not in Thumb mode and that will cause a
 fault as you would be going to an OS area rather than designated program area.
@@ -3082,8 +3134,10 @@ respective bits.
 There are two instructions that directly effect the CPSR flags which are CMP and
 CMN. CMP is compare such as:
 
-  CMP R1, R0 @ notational subtraction where R1 – R0 and if
-  the result is 0, bit 30 Z would be set to 1
+#+begin_src text
+CMP R1, R0 @ notational subtraction where R1 – R0 and if
+the result is 0, bit 30 Z would be set to 1
+#+end_src
 
 The most logical command that usually follows is BEQ = branch if equal, meaning
 the zero flag was set and branches to another label within the code.
@@ -3091,7 +3145,9 @@ the zero flag was set and branches to another label within the code.
 Regarding CMP, if two operands are equal then the result is zero. CMN makes
 the same comparison but with the second operand negated for example:
 
-  CMN R1, R0 @ R1 - (-R0) or R1 + R0
+#+begin_src text
+CMN R1, R0 @ R1 - (-R0) or R1 + R0
+#+end_src
 
 When dealing with the SUB command, the result would NOT update the CPSR
 you would have to use the SUBS command to make any flag update respectively.
@@ -3126,9 +3182,11 @@ example here. It will become clear over the next few lessons.
 
 To compile:
 
-  as -o lr_demo.o lr_demo.s
+#+begin_src text
+as -o lr_demo.o lr_demo.s
 
-  ld -o lr_demo lr_demo.o
+ld -o lr_demo lr_demo.o
+#+end_src
 
 The simple example I created here is pretty self-explanatory. We start and
 proceed to the no_return subroutine and proceed to the my_function subroutine
@@ -3164,9 +3222,11 @@ the code example here. It will become clear over the next few lessons.
 
 To compile:
 
-  as -o sp_demo.o sp_demo.s
+#+begin_src text
+as -o sp_demo.o sp_demo.s
 
-  ld -o sp_demo sp_demo.o
+ld -o sp_demo sp_demo.o
+#+end_src
 
 Once again lets load the binary into GDB to see what is happening.
 
@@ -3479,8 +3539,10 @@ hack this example in the coming tutorials.
 
 You can compile the above by:
 
-  as -o adc.o adc.s
-  ld -o adc adc.o
+#+begin_src text
+as -o adc.o adc.s
+ld -o adc adc.o
+#+end_src
 
 We need to remember that bits 31, 20, 29 and 28 in the CPSR indicate the
 following:
@@ -3694,8 +3756,10 @@ we start to debug and hack this example in the coming tutorials.
 
 You can compile the above by:
 
-  as -o adc.o adc.s
-  ld -o adc adc.o
+#+begin_src text
+as -o adc.o adc.s
+ld -o adc adc.o
+#+end_src
 
 I want you to ask yourself what is going to happen when r3(100 decimal) is
 added to r4(100 decimal)? What do you think the value of r5 will be with the
@@ -3837,8 +3901,10 @@ Let’s examine an example of SUB:
 
 To compile:
 
-  as -o sub.o sub.s
-  ld -o sub sub.o
+#+begin_src text
+as -o sub.o sub.s
+ld -o sub sub.o
+#+end_src
 
 We simply take 67 decimal and move into r1 and 53 decimal and move into r2
 and subtract r1 – r2 and put the result in r0.
@@ -3907,7 +3973,8 @@ and I believe we have done that. Thank you all and I look forward to seeing you
 all become future Reverse Engineers!
 
 The 32-bit ARM Architecture (Part 2)
-            Let's dive in rightaway!
+
+                     Let's dive in rightaway!
 
 * Part 1 – The Meaning Of Life Part 2
 
@@ -4107,21 +4174,27 @@ We start with our first program in C++ which is our “Hello World” program. L
 dive in and break each line down step-by-step and see how this language
 works. We will call this example1.cpp and save it to our device.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main(void) {
-        std::cout << “Hello World” std::endl;
+int main(void) {
+    std::cout << “Hello World” std::endl;
 
-        return 0;
-  }
+    return 0;
+}
+#+end_src
 
 To compile this we simply type:
 
-  g++ example1.cpp -o example1
+#+begin_src text
+g++ example1.cpp -o example1
+#+end_src
 
 We simply then type:
 
-  ./example1
+#+begin_src sh
+./example1
+#+end_src
 
 SUCCESS! We see “Hello World” printed to the standard output or terminal!
 
@@ -4310,23 +4383,29 @@ We start with our second program in C++ which is our “Constant” program. Let
 dive in and break each line down step-by-step and see how this language
 works. We will call this example2.cpp and save it to our device.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main(void) {
-                    cons tint YEAR = 2017;
+int main(void) {
+            cons tint YEAR = 2017;
 
-                    std::cout << YEAR << std::endl;
+            std::cout << YEAR << std::endl;
 
-                    return 0;
-  }
+            return 0;
+}
+#+end_src
 
 To compile this we simply type:
 
-  g++ example2.cpp -o example2
+#+begin_src text
+g++ example2.cpp -o example2
+#+end_src
 
 We simply then type:
 
-  ./example2
+#+begin_src sh
+./example2
+#+end_src
 
 SUCCESS! We see “2017” printed to the standard output or terminal!
 
@@ -4409,17 +4488,25 @@ We start with our third program in C++ which is our “Character Variable”
 program. Let’s dive in and break each line down step-by-step and see how this
 language works. We will call this example3.cpp and save it to our device.
 
-  #include <iostream>
+#+begin_src text
+#include <iostream>
 
-  int main(void) {
 
-                    char yes_no = ‘n’;
 
-                    std::cout << yes_no << std::endl;
+int main(void) {
 
-                    return 0;
+            char yes_no = ‘n’;
 
-  }
+
+
+            std::cout << yes_no << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 To compile this we simply type:
 
@@ -4513,23 +4600,33 @@ At the lowest level a value is either 0 or 1, false or true, + < 5 volts or +5 v
 
 Let’s examine our code.
 
-  #include <iostream>
+#+begin_src text
+#include <iostream>
 
-  int main(void) {
 
-                    bool isHacked = false;
 
-                    std::cout << isHacked << std::endl;
+int main(void) {
 
-                    return 0;
+            bool isHacked = false;
 
-  }
+
+
+            std::cout << isHacked << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 To compile this we simply type:
 
-  g++ example4.cpp -o example4
+#+begin_src text
+g++ example4.cpp -o example4
 
-  ./example4
+./example4
+#+end_src
 
 SUCCESS! We see 0 printed to the standard output or terminal!
 
@@ -4608,17 +4705,25 @@ of 4 GB of byte-addressable memory.
 
 Let’s examine our code.
 
-  #include <iostream>
+#+begin_src text
+#include <iostream>
 
-  int main(void) {
 
-                    int myNumber = 777;
 
-                    std::cout << myNumber << std::endl;
+int main(void) {
 
-                    return 0;
+            int myNumber = 777;
 
-  }
+
+
+            std::cout << myNumber << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 To compile this we simply type:
 
@@ -4702,17 +4807,25 @@ attached to which we designate with a period.
 
 Let’s examine our code.
 
-  #include <iostream>
+#+begin_src text
+#include <iostream>
 
-  float main(void) {
 
-                    int myNumber = 1337.1;
 
-                    std::cout << myNumber << std::endl;
+float main(void) {
 
-                    return 0;
+            int myNumber = 1337.1;
 
-  }
+
+
+            std::cout << myNumber << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 To compile this we simply type:
 
@@ -4743,17 +4856,25 @@ cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let’s re-examine our code.
 
-  #include <iostream>
+#+begin_src text
+#include <iostream>
 
-  int main(void) {
 
-                    float myNumber = 1337.1;
 
-                    std::cout << myNumber << std::endl;
+int main(void) {
 
-                    return 0;
+            float myNumber = 1337.1;
 
-  }
+
+
+            std::cout << myNumber << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 Let’s debug!
 
@@ -4790,17 +4911,25 @@ cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let’s re-examine our code.
 
-  #include <iostream>
+#+begin_src text
+#include <iostream>
 
-  int main(void) {
 
-                    int myNumber = 1337.1;
 
-                    std::cout << myNumber << std::endl;
+int main(void) {
 
-                    return 0;
+            int myNumber = 1337.1;
 
-  }
+
+
+            std::cout << myNumber << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 Let’s review last week’s tutorial.
 
@@ -4852,17 +4981,25 @@ as it is 64-bits wide and 15-17 significant digits of precision.
 
 Let’s examine our code.
 
-  #include <iostream>
+#+begin_src text
+#include <iostream>
 
-  int main(void) {
 
-                    double myNumber = 1337.77;
 
-                    std::cout << myNumber << std::endl;
+int main(void) {
 
-                    return 0;
+            double myNumber = 1337.77;
 
-  }
+
+
+            std::cout << myNumber << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 To compile this we simply type:
 
@@ -4887,15 +5024,21 @@ cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let’s review our code.
 
-  int main(void) {
+#+begin_src text
+int main(void) {
 
-                    double myNumber = 1337.77;
+            double myNumber = 1337.77;
 
-                    std::cout << myNumber << std::endl;
 
-                    return 0;
 
-  }
+            std::cout << myNumber << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 Let’s debug!
 
@@ -4925,15 +5068,21 @@ cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let’s review our code.
 
-  int main(void) {
+#+begin_src text
+int main(void) {
 
-                    double myNumber = 1337.77;
+            double myNumber = 1337.77;
 
-                    std::cout << myNumber << std::endl;
 
-                    return 0;
 
-  }
+            std::cout << myNumber << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 Let’s debug!
 
@@ -4970,19 +5119,27 @@ The next stage in our journey is that of the SizeOf operator.
 
 Let’s examine our code.
 
-  #include <iostream>
+#+begin_src text
+#include <iostream>
 
-  int main(void) {
 
-                    int myNumber = 16;
 
-                    int myNumberSize = sizeof(myNumber);
+int main(void) {
 
-                    std::cout << myNumberSize << std::endl;
+            int myNumber = 16;
 
-                    return 0;
+            int myNumberSize = sizeof(myNumber);
 
-  }
+
+
+            std::cout << myNumberSize << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 To compile this we simply type:
 
@@ -5009,19 +5166,27 @@ cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let’s re-examine our code.
 
-  #include <iostream>
+#+begin_src text
+#include <iostream>
 
-  int main(void) {
 
-                    int myNumber = 16;
 
-                    int myNumberSize = sizeof(myNumber);
+int main(void) {
 
-                    std::cout << myNumberSize << std::endl;
+            int myNumber = 16;
 
-                    return 0;
+            int myNumberSize = sizeof(myNumber);
 
-  }
+
+
+            std::cout << myNumberSize << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 Remember that we create a variable myNumber = 16 to which we create another
 variable myNumberSize which holds the value of the size of myNumber. We see
@@ -5053,19 +5218,27 @@ cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let’s re-examine our code.
 
-  #include <iostream>
+#+begin_src text
+#include <iostream>
 
-  int main(void) {
 
-                    int myNumber = 16;
 
-                    int myNumberSize = sizeof(myNumber);
+int main(void) {
 
-                    std::cout << myNumberSize << std::endl;
+            int myNumber = 16;
 
-                    return 0;
+            int myNumberSize = sizeof(myNumber);
 
-  }
+
+
+            std::cout << myNumberSize << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 Remember that we create a variable myNumber = 16 to which we create another
 variable myNumberSize which holds the value of the size of myNumber. We see
@@ -5114,19 +5287,27 @@ The next stage in our journey is that of the pre-increment operator.
 
 Let’s examine our code.
 
-  #include <iostream>
+#+begin_src text
+#include <iostream>
 
-  int main(void) {
 
-                    int myNumber = 16;
 
-                    int myNewNumber = ++myNumber;
+int main(void) {
 
-                    std::cout << myNewNumber << std::endl;
+            int myNumber = 16;
 
-                    return 0;
+            int myNewNumber = ++myNumber;
 
-  }
+
+
+            std::cout << myNewNumber << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 To compile this we simply type:
 
@@ -5151,25 +5332,34 @@ Next week we will dive into Debugging Pre-Increment Operator.
 * Part 39 – Debugging Pre-Increment
 
 Operator
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let’s re-examine our code.
 
-  #include <iostream>
+#+begin_src text
+#include <iostream>
 
-  int main(void) {
 
-                    int myNumber = 16;
 
-                    int myNewNumber = ++myNumber;
+int main(void) {
 
-                    std::cout << myNewNumber << std::endl;
+            int myNumber = 16;
 
-                    return 0;
+            int myNewNumber = ++myNumber;
 
-  }
+
+
+            std::cout << myNewNumber << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 To compile this we simply type:
 
@@ -5207,28 +5397,37 @@ Next week we will dive into Hacking Debugging Pre-Increment Operator.
 * Part 40 – Hacking Pre-Increment
 
 Operator
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let’s one again re-examine our code.
 
-  #include <iostream>
+#+begin_src text
+#include <iostream>
 
-  int main(void) {
 
-                    int myNumber
-  = 16;
 
-                    int
-  myNewNumber = ++myNumber;
+int main(void) {
 
-                    std::cout
-  << myNewNumber << std::endl;
+            int myNumber
+= 16;
 
-                    return 0;
+            int
+myNewNumber = ++myNumber;
 
-  }
+
+
+            std::cout
+<< myNewNumber << std::endl;
+
+
+
+            return 0;
+
+}
+#+end_src
 
 To compile this we simply type:
 
@@ -5279,16 +5478,18 @@ cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let’s dive into our code.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main(void) {
-        int myNumber = 16;
-        int myNewNumber = ++myNumber;
+int main(void) {
+    int myNumber = 16;
+    int myNewNumber = ++myNumber;
 
-        std::cout << myNewNumber << std::endl;
+    std::cout << myNewNumber << std::endl;
 
-        return 0;
-  }
+    return 0;
+}
+#+end_src
 
 To compile this we simply type:
 
@@ -5315,22 +5516,25 @@ Next week we will dive into Debugging Post-Increment Operator.
 * Part 42 – Debugging Post-Increment
 
 Operator
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let’s re-examine our code.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main(void) {
-        int myNumber = 16;
-        int myNewNumber = ++myNumber;
+int main(void) {
+    int myNumber = 16;
+    int myNewNumber = ++myNumber;
 
-        std::cout << myNewNumber << std::endl;
+    std::cout << myNewNumber << std::endl;
 
-        return 0;
-  }
+    return 0;
+}
+#+end_src
 
 We create a variable myNumber = 16 to which we create another variable
 myNewNumber which post-increments the value of myNumber. We see that
@@ -5358,22 +5562,25 @@ Next week we will dive into Hacking Post-Increment Operator.
 * Part 43 – Hacking Post-Increment
 
 Operator
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let’s re-examine our code.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main(void) {
-        int myNumber = 16;
-        int myNewNumber = ++myNumber;
+int main(void) {
+    int myNumber = 16;
+    int myNewNumber = ++myNumber;
 
-        std::cout << myNewNumber << std::endl;
+    std::cout << myNewNumber << std::endl;
 
-        return 0;
-  }
+    return 0;
+}
+#+end_src
 
 We create a variable myNumber = 16 to which we create another
 variable myNewNumber which post-increments the value of myNumber. We see
@@ -5414,17 +5621,19 @@ operator decrements a given value before the action gets assigned.
 
 Let's examine our code.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main(void) {
-        int myNumber = 16;
-        int myNewNumber = --myNumber;
+int main(void) {
+    int myNumber = 16;
+    int myNewNumber = --myNumber;
 
-        std::cout << myNewNumber << std::endl;
-        std::cout << myNumber << std::endl;
+    std::cout << myNewNumber << std::endl;
+    std::cout << myNumber << std::endl;
 
-        return 0;
-  }
+    return 0;
+}
+#+end_src
 
 As we compile and run we see 15 echoed out to the terminal.
 
@@ -5436,23 +5645,26 @@ Next week we will dive into the Debuggin Pre-Decrement Operator.
 * Part 45 – Debugging Pre-Decrement
 
 Operator
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let's re-examine our code.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main(void) {
-        int myNumber = 16;
-        int myNewNumber = --myNumber;
+int main(void) {
+    int myNumber = 16;
+    int myNewNumber = --myNumber;
 
-        std::cout << myNewNumber << std::endl;
-        std::cout << myNumber << std::endl;
+    std::cout << myNewNumber << std::endl;
+    std::cout << myNumber << std::endl;
 
-        return 0;
-  }
+    return 0;
+}
+#+end_src
 
 We remember when we compile we get 15.
 
@@ -5473,23 +5685,26 @@ Next week we will dive into the Hacking Pre-Decrement Operator.
 * Part 46 – Hacking Pre-Decrement
 
 Operator
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let's re-examine our code.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main(void) {
-        int myNumber = 16;
-        int myNewNumber = --myNumber;
+int main(void) {
+    int myNumber = 16;
+    int myNewNumber = --myNumber;
 
-        std::cout << myNewNumber << std::endl;
-        std::cout << myNumber << std::endl;
+    std::cout << myNewNumber << std::endl;
+    std::cout << myNumber << std::endl;
 
-        return 0;
-  }
+    return 0;
+}
+#+end_src
 
 We remember when we compile we get 15.
 
@@ -5519,17 +5734,19 @@ Next week we will dive into the Post-Decrement Operator.
 
 This week we will address the post-decrement operator. Let's examine our code.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main(void) {
-       int myNumber = 16;
-       int myNewNumber = myNumber--;
+int main(void) {
+    int myNumber = 16;
+    int myNewNumber = myNumber--;
 
-       std::cout << myNewNumber << std::endl;
-       std::cout << myNumber << std::endl;
+    std::cout << myNewNumber << std::endl;
+    std::cout << myNumber << std::endl;
 
-       return 0;
-  }
+    return 0;
+}
+#+end_src
 
 As we compile we see 16 and 15 printed out respectively.
 
@@ -5541,23 +5758,26 @@ Next week we will dive into the Debugging Post-Decrement Operator.
 * Part 48 – Debugging Post-Decrement
 
 Operator
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let's re-examine our code.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main(void) {
-        int myNumber = 16;
-        int myNewNumber = myNumber--;
+int main(void) {
+    int myNumber = 16;
+    int myNewNumber = myNumber--;
 
-        std::cout << myNewNumber << std::endl;
-        std::cout << myNumber << std::endl;
+    std::cout << myNewNumber << std::endl;
+    std::cout << myNumber << std::endl;
 
-        return 0;
-  }
+    return 0;
+}
+#+end_src
 
 We see our very simple C++ code above to which we are doing nothing more
 than assigning a number into a variable to which we init another int variable and
@@ -5577,23 +5797,26 @@ Next week we will dive into Hacking Post-Decrement Operator.
 * Part 49 – Hacking Post-Decrement
 
 Operator
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will
 cover. https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Let's once again review our code.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main(void) {
-        int myNumber = 16;
-        int myNewNumber = myNumber--;
+int main(void) {
+    int myNumber = 16;
+    int myNewNumber = myNumber--;
 
-        std::cout << myNewNumber << std::endl;
-        std::cout << myNumber << std::endl;
+    std::cout << myNewNumber << std::endl;
+    std::cout << myNumber << std::endl;
 
-        return 0;
-  }
+    return 0;
+}
+#+end_src
 
 Let's review last week's debug.
 
@@ -5608,7 +5831,8 @@ processor. This concludes the series. Thank you all for coming along on the
 journey!
 
 The x64 Architecture
-    Let's dive in rightaway!
+
+        Let's dive in rightaway!
 
 * Part 1 – The Cyber Revolution
 
@@ -5709,7 +5933,7 @@ The OR Gate is represented below.
 
 In an OR Gate only one of the inputs has to be 1 in order to output a 1.
 
-The XOR Gate is represented below.
+The XOR Gate  is represented below.
 
 In an XOR Gate if both inputs are either 0 or 1 the output is 0.
 
@@ -6076,7 +6300,7 @@ Let’s assume the value inside memory 0x10 was 0x20 therefore rax points to the
 value inside 0x10 which when you dereference by [rax] contains 0x20. 0x20 is
 the value inside of the register rax.
 
-We are moving a word value pointed inside of rax into rbx.
+We are moving a word value pointed inside of rax  into rbx.
 
 If we do:
 
@@ -6105,7 +6329,7 @@ variable. For example:
 
 lea rbx, my_var
 
-This will load the address of my_var into rbx.
+This will load the address of my_var  into rbx.
 
 In C++, a pointer actually adds what the user would see as one if something was
 incremented however it is actually moving it 2 bytes forward under the hood
@@ -6185,7 +6409,7 @@ Let’s assume the register al holds 01010101b which is an 8-bit binary value. L
 assume the instruction is shl al, 2. Below is what transpires as we see the values
 move two bits to the left.
 
-  00010101
+   00010101
 
 00010101
 
@@ -6207,9 +6431,9 @@ Let’s assume the register al holds 00010100b which is an 8-bit binary value. L
 assume the instruction is shr al, 2. Below is what transpires as we see the values
 move two bits to the left.
 
-00010100
+ 00010100
 
-  00010100
+   00010100
 
 00000101
 
@@ -7252,7 +7476,8 @@ from malicious hands by understanding how the enemy works. Go and do GOOD
 work!
 
 The 64-bit ARM Architecture
-       Let's dive in rightaway!
+
+              Let's dive in rightaway!
 
 * Part 2 - Development Setup
 
@@ -7263,15 +7488,17 @@ https://github.com/mytechnotalent/hacking\_c-\_arm64
 Today we are going to set up our development environment. We will need the
 following:
 
-  Raspberry Pi 4
-  64GB MicroSD Card
-  Micro SD Card Reader/Writer
-  Download 64-bit Kali Linux ARM Image
-  Download balenaEtcher
-  Flash Kali Linux ARM Image
-  OPTIONAL: Video [Load Kali RPI 4]
-  How To Install VIM
-  Git Clone & Build Radare2 Software
+#+begin_src text
+Raspberry Pi 4
+64GB MicroSD Card
+Micro SD Card Reader/Writer
+Download 64-bit Kali Linux ARM Image
+Download balenaEtcher
+Flash Kali Linux ARM Image
+OPTIONAL: Video [Load Kali RPI 4]
+How To Install VIM
+Git Clone & Build Radare2 Software
+#+end_src
 
 Raspberry Pi 4
 
@@ -7318,9 +7545,11 @@ Git Clone & Build Radare2 Software
 
 https://github.com/radareorg/radare2
 
-  cd Documents
-  git clone https://github.com/radareorg/radare2.git
-  sys/install.sh
+#+begin_src text
+cd Documents
+git clone https://github.com/radareorg/radare2.git
+sys/install.sh
+#+end_src
 
 Finally we will be using a text editor to build our code. Kali has both the VIM and
 Nano text editors built-in. We will be using VIM but you are free to use whatever
@@ -7342,25 +7571,33 @@ buffer.
 Let's start by creating a file 0x01_asm64_helloworld.cpp and type the following
 into it.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main()
-  {
-           std::cout << "Hello World!" << std::endl;
-           return 0;
-  }
+int main()
+{
+    std::cout << "Hello World!" << std::endl;
+    return 0;
+}
+#+end_src
 
 Let's compile and link.
 
-  g++ -o 0x01_asm64_helloworld 0x01_asm64_helloworld.cpp
+#+begin_src text
+g++ -o 0x01_asm64_helloworld 0x01_asm64_helloworld.cpp
+#+end_src
 
 Let's run.
 
-  ./0x01_asm64_helloworld
+#+begin_src sh
+./0x01_asm64_helloworld
+#+end_src
 
 We see the simple result.
 
-  Hello World!
+#+begin_src text
+Hello World!
+#+end_src
 
 These lessons are deliberately intended to be SHORT an SIMPLE. I know a
 number of you are more advanced however I really want to make this course as
@@ -7379,25 +7616,35 @@ Today we are going to debug our first program utilizing our dev build of Radare2
 
 To begin let's open up our binary in Radare2.
 
-  radare2 ./0x01_asm_64_helloworld
+#+begin_src text
+radare2 ./0x01_asm_64_helloworld
+#+end_src
 
 Let's take advantage of Radare2's auto analysis feature.
 
-  aaa
+#+begin_src text
+aaa
+#+end_src
 
 The next thing we want to do logically is fire up the program in debug mode so it
 maps the raw machine code from disk to a running process.
 
-  ood
+#+begin_src text
+ood
+#+end_src
 
 Now that we have a running instance we can seek to the main entry point of the
 binary.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let us take an initial examination by doing the following.
 
-  v
+#+begin_src text
+v
+#+end_src
 
 The output from Radare2 is entirely too large to display in this course however as
 you follow along in your own environment you will be able to follow along. We will
@@ -7421,26 +7668,32 @@ overflow, attackers feed a function as much junk data as it can handle, followed
 by a malicious payload.
 
 We notice in my mapped memory that at address 0x55629cab48 we see our
-string "Hello World!". You will have a different offset as we discussed but will find
+string  "Hello  World!". You will have a different offset as we discussed but will find
 the same result.
 
 Let us get back to a console window by doing the following.
 
-  q
+#+begin_src text
+q
+#+end_src
 
 Let's verify our initial analysis.
 
-  [0x55629ca9e4]> ps @0x55629cab48
-  Hello World!
-  [0x55629ca9e4]>
+#+begin_src text
+[0x55629ca9e4]> ps @0x55629cab48
+Hello World!
+[0x55629ca9e4]>
+#+end_src
 
 We can see that it is in fact true that at the mapped memory address of
-0x55629cab48 we see the string "Hello World!".
+0x55629cab48 we see the string "Hello  World!".
 
 Let's also look at the hex view so we can see and better understand what is going
 on at the machine code level.
 
-  px @0x55629cab48
+#+begin_src text
+px @0x55629cab48
+#+end_src
 
 We see our "Hello World!" string and we can again see that it exists starting at the
 mapped memory address of 0x55629cab48.
@@ -7466,49 +7719,65 @@ Obviously 65 hex is 'e' and so on and so forth. You can extrapolate the rest for
 yourself now that you have a basic understanding of what you are looking at.
 
 Let's now define a breakpoint on main and execute this binary to verify in fact that
-when we continue on from main it will print "Hello World" to the stdout.
+when we continue on from main it will print "Hello  World" to the stdout.
 
-     [0x55629ca9e4]> db 0x55629ca9e4
-     [0x55629ca9e4]>
+#+begin_src text
+[0x55629ca9e4]> db 0x55629ca9e4
+[0x55629ca9e4]>
+#+end_src
 
 Let us continue and verify our hypothesis. First we continue and break on main.
 
-     [0x55629ca9e4]> dc
-     hit breakpoint at: 0x55629ca9e4
-     [0x55629ca9e4]>
+#+begin_src text
+[0x55629ca9e4]> dc
+hit breakpoint at: 0x55629ca9e4
+[0x55629ca9e4]>
+#+end_src
 
 Now we step again and since there are no other breakpoints we will conclude the
 execution and verify our result in stdout.
 
-     [0x55629ca9e4]> dc
-     Hello World!
-     (59575) Process exited with status=0x0
-     [0x7fb146cb8c]>
+#+begin_src text
+[0x55629ca9e4]> dc
+Hello World!
+(59575) Process exited with status=0x0
+[0x7fb146cb8c]>
+#+end_src
 
 Let's exit Radare2.
 
-     q
-     y
-     y
+#+begin_src text
+q
+y
+y
+#+end_src
 
 Let us rerun Radare2 again and this time not run the binary and simply look at the
 unmapped binary that is on disk.
 
-     radare2 ./0x01_asm_64_helloworld
+#+begin_src text
+radare2 ./0x01_asm_64_helloworld
+#+end_src
 
 Let's auto analyze.
 
-     aaa
+#+begin_src text
+aaa
+#+end_src
 
 Let's seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Then view.
 
-  v
+#+begin_src text
+v
+#+end_src
 
-Notice that we have "Hello World!" this time at the unmapped memory address of
+Notice that we have "Hello  World!" this time at the unmapped memory address of
 0xb48. You notice that when you ran the binary the executable had an offset to
 this value but the LSB were 48 hex.
 
@@ -7528,19 +7797,27 @@ on inside our binary. This laid the groundwork for an easy hack.
 
 Let's fire up radare2 in write mode.
 
-  radare2 -w ./0x01_asm_64_helloworld
+#+begin_src text
+radare2 -w ./0x01_asm_64_helloworld
+#+end_src
 
 Let's auto analyze.
 
-  aaa
+#+begin_src text
+aaa
+#+end_src
 
 Seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 View disassembly.
 
-  v
+#+begin_src text
+v
+#+end_src
 
 We see the memory addresses as they are on disk as we are not running the
 binary as we discussed in the last lesson.
@@ -7549,32 +7826,44 @@ We see that at 0xb48 we very easily find our string.
 
 Let's get back to the terminal view.
 
-  q
+#+begin_src text
+q
+#+end_src
 
 Let's verify the string.
 
-  [0x000009e4]> ps @0xb48
-  Hello World!
-  [0x000009e4]>
+#+begin_src text
+[0x000009e4]> ps @0xb48
+Hello World!
+[0x000009e4]>
+#+end_src
 
 Let's hack the string.
 
-  [0x000009e4]> w Hacked World @0xb48
+#+begin_src text
+[0x000009e4]> w Hacked World @0xb48
+#+end_src
 
 Let's verify the hack.
 
-  [0x000009e4]> ps @0xb48
-  Hacked World
-  [0x000009e4]>
+#+begin_src text
+[0x000009e4]> ps @0xb48
+Hacked World
+[0x000009e4]>
+#+end_src
 
 Let's quit radare2.
 
-  q
+#+begin_src text
+q
+#+end_src
 
 Now let's run our binary again!
 
-  ./0x01_asm_64_helloworld
-  Hacked World
+#+begin_src sh
+./0x01_asm_64_helloworld
+Hacked World
+#+end_src
 
 We see that we very easily hacked the binary. These lessons will help you
 understand how an attacker creates a workflow so you can learn how to anticipate
@@ -7607,14 +7896,16 @@ stream if you do not flush the input buffer.
 
 If you had for example:
 
-  std::cin >> val1;
-  std::cin >> val2;
+#+begin_src c
+std::cin >> val1;
+std::cin >> val2;
+#+end_src
 
 If the user enters 1 and then leaves a space and then 2 and presses enter, you
 have no issue. 1 will be assigned into val1 and 2 will be assigned to val2 as they
 are chained.
 
-The problem is what if you enter 'Hey Jude' instead of an integer? What happens
+The problem is what if you enter 'Hey  Jude' instead of an integer? What happens
 is it tries to read an integer and it goes into a failed state and from that point
 everything else it is extracting is unreliable.
 
@@ -7624,50 +7915,52 @@ NEVER use cin by itself and I mean NEVER!
 Let's take a look at our basic i/o program that we will debug in the next lesson
 with a very basic C++ program that validates input.
 
-  #include <iostream>
-  #include <sstream>
-  #include <string>
+#+begin_src text
+#include <iostream>
+#include <sstream>
+#include <string>
 
-  int main()
-  {
-       int age = 0;
-       bool valid = false;
-       char null = '\0';
+int main()
+{
+    int age = 0;
+    bool valid = false;
+    char null = '\0';
 
-       while (!valid)
-       {
-             std::cout << "Enter Age: ";
+    while (!valid)
+    {
+        std::cout << "Enter Age: ";
 
-             // Get input as string
-             std::string line;
-             getline(std::cin, line);
+        // Get input as string
+        std::string line;
+        getline(std::cin, line);
 
-             // Init stringstream
-             std::stringstream is(line);
+        // Init stringstream
+        std::stringstream is(line);
 
-             // Attempt to read a valid age from the
-  stringstream and
-             // if a number can't be read, or there is more
-  than white
-             // space in the string after the number, then
-  fail the read
-             // and get another string from the user and make
-  sure the
-             // dude is at least a year old and less than or
-  equal to
-             // 100 years old
-             if (!(is >> age) || (is >> std::ws &&
-  is.get(null)) || age >= 100 || age <= 0)
-                   std::cout << "Dude be real!" << std::endl;
-             else
-                   valid = true ;
-       }
+        // Attempt to read a valid age from the
+stringstream and
+        // if a number can't be read, or there is more
+than white
+        // space in the string after the number, then
+fail the read
+        // and get another string from the user and make
+sure the
+        // dude is at least a year old and less than or
+equal to
+        // 100 years old
+        if (!(is >> age) || (is >> std::ws &&
+is.get(null)) || age >= 100 || age <= 0)
+            std::cout << "Dude be real!" << std::endl;
+        else
+            valid = true ;
+    }
 
-       std::cout << "Your are " << age << " years old, seems
-  legit!" << std::endl;
+    std::cout << "Your are " << age << " years old, seems
+legit!" << std::endl;
 
-       return 0;
-  }
+    return 0;
+}
+#+end_src
 
 We start by importing iostream, sstream and string. So far nothing tricky.
 
@@ -7689,11 +7982,15 @@ Finally if all is well it echoes out a simple cout.
 
 Let's compile and link.
 
-  g++ -o 0x02_asm64_basicio 0x02_asm64_basicio.cpp
+#+begin_src text
+g++ -o 0x02_asm64_basicio 0x02_asm64_basicio.cpp
+#+end_src
 
 Let's run.
 
-  ./0x02_asm64_basicio
+#+begin_src sh
+./0x02_asm64_basicio
+#+end_src
 
 Depending on what you enter it will validate as appropriate as described above.
 PLEASE try this example and manipulate the source to get a full understanding of
@@ -7713,69 +8010,87 @@ lecture.
 
 To begin let's open up our binary in Radare2.
 
-  radare2 ./0x02_asm_64_basicio
+#+begin_src text
+radare2 ./0x02_asm_64_basicio
+#+end_src
 
 Let's take advantage of Radare2's auto analysis feature.
 
-  aaa
+#+begin_src text
+aaa
+#+end_src
 
 The next thing we want to do logically is fire up the program in debug mode so it
 maps the raw machine code from disk to a running process.
 
-  ood
+#+begin_src text
+ood
+#+end_src
 
 Now that we have a running instance we can seek to the main entry point of the
 binary.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let us take an initial examination by doing the following.
 
-  v
+#+begin_src text
+v
+#+end_src
 
-A couple things to note we see at 0x5566be00cc the output of "Enter Age: " and
+A couple things to note we see at 0x5566be00cc the output of "Enter  Age:  " and
 at 0x5566be017c a call to istream which is going to capture the values from stdin
-to which we identify a failure condition at 0x5566be01d0 where we find "Dude be
+to which we identify a failure condition at 0x5566be01d0 where we find "Dude  be
 real!" and we see the results of a proper input validation starting at 0x5566be0218
-_where we say "You are " and then we see a call to the output stream at
+_where  we  say "You are "  and  then  we  see  a  call  to  the  output  stream  at
 _0x5566be0238 and then the continuation of the validation string at
-0x5566be0244 where we say " years old, seems legit!".
+0x5566be0244 where we say "  years  old,  seems  legit!".
 
 The next step is to look at the binary with a visual graph.
 
-  q
-  VV
-  ppppp
+#+begin_src text
+q
+VV
+ppppp
+#+end_src
 
 This is our zoomed out visual graph. We can see how the program moves from
 function to function. You will notice there are a series of tags such as [ol] or [ok]
 and you can literally type the following:
 
-  p
-  ol
+#+begin_src text
+p
+ol
+#+end_src
 
 Now we are inside that function.
 
 Then to go back to main.
 
-  qq
-  s main
-  VV
+#+begin_src text
+qq
+s main
+VV
+#+end_src
 
 This will take us to an expanded graph that we can also use our arrow keys to
 look around.
 
-Let's set a breakpoint at 0x5566be00c4 where we bne 0x5566be0214 which is
+Let's set a breakpoint at 0x5566be00c4 where we bne  0x5566be0214 which is
 where we see the success route of our binary.
 
-  [0x5566be0194]> db 0x5566be00c4
-  [0x5566be0194]> dc
-  hit breakpoint at: 0x5566be00c4
-  Enter Age: 33
-  hit breakpoint at: 0x5566be00c4
-  [0x5566be0194]> dc
-  Your are 33 years old, seems legit!
-  (2215) Process exited with status=0x0
+#+begin_src text
+[0x5566be0194]> db 0x5566be00c4
+[0x5566be0194]> dc
+hit breakpoint at: 0x5566be00c4
+Enter Age: 33
+hit breakpoint at: 0x5566be00c4
+[0x5566be0194]> dc
+Your are 33 years old, seems legit!
+(2215) Process exited with status=0x0
+#+end_src
 
 As you can see we cycled the loop and entered in a correct validation and was
 able to get our success return.
@@ -7792,34 +8107,44 @@ Today we hack the input validation from our last lesson.
 
 Let's fire up radare2 in write mode.
 
-  radare2 -w ./0x02_asm_64_basicio
+#+begin_src text
+radare2 -w ./0x02_asm_64_basicio
+#+end_src
 
 Let's auto analyze.
 
-  aaa
+#+begin_src text
+aaa
+#+end_src
 
 Seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 View disassembly.
 
-  v
+#+begin_src text
+v
+#+end_src
 
 Let's get back to the terminal view.
 
-  q
+#+begin_src text
+q
+#+end_src
 
 Let's look at the visual graph and begin with the first b.ne which under the proper
 expected conditions it will only accept a valid integer between 0 and 100 as we
 demonstrated in the last lecture.
 
-The b.ne meaning branch if not equal. The assembly before it simply does not
+The b.ne meaning branch  if  not  equal. The assembly before it simply does not
 matter in this case as we know if we leave b.ne as is the input validation will be in
 tact.
 
 We need to disable this input validation by changing that instruction to a b.eq or
-branch if equal.
+branch  if  equal.
 
 Let's look at that code block.
 
@@ -7830,29 +8155,39 @@ If we fail the validation we will be sent to the false condition to obtain new i
 
 Let's q to a terminal prompt.
 
-  qq
+#+begin_src text
+qq
+#+end_src
 
 Let's seek to the statement we want to hack.
 
-  [0x000010a4]> s 0x000010c4
+#+begin_src text
+[0x000010a4]> s 0x000010c4
+#+end_src
 
 Let's now hack the branch as discussed.
 
-  [0x000010c4]> wa b.eq 0x1214
-  Written 4 byte(s) (b.eq 0x1214) = wx 800a0054
-  [0x000010c4]>
+#+begin_src text
+[0x000010c4]> wa b.eq 0x1214
+Written 4 byte(s) (b.eq 0x1214) = wx 800a0054
+[0x000010c4]>
+#+end_src
 
 Let's quit.
 
-  q
+#+begin_src text
+q
+#+end_src
 
 Now when we run the binary it will simply ignore any input at all let alone input
 validation and simply arrive at the desired point.
 
-  kali@kali:~/Documents/0x02_asm_64_basicio$
-  ./0x02_asm_64_basicio
-  Your are 0 years old, seems legit!
-  kali@kali:~/Documents/0x02_asm_64_basicio$
+#+begin_src text
+kali@kali:~/Documents/0x02_asm_64_basicio$
+./0x02_asm_64_basicio
+Your are 0 years old, seems legit!
+kali@kali:~/Documents/0x02_asm_64_basicio$
+#+end_src
 
 Even though 0 is valid it is simply an unstable value that happened to be in one of
 the registers that the program expected to be properly assigned during a normal
@@ -7875,34 +8210,42 @@ used to store a single character and must be surrounded by single quotes.
 
 Let's look at our basic example.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main()
-  {
-        char my_char = 'c';
+int main()
+{
+    char my_char = 'c';
 
-        std::cout << my_char << std::endl;
+    std::cout << my_char << std::endl;
 
-        return 0;
-  }
+    return 0;
+}
+#+end_src
 
-Extremely simple. We are simply creating a char variable called my_char _and
-assigning it the character _c.
+Extremely simple. We are simply creating a char variable called my_char  _and
+assigning  it  the  character  _c.
 
 We then print it to stdout and nothing more.
 
 Let's compile and link.
 
-  g++ -o 0x03_asm64_char_primitive_datatype
-  0x03_asm64_char_primitive_datatype.cpp
+#+begin_src text
+g++ -o 0x03_asm64_char_primitive_datatype
+0x03_asm64_char_primitive_datatype.cpp
+#+end_src
 
 Let's run.
 
-  ./0x03_asm64_char_primitive_datatype
+#+begin_src sh
+./0x03_asm64_char_primitive_datatype
+#+end_src
 
 Very simply we see the following.
 
-  c
+#+begin_src text
+c
+#+end_src
 
 It successfully echoed c to the terminal stdout. Very simple.
 
@@ -7911,6 +8254,7 @@ Next week we will debug this very simple example.
 * Part 10 - Debugging Character Primitive
 
 Datatype
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will cover.
 https://github.com/mytechnotalent/hacking\_c-\_arm64
@@ -7919,40 +8263,52 @@ Today we are going to debug our very simple character primitive datatype.
 
 To begin let's open up our binary in Radare2.
 
-  radare2 ./0x03_asm64_char_primitive_datatype
+#+begin_src text
+radare2 ./0x03_asm64_char_primitive_datatype
+#+end_src
 
 Let's take advantage of Radare2's auto analysis feature.
 
-  aaa
+#+begin_src text
+aaa
+#+end_src
 
 The next thing we want to do logically is fire up the program in debug mode so it
 maps the raw machine code from disk to a running process.
 
-  ood
+#+begin_src text
+ood
+#+end_src
 
 Now that we have a running instance we can seek to the main entry point of the
 binary.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let us take an initial examination by doing the following.
 
-  v
+#+begin_src text
+v
+#+end_src
 
 We can see that at 0x5576bff9ec we are moving 0x63 or ascii 'c' into the w0
 register. REMEMBER your address will be different due to ASLR.
 
 Let's set a breakpoint at 0x5576bff9ec and verify the contents.
 
-  [0x5576bff9e4]> db 0x5576bff9ec
-  [0x5576bff9e4]> dc
-  hit breakpoint at: 0x5576bff9ec
-  [0x5576bff9ec]> dr w0
-  0x00000001
-  [0x5576bff9ec]> ds
-  [0x5576bff9ec]> dr w0
-  0x00000063
-  [0x5576bff9ec]>
+#+begin_src text
+[0x5576bff9e4]> db 0x5576bff9ec
+[0x5576bff9e4]> dc
+hit breakpoint at: 0x5576bff9ec
+[0x5576bff9ec]> dr w0
+0x00000001
+[0x5576bff9ec]> ds
+[0x5576bff9ec]> dr w0
+0x00000063
+[0x5576bff9ec]>
+#+end_src
 
 This is very simple but let's break it down. We set our breakpoint and continued.
 We looked inside the register w0 and saw that the value is 0x01.
@@ -7962,16 +8318,19 @@ into w0 as now we see it does in fact contain 0x63.
 
 If we dc again we see it echoed to the stdout as expected.
 
-  [0x5576bff9ec]> dc
-  c
-  (10845) Process exited with status=0x0
-  [0x7f9727503c]>
+#+begin_src text
+[0x5576bff9ec]> dc
+c
+(10845) Process exited with status=0x0
+[0x7f9727503c]>
+#+end_src
 
 In our next lesson we will hack the char to another value of our choice.
 
 * Part 11 - Hacking Character Primitive
 
 Datatype
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will cover.
 https://github.com/mytechnotalent/hacking\_c-\_arm64
@@ -7980,37 +8339,51 @@ Today we hack the char from the last lesson.
 
 Let's fire up radare2 in write mode.
 
-  radare2 -w ./0x03_asm64_char_primitive_datatype
+#+begin_src text
+radare2 -w ./0x03_asm64_char_primitive_datatype
+#+end_src
 
 Let's auto analyze.
 
-  aaa
+#+begin_src text
+aaa
+#+end_src
 
 Seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 View disassembly.
 
-  v
+#+begin_src text
+v
+#+end_src
 
 Let's get back to the terminal view.
 
-  q
+#+begin_src text
+q
+#+end_src
 
 All we have to do is write assembly to 0x000009ec and specify a new char of our
 choosing.
 
-  [0x000009e4]> wa movz w0, 0x66 @ 0x000009ec
-  Written 4 byte(s) (movz w0, 0x66) = wx c00c8052
-  [0x000009e4]>
+#+begin_src text
+[0x000009e4]> wa movz w0, 0x66 @ 0x000009ec
+Written 4 byte(s) (movz w0, 0x66) = wx c00c8052
+[0x000009e4]>
+#+end_src
 
 Let's quit and run the new binary from the terminal.
 
-  [0x000009e4]> q
-  kali@kali:~/Documents/0x03_asm64_char_primitive_datatype$
-  ./0x03_asm64_char_primitive_datatype
-  f
+#+begin_src text
+[0x000009e4]> q
+kali@kali:~/Documents/0x03_asm64_char_primitive_datatype$
+./0x03_asm64_char_primitive_datatype
+f
+#+end_src
 
 As you can see we successfully and permanently hacked the binary! It is very
 trivial but when you take the last series of lessons together with each new
@@ -8025,37 +8398,45 @@ you a brief of each lesson in addition to the topics it will cover.
 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 Today we are going to talk about the C++ boolean datatype that stores either a 0
-or 1 to represent 0 for false _and _1 for anything true.
+or 1 to represent 0 for false  _and  _1 for anything true.
 
 This kind of flag is used extensively in programming in general and we will look at
 another very basic program to understand its simple usage.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-        int main()
-        {
-              bool my_bool = true;
+    int main()
+    {
+        bool my_bool = true;
 
-              std::cout << my_bool << std::endl;
+        std::cout << my_bool << std::endl;
 
-              return 0;
-        }
+        return 0;
+    }
+#+end_src
 
 We see that we are creating a bool and assigning it a _true _value or _1 _value
 and printing it.
 
 Let's compile and link.
 
-  g++ -o 0x04_asm64_boolean_primitive_datatype
-  0x04_asm64_boolean_primitive_datatype.cpp
+#+begin_src text
+g++ -o 0x04_asm64_boolean_primitive_datatype
+0x04_asm64_boolean_primitive_datatype.cpp
+#+end_src
 
 Let's run.
 
-  ./0x04_asm64_boolean_primitive_datatype
+#+begin_src sh
+./0x04_asm64_boolean_primitive_datatype
+#+end_src
 
 We simply see the following.
 
-  1
+#+begin_src text
+1
+#+end_src
 
 It successfully echoed 1 to the terminal stdout. Very simple.
 
@@ -8064,6 +8445,7 @@ Next week we will debug this very simple example.
 * Part 13 - Debugging Boolean Primitive
 
 Datatype
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will cover.
 https://github.com/mytechnotalent/hacking\_c-\_arm64
@@ -8072,59 +8454,76 @@ Today we are going to debug our very simple boolean primitive datatype.
 
 To begin let's open up our binary in Radare2.
 
-  radare2 ./0x04_asm64_boolean_primitive_datatype
+#+begin_src text
+radare2 ./0x04_asm64_boolean_primitive_datatype
+#+end_src
 
 Let's take advantage of Radare2's auto analysis feature.
 
-  aaa
+#+begin_src text
+aaa
+#+end_src
 
 The next thing we want to do logically is fire up the program in debug mode so it
 maps the raw machine code from disk to a running process.
 
-  ood
+#+begin_src text
+ood
+#+end_src
 
 Now that we have a running instance we can seek to the main entry point of the
 binary.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let us take an initial examination by doing the following.
 
-  v
+#+begin_src text
+v
+#+end_src
 
-We see in 0x55718999bc movz w0, 0x1_or moving _0x1 into w0 which is our bool
+We see in 0x55718999bc movz  w0,  0x1_or  moving  _0x1 into w0 which is our bool
 true. REMEMBER your address will be different due to ASLR.
 
 Let's set a breakpoint at 0x55718999bc and verify the contents.
 
-  [0x55718999b4]> db 0x55718999bc
-  [0x55718999b4]> dc
+#+begin_src text
+[0x55718999b4]> db 0x55718999bc
+[0x55718999b4]> dc
 
-  hit breakpoint at: 0x55718999bc
+hit breakpoint at: 0x55718999bc
+#+end_src
 
-  [0x55718999bc]> ds
-  [0x55718999bc]> dr w0
-  0x00000001
-  [0x55718999bc]>
+#+begin_src text
+[0x55718999bc]> ds
+[0x55718999bc]> dr w0
+0x00000001
+[0x55718999bc]>
+#+end_src
 
 Very simply we broke right before the value 0x1 was to be placed in w0 and then
 we stepped and saw that it was in fact 0x1 inside of w0 after the step. This means
-that our program successfully put a 1 _or _true into the w0 register which matches
+that our program successfully put a 1  _or  _true into the w0 register which matches
 what our source code created.
 
 If we dc again we see it echoed to the stdout as expected.
 
-  [0x55718999bc]> dc
-  1
-  (96445) Process exited with status=0x0
+#+begin_src text
+[0x55718999bc]> dc
+1
+(96445) Process exited with status=0x0
 
-  [0x7fac4f903c]>
+[0x7fac4f903c]>
+#+end_src
 
 In our next lesson we will hack the boolean to make it 0.
 
 * Part 14 - Hacking Boolean Primitive
 
 Datatype
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will cover.
 https://github.com/mytechnotalent/hacking\_c-\_arm64
@@ -8133,41 +8532,55 @@ Today we hack the boolean from the last lesson.
 
 Let's fire up radare2 in write mode.
 
-  radare2 -w ./0x04_asm64_boolean_primitive_datatype
+#+begin_src text
+radare2 -w ./0x04_asm64_boolean_primitive_datatype
+#+end_src
 
 Let's auto analyze.
 
-  aaa
+#+begin_src text
+aaa
+#+end_src
 
 Seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 View disassembly.
 
-  v
+#+begin_src text
+v
+#+end_src
 
 Let's get back to the terminal view.
 
-  q
+#+begin_src text
+q
+#+end_src
 
 All we have to do is write assembly to 0x00000009bc and specify 0x0.
 
-  [0x000009b4]> wa movz w0, 0x0 @ 0x00000009bc
-  Written 4 byte(s) (movz w0, 0x0) = wx 00008052
+#+begin_src text
+[0x000009b4]> wa movz w0, 0x0 @ 0x00000009bc
+Written 4 byte(s) (movz w0, 0x0) = wx 00008052
 
-  [0x000009b4]>
+[0x000009b4]>
+#+end_src
 
 Let's quit and run the new binary from the terminal.
 
-  [0x000009b4]> q
-  kali@kali:~/Documents/0x04_asm64_boolean_primitive_dataty
-  pe$ ./0x04_asm64_boolean_primitive_datatype
+#+begin_src text
+[0x000009b4]> q
+kali@kali:~/Documents/0x04_asm64_boolean_primitive_dataty
+pe$ ./0x04_asm64_boolean_primitive_datatype
 
-  0
+0
+#+end_src
 
 As you can see we successfully and permanently hacked the binary! What was
-originally true or 1 is now false _or _0.
+originally true or 1 is now false  _or  _0.
 
 In our next lesson we will work with the integer primitive datatype.
 
@@ -8180,31 +8593,39 @@ https://github.com/mytechnotalent/hacking\_c-\_arm64
 Today we are going to talk about the C++ float datatype that stores floating point
 values.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main()
-  {
-          float my_float = 10.1;
+int main()
+{
+    float my_float = 10.1;
 
-          std::cout << my_float << std::endl;
+    std::cout << my_float << std::endl;
 
-          return 0;
-  }
+    return 0;
+}
+#+end_src
 
 Very simply we create a float and assign a simple value to it and print it.
 
 Let's compile and link.
 
-  g++ -o 0x05_float_primitive_datatype
-  0x05_float_primitive_datatype.cpp
+#+begin_src text
+g++ -o 0x05_float_primitive_datatype
+0x05_float_primitive_datatype.cpp
+#+end_src
 
 Let's run.
 
-  ./0x05_float_primitive_datatype
+#+begin_src sh
+./0x05_float_primitive_datatype
+#+end_src
 
 We simply see the following.
 
-  10.1
+#+begin_src text
+10.1
+#+end_src
 
 It successfully echoed 10.1 to the terminal stdout. Very simple.
 
@@ -8213,6 +8634,7 @@ Next week we will debug this very simple example.
 * Part 16 - Debugging Float Primitive
 
 Datatype
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will cover.
 https://github.com/mytechnotalent/hacking\_c-\_arm64
@@ -8221,25 +8643,35 @@ Today we are going to debug our very simple float primitive datatype.
 
 To begin let's open up our binary in Radare2.
 
-  radare2 ./0x05_asm64_float_primitive_datatype
+#+begin_src text
+radare2 ./0x05_asm64_float_primitive_datatype
+#+end_src
 
 Let's take advantage of Radare2's auto analysis feature.
 
-  aaa
+#+begin_src text
+aaa
+#+end_src
 
 The next thing we want to do logically is fire up the program in debug mode so it
 maps the raw machine code from disk to a running process.
 
-  ood
+#+begin_src text
+ood
+#+end_src
 
 Now that we have a running instance we can seek to the main entry point of the
 binary.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let us take an initial examination by doing the following.
 
-  v
+#+begin_src text
+v
+#+end_src
 
 When dealing with floating point numbers in ARM64 we have to understand that
 we want to locate where the fmov instruction occurs where we take a value from
@@ -8249,23 +8681,27 @@ magic happens!
 Let us define a break point right below the fmov instruction. REMEMBER with
 ASLR your addresses will be different than this example.
 
-  [0x557931c9b4]> db 0x557931c9c8
-  [0x557931c9b4]> dc
-  [0x557931c9b4]> hit breakpoint at: 0x557931c9c8
-  [0x557931c9c8]> ds
-  [0x557931c9c8]> dr w0
-  0x4121999a
-  [0x557931c9c8]>
+#+begin_src text
+[0x557931c9b4]> db 0x557931c9c8
+[0x557931c9b4]> dc
+[0x557931c9b4]> hit breakpoint at: 0x557931c9c8
+[0x557931c9c8]> ds
+[0x557931c9c8]> dr w0
+0x4121999a
+[0x557931c9c8]>
+#+end_src
 
 OK so we see this strange value which if you look at the code below, the lsl which
 is logical shift left, is moving the byte order of which we are using the movz and
 movk instructions which movz will move 0x999a into w0 and then the movk will
-move 0x4121, lsl 16 into w0 therefore putting 4121 at the higher order byte
+move 0x4121, lsl  16 into  w0 therefore putting 4121 at the higher order byte
 locations and the 999a at the lower order byte locations.
 
-  movz w0, 0x999a
-  movk w0, 0x4121, lsl 16
-  fmov s0, w0
+#+begin_src text
+movz w0, 0x999a
+movk w0, 0x4121, lsl 16
+fmov s0, w0
+#+end_src
 
 We move our w0 register into s0 so we HAVE to change these values here before
 letting it get into s0 otherwise it will be significantly harder to hack in the next
@@ -8273,10 +8709,12 @@ lesson.
 
 Lets continue to show our value.
 
-  [0x557931c9c8]> dc
-  10.1
-  (237691) Process exited with status=0x0
-  [0x7fb948407c]>
+#+begin_src text
+[0x557931c9c8]> dc
+10.1
+(237691) Process exited with status=0x0
+[0x7fb948407c]>
+#+end_src
 
 In our next lesson we will hack this value!
 
@@ -8290,9 +8728,11 @@ Today we hack the float from the last lesson.
 
 First update our radare2 source code.
 
-  cd radare2
-  git pull
-  sys/user.sh
+#+begin_src text
+cd radare2
+git pull
+sys/user.sh
+#+end_src
 
 If you did not follow the instructions earlier you have to build radare2 from source
 for this to work as they rarely update releases.
@@ -8303,29 +8743,41 @@ If you do not have the repo, clone it and follow the instructions above.
 
 Let's fire up radare2 in write mode.
 
-  radare2 -w ./0x05_asm64_float_primitive_datatype
+#+begin_src text
+radare2 -w ./0x05_asm64_float_primitive_datatype
+#+end_src
 
 Let's auto analyze.
 
-  aaa
+#+begin_src text
+aaa
+#+end_src
 
 Seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 View disassembly.
 
-  v
+#+begin_src text
+v
+#+end_src
 
 Let's get back to the terminal view.
 
-  q
+#+begin_src text
+q
+#+end_src
 
 We need to hack two instructions here. Let's examine two very specific
 instructions.
 
-  movz w0, 0x999a
-  movk w0, 0x4121, lsl 16
+#+begin_src text
+movz w0, 0x999a
+movk w0, 0x4121, lsl 16
+#+end_src
 
 Remember from last week that ultimately w0 is going to hold 0x4121999a as the
 lsl moves the bites in reverse byte order.
@@ -8333,26 +8785,31 @@ lsl moves the bites in reverse byte order.
 Currently this will produce a float of 10.1 as we have seen in the prior lessons. It
 is critical that you understand that in floating-point numbers there is a mantissa
 which in our case is 10 and an exponent which is the 1 to which they are
-separated by a . which ties them together.
+separated by a  . which ties them together.
 
 Therefore to get 10.2 we would need to write assembly and update these
 instructions.
 
-  [0x000009b4]> wa movz w0, 0x3333 @0x000009bc
-  [0x000009b4]> wa movk w0, 0x4123, lsl 16 @0x000009c0
-  q
+#+begin_src text
+[0x000009b4]> wa movz w0, 0x3333 @0x000009bc
+[0x000009b4]> wa movk w0, 0x4123, lsl 16 @0x000009c0
+q
+#+end_src
 
 Now run the binary!
 
-  kali@kali:~/Documents/0x05_float_primitive_datatype$
-  ./0x05_float_primitive_datatype
-  10.2
+#+begin_src text
+kali@kali:~/Documents/0x05_float_primitive_datatype$
+./0x05_float_primitive_datatype
+10.2
+#+end_src
 
 I want you to take a close look at some examples I have put together for you so
 that you can understand how different values result in different results. Keep in
 mind these results are in an active debug session so the addresses will be
 different so your ASLR will have different values.
 
+#+begin_src text
 [0x555e6c29c4]> dr w0 = 0x4122999a
 0x4121999a ->0x4122999a
 [0x555e6c29c4]> dc
@@ -8400,38 +8857,41 @@ hit breakpoint at: 0x55716ab9c8
 [0x55716ab9c8]> dc
 10.35
 (238250) Process exited with status=0x0
+#+end_src
 
-  [0x55880169c4]> dr w0 = 0x412f999f
-  0x4121999a ->0x412f999f
-  [0x55880169c4]> dc
-  hit breakpoint at: 0x55880169c8
-  [0x55880169c8]> dc
-  10.975
-  (238245) Process exited with status=0x0
+#+begin_src text
+[0x55880169c4]> dr w0 = 0x412f999f
+0x4121999a ->0x412f999f
+[0x55880169c4]> dc
+hit breakpoint at: 0x55880169c8
+[0x55880169c8]> dc
+10.975
+(238245) Process exited with status=0x0
 
-  [0x559130d9c4]> dr w0 = 0x412ff99e
-  0x4121999a ->0x412ff99e
-  [0x559130d9c4]> dc
-  hit breakpoint at: 0x559130d9c8
-  [0x559130d9c8]> dc
-  10.9984
-  (238246) Process exited with status=0x0
+[0x559130d9c4]> dr w0 = 0x412ff99e
+0x4121999a ->0x412ff99e
+[0x559130d9c4]> dc
+hit breakpoint at: 0x559130d9c8
+[0x559130d9c8]> dc
+10.9984
+(238246) Process exited with status=0x0
 
-  [0x557b1b39c4]> dr w0 = 0x412fff9e
-  0x4121999a ->0x412fff9e
-  [0x557b1b39c4]> dc
-  hit breakpoint at: 0x557b1b39c8
-  [0x557b1b39c8]> dc
-  10.9999
-  (238247) Process exited with status=0x0
+[0x557b1b39c4]> dr w0 = 0x412fff9e
+0x4121999a ->0x412fff9e
+[0x557b1b39c4]> dc
+hit breakpoint at: 0x557b1b39c8
+[0x557b1b39c8]> dc
+10.9999
+(238247) Process exited with status=0x0
 
-  [0x55931439c4]> dr w0 = 0x412ffffe
-  0x4121999a ->0x412ffffe
-  [0x55931439c4]> dc
-  hit breakpoint at: 0x55931439c8
-  [0x55931439c8]> dc
-  11
-  (238248) Process exited with status=0x0
+[0x55931439c4]> dr w0 = 0x412ffffe
+0x4121999a ->0x412ffffe
+[0x55931439c4]> dc
+hit breakpoint at: 0x55931439c8
+[0x55931439c8]> dc
+11
+(238248) Process exited with status=0x0
+#+end_src
 
 You can start to see patterns here. TAKE THE TIME AND ACTUALLY TRY
 THESE OUT so you have a better understand of how these values ultimately go
@@ -8448,31 +8908,39 @@ https://github.com/mytechnotalent/hacking\_c-\_arm64
 Today we are going to talk about the C++ double datatype that stores double
 floating point values.
 
-  #include <iostream>
+#+begin_src c
+#include <iostream>
 
-  int main()
-  {
-        double my_double = 10.1;
+int main()
+{
+    double my_double = 10.1;
 
-        std::cout << my_double << std::endl;
+    std::cout << my_double << std::endl;
 
-        return 0;
-  }
+    return 0;
+}
+#+end_src
 
 Very simply we create a float and assign a simple value to it and print it.
 
 Let's compile and link.
 
-  g++ -o 0x06_double_primitive_datatype
-  0x05_double_primitive_datatype.cpp
+#+begin_src text
+g++ -o 0x06_double_primitive_datatype
+0x05_double_primitive_datatype.cpp
+#+end_src
 
 Let's run.
 
-  ./0x06_double_primitive_datatype
+#+begin_src sh
+./0x06_double_primitive_datatype
+#+end_src
 
 We simply see the following.
 
-  10.1
+#+begin_src text
+10.1
+#+end_src
 
 It successfully echoed 10.1 to the terminal stdout. Very simple.
 
@@ -8481,6 +8949,7 @@ Next week we will debug this very simple example.
 * Part 19 - Debugging Double Primitive
 
 Datatype
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will cover.
 https://github.com/mytechnotalent/hacking\_c-\_arm64
@@ -8489,25 +8958,35 @@ Today we are going to debug our very simple double primitive datatype.
 
 To begin let's open up our binary in Radare2.
 
-  radare2 ./0x06_asm64_double_primitive_datatype
+#+begin_src text
+radare2 ./0x06_asm64_double_primitive_datatype
+#+end_src
 
 Let's take advantage of Radare2's auto analysis feature.
 
-  aaa
+#+begin_src text
+aaa
+#+end_src
 
 The next thing we want to do logically is fire up the program in debug mode so it
 maps the raw machine code from disk to a running process.
 
-  ood
+#+begin_src text
+ood
+#+end_src
 
 Now that we have a running instance we can seek to the main entry point of the
 binary.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let us take an initial examination by doing the following.
 
-  v
+#+begin_src text
+v
+#+end_src
 
 When dealing with double floating-point numbers in ARM64 we have to
 understand that we want to locate where the fmov instruction occurs where we
@@ -8518,27 +8997,32 @@ that deal with s0.
 Let us define a break point right below the fmov instruction. REMEMBER with
 ASLR your addresses will be different than this example.
 
-  [0x556bf809b4]> db 0x556bf809c4
-  [0x556bf809b4]> dc
-  hit breakpoint at: 0x556bf809c4
-  [0x556bf809c4]> dr w0
-  0x33333333
+#+begin_src text
+[0x556bf809b4]> db 0x556bf809c4
+[0x556bf809b4]> dc
+hit breakpoint at: 0x556bf809c4
+[0x556bf809c4]> dr w0
+0x33333333
+#+end_src
 
 We move our w0 register into d0 so we HAVE to change these values in d0 which
 is different from our float. We will explore this in the next lesson.
 
 Lets continue to show our value.
 
-  [0x556bf809c4]> dc
-  10.1
-  (39979) Process exited with status=0x0
-  [0x7fa37da0fc]>
+#+begin_src text
+[0x556bf809c4]> dc
+10.1
+(39979) Process exited with status=0x0
+[0x7fa37da0fc]>
+#+end_src
 
 In our next lesson we will hack this value!
 
 * Part 20 - Hacking Double Primitive
 
 Datatype
+
 For a complete table of contents of all the lessons please click below as it will give
 you a brief of each lesson in addition to the topics it will cover.
 https://github.com/mytechnotalent/hacking\_c-\_arm64
@@ -8547,43 +9031,59 @@ Today we hack the double from the last lesson.
 
 Let's fire up radare2 in write mode.
 
-  radare2 -w ./0x06_asm64_double_primitive_datatype
+#+begin_src text
+radare2 -w ./0x06_asm64_double_primitive_datatype
+#+end_src
 
 Let's auto analyze.
 
-  aaa
+#+begin_src text
+aaa
+#+end_src
 
 Seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 View disassembly.
 
-  v
+#+begin_src text
+v
+#+end_src
 
 Let's get back to the terminal view.
 
-  q
+#+begin_src text
+q
+#+end_src
 
 All we have to do now is write the new value of d0 into the register where the
 fmov instruction is and quit.
 
-  wa mov x0, 0x6666666666666666 @0x000009bc
-  q
+#+begin_src text
+wa mov x0, 0x6666666666666666 @0x000009bc
+q
+#+end_src
 
 Then we run our new binary.
 
-  kali@kali:~/Documents/0x06_double_primitive_datatype$
-  ./0x06_asm64_double_primitive_datatype
+#+begin_src text
+kali@kali:~/Documents/0x06_double_primitive_datatype$
+./0x06_asm64_double_primitive_datatype
 
-  10.2
+10.2
+#+end_src
 
 I hope you enjoyed this series and have a good firm grasp on ARM64 RE!
 
 Pico Hacking Course
-    Let's dive in rightaway!
+
+        Let's dive in rightaway!
 
 Part 1 - The Why, The How...
+
 It is 2021 and here we are once again covering a new Reverse Engineer course.
 This course will focus on the C programming language to which we will statically
 reverse the compiled ARM 32 elf binary utilizing the Radare2 debugger on a
@@ -8604,9 +9104,11 @@ You will first need a Raspberry Pi Pico.
 
 You will need the Radare2 repo.
 
-  git clone https://github.com/radareorg/radare2.git
-  cd radare2
-  cd radare2 sys/install.sh
+#+begin_src text
+git clone https://github.com/radareorg/radare2.git
+cd radare2
+cd radare2 sys/install.sh
+#+end_src
 
 You NEED to build from source! The versions that are packaged in Ubuntu and
 Kali Linux are older and do not have the features we require for our level of
@@ -8614,45 +9116,55 @@ reversing.
 
 You will need VIM.
 
-  sudo apt install vim
+#+begin_src sh
+sudo apt install vim
+#+end_src
 
 You will need to update .vimrc file.
 
-  vim ~/.vimrc
+#+begin_src sh
+vim ~/.vimrc
+#+end_src
 
 Then...
 
-  set number
-  set tabstop=2
-  set shiftwidth=2
-  set expandtab
-  syntax on
-  set syntax=c
+#+begin_src text
+set number
+set tabstop=2
+set shiftwidth=2
+set expandtab
+syntax on
+set syntax=c
+#+end_src
 
 You will need the Raspberry Pi Pico repo.
 
-  mkdir pico
-  cd pico
-  git clone -b master https://github.com/raspberrypi/pico-
-  sdk.git
-  cd pico-sdk
-  git submodule update --init
-  cd ..
-  git clone -b master https://github.com/raspberrypi/pico-
-  examples.git
-  sudo apt update
-  sudo apt install cmake gcc-arm-none-eabi libnewlib-arm-
-  none-eabi build-essential
+#+begin_src text
+mkdir pico
+cd pico
+git clone -b master https://github.com/raspberrypi/pico-
+sdk.git
+cd pico-sdk
+git submodule update --init
+cd ..
+git clone -b master https://github.com/raspberrypi/pico-
+examples.git
+sudo apt update
+sudo apt install cmake gcc-arm-none-eabi libnewlib-arm-
+none-eabi build-essential
+#+end_src
 
 Let's build the blink program.
 
-  cd pico-examples
-  mkdir build
-  cd build
-  export PICO_SDK_PATH=../../pico-sdk
-  cmake ..
-  cd blink
-  make
+#+begin_src text
+cd pico-examples
+mkdir build
+cd build
+export PICO_SDK_PATH=../../pico-sdk
+cmake ..
+cd blink
+make
+#+end_src
 
 Copy the blink.uf2 file to your Pico.
 
@@ -8668,85 +9180,103 @@ Raspberry Pi Pico.
 Inside of our pico folder lets create a 0x02_pico_hello_world folder alongside of
 the pico-sdk and pico-example folders.
 
-  mkdir 0x02_pico_hello_world
-  cd 0x02_pico_hello_world
+#+begin_src text
+mkdir 0x02_pico_hello_world
+cd 0x02_pico_hello_world
+#+end_src
 
 Let's create our vim 0x02_hello_world.c file.
 
-  vim 0x02_hello_world.c
+#+begin_src sh
+vim 0x02_hello_world.c
+#+end_src
 
 Let's add the following.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-        stdio_init_all();
+    printf("Hello world!\n");
 
-        while(1)
-        {
-            printf("Hello world!\n");
-
-            sleep_ms(1000);
-        }
-
-        return 0;
+    sleep_ms(1000);
   }
+
+  return 0;
+}
+#+end_src
 
 We first handle the logic to init all standard input and output.
 
-            stdio_init_all();
+#+begin_src c
+stdio_init_all();
+#+end_src
 
-Finally we print "Hello world!" every 1 second to the standard output in an infinite
+Finally we print "Hello  world!" every 1 second to the standard output in an infinite
 loop.
 
-        while(1)
-        {
-            printf("Hello world!\n");
+#+begin_src c
+while(1)
+{
+  printf("Hello world!\n");
 
-            sleep_ms(1000);
-        }
+  sleep_ms(1000);
+}
+#+end_src
 
-We then upon success return 0 to indicate success as our main function is an int.
+We then upon success return  0 to indicate success as our main function is an int.
 It is not technically required but good practice.
 
-         return 0;
+#+begin_src c
+return 0;
+#+end_src
 
 Working with cmake significantly helps in the build process for our projects. We
 first need to make a CMakeLists.txt file.
 
-  cmake_minimum_required(VERSION 3.13)
+#+begin_src text
+cmake_minimum_required(VERSION 3.13)
 
-  include(pico_sdk_import.cmake)
+include(pico_sdk_import.cmake)
 
-  project(test_project C CXX ASM)
-  set(CMAKE_C_STANDARD 11)
-  set(CMAKE_CXX_STANDARD 17)
-  pico_sdk_init()
+project(test_project C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+pico_sdk_init()
 
-  add_executable(0x02_hello_world
-      0x02_hello_world.c
-  )
+add_executable(0x02_hello_world
+  0x02_hello_world.c
+)
 
-  pico_enable_stdio_usb(0x02_hello_world 1)
+pico_enable_stdio_usb(0x02_hello_world 1)
 
-  pico_add_extra_outputs(0x02_hello_world)
+pico_add_extra_outputs(0x02_hello_world)
 
-  target_link_libraries(0x02_hello_world pico_stdlib)
+target_link_libraries(0x02_hello_world pico_stdlib)
+#+end_src
 
 Next we need to copy the pico_sdk_import.cmake file from the external folder in
 the pico-sdk installation to the 0x02_hello_world project folder.
 
-  cp ../pico-sdk/external/pico_sdk_import.cmake .
+#+begin_src text
+cp ../pico-sdk/external/pico_sdk_import.cmake .
+#+end_src
 
 Finally we are ready to build.
 
-  mkdir build
-  cd build
-  export PICO_SDK_PATH=../../pico-sdk
-  cmake ..
-  make
+#+begin_src text
+mkdir build
+cd build
+export PICO_SDK_PATH=../../pico-sdk
+cmake ..
+make
+#+end_src
 
 This will produce a number of files and the ones we are going to focus on are the
 .elf file when it comes to debugging and hacking which is the full program output,
@@ -8763,15 +9293,21 @@ on the board, then release the BOOTSEL and finally release the external button.
 
 Then simply copy the .uf2 file to the drive.
 
-  cp 0x02_hello_world.uf2 /Volumes/RPI-RP2
+#+begin_src text
+cp 0x02_hello_world.uf2 /Volumes/RPI-RP2
+#+end_src
 
 Then we need to locate the USB drive so you can do the following.
 
-  ls /dev/tty.
+#+begin_src text
+ls /dev/tty.
+#+end_src
 
 Press tab to find the drive and then in my case I will use screen to connect.
 
-  screen /dev/tty.usbmodem0000000000001
+#+begin_src text
+screen /dev/tty.usbmodem0000000000001
+#+end_src
 
 Hooray! You should see, "Hello world!" to the standard output every second.
 
@@ -8783,57 +9319,73 @@ Today we will dive into debugging our very simple, "Hello world!", program.
 
 Let's review our code.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-      stdio_init_all();
+    printf("Hello world!\n");
 
-      while(1)
-      {
-          printf("Hello world!\n");
-
-          sleep_ms(1000);
-      }
-
-      return 0;
+    sleep_ms(1000);
   }
+
+  return 0;
+}
+#+end_src
 
 Please make sure you build Radare2 from source. Before each lesson PLEASE
 complete the following.
 
-  git pull
-  radare2 sys/install.sh
+#+begin_src text
+git pull
+radare2 sys/install.sh
+#+end_src
 
 You can check that the version is up to date.
 
-  radare2 -v
+#+begin_src text
+radare2 -v
+#+end_src
 
 In my case, as it will be different for you.
 
-  radare2 5.2.0-git 25988 @ darwin-x86-64 git.5.1.1
-  commit: 510ddab0e523bed173b3954e5f61abf395812f7d build:
-  2021-03-21__05:40:51
+#+begin_src text
+radare2 5.2.0-git 25988 @ darwin-x86-64 git.5.1.1
+commit: 510ddab0e523bed173b3954e5f61abf395812f7d build:
+2021-03-21__05:40:51
+#+end_src
 
 Now back to our project repo. Let's fire up our debugger.
 
-  radare2 -w arm -b 16 0x02_hello_world.elf
+#+begin_src text
+radare2 -w arm -b 16 0x02_hello_world.elf
+#+end_src
 
 Let's auto analyze.
 
-  aaaa
+#+begin_src text
+aaaa
+#+end_src
 
 Let's seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let's go into visual mode by typing V and then p twice to get to a good debugger
 view.
 
 Let's break this very simple program down.
 
-  push {r4, lr}
+#+begin_src c
+push {r4, lr}
+#+end_src
 
 We are simply setting up our function arguments where we pushing the value of
 r4 and lr (link register) to the stack.
@@ -8841,43 +9393,57 @@ r4 and lr (link register) to the stack.
 We then bl (branch long) to the sym.stdio_init_all function which init's standard
 input and output.
 
-  bl sym.stdio_init_all
+#+begin_src asm
+bl sym.stdio_init_all
+#+end_src
 
 We then load the value at the location 0x00000338 into the r4 register. This is
 where the, "Hello world!" string lives.
 
-  ldr r4, [0x00000338]
+#+begin_src asm
+ldr r4, [0x00000338]
+#+end_src
 
 To prove this we can do the following by pressing : inside of the current Visual
 mode and then typing the following.
 
-  :> psz @ [0x00000338]
-  Hello world!
-  :> psz @ 0x00004cf8
-  Hello world!
+#+begin_src text
+:> psz @ [0x00000338]
+Hello world!
+:> psz @ 0x00004cf8
+Hello world!
+#+end_src
 
-As you can clearly see the value inside of 0x00000338 _is the value at
+As you can clearly see the value inside of 0x00000338  _is  the  value  at
 _0x0004cf8.
 
 We then move and set the flags (that is the s in movs) the contents of r4 into r0.
 
-  movs r0, r4
+#+begin_src text
+movs r0, r4
+#+end_src
 
 We then branch long to the puts wrapper. The debugger converted our _printf
 _function in our code to this wrapper function.
 
-  bl sym.__wrap_puts
+#+begin_src asm
+bl sym.__wrap_puts
+#+end_src
 
-We then movs _250 decimal, 0xfa hex, which is 1/4 our 1000 millisecond sleep
-into _r0.
+We then movs  _250  decimal,  0xfa  hex,  which  is  1/4  our  1000  millisecond  sleep
+into  _r0.
 
-  movs r0, 0xfa
+#+begin_src text
+movs r0, 0xfa
+#+end_src
 
 We then logically shift left, 2, and set the flags. This of course multiplies our 250
 value by 2 and then again by 2 which takes 250 decimal to 1000 decimal which is
 our millisecond delay and places that 1000 decimal value into r0.
 
-  lsls r0, r0, 2
+#+begin_src text
+lsls r0, r0, 2
+#+end_src
 
 If you are not familiar with ARM 32 Assembly instructions, please reference this
 great table provided by Keil.
@@ -8887,11 +9453,15 @@ summary/ARM-instruction-summary?lang=en
 
 We then branch long to our sleep_ms function.
 
-  bl sym.sleep_ms
+#+begin_src asm
+bl sym.sleep_ms
+#+end_src
 
 We then branch unconditional back to 0x328 which is our while loop.
 
-  b 0x328
+#+begin_src asm
+b 0x328
+#+end_src
 
 You can also see the graph view by pressing V again in the current window.
 
@@ -8909,38 +9479,48 @@ Radare2. Today we are going to hack that static .elf binary and convert it to th
 
 Let's review our very simple program once more.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-      stdio_init_all();
+    printf("Hello world!\n");
 
-      while(1)
-      {
-          printf("Hello world!\n");
-
-          sleep_ms(1000);
-      }
-
-      return 0;
+    sleep_ms(1000);
   }
+
+  return 0;
+}
+#+end_src
 
 Let's load up our binary.
 
-  radare2 -w arm -b 16 0x02_hello_world.elf
+#+begin_src text
+radare2 -w arm -b 16 0x02_hello_world.elf
+#+end_src
 
 Let's auto analyze.
 
-  aaaa
+#+begin_src text
+aaaa
+#+end_src
 
 Let's seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let's use Visual mode and press p twice to get our our favorite debugger view.
 
-  V
+#+begin_src text
+V
+#+end_src
 
 Let's review the simple ARM32 Assembly.
 
@@ -8948,159 +9528,187 @@ I would hack this binary in two ways. As we discussed in the last lesson we see
 the contents inside the memory location 0x00000338 holding the value of our
 string. Let's press the colon : and press enter.
 
-  :> psz @ [0x00000338]
-  Hello world!
+#+begin_src text
+:> psz @ [0x00000338]
+Hello world!
+#+end_src
 
 Let's review our strings. I want you to pay attention to the, "Hello world!" as you
 will see two addresses. The one on the left is the physical address and the one
 directly to the right is the virtual address. We will be concerned with the virtual
 address. To better understand let's do the following.
 
-  :> iz~ | less
+#+begin_src text
+:> iz~ | less
+#+end_src
 
 As you can see our string is at the top.
 
+#+begin_src text
 [Strings]
-nth paddr        vaddr      len size section type     string
+nth paddr      vaddr      len size section type    string
 ―――――――――――――――――――――――――――――――――――――――――――――――――――――――――
-0     0x00014cf8 0x00004cf8 12   13   .rodata ascii   Hello
+0   0x00014cf8 0x00004cf8 12  13   .rodata ascii   Hello
 world!
-1     0x00014d08 0x00004d08 26   27   .rodata ascii   No
+1   0x00014d08 0x00004d08 26  27   .rodata ascii   No
 spinlocks are available
-2     0x00014d24 0x00004d24 33   34   .rodata ascii
+2   0x00014d24 0x00004d24 33  34   .rodata ascii
  Hardware alarm %d already claimed
-3     0x00014d48 0x00004d48 15   16   .rodata ascii   \n***
+3   0x00014d48 0x00004d48 15  16   .rodata ascii   \n***
 PANIC ***\n
-4     0x00014d5c 0x00004d5c 11   12   .rodata ascii   Hard
+4   0x00014d5c 0x00004d5c 11  12   .rodata ascii   Hard
 assert
-5     0x00014d68 0x00004d68 7    8    .rodata ascii
+5   0x00014d68 0x00004d68 7   8    .rodata ascii
  Release
-- 6     0x00014d70 0x00004d70 5    6    .rodata ascii
-7     0x00014d78 0x00004d78 4    5    .rodata ascii   pico
-8     0x00014d80 0x00004d80 16   17   .rodata ascii
+6   0x00014d70 0x00004d70 5   6    .rodata ascii   1.0.0
+7   0x00014d78 0x00004d78 4   5    .rodata ascii   pico
+8   0x00014d80 0x00004d80 16  17   .rodata ascii
  0x02_hello_world
-9     0x00014d94 0x00004d94 11   12   .rodata ascii   Mar 21
+9   0x00014d94 0x00004d94 11  12   .rodata ascii   Mar 21
 2021
-10    0x00014db2 0x00004db2 4    5    .rodata ascii   uBhM
-11    0x00014dbc 0x00004dbc 10   11   .rodata ascii   UART
+10  0x00014db2 0x00004db2 4   5    .rodata ascii   uBhM
+11  0x00014dbc 0x00004dbc 10  11   .rodata ascii   UART
 stdin
-12    0x00014dc8 0x00004dc8 11   12   .rodata ascii   UART
+12  0x00014dc8 0x00004dc8 11  12   .rodata ascii   UART
 stdout
-13    0x00014dd4 0x00004dd4 19   20   .rodata ascii   UART
+13  0x00014dd4 0x00004dd4 19  20   .rodata ascii   UART
 stdin / stdout
-14    0x00014dfc 0x00004dfc 18   19   .rodata ascii   USB
+14  0x00014dfc 0x00004dfc 18  19   .rodata ascii   USB
 stdin / stdout
-15    0x00014e1c 0x00004e1c 12   13   .rodata ascii
+15  0x00014e1c 0x00004e1c 12  13   .rodata ascii
  Raspberry Pi
-16    0x00014e2c 0x00004e2c 4    5    .rodata ascii   Pico
-17    0x00014e34 0x00004e34 12   13   .rodata ascii
+16  0x00014e2c 0x00004e2c 4   5    .rodata ascii   Pico
+17  0x00014e34 0x00004e34 12  13   .rodata ascii
  000000000000
-18    0x00014e44 0x00004e44 9    10   .rodata ascii   Board
+18  0x00014e44 0x00004e44 9   10   .rodata ascii   Board
 CDC
-19    0x00014ec4 0x00004ec4 19   20   .rodata ascii
+19  0x00014ec4 0x00004ec4 19  20   .rodata ascii
  Unhandled IRQ 0x%x\n
-20    0x00014ed8 0x00004ed8 39   40   .rodata ascii
+20  0x00014ed8 0x00004ed8 39  40   .rodata ascii
  Isochronous wMaxPacketSize %d too large
-21    0x00014f00 0x00004f00 30   31   .rodata ascii   ep %d
+21  0x00014f00 0x00004f00 30  31   .rodata ascii   ep %d
 %s was already available
-22    0x00014f20 0x00004f20 40   41   .rodata ascii   Can't
+22  0x00014f20 0x00004f20 40  41   .rodata ascii   Can't
 continue xfer on inactive ep %d %s
-23    0x00014f4c 0x00004f4c 35   36   .rodata ascii
+23  0x00014f4c 0x00004f4c 35  36   .rodata ascii
  Transferred more data than expected
-0     0x00020135 0x10000135 5    6    .data   ascii
+0   0x00020135 0x10000135 5   6    .data   ascii
+#+end_src
 
-    V\n`\eh
-  1     0x0002018b 0x1000018b 5                6      .data       ascii        &CF\eh
-  2     0x000201a0 0x100001a0 4                5      .data       ascii        CF\ey
-  3     0x000201a8 0x100001a8 4                5      .data       ascii        CF\eh
-  4     0x000201d0 0x100001d0 4                5      .data       ascii        \thAq
-  5     0x0002028d 0x1000028d 5                6      .data       ascii        GpF\t8
-  6     0x00020805 0x10000805 5                11     .data       utf16le \a \b
-  \b
-  7     0x00020905 0x10000905 5                11     .data       utf16le \b \t
-  \t
-  8     0x00020a05 0x10000a05 5                11     .data       utf16le \t \n
-  \n
-  9     0x00020b05 0x10000b05 5                11     .data       utf16le \n \v
-  \v
-  (END)
+#+begin_src text
+ V\n`\eh
+1   0x0002018b 0x1000018b 5   6    .data   ascii   &CF\eh
+2   0x000201a0 0x100001a0 4   5    .data   ascii   CF\ey
+3   0x000201a8 0x100001a8 4   5    .data   ascii   CF\eh
+4   0x000201d0 0x100001d0 4   5    .data   ascii   \thAq
+5   0x0002028d 0x1000028d 5   6    .data   ascii   GpF\t8
+6   0x00020805 0x10000805 5   11   .data   utf16le \a \b
+\b
+7   0x00020905 0x10000905 5   11   .data   utf16le \b \t
+\t
+8   0x00020a05 0x10000a05 5   11   .data   utf16le \t \n
+\n
+9   0x00020b05 0x10000b05 5   11   .data   utf16le \n \v
+\v
+(END)
+#+end_src
 
 You can see the value of 0x00004cf8 holds our string to prove it we can do the
 following.
 
-  :> psz @ 0x00004cf8
-  Hello world!
+#+begin_src text
+:> psz @ 0x00004cf8
+Hello world!
+#+end_src
 
 Let's hack this.
 
-  :> w Hacked World! @ [0x00000338]
+#+begin_src text
+:> w Hacked World! @ [0x00000338]
+#+end_src
 
 Let's now verify the value is changed.
 
-  :> psz @ 0x00004cf8
-  Hacked World!
+#+begin_src text
+:> psz @ 0x00004cf8
+Hacked World!
+#+end_src
 
 The other thing I would like to hack is the sleep_ms which is currently set at 1000.
 Remember it is showing 250 decimal or 0xfa hex and we logical shift left twice as
 we discuss in the last lesson. The first logical shift left will multiply by 2 bringing us
 to 500 and the 2nd logical shift left will multiply by 2 brining us to 1000.
 
-  lsls r0, r0, 2
+#+begin_src text
+lsls r0, r0, 2
+#+end_src
 
 Let's hack this by changing the 2 to a 1. This will make the delay 500 ms or a half
 a second.
 
-  :> wa lsls r0, r0, 1 @ 0x00000330
-  Written 2 byte(s) (lsls r0, r0, 1) = wx 4000
+#+begin_src text
+:> wa lsls r0, r0, 1 @ 0x00000330
+Written 2 byte(s) (lsls r0, r0, 1) = wx 4000
+#+end_src
 
 Let's verify.
 
-  :> pd 1 @ 0x00000330
-  │                0x00000330             4000                lsls r0, r0, 1
+#+begin_src text
+:> pd 1 @ 0x00000330
+│           0x00000330      4000           lsls r0, r0, 1
+#+end_src
 
 We can clearly see it changed.
 
 All we have to do now is exit and convert our .elf to .uf2!
 
-  ./elf2uf2/elf2uf2 0x02_hello_world.elf
-  0x02_hello_world.uf2
+#+begin_src sh
+./elf2uf2/elf2uf2 0x02_hello_world.elf
+0x02_hello_world.uf2
+#+end_src
 
 Plug in the Pico and make sure you hold down BOOTSEL or use the setup I
 provided in the last lesson.
 
-  cp 0x02_hello_world.uf2 /Volumes/RPI-RP2
+#+begin_src text
+cp 0x02_hello_world.uf2 /Volumes/RPI-RP2
+#+end_src
 
 Let's screen it!
 
-  screen /dev/tty.usbmodem0000000000001
+#+begin_src text
+screen /dev/tty.usbmodem0000000000001
+#+end_src
 
 AHH yea!
 
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
-  Hacked World!
+#+begin_src text
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+Hacked World!
+#+end_src
 
 Every half a second!
 
@@ -9115,79 +9723,95 @@ unsigned.
 
 Let's make a new dir 0x03_char and add our CMakeLists.txt file in it.
 
-  cmake_minimum_required(VERSION 3.13)
+#+begin_src text
+cmake_minimum_required(VERSION 3.13)
 
-  include(pico_sdk_import.cmake)
+include(pico_sdk_import.cmake)
 
-  project(test_project C CXX ASM)
-  set(CMAKE_C_STANDARD 11)
-  set(CMAKE_CXX_STANDARD 17)
-  pico_sdk_init()
+project(test_project C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+pico_sdk_init()
 
-  add_executable(0x03_char
-      0x03_char.c
-  )
+add_executable(0x03_char
+  0x03_char.c
+)
 
-  pico_enable_stdio_usb(0x03_char 1)
+pico_enable_stdio_usb(0x03_char 1)
 
-  pico_add_extra_outputs(0x03_char)
+pico_add_extra_outputs(0x03_char)
 
-  target_link_libraries(0x03_char pico_stdlib)
+target_link_libraries(0x03_char pico_stdlib)
+#+end_src
 
 Next we need to copy the pico_sdk_import.cmake file from the external folder in
 the pico-sdk installation to the 0x03_char project folder.
 
-  cp ../pico-sdk/external/pico_sdk_import.cmake .
+#+begin_src text
+cp ../pico-sdk/external/pico_sdk_import.cmake .
+#+end_src
 
 Let's create our C file 0x03_char.c and roll...
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-      stdio_init_all();
+    char x = 'x';
 
-      while(1)
-      {
-          char x = 'x';
+    printf("%c\n", x);
 
-          printf("%c\n", x);
-
-          sleep_ms(1000);
-      }
-
-      return 0;
+    sleep_ms(1000);
   }
+
+  return 0;
+}
+#+end_src
 
 Finally we are ready to build.
 
-  mkdir build
-  cd build
-  export PICO_SDK_PATH=../../pico-sdk
-  cmake ..
-  make
+#+begin_src text
+mkdir build
+cd build
+export PICO_SDK_PATH=../../pico-sdk
+cmake ..
+make
+#+end_src
 
 Then simply copy the .uf2 file to the drive.
 
-  cp 0x03_char.uf2 /Volumes/RPI-RP2
+#+begin_src text
+cp 0x03_char.uf2 /Volumes/RPI-RP2
+#+end_src
 
 Then we need to locate the USB drive so you can do the following.
 
-  ls /dev/tty.
+#+begin_src text
+ls /dev/tty.
+#+end_src
 
 Press tab to find the drive and then in my case I will use screen to connect.
 
-  screen /dev/tty.usbmodem0000000000001
+#+begin_src text
+screen /dev/tty.usbmodem0000000000001
+#+end_src
 
 You should see a an "x" being printed every second.
 
-  x
-  x
-  x
-  x
-  x
-  x
+#+begin_src text
+x
+x
+x
+x
+x
+x
+#+end_src
 
 Next lesson we will debug char.
 
@@ -9195,60 +9819,78 @@ Next lesson we will debug char.
 
 Today we debug the char program. Let's review the code.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-      stdio_init_all();
+    char x = 'x';
 
-      while(1)
-      {
-          char x = 'x';
+    printf("%c\n", x);
 
-          printf("%c\n", x);
-
-          sleep_ms(1000);
-      }
-
-      return 0;
+    sleep_ms(1000);
   }
+
+  return 0;
+}
+#+end_src
 
 Let's fire up our debugger.
 
-  radare2 -w arm -b 16 0x03_char.elf
+#+begin_src text
+radare2 -w arm -b 16 0x03_char.elf
+#+end_src
 
 Let's auto analyze.
 
-  aaaa
+#+begin_src text
+aaaa
+#+end_src
 
 Let's seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let's go into visual mode by typing V and then p twice to get to a good debugger
 view.
 
 We start out by setting up our main return value.
 
-  push {r4, lr}
+#+begin_src c
+push {r4, lr}
+#+end_src
 
 We call the standard I/O init.
 
-  bl sym.stdio_init_all
+#+begin_src asm
+bl sym.stdio_init_all
+#+end_src
 
 We then load our format modifier %c into r4.
 
-  ldr r4, [0x0000033c]
+#+begin_src asm
+ldr r4, [0x0000033c]
+#+end_src
 
 We can prove it.
 
-  :> psz @ [0x0000033c]
-  %c
+#+begin_src text
+:> psz @ [0x0000033c]
+%c
+#+end_src
 
 We then load our char 'x' into r1.
 
-  movs r1, 0x78
+#+begin_src text
+movs r1, 0x78
+#+end_src
 
 https://www.asciitable.com
 
@@ -9256,28 +9898,40 @@ You can check with above site that 0x78 hex is 'x'.
 
 We then move our format modifier into r0.
 
-  movs r0, r4
+#+begin_src text
+movs r0, r4
+#+end_src
 
 We then branch long to the printf wrapper and call it.
 
-  bl sym.__wrap_printf
+#+begin_src asm
+bl sym.__wrap_printf
+#+end_src
 
 We then move 250 decimal or 0xfa hex into r0.
 
-  movs r0, 0xfa
+#+begin_src text
+movs r0, 0xfa
+#+end_src
 
 We then move 250 decimal, which we know when logical shift left twice will be
 1,000 decimal or 0xfa hex into r0.
 
-  lsls r0, r0, 2
+#+begin_src text
+lsls r0, r0, 2
+#+end_src
 
 We then call the sleep_ms function.
 
-  bl sym.sleep_ms
+#+begin_src asm
+bl sym.sleep_ms
+#+end_src
 
 We then continue the while loop infinitely.
 
-  b 0x328
+#+begin_src asm
+b 0x328
+#+end_src
 
 In our next lesson we will hack the char data type.
 
@@ -9287,36 +9941,44 @@ Today we hack the simple char program.
 
 Let's review our code.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-      stdio_init_all();
+    char x = 'x';
 
-      while(1)
-      {
-          char x = 'x';
+    printf("%c\n", x);
 
-          printf("%c\n", x);
-
-          sleep_ms(1000);
-      }
-
-      return 0;
+    sleep_ms(1000);
   }
+
+  return 0;
+}
+#+end_src
 
 Let's fire up our debugger.
 
-  radare2 -w arm -b 16 0x03_char.elf
+#+begin_src text
+radare2 -w arm -b 16 0x03_char.elf
+#+end_src
 
 Let's auto analyze.
 
-  aaaa
+#+begin_src text
+aaaa
+#+end_src
 
 Let's seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let's go into visual mode by typing V and then p twice to get to a good debugger
 view.
@@ -9325,53 +9987,69 @@ In our last lesson we broke down each line. Here we are clearly interested in
 hacking the value of 0x78 and changing that to anything we want. Let's try 0x79.
 This simple hack will turn the char 'x' into 'y'.
 
-  :> wa movs r1, 0x79 @ 0x00000328
-  Written 2 byte(s) (movs r1, 0x79) = wx 7921
+#+begin_src text
+:> wa movs r1, 0x79 @ 0x00000328
+Written 2 byte(s) (movs r1, 0x79) = wx 7921
+#+end_src
 
 Let's verify the change.
 
-  :> pd 1 @ 0x00000328
-  │                 ; CODE XREF from main @ 0x338
-  │                 0x00000328              7921                 movs r1, 0x79
-                       ; 'y' ; arg1
+#+begin_src text
+:> pd 1 @ 0x00000328
+│           ; CODE XREF from main @ 0x338
+│           0x00000328      7921           movs r1, 0x79
+              ; 'y' ; arg1
+#+end_src
 
 In this case our debugger is even telling us it is in fact 'y' in addition to now we are
 moving the hex ascii value into 0x79 into r1.
 
 Let's also hack the sleep time to 2000 ms or 2 seconds.
 
-  :> wa lsls r0, r0, 3 @ 0x00000332
-  Written 2 byte(s) (lsls r0, r0, 3) = wx c000
+#+begin_src text
+:> wa lsls r0, r0, 3 @ 0x00000332
+Written 2 byte(s) (lsls r0, r0, 3) = wx c000
+#+end_src
 
 Here we simply logical shift left 3 times therefore 250 x 2 = 500, 500 x 2 = 1000,
 1000 x 2 = 2000.
 
 Let's verify.
 
-  :> pd 1 @ 0x00000332
-  │                 0x00000332              c000                 lsls r0, r0, 3
+#+begin_src text
+:> pd 1 @ 0x00000332
+│           0x00000332      c000           lsls r0, r0, 3
+#+end_src
 
 All we have to do now is exit and convert our .elf to .uf2!
 
-  ./elf2uf2/elf2uf2 0x03_char.elf 0x03_char.uf2
+#+begin_src sh
+./elf2uf2/elf2uf2 0x03_char.elf 0x03_char.uf2
+#+end_src
 
 Plug in the Pico and make sure you hold down BOOTSEL or use the setup I
 provided in the part 2.
 
-  cp 0x03_char.uf2 /Volumes/RPI-RP2
+#+begin_src text
+cp 0x03_char.uf2 /Volumes/RPI-RP2
+#+end_src
 
 Let's screen it!
 
-  screen /dev/tty.usbmodem0000000000001
+#+begin_src text
+screen /dev/tty.usbmodem0000000000001
+#+end_src
 
 AHH yea!
 
-  y
-  y
-  y
-  y
-  y
-  y
+#+begin_src text
+y
+y
+y
+y
+y
+y
+#+end_src
 
 We see 'y' printed out every 2 seconds!
 
@@ -9384,24 +10062,26 @@ whole numbers. They can be signed or unsigned as well.
 
 Let's work with a simple example. 0x04_int.c as follows.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-      stdio_init_all();
+    int x = 40;
 
-      while(1)
-      {
-          int x = 40;
+    printf("%d\n", x);
 
-          printf("%d\n", x);
-
-          sleep_ms(1000);
-      }
-
-      return 0;
+    sleep_ms(1000);
   }
+
+  return 0;
+}
+#+end_src
 
 Here we simply have our standard IO function followed by our infinite loop. We
 simply assign 40 to the int data type x and print it using the %d format modifier
@@ -9409,64 +10089,78 @@ and sleep for 1 second.
 
 Let's make a new dir 0x04_int and add our CMakeLists.txt file in it.
 
-  cmake_minimum_required(VERSION 3.13)
+#+begin_src text
+cmake_minimum_required(VERSION 3.13)
 
-  include(pico_sdk_import.cmake)
+include(pico_sdk_import.cmake)
 
-  project(test_project C CXX ASM)
-  set(CMAKE_C_STANDARD 11)
-  set(CMAKE_CXX_STANDARD 17)
-  pico_sdk_init()
+project(test_project C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+pico_sdk_init()
 
-  add_executable(0x04_int
-      0x04_int.c
-  )
+add_executable(0x04_int
+  0x04_int.c
+)
 
-  pico_enable_stdio_usb(0x04_int 1)
+pico_enable_stdio_usb(0x04_int 1)
 
-  pico_add_extra_outputs(0x04_int)
+pico_add_extra_outputs(0x04_int)
 
-  target_link_libraries(0x04_int pico_stdlib)
+target_link_libraries(0x04_int pico_stdlib)
+#+end_src
 
 Next we need to copy the pico_sdk_import.cmake file from the external folder in
 the pico-sdk installation to the 0x04_int project folder.
 
-  cp ../pico-sdk/external/pico_sdk_import.cmake .
+#+begin_src text
+cp ../pico-sdk/external/pico_sdk_import.cmake .
+#+end_src
 
 Finally we are ready to build.
 
-  mkdir build
-  cd build
-  export PICO_SDK_PATH=../../pico-sdk
-  cmake ..
-  make
+#+begin_src text
+mkdir build
+cd build
+export PICO_SDK_PATH=../../pico-sdk
+cmake ..
+make
+#+end_src
 
 Then simply copy the .uf2 file to the drive.
 
-  cp 0x04_int.uf2 /Volumes/RPI-RP2
+#+begin_src text
+cp 0x04_int.uf2 /Volumes/RPI-RP2
+#+end_src
 
 Then we need to locate the USB drive so you can do the following.
 
-  ls /dev/tty.
+#+begin_src text
+ls /dev/tty.
+#+end_src
 
 Press tab to find the drive and then in my case I will use screen to connect.
 
-  screen /dev/tty.usbmodem0000000000001
+#+begin_src text
+screen /dev/tty.usbmodem0000000000001
+#+end_src
 
 You should see a an 40 being printed every second.
 
-  40
-  40
-  40
-  40
-  40
-  40
-  40
-  40
-  40
-  40
-  40
-  40
+#+begin_src text
+40
+40
+40
+40
+40
+40
+40
+40
+40
+40
+40
+40
+#+end_src
 
 In our next lesson we will debug.
 
@@ -9476,101 +10170,133 @@ Today we are going to debug our very simple int program. Let's review the code.
 
 0x04_int.c
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-      stdio_init_all();
+    int x = 40;
 
-      while(1)
-      {
-          int x = 40;
+    printf("%d\n", x);
 
-          printf("%d\n", x);
-
-          sleep_ms(1000);
-      }
-
-      return 0;
+    sleep_ms(1000);
   }
+
+  return 0;
+}
+#+end_src
 
 Let's fire up in our debugger.
 
-  radare2 -w arm -b 16 0x04_int.elf
+#+begin_src text
+radare2 -w arm -b 16 0x04_int.elf
+#+end_src
 
 Let's auto analyze.
 
-  aaaa
+#+begin_src text
+aaaa
+#+end_src
 
 Let's seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let's go into visual mode by typing V and then p twice to get to a good debugger
 view.
 
 We start out by setting up our main return value.
 
-  push {r4, lr}
+#+begin_src c
+push {r4, lr}
+#+end_src
 
 We call the standard I/O init.
 
-  bl sym.stdio_init_all
+#+begin_src asm
+bl sym.stdio_init_all
+#+end_src
 
 We then load our format modifier %d into r4.
 
-  ldr r4, [0x0000033c]
+#+begin_src asm
+ldr r4, [0x0000033c]
+#+end_src
 
 We can prove it.
 
-  :> psz @ [0x0000033c]
-  %d
+#+begin_src text
+:> psz @ [0x0000033c]
+%d
+#+end_src
 
-We then load our int '40' into r1 _which is _0x28 hex.
+We then load our int '40' into r1  _which  is  _0x28 hex.
 
-  movs r1, 0x28
+#+begin_src text
+movs r1, 0x28
+#+end_src
 
 We can prove it.
 
-  :> ? 0x28
-  int32      40
-  uint32     40
-  hex        0x28
-  octal      050
-  unit       40
-  segment 0000:0028
-  string     "("
-  fvalue: 40.0
-  float:     0.000000f
-  double: 0.000000
-  binary     0b00101000
-  ternary 0t1111
+#+begin_src text
+:> ? 0x28
+int32   40
+uint32  40
+hex     0x28
+octal   050
+unit    40
+segment 0000:0028
+string  "("
+fvalue: 40.0
+float:  0.000000f
+double: 0.000000
+binary  0b00101000
+ternary 0t1111
+#+end_src
 
 We then move our format modifier into r0.
 
-  movs r0, r4
+#+begin_src text
+movs r0, r4
+#+end_src
 
 We then branch long to the printf wrapper and call it.
 
-  bl sym.__wrap_printf
+#+begin_src asm
+bl sym.__wrap_printf
+#+end_src
 
 We then move 250 decimal or 0xfa hex into r0.
 
-  movs r0, 0xfa
+#+begin_src text
+movs r0, 0xfa
+#+end_src
 
 We then move 250 decimal, which we know when logical shift left twice will be
 1,000 decimal or 0xfa hex into r0.
 
-  lsls r0, r0, 2
+#+begin_src text
+lsls r0, r0, 2
+#+end_src
 
 We then call the sleep_ms function.
 
-  bl sym.sleep_ms
+#+begin_src asm
+bl sym.sleep_ms
+#+end_src
 
 We then continue the while loop infinitely.
 
-  b 0x328
+#+begin_src asm
+b 0x328
+#+end_src
 
 In our next lesson we will hack this very simple binary.
 
@@ -9580,141 +10306,169 @@ Today we hack our simple int program. Let's review the code.
 
 0x04_int.c
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-      stdio_init_all();
+    int x = 40;
 
-      while(1)
-      {
-          int x = 40;
+    printf("%d\n", x);
 
-          printf("%d\n", x);
-
-          sleep_ms(1000);
-      }
-
-      return 0;
+    sleep_ms(1000);
   }
+
+  return 0;
+}
+#+end_src
 
 Let's fire up in our debugger.
 
-  radare2 -w arm -b 16 0x04_int.elf
+#+begin_src text
+radare2 -w arm -b 16 0x04_int.elf
+#+end_src
 
 Let's auto analyze.
 
-  aaaa
+#+begin_src text
+aaaa
+#+end_src
 
 Let's seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let's go into visual mode by typing V and then p twice to get to a good debugger
 view.
 
 We are going to first hack the int value which we know is 40 decimal or 28 hex.
 
-  :> wa movs r1, 0x30 @ 0x00000328
-  Written 2 byte(s) (movs r1, 0x30) = wx 3021
+#+begin_src text
+:> wa movs r1, 0x30 @ 0x00000328
+Written 2 byte(s) (movs r1, 0x30) = wx 3021
+#+end_src
 
 Here we see 0x30 is 48 decimal.
 
-  :> ? 0x30
-  int32      48
-  uint32     48
-  hex        0x30
-  octal      060
-  unit       48
-  segment 0000:0030
-  string     "0"
-  fvalue: 48.0
-  float:     0.000000f
-  double: 0.000000
-  binary     0b00110000
-  ternary 0t1210
+#+begin_src text
+:> ? 0x30
+int32   48
+uint32  48
+hex     0x30
+octal   060
+unit    48
+segment 0000:0030
+string  "0"
+fvalue: 48.0
+float:  0.000000f
+double: 0.000000
+binary  0b00110000
+ternary 0t1210
+#+end_src
 
 We also see that 0xfa which we know is 250 decimal is our 1/4 millisecond delay
 that when shifted left twice, multiplies, and becomes 1000 decimal for 1 second
 delay.
 
-  :> ? 0xfa
-  int32      250
-  uint32     250
-  hex        0xfa
-  octal      0372
-  unit       250
-  segment 0000:00fa
-  string     "\xfa"
-  fvalue: 250.0
-  float:     0.000000f
-  double: 0.000000
-  binary     0b11111010
-  ternary 0t100021
+#+begin_src text
+:> ? 0xfa
+int32   250
+uint32  250
+hex     0xfa
+octal   0372
+unit    250
+segment 0000:00fa
+string  "\xfa"
+fvalue: 250.0
+float:  0.000000f
+double: 0.000000
+binary  0b11111010
+ternary 0t100021
+#+end_src
 
 Let's hack that to 50 decimal.
 
-  :> wa movs r0, 0x32 @ 0x00000330
-  Written 2 byte(s) (movs r0, 0x32) = wx 3220
+#+begin_src text
+:> wa movs r0, 0x32 @ 0x00000330
+Written 2 byte(s) (movs r0, 0x32) = wx 3220
+#+end_src
 
 We can see that it is in fact 50 decimal.
 
-  :> ? 0x32
-  int32       50
-  uint32      50
-  hex         0x32
-  octal       062
-  unit        50
-  segment 0000:0032
-  string      "2"
-  fvalue: 50.0
-  float:      0.000000f
-  double: 0.000000
-  binary      0b00110010
-  ternary 0t1212
+#+begin_src text
+:> ? 0x32
+int32   50
+uint32  50
+hex     0x32
+octal   062
+unit    50
+segment 0000:0032
+string  "2"
+fvalue: 50.0
+float:  0.000000f
+double: 0.000000
+binary  0b00110010
+ternary 0t1212
+#+end_src
 
 Let's also only shift it left once such that it will take 50 decimal and turn it into 100
 when it shifts left only once.
 
-  :> wa lsls r0, r0, 1 @ 0x00000332
-  Written 2 byte(s) (lsls r0, r0, 1) = wx 4000
+#+begin_src text
+:> wa lsls r0, r0, 1 @ 0x00000332
+Written 2 byte(s) (lsls r0, r0, 1) = wx 4000
+#+end_src
 
 All we have to do now is exit and convert our .elf to .uf2!
 
-  ./elf2uf2/elf2uf2 0x04_int.elf 0x04_int.uf2
+#+begin_src sh
+./elf2uf2/elf2uf2 0x04_int.elf 0x04_int.uf2
+#+end_src
 
 Plug in the Pico and make sure you hold down BOOTSEL or use the setup I
 provided in the part 2.
 
-  cp 0x04_int.uf2 /Volumes/RPI-RP2
+#+begin_src text
+cp 0x04_int.uf2 /Volumes/RPI-RP2
+#+end_src
 
 Let's screen it!
 
-  screen /dev/tty.usbmodem0000000000001
+#+begin_src text
+screen /dev/tty.usbmodem0000000000001
+#+end_src
 
 AHH yea!
 
-  48
-  48
-  48
-  48
-  48
-  48
-  48
-  48
-  48
-  48
-  48
-  48
-  48
-  48
-  48
-  48
-  48
-  48
-  48
-  48
+#+begin_src text
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+48
+#+end_src
 
 Here we see we hacked it to 48 decimal and it is printing every 100 milliseconds!
 
@@ -9729,99 +10483,115 @@ functionality through software in the API.
 
 Let's work with a simple example. 0x05_float.c as follows.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-      stdio_init_all();
+    float x = 40.5;
 
-      while(1)
-      {
-          float x = 40.5;
+    printf("%f\n", x);
 
-          printf("%f\n", x);
-
-          sleep_ms(1000);
-      }
-
-      return 0;
+    sleep_ms(1000);
   }
 
-Very simply we assign a float of 40.5 into x and print it with the %f _format
-modifier and then sleep for _1 second.
+  return 0;
+}
+#+end_src
+
+Very simply we assign a float of 40.5 into x and print it with the %f  _format
+modifier  and  then  sleep  for  _1 second.
 
 Let's make a new dir 0x05_float and add our CMakeLists.txt file in it.
 
-  cmake_minimum_required(VERSION 3.13)
+#+begin_src text
+cmake_minimum_required(VERSION 3.13)
 
-  include(pico_sdk_import.cmake)
+include(pico_sdk_import.cmake)
 
-  project(test_project C CXX ASM)
-  set(CMAKE_C_STANDARD 11)
-  set(CMAKE_CXX_STANDARD 17)
-  pico_sdk_init()
+project(test_project C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+pico_sdk_init()
 
-  add_executable(0x05_float
-      0x05_float.c
-  )
+add_executable(0x05_float
+  0x05_float.c
+)
 
-  pico_enable_stdio_usb(0x05_float 1)
+pico_enable_stdio_usb(0x05_float 1)
 
-  pico_add_extra_outputs(0x05_float)
+pico_add_extra_outputs(0x05_float)
 
-  target_link_libraries(0x05_float pico_stdlib)
+target_link_libraries(0x05_float pico_stdlib)
+#+end_src
 
 Next we need to copy the pico_sdk_import.cmake file from the external folder in
 the pico-sdk installation to the 0x05_float project folder.
 
-  cp ../pico-sdk/external/pico_sdk_import.cmake .
+#+begin_src text
+cp ../pico-sdk/external/pico_sdk_import.cmake .
+#+end_src
 
 Finally we are ready to build.
 
-  mkdir build
-  cd build
-  export PICO_SDK_PATH=../../pico-sdk
-  cmake ..
-  make
+#+begin_src text
+mkdir build
+cd build
+export PICO_SDK_PATH=../../pico-sdk
+cmake ..
+make
+#+end_src
 
 Then simply copy the .uf2 file to the drive.
 
-  cp 0x05_float.uf2 /Volumes/RPI-RP2
+#+begin_src text
+cp 0x05_float.uf2 /Volumes/RPI-RP2
+#+end_src
 
 Then we need to locate the USB drive so you can do the following.
 
-  ls /dev/tty.
+#+begin_src text
+ls /dev/tty.
+#+end_src
 
 Press tab to find the drive and then in my case I will use screen to connect.
 
-  screen /dev/tty.usbmodem0000000000001
+#+begin_src text
+screen /dev/tty.usbmodem0000000000001
+#+end_src
 
 You should see a an 40.5 being printed every second.
 
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
+#+begin_src text
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+#+end_src
 
 In our next lesson we will debug.
 
@@ -9829,49 +10599,61 @@ In our next lesson we will debug.
 
 Let's review our example. 0x05_float.c as follows.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-      stdio_init_all();
+    float x = 40.5;
 
-      while(1)
-      {
-          float x = 40.5;
+    printf("%f\n", x);
 
-          printf("%f\n", x);
-
-          sleep_ms(1000);
-      }
-
-      return 0;
+    sleep_ms(1000);
   }
+
+  return 0;
+}
+#+end_src
 
 Let's fire up in our debugger.
 
-  radare2 -w arm -b 16 0x05_float.elf
+#+begin_src text
+radare2 -w arm -b 16 0x05_float.elf
+#+end_src
 
 Let's auto analyze.
 
-  aaaa
+#+begin_src text
+aaaa
+#+end_src
 
 Let's seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let's go into visual mode by typing V and then p twice to get to a good debugger
 view.
 
 We see the format specifier in [0x0000033c].
 
-  :> psz @ [0x0000033c]
-  %f
+#+begin_src text
+:> psz @ [0x0000033c]
+%f
+#+end_src
 
 The float is at [0x00000340].
 
-  :> pff @ [0x00000340]
-  0x00004000 = 9.32830524e-09
+#+begin_src text
+:> pff @ [0x00000340]
+0x00004000 = 9.32830524e-09
+#+end_src
 
 Do not worry that the float is inaccurate as this machine is x64. What is important
 to see is the value 0x00004000. You then ask yourself, hey, that is not 40.5! What
@@ -9888,14 +10670,16 @@ would be 0x00004ccc.
 
 Take a look at the following table which will help illustrate the point.
 
-  0x3ff00000 = 1.000000
-  0x3ff00001 = 1.000001
-  0x3ff00002 = 1.000002
-  ...
-  0x3ff0000f = 1.000015
-  0x3ff00010 = 1.000016
-  0x3ff00011 = 1.000017
-  etc...
+#+begin_src text
+0x3ff00000 = 1.000000
+0x3ff00001 = 1.000001
+0x3ff00002 = 1.000002
+...
+0x3ff0000f = 1.000015
+0x3ff00010 = 1.000016
+0x3ff00011 = 1.000017
+etc...
+#+end_src
 
 Ultimately the values in these 4 bytes (32-bits) will determine the value of the
 float.
@@ -9906,44 +10690,54 @@ In our next lesson we will hack the float and demonstrate this logic.
 
 Let's review our example. 0x05_float.c as follows.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-      stdio_init_all();
+    float x = 40.5;
 
-      while(1)
-      {
-          float x = 40.5;
+    printf("%f\n", x);
 
-          printf("%f\n", x);
-
-          sleep_ms(1000);
-      }
-
-      return 0;
+    sleep_ms(1000);
   }
+
+  return 0;
+}
+#+end_src
 
 Let's fire up in our debugger.
 
-  radare2 -w arm -b 16 0x05_float.elf
+#+begin_src text
+radare2 -w arm -b 16 0x05_float.elf
+#+end_src
 
 Let's auto analyze.
 
-  aaaa
+#+begin_src text
+aaaa
+#+end_src
 
 Let's seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let's go into visual mode by typing V and then p twice to get to a good debugger
 view.
 
 The float is at [0x00000340].
 
-  :> pff @ [0x00000340]
-  0x00004000 = 9.32830524e-09
+#+begin_src text
+:> pff @ [0x00000340]
+0x00004000 = 9.32830524e-09
+#+end_src
 
 As we discussed in the last lesson, do not worry that the float is inaccurate as this
 machine is x64. What is important to see is the value 0x00004000.
@@ -9951,57 +10745,73 @@ machine is x64. What is important to see is the value 0x00004000.
 In our last lesson we also explained the way the Pico handles floats. Let's review
 some basics.
 
-  0x3ff00000 = 1.000000
-  0x3ff00001 = 1.000001
-  0x3ff00002 = 1.000002
-  ...
-  0x3ff0000f = 1.000015
-  0x3ff00010 = 1.000016
-  0x3ff00011 = 1.000017
-  etc...
+#+begin_src text
+0x3ff00000 = 1.000000
+0x3ff00001 = 1.000001
+0x3ff00002 = 1.000002
+...
+0x3ff0000f = 1.000015
+0x3ff00010 = 1.000016
+0x3ff00011 = 1.000017
+etc...
+#+end_src
 
 Let's hack to 1.000000 as follows.
 
 Our microcontroller is a little endian architecture therefore if we are going to
 change our 40.5 to 1.0 we need to put that value in reverse byte order therefore...
 
-  0x3ff00000
+#+begin_src text
+0x3ff00000
+#+end_src
 
 Needs to be...
 
-  0x0000f03f
+#+begin_src text
+0x0000f03f
+#+end_src
 
 Therefore we need to change the value at the following.
 
-  wx 0x0000f03f @ 0x00000340
+#+begin_src text
+wx 0x0000f03f @ 0x00000340
+#+end_src
 
 All we have to do now is exit and convert our .elf to .uf2!
 
-  ./elf2uf2/elf2uf2 0x05_float.elf 0x05_float.uf2
+#+begin_src sh
+./elf2uf2/elf2uf2 0x05_float.elf 0x05_float.uf2
+#+end_src
 
 Plug in the Pico and make sure you hold down BOOTSEL or use the setup I
 provided in the part 2.
 
-  cp 0x05_float.uf2 /Volumes/RPI-RP2
+#+begin_src text
+cp 0x05_float.uf2 /Volumes/RPI-RP2
+#+end_src
 
 Let's screen it!
 
-  screen /dev/tty.usbmodem0000000000001
+#+begin_src text
+screen /dev/tty.usbmodem0000000000001
+#+end_src
 
 AHH yea!
 
-  1.000000
-  1.000000
-  1.000000
-  1.000000
-  1.000000
-  1.000000
-  1.000000
-  1.000000
-  1.000000
-  1.000000
-  1.000000
-  1.000000
+#+begin_src text
+1.000000
+1.000000
+1.000000
+1.000000
+1.000000
+1.000000
+1.000000
+1.000000
+1.000000
+1.000000
+1.000000
+1.000000
+#+end_src
 
 Here we have hacked the value to 1.000000 and we let the 1 second sleep to
 persist.
@@ -10017,99 +10827,115 @@ double-precision.
 
 Let's work with a simple example. 0x06_double.c as follows.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-      stdio_init_all();
+    double x = 40.5;
 
-      while(1)
-      {
-          double x = 40.5;
+    printf("%f\n", x);
 
-          printf("%f\n", x);
-
-          sleep_ms(1000);
-      }
-
-      return 0;
+    sleep_ms(1000);
   }
 
-Very simply we assign a float of 40.5 into x and print it with the %f _format
-modifier and then sleep for _1 second.
+  return 0;
+}
+#+end_src
+
+Very simply we assign a float of 40.5 into x and print it with the %f  _format
+modifier  and  then  sleep  for  _1 second.
 
 Let's make a new dir 0x06_double and add our CMakeLists.txt file in it.
 
-  cmake_minimum_required(VERSION 3.13)
+#+begin_src text
+cmake_minimum_required(VERSION 3.13)
 
-  include(pico_sdk_import.cmake)
+include(pico_sdk_import.cmake)
 
-  project(test_project C CXX ASM)
-  set(CMAKE_C_STANDARD 11)
-  set(CMAKE_CXX_STANDARD 17)
-  pico_sdk_init()
+project(test_project C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+pico_sdk_init()
 
-  add_executable(0x06_double
-      0x06_double.c
-  )
+add_executable(0x06_double
+  0x06_double.c
+)
 
-  pico_enable_stdio_usb(0x06_double 1)
+pico_enable_stdio_usb(0x06_double 1)
 
-  pico_add_extra_outputs(0x056_double)
+pico_add_extra_outputs(0x056_double)
 
-  target_link_libraries(0x06_double pico_stdlib)
+target_link_libraries(0x06_double pico_stdlib)
+#+end_src
 
 Next we need to copy the pico_sdk_import.cmake file from the external folder in
 the pico-sdk installation to the 0x06_double project folder.
 
-  cp ../pico-sdk/external/pico_sdk_import.cmake .
+#+begin_src text
+cp ../pico-sdk/external/pico_sdk_import.cmake .
+#+end_src
 
 Finally we are ready to build.
 
-  mkdir build
-  cd build
-  export PICO_SDK_PATH=../../pico-sdk
-  cmake ..
-  make
+#+begin_src text
+mkdir build
+cd build
+export PICO_SDK_PATH=../../pico-sdk
+cmake ..
+make
+#+end_src
 
 Then simply copy the .uf2 file to the drive.
 
-  cp 0x06_double.uf2 /Volumes/RPI-RP2
+#+begin_src text
+cp 0x06_double.uf2 /Volumes/RPI-RP2
+#+end_src
 
 Then we need to locate the USB drive so you can do the following.
 
-  ls /dev/tty.
+#+begin_src text
+ls /dev/tty.
+#+end_src
 
 Press tab to find the drive and then in my case I will use screen to connect.
 
-  screen /dev/tty.usbmodem0000000000001
+#+begin_src text
+screen /dev/tty.usbmodem0000000000001
+#+end_src
 
 You should see a an 40.5 being printed every second.
 
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
-  40.500000
+#+begin_src text
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+40.500000
+#+end_src
 
 In our next lesson we will debug.
 
@@ -10117,49 +10943,61 @@ In our next lesson we will debug.
 
 Let's review 0x06_double.c as follows.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-      stdio_init_all();
+    double x = 40.5;
 
-      while(1)
-      {
-          double x = 40.5;
+    printf("%f\n", x);
 
-          printf("%f\n", x);
-
-          sleep_ms(1000);
-      }
-
-      return 0;
+    sleep_ms(1000);
   }
+
+  return 0;
+}
+#+end_src
 
 Let's fire up in our debugger.
 
-  radare2 -w arm -b 16 0x06_double.elf
+#+begin_src text
+radare2 -w arm -b 16 0x06_double.elf
+#+end_src
 
 Let's auto analyze.
 
-  aaaa
+#+begin_src text
+aaaa
+#+end_src
 
 Let's seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let's go into visual mode by typing V and then p twice to get to a good debugger
 view.
 
 We see the format specifier in [0x0000033c].
 
-  :> psz @ [0x0000033c]
-  %f
+#+begin_src text
+:> psz @ [0x0000033c]
+%f
+#+end_src
 
 The double is at [0x00000340].
 
-  :> pff @ [0x00000340]
-  0x00004000 = 9.32830524e-09
+#+begin_src text
+:> pff @ [0x00000340]
+0x00004000 = 9.32830524e-09
+#+end_src
 
 Ok... Same deal as the float lesson so why did I waste time on choosing 40.5?
 
@@ -10169,35 +11007,39 @@ there is NO co-processor.
 
 Let's examine a MOD to our program.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-       stdio_init_all();
+    double x = 40.55555555555555555555;
 
-       while(1)
-       {
-           double x = 40.55555555555555555555;
+    printf("%.16f\n", x)
 
-           printf("%.16f\n", x)
-
-           sleep_ms(1000);
-       }
-
-       return 0;
+    sleep_ms(1000);
   }
+
+  return 0;
+}
+#+end_src
 
 When we compile and run this program we get the following.
 
-  40.5555555560000000
-  40.5555555560000000
-  40.5555555560000000
-  40.5555555560000000
-  40.5555555560000000
-  40.5555555560000000
-  40.5555555560000000
-  40.5555555560000000
+#+begin_src text
+40.5555555560000000
+40.5555555560000000
+40.5555555560000000
+40.5555555560000000
+40.5555555560000000
+40.5555555560000000
+40.5555555560000000
+40.5555555560000000
+#+end_src
 
 OK well... This looks different. Let us for the first time in this course look at a
 Dynamic Reverse Engineering analysis in GDB.
@@ -10232,23 +11074,29 @@ specifications
 TERMINAL 1: You will then need to set up a first terminal to go into the openocd
 folder and run the following.
 
-  src/openocd -f interface/picoprobe.cfg -f
-  target/rp2040.cfg -s tcl
+#+begin_src text
+src/openocd -f interface/picoprobe.cfg -f
+target/rp2040.cfg -s tcl
+#+end_src
 
 TERMINAL 2: You will need to go into the build folder of your project and run the
 following.
 
-  arm-none-eabi-gdb 0x06_double.elf
-  target extended-remote localhost:3333
-  load
-  monitor reset init
-  b main
-  c
+#+begin_src text
+arm-none-eabi-gdb 0x06_double.elf
+target extended-remote localhost:3333
+load
+monitor reset init
+b main
+c
+#+end_src
 
 TERMINAL 3: You will need to run the screen emulator which will start with a
 blinking cursor.
 
-  screen /dev/tty.usbmodem14101 115200
+#+begin_src text
+screen /dev/tty.usbmodem14101 115200
+#+end_src
 
 Nonetheless with that brief explanation, lets' review this dynamically in GDB.
 
@@ -10256,52 +11104,64 @@ We see two values at 0x10000340 and 0x10000344.
 
 Let's delete all breakpoints and break right before the call to the printf wrapper.
 
-  d
-  b *0x1000032e
-  c
+#+begin_src text
+d
+b *0x1000032e
+c
+#+end_src
 
 Let's examine the values at each of these locations.
 
-  p/x *0x10000340
-  0x71c71c72
+#+begin_src text
+p/x *0x10000340
+0x71c71c72
 
-  p/x *0x10000344
-  0x4044471c
+p/x *0x10000344
+0x4044471c
+#+end_src
 
 We know that the following output is what prints.
 
-  40.5555555560000000
-  40.5555555560000000
-  40.5555555560000000
-  40.5555555560000000
-  40.5555555560000000
-  40.5555555560000000
-  40.5555555560000000
-  40.5555555560000000
-  40.5555555560000000
+#+begin_src text
+40.5555555560000000
+40.5555555560000000
+40.5555555560000000
+40.5555555560000000
+40.5555555560000000
+40.5555555560000000
+40.5555555560000000
+40.5555555560000000
+40.5555555560000000
+#+end_src
 
 What is happening is that these values are now in R2 and R3 respectively.
 
-  p/x $r2
-  0x71c71c72
+#+begin_src text
+p/x $r2
+0x71c71c72
 
-  p/x $r3
-  0x4044471c
+p/x $r3
+0x4044471c
+#+end_src
 
 In ARM 32 Assembly the arguments to the functions are passed in r0-r3 and if
 you need more args they are put on the stack. In our case r0 has our format
 modifier.
 
-  x/s $r0
-  0x10007070:           "%.16f\n"
+#+begin_src text
+x/s $r0
+0x10007070:    "%.16f\n"
+#+end_src
 
 We see in r1 a value pointing to the stack.
 
-  x/w $r1
-  0x0:       0x20041f00
+#+begin_src text
+x/w $r1
+0x0:    0x20041f00
 
-  p/x *0x20041f00
-  0xa
+p/x *0x20041f00
+0xa
+#+end_src
 
 This is another piece going into the printf wrapper in order to properly print the
 string to the STDOUT.
@@ -10312,36 +11172,44 @@ In our next lesson we will hack statically.
 
 Let's review 0x06_double_MOD.c as follows.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  while(1)
   {
-      stdio_init_all();
+    double x = 40.55555555555555555555;
 
-      while(1)
-      {
-          double x = 40.55555555555555555555;
+    printf("%.16f\n", x)
 
-          printf("%.16f\n", x)
-
-          sleep_ms(1000);
-      }
-
-      return 0;
+    sleep_ms(1000);
   }
+
+  return 0;
+}
+#+end_src
 
 Let's fire up in our debugger.
 
-  radare2 -w arm -b 16 0x06_double.elf
+#+begin_src text
+radare2 -w arm -b 16 0x06_double.elf
+#+end_src
 
 Let's auto analyze.
 
-  aaaa
+#+begin_src text
+aaaa
+#+end_src
 
 Let's seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let's go into visual mode by typing V and then p twice to get to a good debugger
 view.
@@ -10350,46 +11218,60 @@ Our microcontroller is a little endian architecture as we have discussed before
 therefore if we are going to change our 40.5555555560000000 to 1.0 we need to
 put that value in reverse byte order therefore...
 
-  0x3ff00000
+#+begin_src text
+0x3ff00000
+#+end_src
 
 Needs to be...
 
-  0x0000f03f
+#+begin_src text
+0x0000f03f
+#+end_src
 
 Therefore we need to change the value at the following.
 
-  wx 0x0000f03f @ 0x00000344
+#+begin_src text
+wx 0x0000f03f @ 0x00000344
+#+end_src
 
 All we have to do now is exit and convert our .elf to .uf2!
 
-  ./elf2uf2/elf2uf2 0x06_double.elf 0x06_double.uf2
+#+begin_src sh
+./elf2uf2/elf2uf2 0x06_double.elf 0x06_double.uf2
+#+end_src
 
 Plug in the Pico and make sure you hold down BOOTSEL or use the setup I
 provided in the part 2.
 
-  cp 0x06_double.uf2 /Volumes/RPI-RP2
+#+begin_src text
+cp 0x06_double.uf2 /Volumes/RPI-RP2
+#+end_src
 
 Let's screen it!
 
-  screen /dev/tty.usbmodem0000000000001
+#+begin_src text
+screen /dev/tty.usbmodem0000000000001
+#+end_src
 
 AHH yea!
 
-  1.0000002380000000
-  1.0000002380000000
-  1.0000002380000000
-  1.0000002380000000
-  1.0000002380000000
-  1.0000002380000000
-  1.0000002380000000
-  1.0000002380000000
-  1.0000002380000000
-  1.0000002380000000
-  1.0000002380000000
-  1.0000002380000000
-  1.0000002380000000
-  1.0000002380000000
-  1.0000002380000000
+#+begin_src text
+1.0000002380000000
+1.0000002380000000
+1.0000002380000000
+1.0000002380000000
+1.0000002380000000
+1.0000002380000000
+1.0000002380000000
+1.0000002380000000
+1.0000002380000000
+1.0000002380000000
+1.0000002380000000
+1.0000002380000000
+1.0000002380000000
+1.0000002380000000
+1.0000002380000000
+#+end_src
 
 Now we should have a good understanding of the data types within C to look at
 some slightly larger concepts.
@@ -10400,6 +11282,7 @@ In our next lesson we will begin to discuss input.
 
 CORRUPTS ABSOLUTELY!", The Tragic
 Tale Of Input...
+
 "But I am just here to learn Reverse Engineering I am really not interested in the
 non-sexy coding part, I just want the Reverse Engineering challenge and be a
 superstar!"
@@ -10417,6 +11300,7 @@ understand how to properly handle input regarding a microcontroller.
 
 I have taken the liberty to construct a proper input function for your examination.
 
+#+begin_src c
 #include <stdio.h>
 #include <string.h>
 #include "pico/stdlib.h"
@@ -10432,66 +11316,69 @@ I have taken the liberty to construct a proper input function for your examinati
 void input_proc(char type, char* p_usb_char, char*
 p_usb_string, const int* p_USB_STRING_SIZE)
 {
-,    *p_usb_char = '\0';
-,    *p_usb_char = getchar_timeout_us(0);
-    if(*p_usb_char == BACKSPACE || *p_usb_char == DEL)
+  *p_usb_char = '\0';
+  *p_usb_char = getchar_timeout_us(0);
+  if(*p_usb_char == BACKSPACE || *p_usb_char == DEL)
+  {
+    if(p_usb_string[0] != '\0')
     {
-        if(p_usb_string[0] != '\0')
-        {
-            printf("\b");
-            printf(" ");
-            printf("\b");
-            p_usb_string[strlen(p_usb_string)-1] = '\0';
-        }
+      printf("\b");
+      printf(" ");
+      printf("\b");
+      p_usb_string[strlen(p_usb_string)-1] = '\0';
     }
-    if(type == 'f')
-    {
-        char* period;
-        while((*p_usb_char >= ZERO && *p_usb_char <= NINE) ||
-,*p_usb_char == PERIOD)
-        {
-            if(*p_usb_char == PERIOD)
-                period = strchr(p_usb_string, '.');
-            if(period == NULL)
-            {
-                if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-                {
-                    putchar(*p_usb_char);
-                    strncat(p_usb_string, p_usb_char, 1);
-                }
-,                *p_usb_char = '\0';
-            }
-            else
-                break;
-        }
-    }
-
-      else if(type == 'd')
-      {
-          while(*p_usb_char >= ZERO && *p_usb_char <= NINE)
-          {
-              if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-              {
-                  putchar(*p_usb_char);
-                  strncat(p_usb_string, p_usb_char, 1);
-              }
-,              *p_usb_char = '\0';
-          }
-      }
-      else if(type == 's')
-      {
-          while(*p_usb_char >= CAPITAL_A && *p_usb_char <=
-  LOWER_CASE_Z)
-          {
-              if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-              {
-                  putchar(*p_usb_char);
-                  strncat(p_usb_string, p_usb_char, 1);
-              }
-,              *p_usb_char = '\0';
-          }
-      }
   }
+  if(type == 'f')
+  {
+    char* period;
+    while((*p_usb_char >= ZERO && *p_usb_char <= NINE) ||
+,*p_usb_char == PERIOD)
+    {
+      if(*p_usb_char == PERIOD)
+        period = strchr(p_usb_string, '.');
+      if(period == NULL)
+      {
+        if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+        {
+          putchar(*p_usb_char);
+          strncat(p_usb_string, p_usb_char, 1);
+        }
+        *p_usb_char = '\0';
+      }
+      else
+        break;
+    }
+  }
+#+end_src
+
+#+begin_src c
+  else if(type == 'd')
+  {
+    while(*p_usb_char >= ZERO && *p_usb_char <= NINE)
+    {
+      if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+      {
+        putchar(*p_usb_char);
+        strncat(p_usb_string, p_usb_char, 1);
+      }
+      *p_usb_char = '\0';
+    }
+  }
+  else if(type == 's')
+  {
+    while(*p_usb_char >= CAPITAL_A && *p_usb_char <=
+LOWER_CASE_Z)
+    {
+      if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+      {
+        putchar(*p_usb_char);
+        strncat(p_usb_string, p_usb_char, 1);
+      }
+      *p_usb_char = '\0';
+    }
+  }
+}
+#+end_src
 
 "Woah I thought we were taking it slow!" The time has come to properly start to
 understand how to be a Jedi when designing effective software. The TIME has
@@ -10507,6 +11394,7 @@ understand and craft and ultimately Reverse Engineer in our coming future!
 
 TRAINED JEDI!", The FORCE That IS
 Input...
+
 "The year is 2021 and seven months, the average price of a gallon of gas within
 the United States is $7.51 a gallon. Four other U.S. Pipelines were compromised
 with Ransomware and the Five Eyes discovered a compromised network within
@@ -10536,6 +11424,7 @@ above.
 
 Let's review our input function...
 
+#+begin_src c
 #include <stdio.h>
 #include <string.h>
 #include "pico/stdlib.h"
@@ -10551,116 +11440,125 @@ Let's review our input function...
 void input_proc(char type, char* p_usb_char, char*
 p_usb_string, const int* p_USB_STRING_SIZE)
 {
-,    *p_usb_char = '\0';
-,    *p_usb_char = getchar_timeout_us(0);
-    if(*p_usb_char == BACKSPACE || *p_usb_char == DEL)
+  *p_usb_char = '\0';
+  *p_usb_char = getchar_timeout_us(0);
+  if(*p_usb_char == BACKSPACE || *p_usb_char == DEL)
+  {
+    if(p_usb_string[0] != '\0')
     {
-        if(p_usb_string[0] != '\0')
-        {
-            printf("\b");
-            printf(" ");
-            printf("\b");
-            p_usb_string[strlen(p_usb_string)-1] = '\0';
-        }
+      printf("\b");
+      printf(" ");
+      printf("\b");
+      p_usb_string[strlen(p_usb_string)-1] = '\0';
     }
-    if(type == 'f')
-    {
-        char* period;
-        while((*p_usb_char >= ZERO && *p_usb_char <= NINE) ||
-,*p_usb_char == PERIOD)
-        {
-            if(*p_usb_char == PERIOD)
-                period = strchr(p_usb_string, '.');
-            if(period == NULL)
-            {
-                if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-                {
-                    putchar(*p_usb_char);
-                    strncat(p_usb_string, p_usb_char, 1);
-                }
-,                *p_usb_char = '\0';
-            }
-            else
-                break;
-        }
-    }
-
-      else if(type == 'd')
-      {
-          while(*p_usb_char >= ZERO && *p_usb_char <= NINE)
-          {
-              if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-              {
-                  putchar(*p_usb_char);
-                  strncat(p_usb_string, p_usb_char, 1);
-              }
-,              *p_usb_char = '\0';
-          }
-      }
-      else if(type == 's')
-      {
-          while(*p_usb_char >= CAPITAL_A && *p_usb_char <=
-  LOWER_CASE_Z)
-          {
-              if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-              {
-                  putchar(*p_usb_char);
-                  strncat(p_usb_string, p_usb_char, 1);
-              }
-,              *p_usb_char = '\0';
-          }
-      }
   }
+  if(type == 'f')
+  {
+    char* period;
+    while((*p_usb_char >= ZERO && *p_usb_char <= NINE) ||
+,*p_usb_char == PERIOD)
+    {
+      if(*p_usb_char == PERIOD)
+        period = strchr(p_usb_string, '.');
+      if(period == NULL)
+      {
+        if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+        {
+          putchar(*p_usb_char);
+          strncat(p_usb_string, p_usb_char, 1);
+        }
+        *p_usb_char = '\0';
+      }
+      else
+        break;
+    }
+  }
+#+end_src
+
+#+begin_src c
+  else if(type == 'd')
+  {
+    while(*p_usb_char >= ZERO && *p_usb_char <= NINE)
+    {
+      if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+      {
+        putchar(*p_usb_char);
+        strncat(p_usb_string, p_usb_char, 1);
+      }
+      *p_usb_char = '\0';
+    }
+  }
+  else if(type == 's')
+  {
+    while(*p_usb_char >= CAPITAL_A && *p_usb_char <=
+LOWER_CASE_Z)
+    {
+      if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+      {
+        putchar(*p_usb_char);
+        strncat(p_usb_string, p_usb_char, 1);
+      }
+      *p_usb_char = '\0';
+    }
+  }
+}
+#+end_src
 
 Today we are going to go over exactly what this function is actually doing.
 
-  void input_proc(char type, char* p_usb_char, char*
-  p_usb_string, const int* p_USB_STRING_SIZE)
+#+begin_src c
+void input_proc(char type, char* p_usb_char, char*
+p_usb_string, const int* p_USB_STRING_SIZE)
+#+end_src
 
 We begin with the function header. We first are taking a char of type where in our
 example we will use 'f' for handling floating-point numbers. We then have a char*
 (pointer) p_usb_char which will be init to '\0' in main.c. We then have a char*
-p_usb_string which we will be init to '\0' in main.c. We then have a const int*
+p_usb_string which we will be init to '\0' in main.c. We then have a const  int*
 p_USB_STRING_SIZE which will be init to 100 in main.c.
 
 We then create logic to properly handle a delete or backspace button.
 
-     if(*p_usb_char == BACKSPACE || *p_usb_char == DEL)
-     {
-         if(p_usb_string[0] != '\0')
-         {
-             printf("\b");
-             printf(" ");
-             printf("\b");
-             p_usb_string[strlen(p_usb_string)-1] = '\0';
-         }
-     }
+#+begin_src c
+if(*p_usb_char == BACKSPACE || *p_usb_char == DEL)
+{
+  if(p_usb_string[0] != '\0')
+  {
+    printf("\b");
+    printf(" ");
+    printf("\b");
+    p_usb_string[strlen(p_usb_string)-1] = '\0';
+  }
+}
+#+end_src
 
 We then create logic to handle if the main.c program is expecting ONLY floating-
 point numbers as in our story above if would have been implemented the drone
 would not have missed their target.
 
-     if(type == 'f')
-     {
-         char* period;
-         while((*p_usb_char >= ZERO && *p_usb_char <= NINE) ||
-,  *p_usb_char == PERIOD)
-         {
-             if(*p_usb_char == PERIOD)
-                 period = strchr(p_usb_string, '.');
-             if(period == NULL)
-             {
-                 if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-                 {
-                     putchar(*p_usb_char);
-                     strncat(p_usb_string, p_usb_char, 1);
-                 }
-,                 *p_usb_char = '\0';
-             }
-             else
-                 break;
-         }
-     }
+#+begin_src c
+  if(type == 'f')
+  {
+    char* period;
+    while((*p_usb_char >= ZERO && *p_usb_char <= NINE) ||
+,*p_usb_char == PERIOD)
+    {
+      if(*p_usb_char == PERIOD)
+        period = strchr(p_usb_string, '.');
+      if(period == NULL)
+      {
+        if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+        {
+          putchar(*p_usb_char);
+          strncat(p_usb_string, p_usb_char, 1);
+        }
+        *p_usb_char = '\0';
+      }
+      else
+        break;
+    }
+  }
+#+end_src
 
 We see that if someone enters anything other than a ZERO through NINE or a
 PERIOD, the input will SIMPLY BE REJECTED!
@@ -10672,31 +11570,33 @@ keystroke.
 
 Similar logic handles if you are dealing with decimals or strings.
 
-     else if(type == 'd')
-     {
-         while(*p_usb_char >= ZERO && *p_usb_char <= NINE)
-         {
-             if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-             {
-                 putchar(*p_usb_char);
-                 strncat(p_usb_string, p_usb_char, 1);
-             }
-,             *p_usb_char = '\0';
-         }
-     }
-     else if(type == 's')
-     {
-         while(*p_usb_char >= CAPITAL_A && *p_usb_char <=
-  LOWER_CASE_Z)
-         {
-             if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-             {
-                 putchar(*p_usb_char);
-                 strncat(p_usb_string, p_usb_char, 1);
-             }
-,             *p_usb_char = '\0';
-         }
-     }
+#+begin_src c
+  else if(type == 'd')
+  {
+    while(*p_usb_char >= ZERO && *p_usb_char <= NINE)
+    {
+      if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+      {
+        putchar(*p_usb_char);
+        strncat(p_usb_string, p_usb_char, 1);
+      }
+      *p_usb_char = '\0';
+    }
+  }
+  else if(type == 's')
+  {
+    while(*p_usb_char >= CAPITAL_A && *p_usb_char <=
+LOWER_CASE_Z)
+    {
+      if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+      {
+        putchar(*p_usb_char);
+        strncat(p_usb_string, p_usb_char, 1);
+      }
+      *p_usb_char = '\0';
+    }
+  }
+#+end_src
 
 In our next lesson we will implement this in our Pico microcontroller.
 
@@ -10710,9 +11610,11 @@ STDIO.
 
 Let's begin with creating an input.h as follows.
 
-  void input_proc(char type, char* p_usb_char, char*
-  p_usb_string, const int* p_USB_STRING_SIZE);
-  void flush_input(char* p_usb_string);
+#+begin_src c
+void input_proc(char type, char* p_usb_char, char*
+p_usb_string, const int* p_USB_STRING_SIZE);
+void flush_input(char* p_usb_string);
+#+end_src
 
 Here we setup our input header file to address the params that we discussed in
 the last lesson. We also set up our flush_input function to handle clearing the
@@ -10721,13 +11623,16 @@ another call to input_proc.
 
 Next we will create our print.h as follows.
 
-  void print_proc(char* p_usb_char, char* p_usb_string);
+#+begin_src c
+void print_proc(char* p_usb_char, char* p_usb_string);
+#+end_src
 
 Very simply we are going to pass in a char array from the caller to handle each
 char and a char array from the caller to handle the string creation.
 
 Next we will create our input.c as follows.
 
+#+begin_src c
 #include <stdio.h>
 #include <string.h>
 #include "pico/stdlib.h"
@@ -10743,94 +11648,99 @@ Next we will create our input.c as follows.
 void input_proc(char type, char* p_usb_char, char*
 p_usb_string, const int* p_USB_STRING_SIZE)
 {
-,    *p_usb_char = '\0';
-,    *p_usb_char = getchar_timeout_us(0);
-    if(*p_usb_char == BACKSPACE || *p_usb_char == DEL)
-    {
-        if(p_usb_string[0] != '\0')
-        {
-            printf("\b");
-            printf(" ");
-            printf("\b");
-            p_usb_string[strlen(p_usb_string)-1] = '\0';
-        }
-    }
-    if(type == 'f')
-    {
-        char* period;
-        while((*p_usb_char >= ZERO && *p_usb_char <= NINE) ||
-,*p_usb_char == PERIOD)
-        {
-            if(*p_usb_char == PERIOD)
-                period = strchr(p_usb_string, '.');
-            if(period == NULL)
-            {
-                if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-                {
-                    putchar(*p_usb_char);
-                    strncat(p_usb_string, p_usb_char, 1);
-                }
-,                *p_usb_char = '\0';
-            }
-            else
-                break;
-        }
-    }
-
-      else if(type == 'd')
-      {
-          while(*p_usb_char >= ZERO && *p_usb_char <= NINE)
-          {
-              if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-              {
-                  putchar(*p_usb_char);
-                  strncat(p_usb_string, p_usb_char, 1);
-              }
-,              *p_usb_char = '\0';
-          }
-      }
-      else if(type == 's')
-      {
-          while(*p_usb_char >= CAPITAL_A && *p_usb_char <=
-  LOWER_CASE_Z)
-          {
-              if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-              {
-                  putchar(*p_usb_char);
-                  strncat(p_usb_string, p_usb_char, 1);
-              }
-,              *p_usb_char = '\0';
-          }
-      }
-  }
-
-  void flush_input(char* p_usb_string)
+  *p_usb_char = '\0';
+  *p_usb_char = getchar_timeout_us(0);
+  if(*p_usb_char == BACKSPACE || *p_usb_char == DEL)
   {
-      p_usb_string[0] = '\0';
+    if(p_usb_string[0] != '\0')
+    {
+      printf("\b");
+      printf(" ");
+      printf("\b");
+      p_usb_string[strlen(p_usb_string)-1] = '\0';
+    }
   }
+  if(type == 'f')
+  {
+    char* period;
+    while((*p_usb_char >= ZERO && *p_usb_char <= NINE) ||
+,*p_usb_char == PERIOD)
+    {
+      if(*p_usb_char == PERIOD)
+        period = strchr(p_usb_string, '.');
+      if(period == NULL)
+      {
+        if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+        {
+          putchar(*p_usb_char);
+          strncat(p_usb_string, p_usb_char, 1);
+        }
+        *p_usb_char = '\0';
+      }
+      else
+        break;
+    }
+  }
+#+end_src
+
+#+begin_src c
+  else if(type == 'd')
+  {
+    while(*p_usb_char >= ZERO && *p_usb_char <= NINE)
+    {
+      if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+      {
+        putchar(*p_usb_char);
+        strncat(p_usb_string, p_usb_char, 1);
+      }
+      *p_usb_char = '\0';
+    }
+  }
+  else if(type == 's')
+  {
+    while(*p_usb_char >= CAPITAL_A && *p_usb_char <=
+LOWER_CASE_Z)
+    {
+      if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+      {
+        putchar(*p_usb_char);
+        strncat(p_usb_string, p_usb_char, 1);
+      }
+      *p_usb_char = '\0';
+    }
+  }
+}
+
+void flush_input(char* p_usb_string)
+{
+  p_usb_string[0] = '\0';
+}
+#+end_src
 
 Everything should be fully understood at this point with the above. If it is not
 please review the last two lessons.
 
 Next we will create our print.c as follows.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
-  #include "input.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
+#include "input.h"
 
-  #define RETURN 0x0d
+#define RETURN 0x0d
 
-  void print_proc(char* p_usb_char, char* p_usb_string)
+void print_proc(char* p_usb_char, char* p_usb_string)
+{
+  if(*p_usb_char == RETURN)
   {
-      if(*p_usb_char == RETURN)
-      {
-          if(p_usb_string[0] == '\0')
-            printf("\n");
-          else
-            printf("\n%s\n", p_usb_string);
-          flush_input(p_usb_string);
-      }
+    if(p_usb_string[0] == '\0')
+      printf("\n");
+    else
+      printf("\n%s\n", p_usb_string);
+    flush_input(p_usb_string);
   }
+}
+#+end_src
 
 Here we bring in our char and string capability and if the return key is pressed will
 print the contents of the string and then call the flush_input to clear the buffer as
@@ -10838,101 +11748,115 @@ discussed.
 
 Finally we will create our main.c as follows.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
-  #include "print.h"
-  #include "input.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
+#include "print.h"
+#include "input.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  const int USB_STRING_SIZE = 100;
+  char usb_char;
+  usb_char = '\0';
+  char usb_string[USB_STRING_SIZE];
+  usb_string[0] = '\0';
+
+  while(1)
   {
-      stdio_init_all();
-
-      const int USB_STRING_SIZE = 100;
-      char usb_char;
-      usb_char = '\0';
-      char usb_string[USB_STRING_SIZE];
-      usb_string[0] = '\0';
-
-      while(1)
-      {
-          input_proc('f', &usb_char, usb_string,
-  &USB_STRING_SIZE);
-          print_proc(&usb_char, usb_string);
-      }
-
-      return 0;
+    input_proc('f', &usb_char, usb_string,
+&USB_STRING_SIZE);
+    print_proc(&usb_char, usb_string);
   }
+
+  return 0;
+}
+#+end_src
 
 Here we simply set up our input procedure to handle float input.
 
 Let's make a new dir 0x07_input and add our CMakeLists.txt file in it.
 
-  cmake_minimum_required(VERSION 3.13)
+#+begin_src text
+cmake_minimum_required(VERSION 3.13)
 
-  include(pico_sdk_import.cmake)
+include(pico_sdk_import.cmake)
 
-  project(test_project C CXX ASM)
-  set(CMAKE_C_STANDARD 11)
-  set(CMAKE_CXX_STANDARD 17)
-  set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE}")
-  set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE}")
-  pico_sdk_init()
+project(test_project C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE}")
+set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE}")
+pico_sdk_init()
 
-  add_executable(main
-      main.c
-      print.c
-      input.c
-  )
+add_executable(main
+  main.c
+  print.c
+  input.c
+)
 
-  pico_enable_stdio_usb(main 1)
-  pico_enable_stdio_uart(main 0)
-  pico_add_extra_outputs(main)
+pico_enable_stdio_usb(main 1)
+pico_enable_stdio_uart(main 0)
+pico_add_extra_outputs(main)
 
-  target_link_libraries(main pico_stdlib hardware_i2c)
+target_link_libraries(main pico_stdlib hardware_i2c)
 
-  add_custom_target(flash
-         COMMAND cp main.uf2 /Volumes/RPI-RP2/
-         DEPENDS main
-  )
+add_custom_target(flash
+    COMMAND cp main.uf2 /Volumes/RPI-RP2/
+    DEPENDS main
+)
+#+end_src
 
 Next we need to copy the pico_sdk_import.cmake file from the external folder in
 the pico-sdk installation to the 0x07_input project folder.
 
-  cp ../pico-sdk/external/pico_sdk_import.cmake .
+#+begin_src text
+cp ../pico-sdk/external/pico_sdk_import.cmake .
+#+end_src
 
 Finally we are ready to build.
 
-  mkdir build
-  cd build
-  export PICO_SDK_PATH=../../pico-sdk
-  cmake ..
-  make
-  make flash
+#+begin_src text
+mkdir build
+cd build
+export PICO_SDK_PATH=../../pico-sdk
+cmake ..
+make
+make flash
+#+end_src
 
 I added a flash routine in the makefile to save us time from copying to the Pico.
 Remember to put the Pico into flash mode first.
 
 Then we need to locate the USB drive so you can do the following.
 
-  ls /dev/tty.
+#+begin_src text
+ls /dev/tty.
+#+end_src
 
 Press tab to find the drive and then in my case I will use screen to connect.
 
-  screen /dev/tty.usbmodem0000000000001
+#+begin_src text
+screen /dev/tty.usbmodem0000000000001
+#+end_src
 
 Boom! Now you will see you will ONLY be able to enter in numbers and ONLY
 ONE decimal point. We properly handle for backspacing and when you reach the
 max of 100 chars it will not allow you to type further. Finally it prints back what you
 typed.
 
-  32.3333
-  32.3333
-  32.11111111
-  32.11111111
-  7.9999900390293042038480238408230482038402834234028492384
-  0238948230482938429034823948293849023849223
-  7.9999900390293042038480238408230482038402834234028492384
-  0238948230482938429034823948293849023849223
+#+begin_src text
+32.3333
+32.3333
+32.11111111
+32.11111111
+7.9999900390293042038480238408230482038402834234028492384
+0238948230482938429034823948293849023849223
+7.9999900390293042038480238408230482038402834234028492384
+0238948230482938429034823948293849023849223
+#+end_src
 
 In our next lesson we will debug.
 
@@ -10942,6 +11866,7 @@ Today we will debug our input function. Let's review our code.
 
 Review input.c as follows.
 
+#+begin_src c
 #include <stdio.h>
 #include <string.h>
 #include "pico/stdlib.h"
@@ -10957,130 +11882,143 @@ Review input.c as follows.
 void input_proc(char type, char* p_usb_char, char*
 p_usb_string, const int* p_USB_STRING_SIZE)
 {
-,    *p_usb_char = '\0';
-,    *p_usb_char = getchar_timeout_us(0);
-    if(*p_usb_char == BACKSPACE || *p_usb_char == DEL)
-    {
-        if(p_usb_string[0] != '\0')
-        {
-            printf("\b");
-            printf(" ");
-            printf("\b");
-            p_usb_string[strlen(p_usb_string)-1] = '\0';
-        }
-    }
-    if(type == 'f')
-    {
-        char* period;
-        while((*p_usb_char >= ZERO && *p_usb_char <= NINE) ||
-,*p_usb_char == PERIOD)
-        {
-            if(*p_usb_char == PERIOD)
-                period = strchr(p_usb_string, '.');
-            if(period == NULL)
-            {
-                if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-                {
-                    putchar(*p_usb_char);
-                    strncat(p_usb_string, p_usb_char, 1);
-                }
-,                *p_usb_char = '\0';
-            }
-            else
-                break;
-        }
-    }
-
-      else if(type == 'd')
-      {
-          while(*p_usb_char >= ZERO && *p_usb_char <= NINE)
-          {
-              if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-              {
-                  putchar(*p_usb_char);
-                  strncat(p_usb_string, p_usb_char, 1);
-              }
-,              *p_usb_char = '\0';
-          }
-      }
-      else if(type == 's')
-      {
-          while(*p_usb_char >= CAPITAL_A && *p_usb_char <=
-  LOWER_CASE_Z)
-          {
-              if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
-              {
-                  putchar(*p_usb_char);
-                  strncat(p_usb_string, p_usb_char, 1);
-              }
-,              *p_usb_char = '\0';
-          }
-      }
-  }
-
-  void flush_input(char* p_usb_string)
+  *p_usb_char = '\0';
+  *p_usb_char = getchar_timeout_us(0);
+  if(*p_usb_char == BACKSPACE || *p_usb_char == DEL)
   {
-      p_usb_string[0] = '\0';
+    if(p_usb_string[0] != '\0')
+    {
+      printf("\b");
+      printf(" ");
+      printf("\b");
+      p_usb_string[strlen(p_usb_string)-1] = '\0';
+    }
   }
+  if(type == 'f')
+  {
+    char* period;
+    while((*p_usb_char >= ZERO && *p_usb_char <= NINE) ||
+,*p_usb_char == PERIOD)
+    {
+      if(*p_usb_char == PERIOD)
+        period = strchr(p_usb_string, '.');
+      if(period == NULL)
+      {
+        if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+        {
+          putchar(*p_usb_char);
+          strncat(p_usb_string, p_usb_char, 1);
+        }
+        *p_usb_char = '\0';
+      }
+      else
+        break;
+    }
+  }
+#+end_src
+
+#+begin_src c
+  else if(type == 'd')
+  {
+    while(*p_usb_char >= ZERO && *p_usb_char <= NINE)
+    {
+      if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+      {
+        putchar(*p_usb_char);
+        strncat(p_usb_string, p_usb_char, 1);
+      }
+      *p_usb_char = '\0';
+    }
+  }
+  else if(type == 's')
+  {
+    while(*p_usb_char >= CAPITAL_A && *p_usb_char <=
+LOWER_CASE_Z)
+    {
+      if(strlen(p_usb_string) < *p_USB_STRING_SIZE)
+      {
+        putchar(*p_usb_char);
+        strncat(p_usb_string, p_usb_char, 1);
+      }
+      *p_usb_char = '\0';
+    }
+  }
+}
+
+void flush_input(char* p_usb_string)
+{
+  p_usb_string[0] = '\0';
+}
+#+end_src
 
 Review our print.c as follows.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
-  #include "input.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
+#include "input.h"
 
-  #define RETURN 0x0d
+#define RETURN 0x0d
 
-  void print_proc(char* p_usb_char, char* p_usb_string)
+void print_proc(char* p_usb_char, char* p_usb_string)
+{
+  if(*p_usb_char == RETURN)
   {
-      if(*p_usb_char == RETURN)
-      {
-          if(p_usb_string[0] == '\0')
-            printf("\n");
-          else
-            printf("\n%s\n", p_usb_string);
-          flush_input(p_usb_string);
-      }
+    if(p_usb_string[0] == '\0')
+      printf("\n");
+    else
+      printf("\n%s\n", p_usb_string);
+    flush_input(p_usb_string);
   }
+}
+#+end_src
 
 Review our main.c as follows.
 
-  #include <stdio.h>
-  #include "pico/stdlib.h"
-  #include "print.h"
-  #include "input.h"
+#+begin_src c
+#include <stdio.h>
+#include "pico/stdlib.h"
+#include "print.h"
+#include "input.h"
 
-  int main()
+int main()
+{
+  stdio_init_all();
+
+  const int USB_STRING_SIZE = 100;
+  char usb_char;
+  usb_char = '\0';
+  char usb_string[USB_STRING_SIZE];
+  usb_string[0] = '\0';
+
+  while(1)
   {
-      stdio_init_all();
-
-      const int USB_STRING_SIZE = 100;
-      char usb_char;
-      usb_char = '\0';
-      char usb_string[USB_STRING_SIZE];
-      usb_string[0] = '\0';
-
-      while(1)
-      {
-          input_proc('f', &usb_char, usb_string,
-  &USB_STRING_SIZE);
-          print_proc(&usb_char, usb_string);
-      }
-
-      return 0;
+    input_proc('f', &usb_char, usb_string,
+&USB_STRING_SIZE);
+    print_proc(&usb_char, usb_string);
   }
+
+  return 0;
+}
+#+end_src
 
 Let's fire up in our debugger.
 
-  radare2 -w arm -b 16 main.elf
+#+begin_src text
+radare2 -w arm -b 16 main.elf
+#+end_src
 
 Let's auto analyze.
 
-  aaaa
+#+begin_src text
+aaaa
+#+end_src
 
 Let's seek to main.
 
-  s main
+#+begin_src text
+s main
+#+end_src
 
 Let's go into visual mode by typing V and then p twice to get to a good debugger
 view.
@@ -11088,7 +12026,7 @@ view.
 We first review main.
 
 We see our stdio_init_all call which sets up IO and we see a 0x64 into r3 which is
-our move of 100 decimal to set USB_STRING_SIZE _and we set up our
+our move of 100 decimal to set USB_STRING_SIZE  _and  we  set  up  our
 _usb_char value and init to 0 and finally usb_string and init to 0.
 
 Let's look at our print_proc function.
@@ -11106,7 +12044,7 @@ Our input_proc function is a bit more complex.
 Here we use the getchar_timeout_us function and handle the BACKSPACE and
 DELETE keys.
 
-We then call our putchar _wrapper against 0 and _9 and check the strlen and
+We then call our putchar  _wrapper  against 0  and  _9 and check the strlen and
 properly build our string with strncat.
 
 We then properly handle our PERIOD logic to ensure only one _PERIOD _is

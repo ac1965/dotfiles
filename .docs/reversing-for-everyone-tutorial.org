@@ -1,439 +1,24 @@
 #+TITLE: Reversing for Everyone
 #+DATE: 2026-11-29
-#+SOURCE: https://0xinfection.xyz/reversing/reversing-for-everyone.pdf
+#+SOURCE: https://github.com/0xInfection/reversing (gh-pages, eba193b, 2021-06-30)
 #+STARTUP: overview
 #+LANGUAGE: ja
 
 #+begin_quote
-出典の PDF(GitBook 版、430 ページ)をテキスト抽出して Org 化し、散文を日本語に訳したもの。見出し、コード、コマンド、URL は原文のまま。訳は原文の語り口を残すようにしたが、公式の翻訳ではない。コードは等幅フォントを手がかりに src ブロックへ自動変換していて、言語の指定(c / asm / sh / text)は簡易判定。図・画像・コードのスクリーンショットは含まれず、レイアウトは再現されない。PDF 自体にライセンス表記は見当たらない。本文中で参照されている著者リポジトリ mytechnotalent/Reverse-Engineering は GitHub 上で Apache-2.0 と表示されているが、この PDF が同じ内容・同じ条件であることは確認していない。再配布や引用の前に原典で確認すること。
+GitBook 版「Reversing for Everyone」(Kevin Thomas 氏の LinkedIn 記事を 0xInfection 氏が GitBook にまとめたもの)の markdown ソースを、コードブロック付きの Org にして、散文を日本語に訳したもの。見出し、コード、コマンド、URL は原文のまま。訳は原文の語り口を残すようにしたが、公式の翻訳ではない。画像は、GitBook のサイトにある元の画像へのリンクにしてある。元のリポジトリにはライセンス表記がなく、本文の著者である Kevin Thomas 氏の mytechnotalent/Reverse-Engineering-Tutorial は GitHub 上で Apache-2.0 と表示されているが、この内容が同じ条件であることは確認していない。再配布や引用の前に原典で確認すること。
 #+end_quote
 
-* Table of Contents
+* Reverse Engineering For Everyone!
 
-- Introduction
-
-- x86 Course
-
-- Part 1: Goals
-
-- Part 2: Techniques
-
-- Part 3: Types Of Malware
-
-- Part 4: x86 Assembly Intro
-
-- Part 5: Binary Number System
-
-- Part 6: Hexadecimal Number System
-
-- Part 7: Transistors And Memory
-
-- Part 8 - Bytes, Words, Double Words, etc...
-
-- Part 9: x86 Basic Architecture
-
-- Part 10: General-purpose Registers
-
-- Part 11: Segment Registers
-
-- Part 12: Instruction Pointer Register
-
-- Part 13: Control Registers
-
-- Part 14: Flags
-
-- Part 15: Stack
-
-- Part 16: Heap
-
-- Part 17 – How To Install Linux
-
-- Part 18 - vim Text Editor
-
-- Part 19 - Why Learn Assembly
-
-- Part 20 - Instruction Code Handling
-
-- Part 21 - How To Compile A Program
-
-- Part 22 - ASM Program 1 [Moving Immediate Data]
-
-- Part 23 - ASM Debugging 1 [Moving Immediate Data]
-
-- Part 24 - ASM Hacking 1 [Moving Immediate Data]
-
-- Part 25 - ASM Program 2 [Moving Data Between Registers]
-
-- Part 26 - ASM Debugging 2 [Moving Data Between Registers]
-
-- Part 27 - ASM Hacking 2 [Moving Data Between Registers]
-
-  Part 28 - ASM Program 3 [Moving Data Between Memory And
-- Registers]
-
-  Part 29 - ASM Debugging 3 [Moving Data Between Memory And
-- Registers]
-
-  Part 30 - ASM Hacking 3 [Moving Data Between Memory And
-- Registers]
-
-  Part 31 - ASM Program 4 [Moving Data Between Registers And
-- Memory]
-
-  Part 32 - ASM Debugging 4 [Moving Data Between Registers And
-- Memory]
-
-  Part 33 - ASM Hacking 4 [Moving Data Between Registers And
-- Memory]
-
-- Part 34 - ASM Program 5 [Indirect Addressing With Registers]
-
-  Part 35 - ASM Debugging 5 [Indirect Addressing With Registers]
-  1.2.35
-  Part 36 - ASM Hacking 5 [Indirect Addressing With Registers]
-  1.2.36
-- Part 37 - ASM Program 6 [CMOV Instructions]
-
-- Part 38 - ASM Debugging 6 [CMOV Instructions]
-
-- Part 39 - ASM Hacking 6 [CMOV Instructions]
-
-- Part 40 - Conclusion
-
-- ARM-32 Course 1
-
-- Part 1 – The Meaning Of Life
-
-- Part 2 - Number Systems
-
-- Part 3 - Binary Addition
-
-- Part 4 - Binary Subtraction
-
-- Part 5 - Word Lengths
-
-- Part 6 - Registers
-
-- Part 7 - Program Counter
-
-- Part 8 - CPSR
-
-- Part 9 - Link Register
-
-- Part 10 - Stack Pointer
-
-- Part 11 - ARM Firmware Boot Procedures
-
-- Part 12 - Von Neumann Architecture
-
-- Part 13 - Instruction Pipeline
-
-- Part 14 - ADD
-
-- Part 15 - Debugging ADD
-
-- Part 16 - Hacking ADD
-
-- Part 17 - ADDS
-
-- Part 18 – Debugging ADDS
-
-- Part 19 – Hacking ADDS
-
-- Part 20 – ADC
-
-- Part 21 – Debugging ADC
-
-- Part 22 – Hacking ADC
-
-- Part 23 – SUB
-
-- Part 24 – Debugging SUB
-
-- Part 25 – Hacking SUB
-
-- ARM-32 Course 2
-
-- Part 1 – The Meaning Of Life Part 2
-
-- Part 2 – Number Systems
-
-- Part 3 – Binary Addition
-
-- Part 4 – Binary Subtraction
-
-- Part 5 – Word Lengths
-
-- Part 6 – Registers
-
-- Part 7 – Program Counter
-
-- Part 8 - CPSR
-
-- Part 9 - Link Register
-
-- Part 10 - Stack Pointer
-
-- Part 11 - Firmware Boot Procedures
-
-- Part 12 - Von Neumann Architecture
-
-- Part 13 - Instruction Pipeline
-
-- Part 14 - Hello World
-
-- Part 15 - Debugging Hello World
-
-- Part 16 - Hacking Hello World
-
-- Part 17 - Constants
-
-- Part 18 – Debugging Constants
-
-- Part 19 – Hacking Constants
-
-- Part 20 – Character Variables
-
-- Part 21 – Debugging Character Variables
-
-- Part 22 – Hacking Character Variables
-
-- Part 23 – Boolean Variables
-
-- Part 24 – Debugging Boolean Variables
-
-- Part 25 – Hacking Boolean Variables
-
-- Part 26 – Integer Variables
-
-- Part 27 – Debugging Integer Variables
-
-- Part 28 – Hacking Integer Variables
-
-- Part 29 – Float Variables
-
-- Part 30 – Debugging Float Variables
-
-- Part 31 – Hacking Float Variables
-
-- Part 32 – Double Variables
-
-- Part 33 – Debugging Double Variables
-
-- Part 34 – Hacking Double Variables
-
-- Part 35 – SizeOf Operator
-
-- Part 36 – Debugging SizeOf Operator
-
-- Part 37 – Hacking SizeOf Operator
-
-- Part 38 – Pre-Increment Operator
-
-- Part 39 – Debugging Pre-Increment Operator
-
-- Part 40 – Hacking Pre-Increment Operator
-
-- Part 41 – Post-Increment Operator
-
-- Part 42 – Debugging Post-Increment Operator
-
-- Part 43 – Hacking Post-Increment Operator
-
-- Part 44 – Pre-Decrement Operator
-
-- Part 45 – Debugging Pre-Decrement Operator
-
-- Part 46 – Hacking Pre-Decrement Operator
-
-- Part 47 – Post-Decrement Operator
-
-- Part 48 – Debugging Post-Decrement Operator
-
-- Part 49 – Hacking Post-Decrement Operator
-
-- x64 Course
-
-- Part 1 – The Cyber Revolution
-
-- Part 2 - Transistors
-
-- Part 3 - Logic Gates
-
-- Part 4 - Number Systems
-
-- Part 5 - Binary Addition
-
-- Part 6 - Binary Subtraction
-
-- Part 7 - Word Lengths
-
-- Part 8 - General Architecture
-
-- Part 9 - Calling Conventions
-
-- Part 10 - Boolean Instructions
-
-- Part 11 - Pointers
-
-- Part 12 - Load Effective Address
-
-- Part 13 - The Data Segment
-
-- Part 14 - SHL Instruction
-
-- Part 15 - SHR Instruction
-
-- Part 16 - ROL Instruction
-
-- Part 17 - ROR Instruction
-
-- Part 18 - Boot Sector Basics [Part 1]
-
-- Part 19 - Boot Sector Basics [Part 2]
-
-- Part 20 - Boot Sector Basics [Part 3]
-
-- Part 21 - Boot Sector Basics [Part 4]
-
-- Part 22 - Boot Sector Basics [Part 5]
-
-- Part 23 - Boot Sector Basics [Part 6]
-
-- Part 24 - Boot Sector Basics [Part 7]
-
-- Part 25 - Boot Sector Basics [Part 8]
-
-- Part 26 - Boot Sector Basics [Part 9]
-
-- Part 27 - x64 Assembly [Part 1]
-
-- Part 28 - x64 Assembly [Part 2]
-
-- Part 29 - x64 Assembly [Part 3]
-
-- Part 30 - x64 Assembly [Part 4]
-
-- Part 31 - x64 Assembly [Part 5]
-
-- Part 32 - x64 Assembly [Part 6]
-
-- Part 33 - x64 Assembly [Part 7]
-
-- Part 34 - x64 C++ 1 Code [Part 1]
-
-- Part 35 - x64 C++ 2 Debug [Part 2]
-
-- Part 36 - x64 C++ 3 Hacking [Part 3]
-
-- Part 37 - x64 C & Genesis Of Life
-
-- Part 38 - x64 Networking Basics
-
-- Part 39 - Why C?
-
-- Part 40 - Hacking Hello World!
-
-- Part 41 - Hacking Variables!
-
-- Part 42 - Hacking Branches!
-
-- Part 43 - Hacking Pointers!
-
-- ARM-64 Course
-
-- Part 1 - The Meaning Of Life
-
-- Part 2 - Development Setup
-
-- Part 3 - "Hello World"
-
-- Part 4 - Debugging "Hello World"
-
-- Part 5 - Hacking "Hello World"
-
-- Part 6 - Basic I/O
-
-- Part 7 - Debugging Basic I/O
-
-- Part 8 - Hacking Basic I/O
-
-- Part 9 - Character Primitive Datatype
-
-- Part 10 - Debugging Character Primitive Datatype
-
-- Part 11 - Hacking Character Primitive Datatype
-
-- Part 12 - Boolean Primitive Datatype
-
-- Part 13 - Debugging Boolean Primitive Datatype
-
-- Part 14 - Hacking Boolean Primitive Datatype
-
-- Part 15 - Float Primitive Datatype
-
-- Part 16 - Debugging Float Primitive Datatype
-
-- Part 17 - Hacking Float Primitive Datatype
-
-- Part 18 - Double Primitive Datatype
-
-- Part 19 - Debugging Double Primitive Datatype
-
-- Part 20 - Hacking Double Primitive Datatype
-
-- Pico Hacking Course
-
-- Part 1 - The Why, The How...
-
-- Part 2 - Hello World
-
-- Part 3 - Debugging Hello World
-
-- Part 4 - Hacking Hello World
-
-- Part 5 - char
-
-- Part 6 - Debugging char
-
-- Part 7 - Hacking char
-
-- Part 8 - int
-
-- Part 9 - Debugging int
-
-- Part 10 - Hacking int
-
-- Part 11 - float
-
-- Part 12 - Debugging float
-
-- Part 13 - Hacking float
-
-- Part 14 - double
-
-- Part 15 - Debugging double
-
-- Part 16 - Hacking double
-
-  Part 17 - "ABSOLUTE POWER CORRUPTS ABSOLUTELY!", The
-- Tragic Tale Of Input...
-
-  Part 18 - "FOR 800 YEARS HAVE I TRAINED JEDI!", The FORCE That
-- IS Input...
-
-- Part 19 - Input
-
-- Part 20 - Debugging Input
-
-  Reverse Engineering For Everyone!
-                    — by @mytechnotalent
+— by @mytechnotalent
 
 ちょっと待って、リバースエンジニアリングって何?
 
 Wikipedia では、次のように定義されています:
 
-   リバースエンジニアリング(逆行工学、バックエンジニアリングとも呼ばれる)とは、人工物を分解して、その設計、アーキテクチャ、コードを明らかにしたり、その対象から知識を引き出したりする過程である。科学研究とよく似ているが、唯一の違いは、科学研究が自然現象を対象に行われることである。
+#+begin_quote
+リバースエンジニアリング(逆行工学、バックエンジニアリングとも呼ばれる)とは、人工物を分解して、その設計、アーキテクチャ、コードを明らかにしたり、その対象から知識を引き出したりする過程である。科学研究とよく似ているが、唯一の違いは、科学研究が自然現象を対象に行われることである。
+#+end_quote
 
 ふう、ずいぶん長い説明でしたね。実は、このチュートリアル集が存在する主な理由の 1 つがこれです。リバースエンジニアリングを、できるだけ簡単にするために。
 
@@ -441,15 +26,17 @@ Wikipedia では、次のように定義されています:
 
 チュートリアル集の全体は、PDF 形式または MOBI 形式で入手できます。これらの電子書籍版は、新しいチュートリアルが追加されるたびに、自動的に更新されます。
 
-ダウンロードはこちら: [ PDF | MOBI ]
+ダウンロードはこちら: [ [[https://0xinfection.github.io/reversing/reversing-for-everyone.pdf][PDF]] | [[https://0xinfection.github.io/reversing/reversing-for-everyone.mobi][MOBI]] ]
 
-                  Gitbook crafted with ♡ by @0xInfection
+Gitbook crafted with ♡ by [[https://twitter.com/0xInfection][@0xInfection]]
+
+* x86 Course
 
 The x86 Architecture
 
-        さっそく飛び込みましょう!
+さっそく飛び込みましょう!
 
-* Part 1: Goals
+** Part 1: Goals
 
 基本的なリバースエンジニアリングを語るうえで欠かせないのが、現代のマルウェア解析という考え方です。マルウェア解析とは、ネットワークへの侵入に対処するために必要な情報を理解し、調べ上げることをいいます。
 
@@ -465,9 +52,11 @@ The x86 Architecture
 
 こうしたシグネチャを特定できたら、次はそのマルウェアが実際に何をしているのかを突き止めます。
 
+-----
+
 次のレッスンでは、マルウェアを解析する技法について話します。
 
-* Part 2: Techniques
+** Part 2: Techniques
 
 マルウェアを解析するときに使える基本的な技法は 2 つあります。1 つ目が静的解析、もう 1 つが動的解析です。
 
@@ -481,7 +70,7 @@ The x86 Architecture
 
 次のレッスンでは、さまざまな種類のマルウェアについて話します。
 
-* Part 3: Types Of Malware
+** Part 3: Types Of Malware
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -509,7 +98,7 @@ The x86 Architecture
 
 次のレッスンからは、x86 アセンブリ言語への長い旅を始めます。リバースエンジニアリングとマルウェアのごく基礎を本当に理解するには、これから数か月かけて核心まで深く潜り、そこから積み上げていく必要があります。
 
-* Part 4: x86 Assembly Intro
+** Part 4: x86 Assembly Intro
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -537,7 +126,7 @@ Linux はオープンソースでもあり、さまざまなバージョンが�
 
 次のレッスンでは 2 進数を扱います。コーヒーを片手にどうぞ。きっと必要になりますから!
 
-* Part 5: Binary Number System
+** Part 5: Binary Number System
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -551,25 +140,27 @@ Linux はオープンソースでもあり、さまざまなバージョンが�
 
 2 進数も同じように働きますが、今度は基数が 2 です。同じ数を 2 進数で書くと 1111 になります。図にするとこうです:
 
+[[https://0xinfection.github.io/reversing/imgs/1520526607781.jpg][画像]]
+
 2 進数が重要なのは、10 進数の代わりに使うことで、コンピュータや関連技術の設計が単純になるからです。2 進数のいちばん簡単な定義は、先ほど述べたように、1〜9 と 0 の数字を使う代わりに、コンピュータのアーキテクチャに必要な数を 2 つの数字だけで表す数え方だ、ということです。
 
 次のレッスンでは 16 進数を扱います。ここからは、おもしろくなる一方ですよ!
 
-* Part 6: Hexadecimal Number System
+** Part 6: Hexadecimal Number System
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 2 進数を使いこなせるようになったので、いよいよ「数の表し方の中の数の表し方」に取りかかりましょう!
 
-2 進数では、各桁が 1 ビットを表すことを学びました。8 ビットを合わせると 1 バイトになります。1 バイトは、上位 4 ビットと下位 4 ビットにさらに分けられます。4 ビットのまとまりをニブルと呼びます。4 ビットで表せる範囲は 0
-〜 15 なので、基数 16 の数の体系のほうが扱いやすくなります。覚えておいてください。
-基数 16 というとき、0 から数え始めるので、0 〜 15 で 16 通りの数になります。
+2 進数では、各桁が 1 ビットを表すことを学びました。8 ビットを合わせると 1 バイトになります。1 バイトは、上位 4 ビットと下位 4 ビットにさらに分けられます。4 ビットのまとまりをニブルと呼びます。4 ビットで表せる範囲は 0〜 15 なので、基数 16 の数の体系のほうが扱いやすくなります。覚えておいてください。基数 16 というとき、0 から数え始めるので、0 〜 15 で 16 通りの数になります。
 
 この楽しい数の体系を 16 進数と呼びます。これを使う理由は、x86 アセンブリでは、2 進数の表現を 16 進数で表すほうが、ほかのどんな数の体系よりもずっと簡単だからです。
 
 16 進数はほかの数の体系と似ていますが、16 進数では各桁の値が右隣の桁の 16 倍になります。16 進数のおもしろいところは、0, 1, 2, 3, 4, 5, 6, 7, 8, 9 だけでなく A, B, C, D, E, F もあり、合わせて 16 種類の記号があるという点です。
 
 簡単な表で、16 進数が 10 進数とどう対応するかを見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520241886257.jpg][画像]]
 
 耳から煙が出ているのが見えますが、大丈夫です! 10 進数では、すべてが 10 のべき乗で扱われます。42 という数を 10 進数で見てみましょう:
 
@@ -635,9 +226,15 @@ Linux はオープンソースでもあり、さまざまなバージョンが�
 
 2 進数と 16 進数の対応表を見てみましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520145784508.jpg][画像]]
+
+
+
 16 進数の 1 桁はどれも 4 ビット、つまり 1 ニブルの長さだということを理解しておくのが大切です。これは、C のプログラムをアセンブリにリバースエンジニアリングするときに、決定的に重要になります。
 
 別の角度からも見てみましょう。16 進数をもう少し使って、10 進数に変換してみます:
+
+[[https://0xinfection.github.io/reversing/imgs/1520236890634.jpg][画像]]
 
 F1CD を、簡単な変換としてもう一度確認しておきます:
 
@@ -653,11 +250,19 @@ F --- 15 x 4096 = 61,440
 
 16 進数の足し算は次のように行います。ここから先、16 進数の数にはすべて、数の横に「h」を付けます:
 
+[[https://0xinfection.github.io/reversing/imgs/1520242000178.jpg][画像]]
+
 もうひとつ例を挙げます:
+
+[[https://0xinfection.github.io/reversing/imgs/1520243446596.jpg][画像]]
 
 足し算の最後の例です:
 
+[[https://0xinfection.github.io/reversing/imgs/1520523392895.jpg][画像]]
+
 次は引き算に注目します:
+
+[[https://0xinfection.github.io/reversing/imgs/1520109978524.jpg][画像]]
 
 この人はどうしてこんなにいろいろなやり方で、同じことを長々と説明しているんだろう、と思っているかもしれませんね。答えは、人はそれぞれ少しずつ違った学び方をするからです。全体像をつかんでもらえるように、16 進数を 10 進数や 2 進数と比べる表現をいくつか見せたかったのです。
 
@@ -665,7 +270,7 @@ F --- 15 x 4096 = 61,440
 
 次のレッスンでは、スイッチ、トランジスタ、メモリを扱います。
 
-* Part 7: Transistors And Memory
+** Part 7: Transistors And Memory
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -691,7 +296,7 @@ F --- 15 x 4096 = 61,440
 
 次のレッスンでは、バイトとワードを扱います。
 
-* Part 8 - Bytes, Words, Double Words, etc...
+** Part 8 - Bytes, Words, Double Words, etc...
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -701,9 +306,13 @@ F --- 15 x 4096 = 61,440
 
 コンピュータのメモリの 1 バイト 1 バイトには、それぞれ固有のアドレスがあります。Linux 上の簡単な hello world アプリケーションの逆アセンブルされた命令を、main 関数にブレークポイントを置いて確認してみましょう。ここでは GDB デバッガを使います:
 
+[[https://0xinfection.github.io/reversing/imgs/1520519299095.jpg][画像]]
+
 まだ意味が分からなくても心配いりません。この例を使う目的は、これから調べる最初のプログラムをちらっと見てもらうことと、コンピュータのメモリについて学んでもらうことです。
 
 以下は ESP レジスタの調査です。これも、レジスタとは何か、ESP が何をするのかを、いま理解しなくても大丈夫です。メモリ上の位置がどんな見た目をしているのかを見たいだけです:
+
+[[https://0xinfection.github.io/reversing/imgs/1520519298916.jpg][画像]]
 
 メモリ上の位置 0xffffd040 が見えます。もちろん 16 進数です。ESP レジスタの中の値も見えていて、0xf7fac3dc です。これも 16 進数です。
 
@@ -715,13 +324,15 @@ F --- 15 x 4096 = 61,440
 
 次のチュートリアルでは、x86 アーキテクチャの基本を扱います。
 
-* Part 9: x86 Basic Architecture
+** Part 9: x86 Basic Architecture
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 コンピュータのアプリケーションとは、メモリに格納された機械語命令の表にすぎません。プログラムを構成する 2 進数は、CPU がそれをどう扱うかという点でだけ、固有の意味を持ちます。
 
 基本的なアーキテクチャは、CPU、メモリ、そして I/O デバイス(入出力デバイス)でできていて、これらはすべて、以下に詳しく示すシステムバスでつながっています。
+
+[[https://0xinfection.github.io/reversing/imgs/1520249055678.jpg][画像]]
 
 CPU は 4 つの部分でできています:
 
@@ -733,6 +344,8 @@ CPU は 4 つの部分でできています:
 
 4) フラグ(Flags)- 実行中に起きた出来事を示します。
 
+[[https://0xinfection.github.io/reversing/imgs/1520178351635.jpg][画像]]
+
 ここでは 32 ビットの x86 を扱うので、32 ビット CPU はまず、メモリ上の特定のアドレスからダブルワード(4 バイト、つまり 32 ビット長)を取り出し、それがメモリから読み出されて CPU に読み込まれます。ここで CPU は、そのダブルワードの中のビットパターンを見て、取り出した機械語命令が指示する手順を実行し始めます。
 
 命令の実行が終わると、CPU はメモリへ行って、順番どおりに次の機械語命令を取り出します。CPU には、レジスタ(レジスタについては今後のチュートリアルで扱います)の 1 つに、EIP、つまり命令ポインタというものがあり、メモリから取り出して実行すべき次の命令のアドレスを保持しています。
@@ -743,7 +356,7 @@ EIP の流れを制御できれば、プログラムを、本来想定されて�
 
 次のチュートリアルでは、汎用レジスタの話から、IA-32 アーキテクチャをさらに深く掘り下げます。
 
-* Part 10: General-purpose Registers
+** Part 10: General-purpose Registers
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -775,15 +388,19 @@ ESP: スタックポインタです(SS セグメント内)。現在のスタッ�
 
 コンピュータ工学を学んだことがない人には、少し混乱するかもしれません。下の表で説明させてください:
 
+[[https://0xinfection.github.io/reversing/imgs/1520145792750.jpg][画像]]
+
 EAX は 16 ビット部分として AX を持ち、AX はさらに、下位 8 ビットの AL と上位 8 ビットの AH に分けられます。EBX、ECX、EDX も同じです。EBX は 16 ビット部分として BX を持ち、BX はさらに下位 8 ビットの BL と上位 8 ビットの BH に分けられます。ECX は 16 ビット部分として CX を持ち、CX はさらに下位 8 ビットの CL と上位 8 ビットの CH に分けられます。EDX は 16 ビット部分として DX を持ち、DX はさらに下位 8 ビットの DL と上位 8 ビットの DH に分けられます。
 
 ESI、EDI、EBP、ESP は、次のように 16 ビット部分に分けられます:
+
+[[https://0xinfection.github.io/reversing/imgs/1520613988729.jpg][画像]]
 
 ESI は 16 ビット部分として SI を持ち、EDI は DI、EBP は BP、ESP は SP をそれぞれ 16 ビット部分として持ちます。
 
 次のチュートリアルでは、セグメントレジスタの話で、IA-32 アーキテクチャの解説を続けます。
 
-* Part 11: Segment Registers
+** Part 11: Segment Registers
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -809,13 +426,11 @@ DS、ES、FS、GS の各セグメントレジスタは、すべてデータセ�
 
 スタックセグメントレジスタ(SS)は、スタックセグメントを指すために使われます。スタックには、プログラム内の関数やプロシージャに渡されるデータ値が入っています。
 
-セグメントレジスタはオペレーティングシステムの一部とみなされ、ほとんどの場合、直接読み出すことも変更することもできません。プロテクトモードのフラットモデル(32 ビットの x86 アーキテクチャ)で動作している場合、プログラムは 4GB のアドレス空間を受け取って動き、どの 32 ビットレジスタも、オペレーティングシステムが定義した保護領域を除き、40 億のメモリ位置のどれにでもアドレス指定できる可能性があります。物理メモリは 4GB より大きいこともありますが、32 ビットレジスタが表せる位置は 4,294,967,296 通りだけです。コンピュータに 4GB より多いメモリがある場合、OS は、
-
-メモリ内に 4GB の領域を用意しなければならず、プログラムはその新しい領域に制限されます。この作業はセグメントレジスタが行い、OS がそれをしっかり管理しています。
+セグメントレジスタはオペレーティングシステムの一部とみなされ、ほとんどの場合、直接読み出すことも変更することもできません。プロテクトモードのフラットモデル(32 ビットの x86 アーキテクチャ)で動作している場合、プログラムは 4GB のアドレス空間を受け取って動き、どの 32 ビットレジスタも、オペレーティングシステムが定義した保護領域を除き、40 億のメモリ位置のどれにでもアドレス指定できる可能性があります。物理メモリは 4GB より大きいこともありますが、32 ビットレジスタが表せる位置は 4,294,967,296 通りだけです。コンピュータに 4GB より多いメモリがある場合、OS は、メモリ内に 4GB の領域を用意しなければならず、プログラムはその新しい領域に制限されます。この作業はセグメントレジスタが行い、OS がそれをしっかり管理しています。
 
 次のチュートリアルでは、命令ポインタレジスタの話で、IA-32 アーキテクチャの解説を続けます。
 
-* Part 12: Instruction Pointer Register
+** Part 12: Instruction Pointer Register
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -823,21 +438,37 @@ EIP レジスタと呼ばれる命令ポインタレジスタは、あらゆる�
 
 少し先に飛んで、コードを見てみましょう。これは C で書いた簡単な hello world アプリケーションの例で、チュートリアルシリーズのずっと先で詳しく扱います。今日のところは、アセンブリ言語、とりわけ EIP レジスタが持つ生の「パワー」と、それを使ってプログラムの制御を丸ごと乗っ取れることを見てもらいます。
 
+[[https://0xinfection.github.io/reversing/imgs/1520174518917.jpg][画像]]
+
 これが何をするのか、どういう機能なのかが分からなくても心配はいりません。注目してほしいのは、unreachableFunction という関数があって、main 関数から一度も呼ばれていない、という点です。これから見るように、EIP レジスタを制御できれば、このプログラムをハックして、そのコードを実行させられるのです!
+
+[[https://0xinfection.github.io/reversing/imgs/1520572373327.jpg][画像]]
 
 このコードを IA32 命令セット向けにコンパイルして、実行しただけです。ご覧のとおり、unreachableFunction を呼び出す部分はどこにもありません。通常の条件では到達できないからです。実行すると「Hello World!」が表示されているのが分かります。
 
+[[https://0xinfection.github.io/reversing/imgs/1520572374855.jpg][画像]]
+
 GDB デバッガを使ってプログラムを逆アセンブルしました。main 関数にブレークポイントを置き、プログラムを実行しています。=> は、次の命令へステップ実行するときの、EIP が指している場所を示します。通常のプログラムの流れどおりなら、「Hello World!」がコンソールに表示されて終了します。
 
+[[https://0xinfection.github.io/reversing/imgs/1520191047777.jpg][画像]]
+
 もう一度プログラムを実行して、EIP が指している場所を調べると、次のようになります:
+
+[[https://0xinfection.github.io/reversing/imgs/1520173635003.jpg][画像]]
 
 EIP は main+17、つまりアドレス 0x680cec83 を指しているのが分かります。
 
 unreachableFunction を調べて、メモリ上のどこから始まるかを確認し、そのアドレスを書き留めておきましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520572373912.jpg][画像]]
+
 次のステップは、EIP をアドレス 0x0804843b に設定することです。これでプログラムの流れを乗っ取り、unreachableFunction を実行させます。
 
+[[https://0xinfection.github.io/reversing/imgs/1520572373288.jpg][画像]]
+
 EIP の制御をハックできたので、続きを実行して、実行中のプログラムの動作を、自分に都合のいいように乗っ取る様子を見てみましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1520192688705.jpg][画像]]
 
 じゃーん! プログラムをハックできました!
 
@@ -845,7 +476,7 @@ EIP の制御をハックできたので、続きを実行して、実行中の�
 
 次のチュートリアルでは、制御レジスタの話で、IA-32 アーキテクチャの解説を続けます。
 
-* Part 13: Control Registers
+** Part 13: Control Registers
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -867,7 +498,7 @@ CR4: プロセッサの機能を有効にするフラグで、プロセッサの
 
 次のチュートリアルでは、フラグの話題で、IA-32 アーキテクチャの解説を続けます。
 
-* Part 14: Flags
+** Part 14: Flags
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -953,7 +584,7 @@ ID フラグは、プロセッサが CPUID 命令に対応しているかどう�
 
 次のチュートリアルでは、スタックを扱います。
 
-* Part 15: Stack
+** Part 15: Stack
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -965,13 +596,13 @@ ID フラグは、プロセッサが CPUID 命令に対応しているかどう�
 
 上のアドレスは適当なもので、プログラムごとにスタックポインタがどこにあるかは変わるので、絶対的なものではありません。スタックを抽象的な視点から見るとどんな様子か、見てみましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520235829712.jpg][画像]]
+
 上の図は、頭の中にはっきり描いておいてほしい図です。実際にメモリの中で起きているのはこれだからです。このあとに続く一連の図は、上の図とは逆向きに描かれます。
 
 以下の図ではスタックが上向きに伸びているように見えますが、実際には、高いメモリから低いメモリへ向かって下向きに伸びています。
 
-以下の addMe の例では、main 関数にブレークポイントを置いてメモリを調べたとき、スタックポインタ(ESP)は 0xffffd050 と表示されます。プログラムが main から addMe 関数を呼び出すと、ESP は 0xffffd030 になり、メモリ上でより「低く」なります。
-
-つまり、図では上向きに描かれていても、スタックは「下向き」に伸びるのです。以下の図で矢印が上を向いているときは、実際にはより低いメモリアドレスを指している、ということを覚えておいてください。
+以下の addMe の例では、main 関数にブレークポイントを置いてメモリを調べたとき、スタックポインタ(ESP)は 0xffffd050 と表示されます。プログラムが main から addMe 関数を呼び出すと、ESP は 0xffffd030 になり、メモリ上でより「低く」なります。つまり、図では上向きに描かれていても、スタックは「下向き」に伸びるのです。以下の図で矢印が上を向いているときは、実際にはより低いメモリアドレスを指している、ということを覚えておいてください。
 
 スタックの底は、スタックの有効なアドレスのうち最大のもので、メモリモデルの大きなアドレス側、つまり上端に位置します。スタックの底がメモリ上で高いところにあるので、混乱しやすいところです。スタックはメモリ上で下向きに伸びます。先へ進むうえで、いまこれを理解しておくことが重要です。
 
@@ -985,19 +616,31 @@ ID フラグは、プロセッサが CPUID 命令に対応しているかどう�
 
 チュートリアル 12 で作成した C のプログラムを見て、main 関数がどんな姿をしているか確認しましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520622740099.jpg][画像]]
+
 ここには 2 つの関数があります。1 つ目は unreachableFunction で、通常の状況では決して実行されません。もう 1 つは main 関数で、これは常に、スタックに最初に積まれて呼び出される関数です。
 
 このプログラムを実行すると、スタックは次のようになります:
 
+[[https://0xinfection.github.io/reversing/imgs/1520622738609.jpg][画像]]
+
 上に int main(void) のスタックフレームが見えます。これはアクティベーションレコードとも呼ばれます。スタックフレームは、関数が開始されてから、まだ完了していない間、存在します。たとえば、int main(void) の本体の中には int addMe(int a, int b) の呼び出しがあり、この関数は引数 a と b の 2 つを取ります。int main(void) の中には、int addMe(int a, int b) の引数をスタックにプッシュする、アセンブリ言語のコードが必要です。コードを見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520231875596.jpg][画像]]
 
 このプログラムをコンパイルして実行すると、次のように 5 という値が表示されるのが分かります:
 
+[[https://0xinfection.github.io/reversing/imgs/1520622737902.jpg][画像]]
+
 ごく単純に言うと、int main(void) が最初に int addMe(int a, int b) を呼び出し、次のようにスタックに積まれます:
+
+[[https://0xinfection.github.io/reversing/imgs/1520144504701.jpg][画像]]
 
 引数をスタックに置くことで、int main(void) のスタックフレームのサイズが大きくなったのが分かります。戻り値の領域も確保しました。これは int addMe(int a, int b) が計算するもので、関数が戻ると、int main(void) 内の戻り値が復元され、int main(void) は終わるまで実行を続けます。
 
 int addMe(int a, int b) の命令を得たら、その関数がローカル変数を必要とすることがあるので、関数はスタックに領域を確保する必要があります。それは次のようになります:
+
+[[https://0xinfection.github.io/reversing/imgs/1520622739277.jpg][画像]]
 
 int addMe(int a, int b) は、int main(void) から渡された引数にアクセスできます。int main(void) のコードが、int addMe(int a, int b) の期待どおりに引数を置いているからです。
 
@@ -1019,11 +662,13 @@ int addMe(int a, int b) を抜けるときが来たら、スタックポイン�
 
 次のチュートリアルでは、ヒープを扱います。
 
-* Part 16: Heap
+** Part 16: Heap
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 Basic Malware Reverse Engineering セクションの次のステップは、ヒープです。スタックは下向きに伸び、ヒープは上向きに伸びる、ということを覚えておいてください。この先のチュートリアルで進んでいくうえで、この概念を理解することは、とてもとても重要です。
+
+[[https://0xinfection.github.io/reversing/imgs/1520241941781.jpg][画像]]
 
 ヒープは、コンピュータのメモリのうち、自動的には管理されず、CPU による管理もそこまで厳密ではない領域です。自由に浮いているメモリ領域で、スタックに割り当てられるメモリよりも大きくなります。
 
@@ -1041,7 +686,7 @@ Basic Malware Reverse Engineering セクションの次のステップは、ヒ�
 
 来週は、無料の Virtual Box ソフトウェアツールを使って、いまお使いのコンピュータに Linux をインストールする方法を、最初から最後まで丁寧に説明するチュートリアルをお届けします。お会いできるのを楽しみにしています。
 
-* Part 17 – How To Install Linux
+** Part 17 – How To Install Linux
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -1049,67 +694,127 @@ Basic Malware Reverse Engineering セクションの次のステップは、ヒ�
 
 https://www.virtualbox.org/wiki/Downloads
 
+[[https://0xinfection.github.io/reversing/imgs/1520546417805.jpg][画像]]
+
 さらに、Linux のコピーも必要です。私は Ubuntu を使います。Virtual Box をインストールしたら、そこにインストールする .iso ファイルを、以下のリンクからダウンロードしてください。
 
 http://www.ubuntu.com/download/desktop
+
+[[https://0xinfection.github.io/reversing/imgs/1520546418371.jpg][画像]]
 
 上の .iso をダウンロードしたら、ダウンロードフォルダへ行き、まず VirtualBox-5.0.24-108355-Win.exe(または、現時点で入手できるバージョンの VirtualBox)を実行します。Mac をお使いなら、.dmg ファイルをダウンロードします。ファイルをダブルクリックするだけで実行できます。
 
 VirtualBox-5.0.24-108355-Win.exe(または Mac の .dmg ファイル)をインストールすると、この画面が表示されます:
 
+[[https://0xinfection.github.io/reversing/imgs/1520142514292.jpg][画像]]
+
 上の「新規」ボタンをクリックします。画面の左上にある、青い歯車のように見える大きな円です。
+
+[[https://0xinfection.github.io/reversing/imgs/1520546417629.jpg][画像]]
 
 上の名前欄に Ubuntu と入力して、「次へ」ボタンをクリックします。
 
+[[https://0xinfection.github.io/reversing/imgs/1520144655302.jpg][画像]]
+
 上の青いスライダーバーをクリックして、緑色の範囲を指す量の RAM を選ぶことが大切です。コンピュータのリソースを圧迫しないようにするためです。青いスライダーを動かしたら、「次へ」をクリックします。
+
+[[https://0xinfection.github.io/reversing/imgs/1520233999467.jpg][画像]]
 
 次に「作成」をクリックします。
 
-次に「次へ」をクリックします。
+[[https://0xinfection.github.io/reversing/imgs/1520546417541.jpg][画像]]
 
 次に「次へ」をクリックします。
+
+[[https://0xinfection.github.io/reversing/imgs/1520192640954.jpg][画像]]
+
+次に「次へ」をクリックします。
+
+[[https://0xinfection.github.io/reversing/imgs/1520240833155.jpg][画像]]
 
 上に表示されている 8.00 GB ではなく、ダイヤルを 16.00 GB まで上げてから、「作成」をクリックしてください。
 
+[[https://0xinfection.github.io/reversing/imgs/1520546417943.jpg][画像]]
+
 次のステップは、緑色の「開始」ボタンをクリックすることです。
+
+[[https://0xinfection.github.io/reversing/imgs/1520546417750.jpg][画像]]
 
 次のステップは、「キャンセル」ボタンのすぐ上にある黄色いフォルダをクリックすることです。
 
+[[https://0xinfection.github.io/reversing/imgs/1520546417930.jpg][画像]]
+
 次のステップは、ダウンロードフォルダにあるはずの .iso ファイルをクリックして、「開く」をクリックすることです。
+
+[[https://0xinfection.github.io/reversing/imgs/1520546422759.jpg][画像]]
 
 次のステップは、「開始」をクリックすることです。
 
+[[https://0xinfection.github.io/reversing/imgs/1520233588958.jpg][画像]]
+
 次のステップは、インストールを始めさせて、「Install Ubuntu」をクリックすることです。
+
+[[https://0xinfection.github.io/reversing/imgs/1520145144109.jpg][画像]]
 
 次のステップは、「Ubuntu のインストール中にアップデートをダウンロードする」のチェックボックスをすべてチェックして、「続ける」をクリックすることです。
 
+[[https://0xinfection.github.io/reversing/imgs/1520174384316.jpg][画像]]
+
 次のステップは、「ディスクを削除して Ubuntu をインストール」を選んで、「いますぐインストール」をクリックすることです。
+
+[[https://0xinfection.github.io/reversing/imgs/1520191636429.jpg][画像]]
 
 次のステップは、「続ける」をクリックして、タイムゾーンを選ぶ画面まで進み、そこでも「続ける」を選ぶことです。
 
+[[https://0xinfection.github.io/reversing/imgs/1520096080463.jpg][画像]]
+
 次のステップは、キーボードレイアウトを選んで、「続ける」をクリックすることです。
+
+[[https://0xinfection.github.io/reversing/imgs/1520173585526.jpg][画像]]
 
 次のステップは、アカウントの名前を作ることです。私は noroot にして、ユーザー名も同じにしました。さらに、パスワードを作って、確認のためにもう一度入力し、「続ける」をクリックします。
 
+[[https://0xinfection.github.io/reversing/imgs/1520109220172.jpg][画像]]
+
 この時点で、オペレーティングシステムのインストールにはしばらく時間がかかります。処理が終わったら、「いますぐ再起動」をクリックします。ウィンドウがフリーズしたら、「マシンの電源を切る」をクリックして、「閉じる」か「次へ」をクリックしてください。
+
+[[https://0xinfection.github.io/reversing/imgs/1520546417404.jpg][画像]]
 
 この時点で、緑色の「開始」ボタンをクリックします。
 
+[[https://0xinfection.github.io/reversing/imgs/1520171098505.jpg][画像]]
+
 先ほど作ったパスワードを入力して、キーボードの Enter キーを押します。右上隅の青い x ボタンはクリックして閉じてかまいません。ただの案内だからです。
+
+[[https://0xinfection.github.io/reversing/imgs/1520230542621.jpg][画像]]
 
 おめでとうございます! 動く Linux ができました!
 
+[[https://0xinfection.github.io/reversing/imgs/1520546418198.jpg][画像]]
+
 左上のアイコンをクリックして terminal と入力し、ウィンドウ内に >_ の付いた最初のターミナルのアイコンをダブルクリックします。
+
+[[https://0xinfection.github.io/reversing/imgs/1520546419703.jpg][画像]]
 
 画面の左下にターミナルのアイコンが見えるはずです。それを右クリックして「ランチャーにロック」を選ぶと、ウィンドウを閉じたあとも使えるようになります。
 
+[[https://0xinfection.github.io/reversing/imgs/1520143607467.jpg][画像]]
+
 ターミナルのウィンドウで cd Desktop と入力して Enter を押します。続いて mkdir Code と入力して Enter を押します。最初のコマンドは Desktop ディレクトリへ移動し、mkdir コマンドは、デスクトップに Code というフォルダを作ります。これで、作成するソフトウェアアプリケーションを置く場所ができました。
+
+[[https://0xinfection.github.io/reversing/imgs/1520546424769.jpg][画像]]
 
 Linux は常に最新の状態に保つことが大切です。ログインするたびに、次のコマンドを入力してください。まず sudo apt-get update と入力して Enter を押します。
 
+[[https://0xinfection.github.io/reversing/imgs/1520244752356.jpg][画像]]
+
 次に sudo apt-get upgrade と入力して Enter を押します。
 
+[[https://0xinfection.github.io/reversing/imgs/1520546418182.jpg][画像]]
+
 32 ビットのアセンブリを調べるには、調査用に 32 ビット版の C コードをコンパイルできるように、gcc multilib パッケージをインストールする必要があります。sudo apt-get install gcc-multilib と入力して Enter を押してください。
+
+[[https://0xinfection.github.io/reversing/imgs/1520546711790.jpg][画像]]
 
 最後に「デバイス」をクリックして「Guest Additions CD イメージの挿入…」をクリックします。これで、仮想マシンがもっと快適に使えるようになります。
 
@@ -1117,7 +822,7 @@ Linux は常に最新の状態に保つことが大切です。ログインす�
 
 来週は、vim テキストエディタの使い方を学んで、いよいよコーディングを始めます。お会いできるのを楽しみにしています!
 
-* Part 18 - vim Text Editor
+** Part 18 - vim Text Editor
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -1125,7 +830,11 @@ Linux は常に最新の状態に保つことが大切です。ログインす�
 
 まず、ターミナルを開いて、次のように入力します:
 
+[[https://0xinfection.github.io/reversing/imgs/1520640641644.jpg][画像]]
+
 これで vi テキストエディタが開きます。最初に入力するのは文字「i」です。エディタを挿入モードにして、文字を入力できる状態にします。
+
+[[https://0xinfection.github.io/reversing/imgs/1520640642321.jpg][画像]]
 
 入力し終えたら、「esc」キーを押して「:wq」と入力し、Enter を押します。
 
@@ -1169,11 +878,13 @@ u [ファイルへの直前の変更を元に戻す]
 
 vi の設定ができたので、もっと便利な機能を持つ vim をインストールしましょう。次のように入力するだけです:
 
+[[https://0xinfection.github.io/reversing/imgs/1520144566607.jpg][画像]]
+
 インストールが終わったら、vi の代わりに、これからは vim を使います。
 
 来週は、アセンブリ言語を学ぶことがなぜ重要なのかをお話しします。お会いできるのを楽しみにしています。
 
-* Part 19 - Why Learn Assembly
+** Part 19 - Why Learn Assembly
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -1195,13 +906,11 @@ vi の設定ができたので、もっと便利な機能を持つ vim をイン
 
 アセンブリ言語は低水準で、高水準のアプリケーションで目にするものよりも、ずっと多くの命令があります。
 
-このチュートリアルシリーズのこれまでの 18 レッスンで、x86 ハードウェアの基礎を押さえました。前のチュートリアルで述べたとおり、ここでは 32 ビットのアセンブリのデバッグに焦点を当てます。ほとんどのマルウェアは、できるだけ多くのシステムに影響を与えようとしますし、
-
-64 ビットのマルウェアも存在するものの、32 ビットのマルウェアのほうがはるかに破壊的で危険だからです。このシリーズでは、そちらを中心に扱います。
+このチュートリアルシリーズのこれまでの 18 レッスンで、x86 ハードウェアの基礎を押さえました。前のチュートリアルで述べたとおり、ここでは 32 ビットのアセンブリのデバッグに焦点を当てます。ほとんどのマルウェアは、できるだけ多くのシステムに影響を与えようとしますし、64 ビットのマルウェアも存在するものの、32 ビットのマルウェアのほうがはるかに破壊的で危険だからです。このシリーズでは、そちらを中心に扱います。
 
 来週は、命令コードの扱いの基本を学びます。お会いできるのを楽しみにしています。
 
-* Part 20 - Instruction Code Handling
+** Part 20 - Instruction Code Handling
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -1217,13 +926,21 @@ CPU は、メモリに格納された命令コードを読み取ります。各�
 
 まずは、test.c という簡単な C プログラムを調べてみましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520446165914.jpg][画像]]
+
 やっているのは、整数型で void 引数を取る main 関数を作って、0 を返すことだけです。このプログラムがすることは、OS に終了を返すことだけです。
 
 このプログラムをコンパイルして実行してみましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520147571659.jpg][画像]]
+
 objdump ツールを使って、その中から main 関数を探してみましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520190277217.jpg][画像]]
+
 上のコマンドを実行すると得られる結果の一部を示します。これは main 関数の内容です。前のチュートリアルで話したとおり、以下は Intel 構文であることに注意してください。
+
+[[https://0xinfection.github.io/reversing/imgs/1520446166055.jpg][画像]]
 
 一番左には、対応するメモリアドレスがあります。中央にはオペコードがあり、一番右には、Intel 構文の対応するアセンブリ言語があります。
 
@@ -1241,31 +958,49 @@ b8 01 00 00 00
 
 来週は、プログラムのコンパイルの詳細に飛び込みます。お会いできるのを楽しみにしています。
 
-* Part 21 - How To Compile A Program
+** Part 21 - How To Compile A Program
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 先週の C プログラムをもう一度見て、そのソースコードを実行ファイルにする手順を、もっと深く見ていきましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520461365362.jpg][画像]]
+
 この C プログラムをコンパイルするには、次のように入力するだけです:
+
+[[https://0xinfection.github.io/reversing/imgs/1520190744251.jpg][画像]]
 
 この 1 つの手順で、バイナリのオブジェクトファイルである exit.o と、バイナリの実行ファイルである exit が作られます。
 
 この C のソースコードをアセンブリに変換したいなら、GNU コンパイラを次のように使う必要があります。ターミナルで次のコマンドを実行するところから始めましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520193559694.jpg][画像]]
+
 まず -S スイッチから見ていきます。-S スイッチは、同等の AT&T 構文のアセンブリソースコードを作ります。-m32 は 32 ビットの実行ファイルを作り、-O0 は、バイナリをコンパイルするときに、どれだけ最適化を行うかをコンパイラに伝えます。これは大文字のオーと、数字のゼロです。この場合の数字のゼロは「最適化なし」という意味で、人間にいちばん読みやすい命令セットになります。ここを 1、2、3 に変えると、値が大きくなるほど最適化の度合いが上がります。
+
+[[https://0xinfection.github.io/reversing/imgs/1520230747774.jpg][画像]]
 
 上の手順で、先ほど述べた、同等のアセンブリ言語のソースコードである exit.s が作られます。
 
 次に、そのアセンブリのソースコードをバイナリのオブジェクトファイルにコンパイルする必要があり、exit.o ファイルが生成されます。
 
+[[https://0xinfection.github.io/reversing/imgs/1520191376275.jpg][画像]]
+
 最後にリンカを使って、そのバイナリのオブジェクトファイルから、実際のバイナリの実行コードを作る必要があります。exit という実行ファイルができあがります。
+
+[[https://0xinfection.github.io/reversing/imgs/1520231891958.jpg][画像]]
 
 先週、実行ファイル exit を objdump というプログラムで調べて、main の部分を見たところ、次のような結果になりました。今回は、AT&T アセンブリ言語構文を使います:
 
+[[https://0xinfection.github.io/reversing/imgs/1520461365373.jpg][画像]]
+
 上のコマンドで、次のような出力が得られます:
 
+[[https://0xinfection.github.io/reversing/imgs/1520142510413.jpg][画像]]
+
 デバッガでコードを調べてみましょう。GNU デバッガである GDB を起動して、まず l と入力してソースコードを一覧表示し、main にブレークポイントを置いて、プログラムを実行します。最後に逆アセンブルして、以下の出力を確認します:
+
+[[https://0xinfection.github.io/reversing/imgs/1520461365667.jpg][画像]]
 
 上の 3 つの調べ方のどれでも、基本的には同じ命令の並びが見えるはずです。何が起きているのかは、今後のチュートリアルでもっと深く見ていきます。
 
@@ -1281,13 +1016,17 @@ Intel 構文: mov esp, ebp [ebp を esp に移す、という意味です。]
 
 上と同じことをする純粋なアセンブリコードのプログラムを作りたいなら、次のように入力します:
 
+[[https://0xinfection.github.io/reversing/imgs/1520248174155.jpg][画像]]
+
 これをコンパイルするには、GAS アセンブラとリンカを使います:
+
+[[https://0xinfection.github.io/reversing/imgs/1520170234389.jpg][画像]]
 
 Linux で実行ファイルを実行するには、./ に続けて、バイナリの実行ファイル名を入力します。この場合は ./exit と入力して、リターンを押します。すると、何も起こりません。それでいいのです。私たちが作ったのは、OS に終了を返すだけのプログラムなのですから。
 
 来週は、もっとアセンブリコードに飛び込みます。お会いできるのを楽しみにしています!
 
-* Part 22 - ASM Program 1 [Moving Immediate Data]
+** Part 22 - ASM Program 1 [Moving Immediate Data]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -1317,6 +1056,8 @@ Linux で実行ファイルを実行するには、./ に続けて、バイナ�
 
 VIM を開いて、moving_immediate_data.s というプログラムを作り、次のように入力しましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520242191439.jpg][画像]]
+
 コンパイルするには、次のように入力します:
 
 as –32 -o moving_immediate_data.o moving_immediate_data.s
@@ -1328,6 +1069,8 @@ ld -m elf_i386 -o moving_immediate_data moving_immediate_data.o
 ./moving_immediate_data
 
 Intel 構文だとどうなるかも、お見せしたいと思います。この部分を調べる前に、コマンドプロンプトで sudo apt-get install nasm と入力して、Netwide Assembler をインストールしておく必要があります:
+
+[[https://0xinfection.github.io/reversing/imgs/1520145572968.jpg][画像]]
 
 コンパイルするには、次のように入力します:
 
@@ -1351,6 +1094,8 @@ Linux には、メモリの領域が 2 つはっきり分かれています。�
 
 どんなプログラムの実行でも、メモリのいちばん上にはユーザー空間があります。ここは、スタック、ヒープ、そして最後にあなたのコードでできていて、これらはすべて下の図で説明できます:
 
+[[https://0xinfection.github.io/reversing/imgs/1520146256303.jpg][画像]]
+
 上で示したように値をロードして INT 0x80 を呼び出すと、ユーザー空間の ASM コードのセクション(つまりあなたのコード)にある、すぐ次の命令のアドレスが、スタック内のリターンアドレスの領域に置かれます。これが決定的に重要です。INT 0x80 が仕事をするとき、次にどの命令を実行すべきかを正しく把握でき、プログラムを正しく順番どおりに実行できるようにするためです。
 
 現代の Linux のバージョンではプロテクトモードを使っていて、Linux のカーネル空間には「アクセスできない」ことを覚えておいてください。上の図の中央を走る長い線より下は、すべて Linux のカーネル空間を表しています。
@@ -1373,6 +1118,8 @@ cat /usr/include/asm/unistd_32.h
 
 以下は、そのごく一部のスナップショットです。ご覧のとおり、exit 1 は、上のコードで使った sys_exit を表しています。
 
+[[https://0xinfection.github.io/reversing/imgs/1520194548094.jpg][画像]]
+
 このレッスンから、3 段階の進め方をとります:
 
 1) プログラムを書く(Program)
@@ -1389,7 +1136,7 @@ cat /usr/include/asm/unistd_32.h
 
 来週は、最初のアセンブリのデバッグに飛び込みます。お会いできるのを楽しみにしています!
 
-* Part 23 - ASM Debugging 1 [Moving Immediate Data]
+** Part 23 - ASM Debugging 1 [Moving Immediate Data]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -1399,6 +1146,8 @@ GDB に読み込むには、次のように入力します:
 
 gdb -q moving_immediate_dat
 
+[[https://0xinfection.github.io/reversing/imgs/1520242394717.jpg][画像]]
+
 まず、b _start と入力して、start にブレークポイントを置きましょう。
 
 次に、r と入力してプログラムを実行します。
@@ -1407,15 +1156,23 @@ gdb -q moving_immediate_dat
 
 適切にデバッグするために、nop(「何もしない」という意味で、オペコードの観点では 0x90)をコードに入れておきました。おかげでブレークポイントが正しくヒットします。アセンブリプログラムを作るときは、こうしておくのがよい習慣です。
 
+[[https://0xinfection.github.io/reversing/imgs/1520193761435.jpg][画像]]
+
 これまで何度も述べたとおり、ネイティブな構文は、上に見える AT&T 構文です。どちらにも慣れてもらうために、わざと苦労して行き来していますが、これからは AT&T 構文を使い続けます。ただ、両方の例をいくつか見せたかったのです。もう一度言いますが、Intel 構文を見たくなったら、set-disassembly-flavor intel と入力するだけで、求めているものが手に入ります。
 
 まずコマンド si を使います。これは step-into の意味で、次の命令へ進みます。ここで _start+0 に見えるのは、16 進数の値 0x64 を EAX に移している、ということです。これは単に 10 進数の 100、コンピュータの目から見れば 16 進数の 0x64 を EAX に移しているだけで、即値をレジスタに移す例になっています。
 
+[[https://0xinfection.github.io/reversing/imgs/1520144825193.jpg][画像]]
+
 もう一度 step-into して、コマンド i r を使います。2 つの間にスペースがあることに注意してください。これで CPU のレジスタの状態が分かります。EAX の値が、16 進数の 0x64、10 進数の 100 になっているのが分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1520492698882.jpg][画像]]
 
 もう一度 step-into して disas すると、先週のソースコードを見返せば分かるとおり、値 0x50 を buffer ラベルに移したことが分かります。
 
 レジスタ以外のデータを扱うときは、上の print コマンドを使えます。print /x buffer と入力すると、buffer の中の値が 0x50 であることがはっきり分かります。/x という指定は、値を 16 進数で表示する、という意味です。
+
+[[https://0xinfection.github.io/reversing/imgs/1520492696905.jpg][画像]]
 
 したがって、このチュートリアルの上のスライド 2 を見ると、_start+5 で、即値 0x50 が buffer ラベル、この場合は buffer のアドレスである 0x8049090 にロードされているのが分かります。examine 命令を使って x/xb 0x8049090 と入力すると、その位置にある 16 進数の 1 バイトが表示され、0x50 が得られます。
 
@@ -1423,7 +1180,7 @@ gdb -q moving_immediate_dat
 
 来週は、最初のアセンブリのハックに飛び込みます。お会いできるのを楽しみにしています!
 
-* Part 24 - ASM Hacking 1 [Moving Immediate Data]
+** Part 24 - ASM Hacking 1 [Moving Immediate Data]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -1433,6 +1190,8 @@ GDB に読み込むには、次のように入力します:
 
 gdb -q moving_immediate_data
 
+[[https://0xinfection.github.io/reversing/imgs/1520534645555.jpg][画像]]
+
 まず、b _start と入力して、start にブレークポイントを置きましょう。
 
 次に、r と入力してプログラムを実行します。
@@ -1441,15 +1200,21 @@ gdb -q moving_immediate_data
 
 適切にデバッグするために、nop(「何もしない」という意味で、オペコードの観点では 0x90)をコードに入れておきました。おかげでブレークポイントが正しくヒットします。アセンブリプログラムを作るときは、こうしておくのがよい習慣です。
 
+[[https://0xinfection.github.io/reversing/imgs/1520241969888.jpg][画像]]
+
 ちょっと楽しみましょう! この時点で si を 1 回実行し、i r で、0x64 が実際に EAX に移されたことを確認します。
 
+[[https://0xinfection.github.io/reversing/imgs/1520148350561.jpg][画像]]
+
 EAX の値は 0x64、10 進数で 100 だと分かります。では、その値を「ハック」してみましょう。set $eax = 0x66 と入力して、EAX を、たとえば 0x66 のようなものにします。
+
+[[https://0xinfection.github.io/reversing/imgs/1520194300522.jpg][画像]]
 
 バン! できました! アセンブリの「究極の」パワーが見えましたね! 値を 0x64 から 0x66、10 進数の 100 から 102 にハックしました。これは些細な例ですが、こうした概念を使いこなせるようになれば、コンピュータに対してより大きな力を持てることが、はっきり分かるでしょう。作るプログラムごとに、このようなごく簡単なレッスンを用意して、コードの少なくとも一部を乗っ取ります。そうすれば、プログラムがどう作られ、どうデバッグされるかを見られるだけでなく、思いどおりに操作する方法も見られます。
 
 来週は、2 つ目のアセンブリプログラムを作ります。お会いできるのを楽しみにしています!
 
-* Part 25 - ASM Program 2 [Moving Data Between Registers]
+** Part 25 - ASM Program 2 [Moving Data Between Registers]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -1457,39 +1222,57 @@ EAX の値は 0x64、10 進数で 100 だと分かります。では、その値
 
 具体的には、EDX の値を EAX に移します。このプログラムは、10 進数の 22 という簡単な即値で初期化します。これが EDX に入り、最終的に EAX に入ります。
 
+[[https://0xinfection.github.io/reversing/imgs/1520145020169.jpg][画像]]
+
 同じような種類のレジスタ同士でしか、データは移せないことに注意してください。EAX と EDX は 32 ビットレジスタです。どちらも、それぞれ 16 ビットの値の ax と dx として参照できることは分かっています。32 ビットの値を 16 ビットの値に移すことはできませんし、その逆もできません。
 
 来週は、2 つ目のアセンブリプログラムのデバッグに飛び込みます。お会いできるのを楽しみにしています!
 
-* Part 26 - ASM Debugging 2 [Moving Data Between Registers]
+** Part 26 - ASM Debugging 2 [Moving Data Between Registers]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 次の 2 つ目のプログラムをデバッグしましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520143823093.jpg][画像]]
+
 GDB を起動して _start でブレークし、バイナリを実行して disas しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1520559684472.jpg][画像]]
 
 では si を 2 回実行して、i r です:
 
+[[https://0xinfection.github.io/reversing/imgs/1520203219432.jpg][画像]]
+
 ご覧のとおり、値 0x16、10 進数の 22 は、正しく EDX に移されました。ではもう一度 si しましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520144473531.jpg][画像]]
 
 ご覧のとおり、EDX から EAX への移動に成功しました。
 
 来週は、2 つ目のアセンブリプログラムのハックに飛び込みます。お会いできるのを楽しみにしています!
 
-* Part 27 - ASM Hacking 2 [Moving Data Between Registers]
+** Part 27 - ASM Hacking 2 [Moving Data Between Registers]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 次の 2 つ目のプログラムをハックしましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520583727180.jpg][画像]]
+
 GDB を起動して _start でブレークし、バイナリを実行して disas しましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520066773312.jpg][画像]]
+
 では si を 2 回実行して、i r です:
+
+[[https://0xinfection.github.io/reversing/imgs/1520143945686.jpg][画像]]
 
 ご覧のとおり、値 0x16、10 進数の 22 は、正しく EDX に移されました。これは前のレッスンでやったことですが、ここではその値を別のものにハックします。
 
 たとえば、set $edx = 0x19 とします:
+
+[[https://0xinfection.github.io/reversing/imgs/1520583727155.jpg][画像]]
 
 ご覧のとおり、EDX の値を 0x19、10 進数の 25 に、簡単にハックできました。
 
@@ -1499,11 +1282,13 @@ GDB を起動して _start でブレークし、バイナリを実行して disa
 
 来週は、3 つ目のアセンブリプログラムを書いていきます。お会いできるのを楽しみにしています!
 
-* Part 28 - ASM Program 3 [Moving Data Between Memory And Registers]
+** Part 28 - ASM Program 3 [Moving Data Between Memory And Registers]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 3 つ目のプログラムでは、メモリとレジスタの間でデータを移す方法を示します。
+
+[[https://0xinfection.github.io/reversing/imgs/1520175192505.jpg][画像]]
 
 具体的には、10 進数の 10 という定数の整数の中にある値を、ECX に移します。
 
@@ -1517,37 +1302,55 @@ ld -m elf_i386 -o moving_data_between_memory_and_registers moving_data_between_m
 
 来週は、3 つ目のアセンブリプログラムのデバッグに飛び込みます。お会いできるのを楽しみにしています!
 
-* Part 29 - ASM Debugging 3 [Moving Data Between Memory And Registers]
+** Part 29 - ASM Debugging 3 [Moving Data Between Memory And Registers]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 デバッグしましょう!
 
+[[https://0xinfection.github.io/reversing/imgs/1520241537282.jpg][画像]]
+
 具体的には、10 進数の 10 という定数の整数の中にある値を、ECX に移します。
+
+[[https://0xinfection.github.io/reversing/imgs/1520590508110.jpg][画像]]
 
 GDB をクワイエットモードで開き、上のコマンドに従って _start でブレークして実行します。
 
+[[https://0xinfection.github.io/reversing/imgs/1520193652626.jpg][画像]]
+
 ご覧のとおり、info registers すると、ECX の値は 0 です。
+
+[[https://0xinfection.github.io/reversing/imgs/1520590507589.jpg][画像]]
 
 2 回ステップインすると、ECX の値は 10 進数の 10、16 進数の 0xa になります。
 
 来週は、3 つ目のアセンブリプログラムのハックに飛び込みます。お会いできるのを楽しみにしています!
 
-* Part 30 - ASM Hacking 3 [Moving Data Between Memory And Registers]
+** Part 30 - ASM Hacking 3 [Moving Data Between Memory And Registers]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 ハックしましょう!
 
+[[https://0xinfection.github.io/reversing/imgs/1520588657073.jpg][画像]]
+
 具体的には、前回と同じく、10 進数の 10 という定数の整数の中にある値を、ECX に移します。
+
+[[https://0xinfection.github.io/reversing/imgs/1520171419386.jpg][画像]]
 
 GDB をクワイエットモードで開き、上のコマンドに従って _start でブレークして実行します。
 
+[[https://0xinfection.github.io/reversing/imgs/1520145740732.jpg][画像]]
+
 ご覧のとおり、info registers すると、ECX の値は 0 です。si をして、もう一度 si しましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520198737146.jpg][画像]]
 
 ご覧のとおり、ECX の値は、前のレッスンと同じく、10 進数の 10、16 進数の 0xa です。ではこの値を別のものにハックしましょう。
 
 set $ecx = 1337 として、i r を実行しましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520588657130.jpg][画像]]
 
 はっきり分かるとおり、ECX の値を 16 進数の 0x539、10 進数の 1337 にハックできました。
 
@@ -1555,11 +1358,13 @@ set $ecx = 1337 として、i r を実行しましょう。
 
 来週は、4 つ目のアセンブリプログラムを作っていきます。お会いできるのを楽しみにしています!
 
-* Part 31 - ASM Program 4 [Moving Data Between Registers And Memory]
+** Part 31 - ASM Program 4 [Moving Data Between Registers And Memory]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 4 つ目のプログラムでは、レジスタとメモリの間でデータを移す方法を示します。
+
+[[https://0xinfection.github.io/reversing/imgs/1520625191381.jpg][画像]]
 
 具体的には、10 進数の 777 という即値を EAX に移します。次に、その EAX に入っている値を、メモリ上の constant という値に移します。この値は、実行時には、最初は 10 進数の 10 でした。この値には好きな名前を付けられますが、.data セクションで定数として設定されていたので、constant と名付けたことに注意してください。
 
@@ -1577,13 +1382,17 @@ ld -m elf_i386 -o moving_data_between_registers_and_memory moving_data_between_r
 
 来週は、4 つ目のアセンブリプログラムのデバッグに飛び込みます。お会いできるのを楽しみにしています!
 
-* Part 32 - ASM Debugging 4 [Moving Data Between Registers And Memory]
+** Part 32 - ASM Debugging 4 [Moving Data Between Registers And Memory]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 4 つ目のプログラムでは、レジスタとメモリの間でデータを移す方法を示します。
 
+[[https://0xinfection.github.io/reversing/imgs/1520642123733.jpg][画像]]
+
 具体的には、10 進数の 777 という即値を EAX に移します。次に、その EAX に入っている値を、メモリ上の constant という値に移します。この値は、実行時には、最初は 10 進数の 10 でした。この値には好きな名前を付けられますが、.data セクションで定数として設定されていたので、constant と名付けたことに注意してください。
+
+[[https://0xinfection.github.io/reversing/imgs/1520642123169.jpg][画像]]
 
 上のとおり、GDB に入ると、constant の値が 10 進数の 777 に置き換わったことがはっきり分かります。このチュートリアルの冒頭のコードでは、6 行目で 10 進数の 10 と、はっきり設定されていました。
 
@@ -1591,13 +1400,17 @@ ld -m elf_i386 -o moving_data_between_registers_and_memory moving_data_between_r
 
 来週は、4 つ目のアセンブリプログラムのハックに飛び込みます。お会いできるのを楽しみにしています!
 
-* Part 33 - ASM Hacking 4 [Moving Data Between Registers And Memory]
+** Part 33 - ASM Hacking 4 [Moving Data Between Registers And Memory]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 ソースコードをもう一度確認しましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520234729924.jpg][画像]]
+
 上でもう一度確認できるとおり、10 進数の 777 という即値を EAX に移します。次に、その EAX に入っている値を、メモリ上の constant という値に移します。この値は、実行時には、最初は 10 進数の 10 でした。この値には好きな名前を付けられますが、.data セクションで定数として設定されていたので、constant と名付けたことに注意してください。
+
+[[https://0xinfection.github.io/reversing/imgs/1520242560352.jpg][画像]]
 
 上のとおり、GDB に入ると、constant の値が 10 進数の 777 に置き換わったことがはっきり分かります。このチュートリアルの冒頭のコードでは、6 行目で 10 進数の 10 と、はっきり設定されていました。
 
@@ -1605,15 +1418,19 @@ ld -m elf_i386 -o moving_data_between_registers_and_memory moving_data_between_r
 
 さあ、こいつをハックしましょう!
 
+[[https://0xinfection.github.io/reversing/imgs/1520174080965.jpg][画像]]
+
 前回のデバッグのレッスンとまったく同じ手順を踏みました。ここでは constant の値をハックして、777 から 666 に書き換えます。
 
 来週は、5 つ目のアセンブリプログラムを作っていきます。お会いできるのを楽しみにしています!
 
-* Part 34 - ASM Program 5 [Indirect Addressing With Registers]
+** Part 34 - ASM Program 5 [Indirect Addressing With Registers]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 5 つ目のプログラムでは、レジスタを使った間接アドレッシングを操作する方法を示します。
+
+[[https://0xinfection.github.io/reversing/imgs/1520086819422.jpg][画像]]
 
 上のように、メモリには複数の値を置けます。これまでは、メモリ上の位置に値が 1 つだけ入っていました。上のように、constants の値には、11 個の別々の値が入っています。
 
@@ -1637,11 +1454,13 @@ ld -m elf_i386 -o indirect_addressing_with_registers indirect_addressing_with_re
 
 来週は、5 つ目のアセンブリプログラムのデバッグに飛び込みます。お会いできるのを楽しみにしています!
 
-* Part 35 - ASM Debugging 5 [Indirect Addressing With Registers]
+** Part 35 - ASM Debugging 5 [Indirect Addressing With Registers]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 5 つ目のプログラムでは、レジスタを使った間接アドレッシングを操作する方法を示しました。
+
+[[https://0xinfection.github.io/reversing/imgs/1520483251669.jpg][画像]]
 
 まず、なぜ AT&T 構文を使うのかという疑問に答えたいと思います。以前のレッスンで、AT&T 構文と Intel 構文を簡単に行き来して変換する方法を、いくつも示しました。
 
@@ -1651,13 +1470,19 @@ ld -m elf_i386 -o indirect_addressing_with_registers indirect_addressing_with_re
 
 objdump -d -M intel indirect_addressing_with_registers | grep _start.: -A24
 
+[[https://0xinfection.github.io/reversing/imgs/1520148750030.jpg][画像]]
+
 では、通常の番組に戻りましょう。
 
 バイナリを GDB に読み込んで _start でブレークし、数ステップ進めて、constants ラベルの中の 11 個の値のうち 6 個を調べましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520145698959.jpg][画像]]
+
 次に、constants ラベルのメモリアドレスを edi に移し、10 進数の 25 という即値を、配列の 2 番目のインデックスに移します。これは本質的にはソースコードのハックです。元の値の 8 を 25 に変えているからです。
 
 ソースコードを調べると、18 行目で、値 1 を edi にロードしているのが分かります。配列は 0 始まりなので、これは 2 番目の値であることに注意してください。
+
+[[https://0xinfection.github.io/reversing/imgs/1520241367735.jpg][画像]]
 
 説明したとおり、10 進数の 8 を 25 に変えたことが分かります。
 
@@ -1667,13 +1492,17 @@ objdump -d -M intel indirect_addressing_with_registers | grep _start.: -A24
 
 来週は、5 つ目のアセンブリプログラムのハックに飛び込みます。お会いできるのを楽しみにしています!
 
-* Part 36 - ASM Hacking 5 [Indirect Addressing With Registers]
+** Part 36 - ASM Hacking 5 [Indirect Addressing With Registers]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 もう一度、ソースを確認しましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520173944761.jpg][画像]]
+
 もう一度、バイナリを GDB に読み込んで _start でブレークしましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520175535307.jpg][画像]]
 
 上を見ると、print *0x804909e というコマンドがあります。これが 10 進数の 5 という値を返すことが分かります。このバイナリは、実行時に、constants ラベルの中の値を、それぞれのメモリアドレスに置きます。
 
@@ -1683,13 +1512,15 @@ objdump -d -M intel indirect_addressing_with_registers | grep _start.: -A24
 
 ハックしましょう!
 
+[[https://0xinfection.github.io/reversing/imgs/1520450492026.jpg][画像]]
+
 _start でブレークして実行したあと、前のレッスンと同じように、配列を調べました。ここでは、0x80490a2 の値を 10 進数の 8 ではなく 66 にハックして、配列の要素の 1 つを正しく書き換えられたことが分かります。
 
 このレッスンは、配列が最終的にメモリにどう格納されるのか、そしてそれをどう操作し、ハックするのかを理解するうえで、とても重要です。質問があれば、下のコメント欄に残してください。
 
 来週は、6 つ目のアセンブリプログラムを書いていきます。お会いできるのを楽しみにしています!
 
-* Part 37 - ASM Program 6 [CMOV Instructions]
+** Part 37 - ASM Program 6 [CMOV Instructions]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -1741,6 +1572,8 @@ CMOVNS = Not Sign POSITIVE(符号が正) [符号フラグ = 0]
 
 CMOV 命令は、EFLAGS レジスタをセットする算術命令に頼って動作するので、プログラマは比較文のあとに JMP 文を使わずに済みます。ソースコードを見てみましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520240921769.jpg][画像]]
+
 では、21 行目と 22 行目から始めましょう。ここは、これまでに経験してきたことと変わりません。配列を ebx に移しているだけです。
 
 24 行目には find_smallest_value 関数があり、配列を順に回りながら、CMOVB を使って、最終的に最小の値を見つけます。
@@ -1759,31 +1592,41 @@ ld -m elf_i386 -o cmov_instructions cmov_instructions.o
 
 来週は、6 つ目のアセンブリプログラムのデバッグに飛び込みます。お会いできるのを楽しみにしています!
 
-* Part 38 - ASM Debugging 6 [CMOV Instructions]
+** Part 38 - ASM Debugging 6 [CMOV Instructions]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 もう一度、ソースコードを確認しましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520234974923.jpg][画像]]
+
 31 行目にあたる 0x08048092 でブレークしましょう。r で実行して、print $ebx と入力します。値が 7 だと分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1520240729383.jpg][画像]]
 
 では次に、46 行目にあたる 0x080480b1 でブレークしましょう。answer の値を調べるときは、それが ASCII の表示可能な文字に変換されていることを思い出してください。したがって「7」という値を見るには、x/1c &answer と入力します。
 
+[[https://0xinfection.github.io/reversing/imgs/1520498895208.jpg][画像]]
+
 来週は、6 つ目のアセンブリプログラムのハックに飛び込みます。お会いできるのを楽しみにしています!
 
-* Part 39 - ASM Hacking 6 [CMOV Instructions]
+** Part 39 - ASM Hacking 6 [CMOV Instructions]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 バイナリを gdb に読み込みましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520490808741.jpg][画像]]
+
 では、バイナリを実行しましょう。最小の値は、予想どおり 7 だと分かります。このチュートリアルの最後の学習内容は、実行中の好きな場所へジャンプする方法です。
+
+[[https://0xinfection.github.io/reversing/imgs/1520241582923.jpg][画像]]
 
 $eip = 0x080480dd と設定します。これは終了ルーチンです。_start でブレークしたとき、nop 命令から先のコードがすべてバイパスされたのが分かります。このコマンドを使えば、デバッガの中で、どんなバイナリの中のどこへでも、ジャンプできるようになりました。
 
 来週は、このチュートリアルシリーズのしめくくりです。お会いできるのを楽しみにしています。
 
-* Part 40 - Conclusion
+** Part 40 - Conclusion
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -1793,14 +1636,15 @@ $eip = 0x080480dd と設定します。これは終了ルーチンです。_star
 
 このチュートリアルシリーズに参加してくれたみなさんに、感謝を伝えたいと思います。みなさんが、明日の未来に、きっと影響を与えてくれると期待しています!
 
+* ARM-32 Course 1
+
 The 32-bit ARM Architecture (Part 1)
 
 さっそく飛び込みましょう!
 
-* Part 1 - The Meaning Of Life
+** Part 1 – The Meaning Of Life
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 なぜ C++ なのか? 私は仕事では、おもに自動化担当として Python で開発しています。しかし、日が経つごとに新しいランサムウェア攻撃が起こり、社会を壊滅的なかたちでさらに麻痺させています。
 
@@ -1810,7 +1654,7 @@ https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 次のレッスンでは、開発環境をセットアップします。
 
-* Part 2 – Number Systems
+** Part 2 - Number Systems
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -1818,13 +1662,21 @@ https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 2 進数に飛び込む前に、なじみのある 10 進数を見てみましょう。2017 という数は、2 千と 17、つまり「二千十七」と理解しますね。
 
+[[https://0xinfection.github.io/reversing/imgs/1520147341286.jpg][画像]]
+
 2 進数の体系と、その動作の基本を見てみましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520216778060.jpg][画像]]
+
 2 進数を 10 進数に変換するには、ごく簡単に次のようにします。2 進数の 0101 1101 を例にすると、ご覧のとおり、10 進数の 93 になります。
+
+[[https://0xinfection.github.io/reversing/imgs/1520212802125.jpg][画像]]
 
 値の列にある値を足すと、0 + 64 + 0 + 16 + 8 + 4 + 0 + 1 = 10 進数の 93 になります。
 
 10 進数を 2 進数に変換するには、最上位のビットから順に、引き算ができるかを確かめます。できるなら、2 進数の桁に 1 を置き、余りを次の行へ持ち越します。10 進数の 120 を例にしましょう。これは 2 進数の 0111 1000 です。
+
+[[https://0xinfection.github.io/reversing/imgs/1520194446121.jpg][画像]]
 
 1) 128 は 120 に収まるか: いいえ。したがって 0。
 
@@ -1843,6 +1695,8 @@ https://github.com/mytechnotalent/hacking\_c-\_arm64
 8) 1 は 0 に収まるか: いいえ。したがって 0。
 
 2 進数を 16 進数に変換したいときは、次の表を使うだけです。
+
+[[https://0xinfection.github.io/reversing/imgs/1520211831076.jpg][画像]]
 
 0101 1111 のような 2 進数を 16 進数に変換してみましょう。そのためには、表を見て、4 ビットの組み合わせであるニブルごとに照らし合わせるだけです。8 ビットは 1 バイトに等しく、2 ニブルは 1 バイトに等しいことを覚えておいてください。
 
@@ -1874,6 +1728,8 @@ F = 15 x 16^0 = 15 x 1 = 15
 
 最後に、10 進数から 16 進数への変換です。10 進数の 850 を例にしましょう。これは 16 進数の 352 です。
 
+[[https://0xinfection.github.io/reversing/imgs/1520238915130.jpg][画像]]
+
 数字を下から上へ並べると、16 進数の 352 になります。
 
 「コンピュータが全部やってくれるのに、なんだってこんなガラクタを学ぶために、貴重な時間をムダにしなきゃならないんだ!」
@@ -1890,7 +1746,7 @@ F = 15 x 16^0 = 15 x 1 = 15
 
 来週は、2 進数の足し算に飛び込みます! お楽しみに!
 
-* Part 3 – Binary Addition
+** Part 3 - Binary Addition
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -1926,7 +1782,7 @@ F = 15 x 16^0 = 15 x 1 = 15
 もし次のようなら:
 
 #+begin_src text
-     11110000
+     ﻿﻿11110000
 +    11010101
 = (1)11000101
 #+end_src
@@ -1935,13 +1791,15 @@ F = 15 x 16^0 = 15 x 1 = 15
 
 来週は、2 進数の引き算に飛び込みます! お楽しみに!
 
-* Part 4 – Binary Subtraction
+** Part 4 - Binary Subtraction
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 2 進数の引き算は、引く数の負の値を足すことにほかなりません。たとえば 8 + - 4 の場合、出発点はゼロで、そこから正の方向に 8 つ進み、次に負の方向に 4 つ進むと、値 4 が得られます。
 
 2 進数では符号ビットを使います。ビット 7 が数の符号を表し、0 が正、1 が負です。
+
+[[https://0xinfection.github.io/reversing/imgs/1520215170654.jpg][画像]]
 
 上の例は -2 を表しています。
 
@@ -1955,13 +1813,17 @@ F = 15 x 16^0 = 15 x 1 = 15
 
 11111101
 
+[[https://0xinfection.github.io/reversing/imgs/1520247605526.jpg][画像]]
+
 引き算の演算を見てみましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1520212177447.jpg][画像]]
 
 では (1) とは何か、と思うかもしれません。これはオーバーフローのビットです。今後のチュートリアルで、オーバーフローフラグやキャリーフラグと呼ばれるものを調べます。
 
 来週は、ワード長に飛び込みます! お楽しみに!
 
-* Part 5 – Word Lengths
+** Part 5 - Word Lengths
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -1986,7 +1848,7 @@ F = 15 x 16^0 = 15 x 1 = 15
 
 来週は、レジスタに飛び込みます! お楽しみに!
 
-* Part 6 – Registers
+** Part 6 - Registers
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2036,7 +1898,7 @@ str, r9, [r4] @
 
 来週は、プログラムカウンタについて、さらに詳しく見ていきます! お楽しみに!
 
-* Part 7 – Program Counter
+** Part 7 - Program Counter
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2062,7 +1924,7 @@ mov r15, 0x00000000
 
 来週は、CPSR について、さらに詳しく見ていきます! お楽しみに!
 
-* Part 8 - CPSR
+** Part 8 - CPSR
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2098,7 +1960,7 @@ SUB コマンドを使うときは、その結果で CPSR は更新「されま�
 
 来週は、リンクレジスタについて、さらに詳しく見ていきます! お楽しみに!
 
-* Part 9 - Link Register
+** Part 9 - Link Register
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2112,6 +1974,8 @@ BL が実行されると、リターンアドレス(次に実行される命令�
 
 コードの時間です! ここのコード例で、すべてを理解できなくても、落ち込まないでください。これから数レッスンのうちに、はっきりしてきます。
 
+[[https://0xinfection.github.io/reversing/imgs/1520232099195.jpg][画像]]
+
 コンパイルするには:
 
 #+begin_src sh
@@ -2122,9 +1986,13 @@ ld -o lr_demo lr_demo.o
 
 ここで作った簡単な例は、ほぼ見たとおりの内容です。開始して、no_return サブルーチンに進み、my_function サブルーチンに進み、次に wrap_up サブルーチンに進んで、最後に終了します。
 
+[[https://0xinfection.github.io/reversing/imgs/1520190659000.jpg][画像]]
+
 デバッガである GDB に飛び込んで、各ステップで何が起きているのかを正確に見る必要があります:
 
 ご覧のとおり、デバッガ内でステップするたびに、no_return から my_function へ進み、プログラムカウンタがリンクレジスタからアドレスを受け取るまで wrap_up を飛ばす、という進み方が正確に分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1520221355382.jpg][画像]]
 
 ここでは、wrap_up から exit への進み方が分かります。
 
@@ -2132,13 +2000,15 @@ ld -o lr_demo lr_demo.o
 
 来週は、スタックポインタに飛び込みます! お楽しみに!
 
-* Part 10 - Stack Pointer
+** Part 10 - Stack Pointer
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 スタックは抽象データ型で、LIFO(後入れ先出し)です。値をスタックにプッシュするとスタックポインタに入り、スタックからポップするときは、スタックから値を取り出して、あなたが選んだレジスタに入れます。
 
 コードの時間です! もう一度言いますが、ここのコード例で、すべてを理解できなくても、落ち込まないでください。これから数レッスンのうちに、はっきりしてきます。
+
+[[https://0xinfection.github.io/reversing/imgs/1520149187367.jpg][画像]]
 
 コンパイルするには:
 
@@ -2150,9 +2020,15 @@ ld -o sp_demo sp_demo.o
 
 もう一度、バイナリを GDB に読み込んで、何が起きているのかを見ましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520209893418.jpg][画像]]
+
 1 回ステップインしましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520232603248.jpg][画像]]
+
 16 進数の 30、つまり 10 進数の 48 が r7 に移されたのが分かります。もう一度ステップインしましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520238832288.jpg][画像]]
 
 sp の値が 0x7efff3a0 から 0xefff39c に変わったのが分かります。4 バイトだけ後ろへ動いたことになります。どうしてスタックポインタが後ろへ動いているんだ、と思うでしょう!
 
@@ -2160,23 +2036,35 @@ sp の値が 0x7efff3a0 から 0xefff39c に変わったのが分かります。
 
 もともと sp は 0x7efff3a0 にありました。
 
+[[https://0xinfection.github.io/reversing/imgs/1520218097215.jpg][画像]]
+
 r7 をスタックにプッシュしたので、スタックポインタの新しい値は 0x7efff39c です。スタックが、メモリ上で本当に「下向き」に伸びていることが分かります。
 
+[[https://0xinfection.github.io/reversing/imgs/1520239285552.jpg][画像]]
+
 もう一度ステップインしましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520143279567.jpg][画像]]
 
 16 進数の 10、つまり 10 進数の 16 が r7 に移されたのが分かります。sp は変わっていないことに注意してください。
 
 もう一度ステップインする前に、sp の中の値を見てみましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520216970660.jpg][画像]]
+
 もう一度ステップインしましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520233070958.jpg][画像]]
+
 スタックの中の値がスタックからポップされて、r7 に戻されたのが分かります。したがって、16 進数の 30 が r7 に戻り、sp も 0x73fff3a0 に戻っています。
+
+[[https://0xinfection.github.io/reversing/imgs/1520232081853.jpg][画像]]
 
 ぜひ時間をかけて、コードを自分で入力し、コンパイルしてリンクし、GDB でバイナリをステップ実行してみてください。スタック操作は、リバースエンジニアリングとマルウェア解析を理解するうえで、またあらゆる種類のデバッグでも、決定的に重要です。
 
 来週は、ARM のファームウェアのブート手順に飛び込みます。
 
-* Part 11 - ARM Firmware Boot Procedures
+** Part 11 - ARM Firmware Boot Procedures
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2248,11 +2136,13 @@ https://www.raspberrypi.org/wp-content/uploads/2012/02/BCM2835-ARM-Peripherals.p
 
 来週は、フォン・ノイマン型アーキテクチャに飛び込みます。
 
-* Part 12 - Von Neumann Architecture
+** Part 12 - Von Neumann Architecture
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 ARM はロード・ストア型のマシンで、算術論理演算装置はレジスタそのものにだけ作用します。RAM に書き出す必要があるデータは、制御ユニットが、同じデータバスを共有するメモリとレジスタの間で移動させます。
+
+[[https://0xinfection.github.io/reversing/imgs/1520233777770.jpg][画像]]
 
 このアーキテクチャの CPU チップには、制御ユニットと算術論理演算装置(それにローカルなメモリ)があり、メインメモリは、マザーボード上にある RAM スティックの形をとっています。
 
@@ -2260,7 +2150,7 @@ ARM はロード・ストア型のマシンで、算術論理演算装置はレ�
 
 来週は、命令パイプラインに飛び込みます。
 
-* Part 13 - Instruction Pipeline
+** Part 13 - Instruction Pipeline
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2274,19 +2164,23 @@ ARM はロード・ストア型のマシンで、算術論理演算装置はレ�
 
 プロセッサが命令 1 を処理しているとき、それはフェッチフェーズにある、と言います。プロセッサが命令 2 を処理しているときは、命令 1 がデコードフェーズに入り、命令 2 がフェッチフェーズに入ります。プロセッサが命令 3 を処理しているときは、命令 2 がデコードの段階に入り、命令 1 が実行の段階に入ります。
 
+[[https://0xinfection.github.io/reversing/imgs/1520148744958.jpg][画像]]
+
 分岐命令が起きると、パイプラインが破棄されて、新しいサイクルの組で最初からやり直しになることがあります。この点を覚えておいてください。
 
 これで、ARM アセンブリと、メモリと各レジスタの間のロード・ストア機能に関する動作、そして命令セットの流れの基本について、しっかりとした土台と背景が身につきました。
 
 来週は、最初の C++ プログラムに飛び込みます!
 
-* Part 14 - ADD
+** Part 14 - ADD
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 ARM アセンブリには、足し算を扱う命令が 3 つあります。1 つ目が ADD、2 つ目が ADC(Add With Carry)、最後が ADDS(Set Flag)です。今週は ADD に焦点を当てます。
 
 例を見て説明しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1520193949676.jpg][画像]]
 
 ここでは、10 進数の 67 を r1 に、10 進数の 53 を r2 に移しています。次に r1 と r2 を足して、結果を r0 に入れます。
 
@@ -2304,11 +2198,13 @@ ARM アセンブリには、足し算を扱う命令が 3 つあります。1 �
 
 来週は、ADD のデバッグに飛び込みます。
 
-* Part 15 - Debugging ADD
+** Part 15 - Debugging ADD
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 下の ADD の例を見直しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1520244359354.jpg][画像]]
 
 もう一度、10 進数の 67 を r1 に、10 進数の 53 を r2 に移しています。次に r1 と r2 を足して、結果を r0 に入れます。
 
@@ -2322,31 +2218,47 @@ ld -o add add.o
 
 gdb -q add
 
+[[https://0xinfection.github.io/reversing/imgs/1520594706178.jpg][画像]]
+
 b _start で start にブレークし、r で実行すると、逆アセンブルが見えます。i r を実行すると、info registers が見え、cpsr が 0x10 だと分かります。
 
 もう一度ステップして、info registers を見ます:
+
+[[https://0xinfection.github.io/reversing/imgs/1520213487826.jpg][画像]]
 
 r1 に 16 進数の 0x43、10 進数の 67 が入ったのが分かります。フラグが変わっていない(cpsr は 0x10)ことも分かります。
 
 もう一度ステップして、info registers を見ます:
 
+[[https://0xinfection.github.io/reversing/imgs/1520594706126.jpg][画像]]
+
 r0 に、16 進数の 0x78、10 進数の 120 が入ったのが分かります。add 命令が正しく働いたことが分かりました。また、この演算ではフラグレジスタ(cpsr)が変わっていないことも、もう一度分かります。
 
 来週は、ADD のハックに飛び込みます。
 
-* Part 16 - Hacking ADD
+** Part 16 - Hacking ADD
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 もう一度、下の ADD の例を見直しましょう:
 
-デバッグしましょう:
+[[https://0xinfection.github.io/reversing/imgs/1520148983155.jpg][画像]]
+
+デバッグしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1520143258587.jpg][画像]]
 
 下で、10 進数の 67 が r1 に移されているのが分かります:
 
+[[https://0xinfection.github.io/reversing/imgs/1520171779364.jpg][画像]]
+
 ハックしましょう! r1 = 66 にしてみます!
 
+[[https://0xinfection.github.io/reversing/imgs/1520211664200.jpg][画像]]
+
 プログラムをハックできたので、値を足したとき、出力が変わります。前回の講義を思い出すと、r0 = 120 でした。ここでは r1 をハックしたので、r0 の値は 119 になりました!
+
+[[https://0xinfection.github.io/reversing/imgs/1520211540477.jpg][画像]]
 
 これがアセンブリを理解することの力です。これは「とても」簡単な例ですが、述べたとおり、新しいシリーズごとに、プログラムを作り、デバッグし、ハックします。
 
@@ -2354,13 +2266,15 @@ r0 に、16 進数の 0x78、10 進数の 120 が入ったのが分かります�
 
 来週は、ADDS に飛び込みます。
 
-* Part 17 - ADDS
+** Part 17 - ADDS
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 ADDS は ADD と同じですが、CPSR のフラグを、それに応じてセットします。
 
 例を見て説明しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1520241718373.jpg][画像]]
 
 10 進数の 100 を r1 に、4,294,967,295 を r2 に入れます。次に r1 と r2 を足して、r0 に入れます。
 
@@ -2375,9 +2289,9 @@ ld -o adc adc.o
 
 CPSR のビット 31、20、29、28 が、次のものを示すことを覚えておく必要があります:
 
-ビット 31 - N = ネガティブフラグ(Negative Flag)
+ビット 31 – N = ネガティブフラグ(Negative Flag)
 
-ビット 30 - Z = ゼロフラグ(Zero Flag)
+ビット 30 – Z = ゼロフラグ(Zero Flag)
 
 ビット 29 - C = キャリーフラグ(Carry Flag)
 
@@ -2397,25 +2311,27 @@ CPSR のビット 31、20、29、28 が、次のものを示すことを覚え�
 
 来週は、ADDS のデバッグに飛び込みます。
 
-* Part 18 – Debugging ADDS
+** Part 18 – Debugging ADDS
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 もう一度、コードを確認しましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520230639459.jpg][画像]]
+
 もう一度、10 進数の 100 を r1 に、4,294,967,295 を r2 に入れます。次に r1 と r2 を足して、r0 に入れます。
 
-デバッグしましょう:
+デバッグしましょう!
 
-もう一度、フラグを CPSR にセットする adds が見えます。GDB でデバッグするときは、CPSR の値が 16 進数であることを覚えておく必要があります。どのフラグがセットされているかを見るには、16 進数を 2 進数に変換しなければなりません。今後のチュートリアルで、この例を
+[[https://0xinfection.github.io/reversing/imgs/1520149414710.jpg][画像]]
 
-デバッグしたりハックしたりし始めると、意味がつかめてきます。
+もう一度、フラグを CPSR にセットする adds が見えます。GDB でデバッグするときは、CPSR の値が 16 進数であることを覚えておく必要があります。どのフラグがセットされているかを見るには、16 進数を 2 進数に変換しなければなりません。今後のチュートリアルで、この例をデバッグしたりハックしたりし始めると、意味がつかめてきます。
 
 CPSR のビット 31、20、29、28 が、次のものを示すことを覚えておく必要があります:
 
-ビット 31 - N = ネガティブフラグ(Negative Flag)
+ビット 31 – N = ネガティブフラグ(Negative Flag)
 
-ビット 30 - Z = ゼロフラグ(Zero Flag)
+ビット 30 – Z = ゼロフラグ(Zero Flag)
 
 ビット 29 - C = キャリーフラグ(Carry Flag)
 
@@ -2437,7 +2353,11 @@ CPSR は 16 進数の 10 です。16 進数の 10 を 2 進数にすると 00010
 
 プログラムをステップ実行しましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520609481159.jpg][画像]]
+
 16 進数の 64、つまり 10 進数の 100 が、予想どおり r1 に移されたのが分かります。CPSR に変化はありません。もう少しステップしましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520042941149.jpg][画像]]
 
 上で行われる足し算が分かります。10 進数の 100 と 10 進数の 4294967295 を足したあと、r0 の値は 10 進数の 99 になっています。どうしてそんなことが起こりうるのでしょう? 答えは簡単です。この足し算で、r0 の 32 ビットレジスタがオーバーフローしたのです。
 
@@ -2459,25 +2379,27 @@ CPSR を調べると、16 進数の 20000010、つまり 2 進数の 0010 0000 0
 
 来週は、ADDS のハックに飛び込みます。
 
-* Part 19 – Hacking ADDS
+** Part 19 – Hacking ADDS
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 もう一度、コードを確認しましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520215587042.jpg][画像]]
+
 もう一度、10 進数の 100 を r1 に、4,294,967,295 を r2 に入れます。次に r1 と r2 を足して、r0 に入れます。
 
-デバッグしましょう:
+デバッグしましょう!
 
-もう一度、フラグを CPSR にセットする adds が見えます。GDB でデバッグするときは、CPSR の値が 16 進数であることを覚えておく必要があります。どのフラグがセットされているかを見るには、16 進数を 2 進数に変換しなければなりません。今後のチュートリアルで、この例を
+[[https://0xinfection.github.io/reversing/imgs/1520594576879.jpg][画像]]
 
-デバッグしたりハックしたりし始めると、意味がつかめてきます。
+もう一度、フラグを CPSR にセットする adds が見えます。GDB でデバッグするときは、CPSR の値が 16 進数であることを覚えておく必要があります。どのフラグがセットされているかを見るには、16 進数を 2 進数に変換しなければなりません。今後のチュートリアルで、この例をデバッグしたりハックしたりし始めると、意味がつかめてきます。
 
 CPSR のビット 31、20、29、28 が、次のものを示すことを覚えておく必要があります:
 
-ビット 31 - N = ネガティブフラグ(Negative Flag)
+ビット 31 – N = ネガティブフラグ(Negative Flag)
 
-ビット 30 - Z = ゼロフラグ(Zero Flag)
+ビット 30 – Z = ゼロフラグ(Zero Flag)
 
 ビット 29 - C = キャリーフラグ(Carry Flag)
 
@@ -2497,6 +2419,8 @@ CPSR は 16 進数の 10 です。16 進数の 10 を 2 進数にすると 0001 
 
 もう一度ステップすると、どうなるか見てみましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520149286284.jpg][画像]]
+
 r2 に、10 進数の 4294967295、つまり 0xffffffff が入っているのが分かります。もう一度ステップすると、CPSR が 0001 から 0010 に変わることは分かっています。それは次の意味です:
 
 ビット 31、30、29、28(NZCV)の 2 進数の値は 0010 で、次の意味になります:
@@ -2511,7 +2435,11 @@ r2 に、10 進数の 4294967295、つまり 0xffffffff が入っているのが
 
 この動作で、キャリーフラグがセットされます。ですが、ハックしましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520147275008.jpg][画像]]
+
 r2 をハックして、値を 10 進数の 1、16 進数の 0x1 に変えました。前回は CPSR が 0010 になったことは、もう分かっています。今回はこれをハックしたので、ステップしたとき、CPSR がどうなるか見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520211562604.jpg][画像]]
 
 バン! ハック成功です。r0 は 101 になり、キャリーフラグは立たず、CPSR は 16 進数の 0x10、つまり 2 進数の 0001 のままです。それは次の意味です:
 
@@ -2529,13 +2457,15 @@ r2 をハックして、値を 10 進数の 1、16 進数の 0x1 に変えまし
 
 来週は、ADC に飛び込みます。
 
-* Part 20 – ADC
+** Part 20 – ADC
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 ADC は ADD と同じですが、キャリーフラグがセットされていれば 1 を足します。ADC で作業するときは、CPSR、つまりステータスレジスタに、特に注意を払う必要があります。
 
 例を見て説明しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1520238027219.jpg][画像]]
 
 10 進数の 100 を r1 に、4,294,967,295 を r2 に、10 進数の 100 を r3 に、10 進数の 100 を r4 に入れます。次に r1 と r2 を足して r0 に入れ、続いて r3 と r4 を足して r5 に入れます。
 
@@ -2552,7 +2482,7 @@ ld -o adc adc.o
 
 来週は、ADC のデバッグに飛び込みます。
 
-* Part 21 – Debugging ADC
+** Part 21 – Debugging ADC
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2560,19 +2490,23 @@ ld -o adc adc.o
 
 コードを見直しましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520042704437.jpg][画像]]
+
 10 進数の 100 を r1 に、4,294,967,295 を r2 に、10 進数の 100 を r3 に、10 進数の 100 を r4 に入れます。次に r1 と r2 を足して r0 に入れ、続いて r3 と r4 を足して r5 に入れます。
 
 フラグを CPSR にセットする adds が見えます。GDB でデバッグするときは、CPSR の値が 16 進数であることを、もう一度覚えておく必要があります。どのフラグがセットされているかを見るには、16 進数を 2 進数に変換しなければなりません。今後のチュートリアルで、この例をデバッグしたりハックしたりし始めると、意味がつかめてきます。
 
 先週、自分に問いかけてほしい質問を出しました。r3(10 進数の 100)を r4(10 進数の 100)に足したら、何が起きるでしょう? フラグを adds の結果でセットする上の例で、r5 の値はいくつになると思いますか?
 
+[[https://0xinfection.github.io/reversing/imgs/1520150885116.jpg][画像]]
+
 さて、r3 と r4 の 10 進数の 100 と 100 を足すと、r5 には 10 進数の 201 が入ります! 何か壊れているのでしょうか? ADC は ADD と同じですが、キャリーフラグがセットされていれば 1 を足します。だから、r5 に余分な 1 が付いたのです。
 
 もう一度、CPSR のビット 31、20、29、28 が、次のものを示すことを覚えておく必要があります:
 
-ビット 31 - N = ネガティブフラグ(Negative Flag)
+ビット 31 – N = ネガティブフラグ(Negative Flag)
 
-ビット 30 - Z = ゼロフラグ(Zero Flag)
+ビット 30 – Z = ゼロフラグ(Zero Flag)
 
 ビット 29 - C = キャリーフラグ(Carry Flag)
 
@@ -2584,7 +2518,7 @@ CPSR は 16 進数の 20000010 です。16 進数の 20000010 の最上位ビッ
 
 ネガティブフラグはセットされていない(NOT Set)
 
-ゼロフラグはセットされていない(NOT Set)
+ゼロフラグはセットされていない(NOT SET)
 
 キャリーフラグがセットされている(SET)
 
@@ -2594,7 +2528,7 @@ CPSR は 16 進数の 20000010 です。16 進数の 20000010 の最上位ビッ
 
 来週は、ADC のハックに飛び込みます。
 
-* Part 22 – Hacking ADC
+** Part 22 – Hacking ADC
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2602,19 +2536,27 @@ CPSR は 16 進数の 20000010 です。16 進数の 20000010 の最上位ビッ
 
 もう一度、コードを見直しましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520144168134.jpg][画像]]
+
 10 進数の 100 を r1 に、4,294,967,295 を r2 に、10 進数の 100 を r3 に、10 進数の 100 を r4 に入れます。次に r1 と r2 を足して r0 に入れ、続いて r3 と r4 を足して r5 に入れます。
+
+[[https://0xinfection.github.io/reversing/imgs/1520170920932.jpg][画像]]
 
 プログラムを実行して、4,294,967,295 を r2 に移すところまでステップします。この r2 の値をハックして、10 進数の 100 に変えましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520230872538.jpg][画像]]
+
 さらに何回かステップしましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1520243287330.jpg][画像]]
 
 では、r3 と r4 の 10 進数の 100 と 100 を足すと、r5 には 10 進数の 200 が入ります! 先週は 201 だったのを覚えていますか? 下で CPSR を調べましょう。
 
 もう一度、CPSR のビット 31、20、29、28 が、次のものを示すことを覚えておく必要があります:
 
-ビット 31 - N = ネガティブフラグ(Negative Flag)
+ビット 31 – N = ネガティブフラグ(Negative Flag)
 
-ビット 30 - Z = ゼロフラグ(Zero Flag)
+ビット 30 – Z = ゼロフラグ(Zero Flag)
 
 ビット 29 - C = キャリーフラグ(Carry Flag)
 
@@ -2626,7 +2568,7 @@ CPSR は 16 進数の 10 です。16 進数の 10 の最上位ビットを 2 進
 
 ネガティブフラグはセットされていない(NOT Set)
 
-ゼロフラグはセットされていない(NOT Set)
+ゼロフラグはセットされていない(NOT SET)
 
 キャリーフラグはセットされていない(NOT SET)
 
@@ -2636,7 +2578,7 @@ CPSR は 16 進数の 10 です。16 進数の 10 の最上位ビットを 2 進
 
 来週は、SUB に飛び込みます。
 
-* Part 23 – SUB
+** Part 23 – SUB
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2645,6 +2587,8 @@ ARM の引き算には、SUB、SBC、RSB、RSC の 4 つの命令があります
 SUBS、SBCS、RSBS、RSCS のように、それぞれの末尾に S を付けると、フラグに影響することを覚えておいてください。フラグについては、これまでのレッスンで十分に時間をかけたので、もうしっかり理解できているはずです。
 
 SUB の例を見てみましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1520194165815.jpg][画像]]
 
 コンパイルするには:
 
@@ -2657,7 +2601,7 @@ ld -o sub sub.o
 
 来週は、SUB のデバッグに飛び込みます。
 
-* Part 24 – Debugging SUB
+** Part 24 – Debugging SUB
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2667,17 +2611,23 @@ SUBS、SBCS、RSBS、RSCS のように、それぞれの末尾に S を付ける
 
 SUB の例をもう一度確認しましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520242319262.jpg][画像]]
+
 10 進数の 67 を r1 に、10 進数の 53 を r2 に移し、r1 – r2 を引いて、結果を r0 に入れるだけです。
 
-デバッグしましょう。
+デバッグしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1520211071860.jpg][画像]]
 
 ご覧のとおり、レジスタはクリアされています。ステップを進めて、r0 の値がどうなるか見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520241790816.jpg][画像]]
 
 上のとおり、r0 には 10 進数の 14 が入りました。予想どおりの結果です。
 
 来週は、SUB のハックに飛び込みます。
 
-* Part 25 – Hacking SUB
+** Part 25 – Hacking SUB
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2687,11 +2637,17 @@ SUBS、SBCS、RSBS、RSCS のように、それぞれの末尾に S を付ける
 
 SUB の例をもう一度確認しましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1520108821352.jpg][画像]]
+
 10 進数の 67 を r1 に、10 進数の 53 を r2 に移し、r1 – r2 を引いて、結果を r0 に入れるだけです。
 
-ハックしましょう。
+ハックしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1520481500035.jpg][画像]]
 
 ご覧のとおり、レジスタはクリアされています。ステップを進めて、少しハックを加えたとき、r0 の値がどうなるか見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520195082047.jpg][画像]]
 
 上のとおり、r0 には 10 進数の 17 が入りました。r2 の値を 10 進数の 53 ではなく 50 にハックしたので、予想どおりの結果です。
 
@@ -2699,11 +2655,13 @@ ARM アセンブリを学ぶ旅にご参加いただき、みなさんに感謝�
 
 このチュートリアルの目的は、ARM アセンブリの確かな土台を築いてもらうことでした。それは果たせたと思っています。みなさん、ありがとうございました。未来のリバースエンジニアになるみなさんに、お会いできる日を楽しみにしています!
 
+* ARM-32 Course 2
+
 The 32-bit ARM Architecture (Part 2)
 
 さっそく飛び込みましょう!
 
-* Part 1 – The Meaning Of Life Part 2
+** Part 1 – The Meaning Of Life Part 2
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2735,9 +2693,421 @@ ARM は、高度な RISC マシンです。複雑きわまる CISC のアーキ�
 
 作業はターミナルだけで行うので、きれいな絵やグラフィックスはありません。GNU ツールキットを使って、コードベースをコンパイルし、デバッグする、ハードコアで、飾り気のない骨組みだけで進めます。
 
+-----
+
 来週は、2 進数の体系に飛び込んで、10 進数や 16 進数と比べながら違いを確かめます。先へ進むための、しっかりとした理解の枠組みを作るためです。
 
-* Part 11 - Firmware Boot Procedures
+** Part 2 – Number Systems
+
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
+
+マイクロプロセッサの核心にあるのは、+5V(オン、つまり 1)か 0V(オフ、つまり 0)のどちらかの 2 進数の並びです。0 や 1 の 1 つ 1 つは、マイクロプロセッサ内の 1 ビットの情報を表します。8 ビットの組み合わせが、1 バイトになります。
+
+2 進数に飛び込む前に、なじみのある 10 進数を見てみましょう。2017 という数は、2 千と 17、つまり「二千十七」と理解しますね。
+
+[[https://0xinfection.github.io/reversing/imgs/1520147341286.jpg][画像]]
+
+2 進数の体系と、その動作の基本を見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520216778060.jpg][画像]]
+
+2 進数を 10 進数に変換するには、ごく簡単に次のようにします。2 進数の 0101 1101 を例にすると、ご覧のとおり、10 進数の 93 になります。
+
+[[https://0xinfection.github.io/reversing/imgs/1520212802125.jpg][画像]]
+
+値の列にある値を足すと、0 + 64 + 0 + 16 + 8 + 4 + 0 + 1 = 10 進数の 93 になります。
+
+10 進数を 2 進数に変換するには、最上位のビットから順に、引き算ができるかを確かめます。できるなら、2 進数の桁に 1 を置き、余りを次の行へ持ち越します。10 進数の 120 を例にしましょう。これは 2 進数の 0111 1000 です。
+
+[[https://0xinfection.github.io/reversing/imgs/1520194446121.jpg][画像]]
+
+1) 128 は 120 に収まるか: いいえ。したがって 0。
+
+2) 64 は 120 に収まるか: はい。したがって 1。そして 120 – 64 = 56。
+
+3) 32 は 56 に収まるか: はい。したがって 1。そして 56 – 32 = 24。
+
+4) 16 は 24 に収まるか: はい。したがって 1。そして 24 – 16 = 8。
+
+5) 8 は 8 に収まるか: はい。したがって 1。そして 8 – 8 = 0。
+
+6) 4 は 0 に収まるか: いいえ。したがって 0。
+
+7) 2 は 0 に収まるか: いいえ。したがって 0。
+
+8) 1 は 0 に収まるか: いいえ。したがって 0。
+
+2 進数を 16 進数に変換したいときは、次の表を使うだけです。
+
+[[https://0xinfection.github.io/reversing/imgs/1520211831076.jpg][画像]]
+
+0101 1111 のような 2 進数を 16 進数に変換してみましょう。そのためには、表を見て、4 ビットの組み合わせであるニブルごとに照らし合わせるだけです。8 ビットは 1 バイトに等しく、2 ニブルは 1 バイトに等しいことを覚えておいてください。
+
+0101 = 5
+
+1111 = F
+
+したがって、2 進数の 0101 1111 = 16 進数の 0x5f です。0x という表記は、16 進数を表します。
+
+16 進数から 2 進数へは、逆のことをするだけなので、とても簡単です。たとえば:
+
+0x3a = 0011 1010
+
+3 = 0011
+
+A = 1010
+
+16 進数の 1 桁が 1 ニブルの長さで、したがって 16 進数の 2 桁が 1 バイトの長さだ、ということを理解しておくのが大切です。
+
+16 進数から 10 進数に変換するには、次のようにします:
+
+0x5f = 95
+
+5 = 5 x 16^1 = 5 x 16 = 80
+
+F = 15 x 16^0 = 15 x 1 = 15
+
+したがって、80 + 15 = 95 で、これが 16 進数の 0x5f だと分かります。
+
+最後に、10 進数から 16 進数への変換です。10 進数の 850 を例にしましょう。これは 16 進数の 352 です。
+
+[[https://0xinfection.github.io/reversing/imgs/1520238915130.jpg][画像]]
+
+数字を下から上へ並べると、16 進数の 352 になります。
+
+「コンピュータが全部やってくれるのに、なんだってこんなガラクタを学ぶために、貴重な時間をムダにしなきゃならないんだ!」
+
+リバースエンジニアの知り合いがいたら、ぜひ少し時間を取って、いまの質問をぶつけてみてください。
+
+現実は、上のことがどう動くかを「しっかり」理解していなければ、ARM プロセッサのレジスタがデータをどう保持し、どう操作するのかを把握するのに苦労する、ということです。ARM プロセッサが 2 進数のオーバーフローをどう扱い、それがキャリー演算の動き方にどう影響するのかも、つかむのに苦労しますし、比較演算がどう動くのか、さらには、いちばん単純なアセンブリコードのいちばん基本的な演算でさえ、理解できないでしょう。
+
+上のことを暗記しなさいとか、それぞれの例を千回ずつやりなさい、と言っているのではありません。お願いしたいのは、時間をかけて、文字どおりすべてが、本当にすべてが、プロセッサの中の 2 進数のビットに行き着くのだということを、本当に理解してもらうことです。
+
+アセンブリ、Python、Java、C、C++、R、JavaScript、あるいは世に出るほかのどんな新しい言語のアプリケーションを作る、デバッグする、ハックする場合でも、最終的にはすべてが、+5V か 0V を表す 2 進数の 0 と 1 に行き着かなければ「なりません」。
+
+人間は 10 進数の体系で動いています。プロセッサは 16 進数(基数 16)の体系で動きます。Linux とあわせて扱うレジスタは、32 ビットのサイズでアドレス指定されます。プロセッサのレジスタの話を始めると、どれも 32 ビット幅だと学びます(厳密には BCM2837 は 64 ビット幅ですが、私たちが使っている Linux のバージョンは 32 ビットなので、各レジスタの 32 ビット分だけをアドレス指定します)。
+
+来週は、2 進数の足し算に飛び込みます! お楽しみに!
+
+** Part 3 – Binary Addition
+
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
+
+2 進数の足し算は、4 通りのどれかの形で起こります:
+
+#+begin_src text
+0 + 0 = 0
+1 + 0 = 1
+0 + 1 = 1
+1 + 1 = 0 (1) [One Plus One Equals Zero, Carry One]
+#+end_src
+
+(1) は桁上がりのビットを意味することを覚えておいてください。ごく単純に言えば、オーバーフローのことです。
+
+次の 4 ビットのニブルの例を見てみましょう:
+
+#+begin_src text
+  0111
++ 0100
+= 1011
+#+end_src
+
+3 ビット目に、はっきりとした桁上がりがあります。もし 8 ビット目に桁上がりがあれば、CPU 内でキャリーフラグが生成されます。
+
+8 ビットの数を調べてみましょう:
+
+#+begin_src text
+  01110000
++ 01010101
+= 11000101
+#+end_src
+
+もし次のようなら:
+
+#+begin_src text
+     ﻿﻿11110000
++    11010101
+= (1)11000101
+#+end_src
+
+ここでは、桁上がりのビットがあり、CPU 内のキャリーフラグが 1、つまり真になります。キャリーフラグについては、後のチュートリアルで扱います。この例は参照できるように、覚えておいてください。理解することがとても重要です。
+
+来週は、2 進数の引き算に飛び込みます! お楽しみに!
+
+** Part 4 – Binary Subtraction
+
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
+
+2 進数の引き算は、引く数の負の値を足すことにほかなりません。たとえば 8 + - 4 の場合、出発点はゼロで、そこから正の方向に 8 つ進み、次に負の方向に 4 つ進むと、値 4 が得られます。
+
+2 進数では符号ビットを使います。ビット 7 が数の符号を表し、0 が正、1 が負です。
+
+[[https://0xinfection.github.io/reversing/imgs/1520215170654.jpg][画像]]
+
+上の例は -2 を表しています。
+
+2 の補数という考え方を使います。各ビットを反転させて、最後に 1 を足します。
+
+2 進数の 2 を調べましょう。
+
+00000010
+
+ビットを反転させます。
+
+11111101
+
+[[https://0xinfection.github.io/reversing/imgs/1520247605526.jpg][画像]]
+
+引き算の演算を見てみましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1520212177447.jpg][画像]]
+
+では (1) とは何か、と思うかもしれません。これはオーバーフローのビットです。今後のチュートリアルで、オーバーフローフラグやキャリーフラグと呼ばれるものを調べます。
+
+来週は、ワード長に飛び込みます! お楽しみに!
+
+** Part 5 – Word Lengths
+
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
+
+私たちが扱っているシステムオンチップには、32 ビットの ARM CPU が載っています。32 ビットは、実際には 4 バイトの情報で、これが 1 ワードを構成します。
+
+以前の x86 アセンブリのチュートリアルを覚えていれば、ワードは 16 ビットでした。アーキテクチャが違えば、ワードの定義も違います。
+
+この ARM CPU では、ワードの最上位ビットはビット 31 にあります。したがって、そこでオーバーフローが起きると、桁上がりが生じます。
+
+このアーキテクチャで最小のアドレスは 0x00000000 から始まり、0xFFFFFFFF まで続きます。プロセッサはメモリをワードのブロック、つまり 4 バイトごとに見ます。ワードの先頭に対応するメモリアドレスをワード境界と呼び、これは 4 で割り切れます。たとえば、これが最初のワードです:
+
+#+begin_src text
+0x00000000
+0x00000004
+0x00000008
+0x0000000C
+#+end_src
+
+では、なぜこれが重要なのでしょう? 命令の取り出しと実行という考え方があり、プロセッサが命令を扱うときは、正しく実行するために、この流儀で動かなければなりません。
+
+アセンブリのコーディングに飛び込む前に、CPU がどう動作するかの基礎を理解しておくことが決定的に重要です。この枠組みを解説する講義はまだいくつかあります。最後までついてきてくれているみなさんに感謝します!
+
+来週は、レジスタに飛び込みます! お楽しみに!
+
+** Part 6 – Registers
+
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
+
+ARM マイクロプロセッサは内部にストレージを持っているので、外部メモリへのアクセスが必要なくなり、どんな演算もずっと速くなります。モードには、ユーザーモードと Thumb モードの 2 つがあります。ここでは、ユーザーモードに焦点を当てます。最終的に目指すのは、マイクロコントローラのデバイスに向いたベアメタルのプログラミングではなく、Linux OS 上のシステムオンチップ向けの開発だからです。
+
+ユーザーモードには、16 個のレジスタと CPSR レジスタがあり、それぞれ 1 ワード長、つまり各 32 ビット、各 8 バイトです。
+
+レジスタ R0 〜 R12 は汎用レジスタです。R13 〜 R15 と CPSR には、それぞれ固有の目的があります。簡単な表で見てみましょう。
+
+#+begin_src text
+R0 GPR (General-Purpose Register)
+R1 GPR (General-Purpose Register)
+R2 GPR (General-Purpose Register)
+R3 GPR (General-Purpose Register)
+R4 GPR (General-Purpose Register)
+R5 GPR (General-Purpose Register)
+R6 GPR (General-Purpose Register)
+R7 GPR (General-Purpose Register)
+R8 GPR (General-Purpose Register)
+R9 GPR (General-Purpose Register)
+R10 GPR (General-Purpose Register)
+R11 GPR (General-Purpose Register)
+R12 GPR (General-Purpose Register)
+R13 Stack Pointer
+R14 Link Register
+R15 Program Counter
+CPSR Current Program Status Register
+#+end_src
+
+レジスタを非常に細かく理解することが決定的に重要です。この時点で、R0 〜 R12 が汎用で、プログラムを作るときにデータを操作するために使われることは分かっています。さらに、携帯電話やほかの ARM デバイスの 16 進ダンプからバイナリをばらしたりリバースしたりするとき、それがどんな高水準言語で書かれていても、最終的にはアセンブリに行き着きます。そのアセンブリで、上述のような操作を把握し理解するには、レジスタと、それがどう動くのかを理解する必要があります。
+
+私たちが扱っているチップは、ロード・ストア型のマシンとして知られています。つまり、レジスタに、あるレジスタかメモリ上の位置の内容をロードでき、メモリ上の位置かレジスタの位置に、あるレジスタの内容をストアできます。たとえば:
+
+#+begin_src text
+ldr, r4, [r10] @
+    load r4 with the contents of r10, if r10 had the decimal value of
+    say 22, 22 would go to r4
+
+str, r9, [r4] @
+    store r9 contents into location in r4, if r9 had 0x02 hex,
+    0x02 would be stored into location r4
+#+end_src
+
+@ は、その行でそれ以降に続くものがコメントで、無視されるべきものであることを、コンパイラに示すだけです。
+
+これから数週間は、時間をかけて、特別な目的を持つレジスタを 1 つずつ見ていくので、それぞれが何をするのかをしっかり理解できます。
+
+来週は、プログラムカウンタについて、さらに詳しく見ていきます! お楽しみに!
+
+** Part 7 – Program Counter
+
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
+
+これから数週間かけて、レジスタに飛び込んでいきます。それぞれの役割と、何ができるのかを、しっかり理解してもらうためです。
+
+PC、つまりプログラムカウンタから始めます。プログラムカウンタは、次に実行される命令がどれかを CPU に指示する役割を担います。PC は文字どおり、次に取り出される命令のアドレスを保持しています。
+
+コーディングでは、PC を PC とも、R15 とも呼べます。レジスタ 15 がプログラムカウンタだからです。扱いには「注意」が必要です。間違った値を設定すると、実行ファイルを簡単にクラッシュさせてしまうことがあるからです。
+
+コードの中から PC を直接制御できます:
+
+#+begin_src asm
+mov r15, 0x00000000
+#+end_src
+
+それを試すことはおすすめしません。Thumb モードではないので、指定されたプログラム領域ではなく OS の領域へ行ってしまい、フォルトを起こすからです。
+
+この ARM プロセッサでは、標準の呼び出し規約に従います。つまり、パラメータは、サブルーチンを呼び出す前にレジスタ R0 〜 R3 に値を置くことで渡され、サブルーチンは、戻る前に R0 に値を入れることで値を返します。
+
+これは、スタック操作やリンクレジスタを扱うとき、実行の流れがどうなるかを考えるうえで、理解しておくことが重要です。それらについては、今後のチュートリアルで扱います。
+
+バイナリをハックしたりリバースしたりするとき、サブルーチンの実行をテストしたい場合や、プログラムがどう流れるのかを学んで、それを分解し、何をしているのかを正確に理解したい場合は、PC を制御することが欠かせません。
+
+来週は、CPSR について、さらに詳しく見ていきます! お楽しみに!
+
+** Part 8 - CPSR
+
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
+
+CPSR レジスタは、プログラムに関する情報と、特定の演算の結果を格納します。それぞれのレジスタ内のビットには、あらかじめ割り当てられた条件があり、それが起きたかどうかが調べられます。これがフラグです。
+
+このレジスタは、合計 32 ビットです。いちばん気にかける上位 4 ビットは、次のとおりです:
+
+ビット 31 – N = ネガティブフラグ(Negative Flag)
+
+ビット 30 – Z = ゼロフラグ(Zero Flag)
+
+ビット 29 – C = キャリーフラグ(Carry Flag)(符号なし演算)
+
+ビット 28 – V = オーバーフローフラグ(Overflow flag)(符号付き演算)
+
+命令が完了したとき、上のような場面にあてはまれば、CPSR が更新されることがあります。条件のどれかが成立すると、それぞれのビットに 1 が入ります。
+
+CPSR のフラグに直接影響する命令は 2 つあり、CMP と CMN です。CMP は比較で、たとえば次のようなものです:
+
+#+begin_src asm
+CMP R1, R0 @ notational subtraction where R1 – R0 and if the result is 0, bit 30 Z would be set to 1
+#+end_src
+
+このあとにたいてい続く、もっとも論理的なコマンドは BEQ = branch if equal(等しければ分岐)です。ゼロフラグがセットされていたら、コード内の別のラベルへ分岐する、という意味です。
+
+CMP では、2 つのオペランドが等しければ、結果はゼロです。CMN も同じ比較を行いますが、2 つ目のオペランドの符号を反転させます。たとえば:
+
+#+begin_src asm
+CMN R1, R0 @ R1 - (-R0) or R1 + R0
+#+end_src
+
+SUB コマンドを使うときは、その結果で CPSR は更新「されません」。フラグを更新したければ、SUBS コマンドを使う必要があります。
+
+来週は、リンクレジスタについて、さらに詳しく見ていきます! お楽しみに!
+
+** Part 9 - Link Register
+
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
+
+リンクレジスタ(R14)は、関数呼び出しのリターンアドレスを保持するために使われます。
+
+BL(リンク付き分岐)命令がサブルーチンを呼び出すとき、リンクレジスタには、そのサブルーチンのリターンアドレスがセットされます。BL はコード内の別の場所へジャンプし、終わると、BL のコード部分のすぐ後ろへ戻ることができます。サブルーチンが戻るとき、リンクレジスタがそのアドレスをプログラムカウンタに戻します。
+
+リンクレジスタは、スタックを含むメモリへの書き込みや読み出しを必要としません。そのため、小さなサブルーチンを繰り返し呼び出すとき、実行時間のかなりの割合を節約できます。
+
+BL が実行されると、リターンアドレス(次に実行される命令のアドレス)が、LR、つまり R14 にロードされます。サブルーチンが終わると、LR が PC(プログラムカウンタ)、つまり R15 に直接コピーされ、コードの実行は、ソースコード上で、それまでいた場所から続きます。
+
+コードの時間です! ここのコード例で、すべてを理解できなくても、落ち込まないでください。これから数レッスンのうちに、はっきりしてきます。
+
+[[https://0xinfection.github.io/reversing/imgs/1520232099195.jpg][画像]]
+
+コンパイルするには:
+
+#+begin_src sh
+as -o lr_demo.o lr_demo.s
+
+ld -o lr_demo lr_demo.o
+#+end_src
+
+ここで作った簡単な例は、ほぼ見たとおりの内容です。開始して、no_return サブルーチンに進み、my_function サブルーチンに進み、次に wrap_up サブルーチンに進んで、最後に終了します。
+
+[[https://0xinfection.github.io/reversing/imgs/1520190659000.jpg][画像]]
+
+デバッガである GDB に飛び込んで、各ステップで何が起きているのかを正確に見る必要があります:
+
+ご覧のとおり、デバッガ内でステップするたびに、no_return から my_function へ進み、プログラムカウンタがリンクレジスタからアドレスを受け取るまで wrap_up を飛ばす、という進み方が正確に分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1520221355382.jpg][画像]]
+
+ここでは、wrap_up から exit への進み方が分かります。
+
+来週、スタックがどう動くのかを見るとき、これが基本の動作になります。LR がこの過程の欠かせない一部だからです。
+
+来週は、スタックポインタに飛び込みます! お楽しみに!
+
+** Part 10 - Stack Pointer
+
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
+
+スタックは抽象データ型で、LIFO(後入れ先出し)です。値をスタックにプッシュするとスタックポインタに入り、スタックからポップするときは、スタックから値を取り出して、あなたが選んだレジスタに入れます。
+
+コードの時間です! もう一度言いますが、ここのコード例で、すべてを理解できなくても、落ち込まないでください。これから数レッスンのうちに、はっきりしてきます。
+
+[[https://0xinfection.github.io/reversing/imgs/1520149187367.jpg][画像]]
+
+コンパイルするには:
+
+#+begin_src sh
+as -o sp_demo.o sp_demo.s
+
+ld -o sp_demo sp_demo.o
+#+end_src
+
+もう一度、バイナリを GDB に読み込んで、何が起きているのかを見ましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520209893418.jpg][画像]]
+
+1 回ステップインしましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520232603248.jpg][画像]]
+
+16 進数の 30、つまり 10 進数の 48 が r7 に移されたのが分かります。もう一度ステップインしましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520238832288.jpg][画像]]
+
+sp の値が 0x7efff3a0 から 0xefff39c に変わったのが分かります。4 バイトだけ後ろへ動いたことになります。どうしてスタックポインタが後ろへ動いているんだ、と思うでしょう!
+
+答えは、スタックが「下向き」に伸びる、という事実にあります。スタックの先頭というと、皿が 1 枚ずつ、前の皿の「下」へ重ねられていくところを想像するかもしれません。
+
+もともと sp は 0x7efff3a0 にありました。
+
+[[https://0xinfection.github.io/reversing/imgs/1520218097215.jpg][画像]]
+
+r7 をスタックにプッシュしたので、スタックポインタの新しい値は 0x7efff39c です。スタックが、メモリ上で本当に「下向き」に伸びていることが分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1520239285552.jpg][画像]]
+
+もう一度ステップインしましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520143279567.jpg][画像]]
+
+16 進数の 10、つまり 10 進数の 16 が r7 に移されたのが分かります。sp は変わっていないことに注意してください。
+
+もう一度ステップインする前に、sp の中の値を見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520216970660.jpg][画像]]
+
+もう一度ステップインしましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520233070958.jpg][画像]]
+
+スタックの中の値がスタックからポップされて、r7 に戻されたのが分かります。したがって、16 進数の 30 が r7 に戻り、sp も 0x73fff3a0 に戻っています。
+
+[[https://0xinfection.github.io/reversing/imgs/1520232081853.jpg][画像]]
+
+ぜひ時間をかけて、コードを自分で入力し、コンパイルしてリンクし、GDB でバイナリをステップ実行してみてください。スタック操作は、リバースエンジニアリングとマルウェア解析を理解するうえで、またあらゆる種類のデバッグでも、決定的に重要です。
+
+来週は、ARM のファームウェアのブート手順に飛び込みます。
+
+** Part 11 - Firmware Boot Procedures
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2809,7 +3179,43 @@ https://www.raspberrypi.org/wp-content/uploads/2012/02/BCM2835-ARM-Peripherals.p
 
 来週は、フォン・ノイマン型アーキテクチャに飛び込みます。
 
-* Part 14 - Hello World
+** Part 12 - Von Neumann Architecture
+
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
+
+ARM はロード・ストア型のマシンで、算術論理演算装置はレジスタそのものにだけ作用します。RAM に書き出す必要があるデータは、制御ユニットが、同じデータバスを共有するメモリとレジスタの間で移動させます。
+
+[[https://0xinfection.github.io/reversing/imgs/1520233777770.jpg][画像]]
+
+このアーキテクチャの CPU チップには、制御ユニットと算術論理演算装置(それにローカルなメモリ)があり、メインメモリは、マザーボード上にある RAM スティックの形をとっています。
+
+プログラム内蔵方式のデジタルコンピュータとは、プログラムの命令を、データと同じように、読み書き可能なランダムアクセスメモリ、つまり RAM に保持するものです。
+
+来週は、命令パイプラインに飛び込みます。
+
+** Part 13 - Instruction Pipeline
+
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
+
+プロセッサは、3 つの独立したフェーズで動作します:
+
+1) フェッチフェーズ(Fetch Phase)– 制御ユニットが、メモリから命令を取り出して、命令レジスタにロードします。
+
+2) デコードフェーズ(Decode Phase)– 制御ユニットが、その命令を実行するために、プロセッサ内のすべてのハードウェアを設定します。
+
+3) 実行フェーズ(Execute Phase)– プロセッサが、その命令または演算の結果を計算します。
+
+プロセッサが命令 1 を処理しているとき、それはフェッチフェーズにある、と言います。プロセッサが命令 2 を処理しているときは、命令 1 がデコードフェーズに入り、命令 2 がフェッチフェーズに入ります。プロセッサが命令 3 を処理しているときは、命令 2 がデコードの段階に入り、命令 1 が実行の段階に入ります。
+
+[[https://0xinfection.github.io/reversing/imgs/1520148744958.jpg][画像]]
+
+分岐命令が起きると、パイプラインが破棄されて、新しいサイクルの組で最初からやり直しになることがあります。この点を覚えておいてください。
+
+これで、ARM アセンブリと、メモリと各レジスタの間のロード・ストア機能に関する動作、そして命令セットの流れの基本について、しっかりとした土台と背景が身につきました。
+
+来週は、最初の C++ プログラムに飛び込みます!
+
+** Part 14 - Hello World
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2829,6 +3235,8 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1520191083072.jpg][画像]]
+
 これをコンパイルするには、次のように入力するだけです:
 
 #+begin_src sh
@@ -2840,6 +3248,8 @@ g++ example1.cpp -o example1
 #+begin_src sh
 ./example1
 #+end_src
+
+[[https://0xinfection.github.io/reversing/imgs/1520237920732.jpg][画像]]
 
 成功です! 標準出力、つまりターミナルに「Hello World」と表示されました!
 
@@ -2871,13 +3281,17 @@ using namespace std; と宣言する例を、たくさん目にするでしょ�
 
 来週は、Hello World のデバッグに飛び込みます。
 
-* Part 15 - Debugging Hello World
+** Part 15 - Debugging Hello World
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 先週のコードを見直しましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520191246374.jpg][画像]]
+
 デバッグしましょう! GNU デバッガである GDB を起動して、C++ のバイナリを分解し、ARM アセンブリで 1 行ずつステップ実行します。
+
+[[https://0xinfection.github.io/reversing/imgs/1520232284963.jpg][画像]]
 
 これが、いま目にしている ARM の逆アセンブルです。どんな言語でプログラムを書いても、最終的にはこのレベルまで降りてきます。
 
@@ -2885,9 +3299,7 @@ using namespace std; と宣言する例を、たくさん目にするでしょ�
 
 元のソースコードでデバッグして、それがアセンブリとどうきれいに対応するのかを見ないのはなぜだろう、と思っているかもしれません。答えは、プロのリバースエンジニアになると、バイナリをリバースするときに、ソースコードを見るという贅沢は許されないからです。
 
-これは子どもでも分かるほど簡単な例で、このシリーズでは、効果的な技法を学べるように、引き続きごく簡単な例で進めていきます。ここでテキストベースのデバッガを使っているのは、何が起きているのかを完全に理解してもらうためと、
-
-さらに、見知らぬマシンの中で実行中のプロセスにアタッチしなければならなくなったときに、きちんとデバッグしたりハックしたりする方法が分かるように、訓練を積んでもらうためでもあります。
+これは子どもでも分かるほど簡単な例で、このシリーズでは、効果的な技法を学べるように、引き続きごく簡単な例で進めていきます。ここでテキストベースのデバッガを使っているのは、何が起きているのかを完全に理解してもらうためと、さらに、見知らぬマシンの中で実行中のプロセスにアタッチしなければならなくなったときに、きちんとデバッグしたりハックしたりする方法が分かるように、訓練を積んでもらうためでもあります。
 
 IDA のような見やすいグラフィカルなデバッガではなく、この方法だけに「集中」します。ごく低水準で操作できるようになってほしいからです。
 
@@ -2895,15 +3307,25 @@ IDA のような見やすいグラフィカルなデバッガではなく、こ�
 
 メモリアドレス 0x10750 が、メモリからレジスタ r1 にロードされているのが分かります。文字列を調べて、そのアドレスに何があるか見てみましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520233136878.jpg][画像]]
+
 ほら! 文字列が見えました。そのメモリアドレスに「Hello World!」があります。
 
 main+16 にブレークポイントを置きましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520202291983.jpg][画像]]
+
 レジスタの値を見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520193660539.jpg][画像]]
 
 今度は r1 レジスタの中身を見て、それからバイナリをステップ実行しましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520235567544.jpg][画像]]
+
 「Hello World!」という文字列が、いま r1 の中にあり、それはメモリアドレス 0x10848 にあるのが分かります。最後に、バイナリを最後まで進めましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520190662835.jpg][画像]]
 
 アセンブリを理解し、1 ステップずつデバッグできれば、どんなバイナリでも完全に、究極的に制御できます! もっと複雑なバイナリを本当にリバースエンジニアリングするには、数時間、数日、数週間かかることもあります。ですが、技法は同じで、時間がかかるだけです。
 
@@ -2911,33 +3333,45 @@ main+16 にブレークポイントを置きましょう。
 
 来週は、Hello World のハックに飛び込みます。
 
-* Part 16 - Hacking Hello World
+** Part 16 - Hacking Hello World
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 2 週間前のコードを見直しましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520191330889.jpg][画像]]
+
 もう一度、デバッグしましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520233045514.jpg][画像]]
+
 もう一度、メモリアドレス 0x10750 にある文字列の中身を調べて、プログラムの実行を続けましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520200292099.jpg][画像]]
 
 ご覧のとおり、そこには「Hello World!」という文字列が入っていて、実行を続けると、そのとおりにターミナルに出力されます。
 
 ハックしましょう! そのメモリアドレスの中身を、「Hacked World!」という文字列で上書きして、実行を続けます。
 
+[[https://0xinfection.github.io/reversing/imgs/1520148428152.jpg][画像]]
+
 やった! 初めてのハックです! ご覧のとおり、アセンブリを理解すれば、どんな言語で書かれていても、バイナリ全体を「絶対的に」制御できます。このごく簡単な例では、メモリアドレス 0x10750 の中身をハックできました。実行すると、ターミナル、つまり標準出力に「Hacked World!」と出力されたのです。
 
 もう一度、バイナリを実行して、逆アセンブルしましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520230658310.jpg][画像]]
 
 今度は同じ手順を踏みますが、si を 3 回して、r1 の中の文字列を調べましょう。「Hello World!」が入っているのが分かります。main+12 で、ldr(メモリからレジスタへのロード)が正しく行われたからです。
 
 今度は、r1 を「Hacked World!」にして、実行を続けましょう。ご覧のとおり、今回はメモリではなく、レジスタから出てくる値をハックしました。何かをハックする方法は、いくつもあることが、はっきり見えてきたと思います。ここにあるのは、そのうちの 2 つの簡単な例です。
 
+[[https://0xinfection.github.io/reversing/imgs/1520231520333.jpg][画像]]
+
 リバースエンジニアリングとは、プログラムがどう実行されるのかを理解し、実行の流れを乗っ取り、値を自分の目的に合わせて書き換えることです! 今日、あなたはこのすばらしい旅の、最初の一歩を踏み出しました!
 
 来週は、定数に飛び込みます。
 
-* Part 17 - Constants
+** Part 17 - Constants
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -2961,6 +3395,8 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1520149852856.jpg][画像]]
+
 これをコンパイルするには、次のように入力するだけです:
 
 #+begin_src sh
@@ -2972,6 +3408,8 @@ g++ example2.cpp -o example2
 #+begin_src sh
 ./example2
 #+end_src
+
+[[https://0xinfection.github.io/reversing/imgs/1520148263310.jpg][画像]]
 
 成功です! 標準出力、つまりターミナルに「2017」と表示されました!
 
@@ -2985,37 +3423,51 @@ const キーワードを使って定数であることを示し、そこに整�
 
 来週は、定数のデバッグに飛び込みます。
 
-* Part 18 – Debugging Constants
+** Part 18 – Debugging Constants
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 先週のコードを見直しましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520147783406.jpg][画像]]
+
 デバッグしましょう!
 
+[[https://0xinfection.github.io/reversing/imgs/1520194203208.jpg][画像]]
+
 ご覧のとおり、メモリアドレス 0x10730 の値は 2017 に等しくなっています。先週実行したときと同じように、続けて、値が標準出力(ターミナル)に出力されるのを見ましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520152068447.jpg][画像]]
 
 値がメモリから r1 に移され、それから cout 関数へ分岐してターミナルに出力される様子が、とてもはっきり分かります。この段階で、上のアセンブリが何をしているのか、少し自信を持って理解できるようになっているはずです。
 
 来週は、定数のハックに飛び込みます。
 
-* Part 19 – Hacking Constants
+** Part 19 – Hacking Constants
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 元のコードを見直しましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520195148562.jpg][画像]]
+
 ハックしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1520144504108.jpg][画像]]
 
 ご覧のとおり、メモリアドレス 0x10730 の値は 2017 に等しくなっています。メモリ上のその値を 1981 に変えましょう。続けて、値が 1981 に変わるのを見ましょう! ハック成功です!
 
 別の方法でもハックしましょう! プログラムを再起動して、main+28 にブレークポイントを置き、そのブレークポイントまで進めます。
 
+[[https://0xinfection.github.io/reversing/imgs/1520146785758.jpg][画像]]
+
 続けると、r1 の値が 2017 だと分かります。r1 の値を 1981 に変えましょう。続けると、プログラムが 1981 にハックされたのが分かります!
+
+[[https://0xinfection.github.io/reversing/imgs/1520148769675.jpg][画像]]
 
 来週は、文字変数に飛び込みます。
 
-* Part 20 – Character Variables
+** Part 20 – Character Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3043,6 +3495,8 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1520190636660.jpg][画像]]
+
 これをコンパイルするには、次のように入力するだけです:
 
 g++ example3.cpp -o example3
@@ -3050,6 +3504,8 @@ g++ example3.cpp -o example3
 続けて、次のように入力するだけです:
 
 ./example3
+
+[[https://0xinfection.github.io/reversing/imgs/1520211586776.jpg][画像]]
 
 成功です! 標準出力、つまりターミナルに「n」と表示されました!
 
@@ -3063,13 +3519,17 @@ char キーワードを使って文字変数であることを示し、そこに
 
 来週は、文字変数のデバッグに飛び込みます。
 
-* Part 21 – Debugging Character Variables
+** Part 21 – Debugging Character Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-コードを見直しましょう。
+コードを見直しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1520147096734.jpg][画像]]
 
 デバッグしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1520229910793.jpg][画像]]
 
 うわっ! 分かりにくいですね。データを操作するためにレジスタへロードされているメモリアドレスが、はっきりとは見えません。
 
@@ -3079,9 +3539,13 @@ char キーワードを使って文字変数であることを示し、そこに
 
 main+12 に 0x6e があります。これが文字「n」です。
 
+[[https://0xinfection.github.io/reversing/imgs/1520209360741.jpg][画像]]
+
 何回かステップインすると、値が r3 に置かれたのが分かります。r3 の値を出力すると、「n」という文字が見えます。
 
 続けましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520149197565.jpg][画像]]
 
 予想どおり、「n」が標準出力に出力されたのが分かります。
 
@@ -3089,25 +3553,35 @@ main+12 に 0x6e があります。これが文字「n」です。
 
 来週は、文字変数のハックに飛び込みます。
 
-* Part 22 – Hacking Character Variables
+** Part 22 – Hacking Character Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-コードを見直しましょう。
+コードを見直しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1520232430320.jpg][画像]]
 
 ハックしましょう!
 
+[[https://0xinfection.github.io/reversing/imgs/1520194771044.jpg][画像]]
+
 もう一度、直接の値 0x6e が、main+12 で r3 に移されているのが分かります。これが「n」です。
+
+[[https://0xinfection.github.io/reversing/imgs/1520195499705.jpg][画像]]
 
 4 回ステップインして、r3 の値を確認すると、はっきりと「n」だと分かります。
 
+[[https://0xinfection.github.io/reversing/imgs/1520233196032.jpg][画像]]
+
 r3 の値を「y」にハックして、もう一度 r3 の値を確認しましょう。「y」に変わったことがはっきり分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1520232999022.jpg][画像]]
 
 続けると、ハックがうまくいったのが分かります。「y」という値が標準出力に出力されました。
 
 来週は、ブール変数に飛び込みます。
 
-* Part 23 – Boolean Variables
+** Part 23 – Boolean Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3131,6 +3605,8 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1520192758105.jpg][画像]]
+
 これをコンパイルするには、次のように入力するだけです:
 
 #+begin_src sh
@@ -3138,6 +3614,8 @@ g++ example4.cpp -o example4
 
 ./example4
 #+end_src
+
+[[https://0xinfection.github.io/reversing/imgs/1520196655358.jpg][画像]]
 
 成功です! 標準出力、つまりターミナルに 0 と表示されました!
 
@@ -3147,17 +3625,25 @@ isHacked というブール変数を作って、そこに偽、つまり 0 と�
 
 来週は、ブール変数のデバッグに飛び込みます。
 
-* Part 24 – Debugging Boolean Variables
+** Part 24 – Debugging Boolean Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-もう一度、コードを確認しましょう。
+もう一度、コードを確認しましょう:
 
-デバッグしましょう。
+[[https://0xinfection.github.io/reversing/imgs/1520236715844.jpg][画像]]
+
+デバッグしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1520194325794.jpg][画像]]
 
 4 回ステップして、逆アセンブルしましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520190876822.jpg][画像]]
+
 いま r3 に何が入っているか見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520171350771.jpg][画像]]
 
 ご覧のとおり、isHacked の値は 0、つまり偽です。C++ のソースコードからして、納得できる結果です。
 
@@ -3165,17 +3651,25 @@ isHacked というブール変数を作って、そこに偽、つまり 0 と�
 
 来週は、ブール変数のハックに飛び込みます。
 
-* Part 25 – Hacking Boolean Variables
+** Part 25 – Hacking Boolean Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-もう一度、コードを確認しましょう。
+もう一度、コードを確認しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1520191957701.jpg][画像]]
 
 ハックしましょう!
 
+[[https://0xinfection.github.io/reversing/imgs/1520210981189.jpg][画像]]
+
 main でブレークして、実行して、disas して、さらに 4 回ステップインしましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1520146846926.jpg][画像]]
+
 main+12 で、0、つまり FALSE が r3 に移されているのが分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1520218746699.jpg][画像]]
 
 ごく簡単に、r3 を 1、つまり TRUE にして、実行を続けると、ブール変数 isHacked が TRUE になったのが分かります。
 
@@ -3183,7 +3677,7 @@ main+12 で、0、つまり FALSE が r3 に移されているのが分かりま
 
 来週は、整数変数に飛び込みます。
 
-* Part 26 – Integer Variables
+** Part 26 – Integer Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3209,11 +3703,15 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1520215369999.jpg][画像]]
+
 これをコンパイルするには、次のように入力するだけです:
 
 g++ example5.cpp -o example5
 
 ./example5
+
+[[https://0xinfection.github.io/reversing/imgs/1520195285687.jpg][画像]]
 
 成功です! 標準出力、つまりターミナルに 777 と表示されました!
 
@@ -3223,7 +3721,7 @@ g++ example5.cpp -o example5
 
 来週は、整数変数のデバッグに飛び込みます。
 
-* Part 27 – Debugging Integer Variables
+** Part 27 – Debugging Integer Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3233,33 +3731,47 @@ g++ example5.cpp -o example5
 
 32 ビットのメモリアドレスでは、バイト単位でアドレス指定できるメモリに直接アクセスできる量が、最大 4 GB だということを覚えておいてください。
 
+[[https://0xinfection.github.io/reversing/imgs/1520217390524.jpg][画像]]
+
 デバッグしましょう!
 
+[[https://0xinfection.github.io/reversing/imgs/1520233314454.jpg][画像]]
+
 main+12 で、アドレス 0x10730 のデータが r3 にロードされているのが分かります。もう少し詳しく見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1520192010424.jpg][画像]]
 
 0x10730 の中のデータを調べると、整数 777 が入っているのがはっきり分かります。続けると、777 がターミナルにエコーされます。C++ の cout 関数を使ったのだから、納得できる結果です。#linux #arm #asm #cplusplus #reverseengineering
 
 来週は、整数変数のハックに飛び込みます。
 
-* Part 28 – Hacking Integer Variables
+** Part 28 – Hacking Integer Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-コードを見直しましょう。
+コードを見直しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1519988583160.jpg][画像]]
 
 ハックしましょう!
 
+[[https://0xinfection.github.io/reversing/imgs/1519988510636.jpg][画像]]
+
 もう一度、メモリ位置 0x10730 の中を見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1519988543593.jpg][画像]]
 
 ご覧のとおり、整数値の 777 が現れます。続けると、その 777 がターミナルにエコーされます。これは、C++ の cout 関数に対応しています。
 
 0x10730 の中の値をハックして、666 に設定し、もう一度 0x10730 の中の値を確認してから、続けましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1519988571825.jpg][画像]]
+
 成功です! ご覧のとおり、値を 666 にハックできました。続けると、それが stdout にエコーされるのが分かります。
 
 来週は、浮動小数点変数に飛び込みます。
 
-* Part 29 – Float Variables
+** Part 29 – Float Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3283,6 +3795,8 @@ float main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1520592872663.jpg][画像]]
+
 これをコンパイルするには、次のように入力するだけです:
 
 g++ example6.cpp -o example6
@@ -3299,11 +3813,11 @@ g++ example6.cpp -o example6
 
 来週は、浮動小数点変数のデバッグに飛び込みます。
 
-* Part 30 – Debugging Float Variables
+** Part 30 – Debugging Float Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-もう一度、コードを確認しましょう。
+もう一度、コードを確認しましょう:
 
 #+begin_src c
 #include <iostream>
@@ -3319,29 +3833,47 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1521196070985.jpg][画像]]
+
 デバッグしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1521196099167.jpg][画像]]
 
 main+20 でブレークして、そこまで続けましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1521196123405.jpg][画像]]
+
 r11-8 の中の値を調べましょう。はっきりと 1337.09998 だと分かります。元の C++ のコードの値の近似値です。float の精度は 10 進数でおよそ 7 桁なので、1337.1 とは表示されません。先へ進むうえで、覚えておいてください。
+
+[[https://0xinfection.github.io/reversing/imgs/1521196151522.jpg][画像]]
 
 この値は、上位のメモリでも見えます。
 
+[[https://0xinfection.github.io/reversing/imgs/1521196178255.jpg][画像]]
+
 main+28 でブレークして、続けましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1521196203419.jpg][画像]]
 
 見慣れない新しい命令があります。vldr で、r11、#8 の中の値を s0 に移しています。では s0 とは何でしょう? 数値演算コプロセッサには、小数や浮動小数点数を扱う、追加のレジスタ群があります。ここでは、その例が見えていて、1337.09998 という値が s0 に移されています。vldr 命令は、s0 のような単精度または倍精度レジスタの各要素に、定数値をロードします。
 
+[[https://0xinfection.github.io/reversing/imgs/1521196373197.jpg][画像]]
+
 これらの特別なレジスタは、下のように info registers all コマンドを実行しないと見えません。
+
+[[https://0xinfection.github.io/reversing/imgs/1521196414932.jpg][画像]]
 
 下では、値がいま s0 に移されているのが分かります。
 
+[[https://0xinfection.github.io/reversing/imgs/1521196439893.jpg][画像]]
+
 来週は、浮動小数点変数のハックに飛び込みます。
 
-* Part 31 – Hacking Float Variables
+** Part 31 – Hacking Float Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-もう一度、コードを確認しましょう。
+もう一度、コードを確認しましょう:
 
 #+begin_src c
 #include <iostream>
@@ -3357,33 +3889,59 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1521799049547.jpg][画像]]
+
 先週のチュートリアルを見直しましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1521799097861.jpg][画像]]
 
 main+20 でブレークして、そこまで続けましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1521799125882.jpg][画像]]
+
 r11-8 の中の値を調べましょう。はっきりと 1337.09998 だと分かります。元の C++ のコードの値の近似値です。float の精度は 10 進数でおよそ 7 桁なので、1337.1 とは表示されません。先へ進むうえで、覚えておいてください。
+
+[[https://0xinfection.github.io/reversing/imgs/1521799166328.jpg][画像]]
 
 この値は、上位のメモリでも見えます。
 
+[[https://0xinfection.github.io/reversing/imgs/1521799204709.jpg][画像]]
+
 main+28 でブレークして、続けましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1521799242840.jpg][画像]]
 
 見慣れない新しい命令があります。vldr で、r11、#8 の中の値を s0 に移しています。では s0 とは何でしょう? 数値演算コプロセッサには、小数や浮動小数点数を扱う、追加のレジスタ群があります。ここでは、その例が見えていて、1337.09998 という値が s0 に移されています。vldr 命令は、s0 のような単精度または倍精度レジスタの各要素に、定数値をロードします。
 
+[[https://0xinfection.github.io/reversing/imgs/1521799279756.jpg][画像]]
+
 これらの特別なレジスタは、下のように info registers all コマンドを実行しないと見えません。
+
+[[https://0xinfection.github.io/reversing/imgs/1521799307421.jpg][画像]]
 
 下では、値がいま s0 に移されているのが分かります。
 
+[[https://0xinfection.github.io/reversing/imgs/1521799331767.jpg][画像]]
+
 ハックしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1521799362535.jpg][画像]]
 
 レジスタを見て、何が起きたのかを確認しましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1521799386349.jpg][画像]]
+
+[[https://0xinfection.github.io/reversing/imgs/1521799407513.jpg][画像]]
+
 ご覧のとおり、値をハックできました(float 変数の精度が小数点以下 6 桁までという問題を除いて)!
+
+[[https://0xinfection.github.io/reversing/imgs/1521799441419.jpg][画像]]
 
 最後に、続けると、C++ の cout 関数が実行されたとき、ハックした値がターミナルにエコーされるのが分かります。
 
 来週は、double 変数に飛び込みます。
 
-* Part 32 – Double Variables
+** Part 32 – Double Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3407,11 +3965,15 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1522403579256.jpg][画像]]
+
 これをコンパイルするには、次のように入力するだけです:
 
 g++ example7.cpp -o example7
 
 ./example7
+
+[[https://0xinfection.github.io/reversing/imgs/1522403604790.jpg][画像]]
 
 成功です! 標準出力、つまりターミナルに 1337.77 と表示されました!
 
@@ -3421,11 +3983,11 @@ g++ example7.cpp -o example7
 
 来週は、double 変数のデバッグに飛び込みます。
 
-* Part 33 – Debugging Double Variables
+** Part 33 – Debugging Double Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-コードを見直しましょう。
+コードを見直しましょう:
 
 #+begin_src c
 int main(void) {
@@ -3439,25 +4001,39 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1523008391034.jpg][画像]]
+
 デバッグしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1523008417137.jpg][画像]]
 
 main+24 にブレークポイントを置いて、続けましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1523008442868.jpg][画像]]
+
 strd r2, [r11, #-12] が見えます。これは、レジスタ r11 から -12 のオフセットにある位置に、r2 の値を格納している、という意味だと、しっかり理解する必要があります。そこに正確に何があるのか、調べましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1523008470513.jpg][画像]]
 
 ほら! そのオフセットの位置に、1337.77 があります。具体的には、メモリの 0x7efff230 に格納されています。
 
+[[https://0xinfection.github.io/reversing/imgs/1523008491495.jpg][画像]]
+
 2 回ステップインしましょう。これで vldr d0, [r11, #-12] が実行され、1337.77 が倍精度の数値演算コプロセッサの d0 レジスタにロードされることが分かります。その位置にある値を、下に出力しましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1523008515533.jpg][画像]]
 
 最後に、続けて、値がターミナルにエコーされるのを見ましょう。これで、C++ の cout 関数が完了します。
 
+[[https://0xinfection.github.io/reversing/imgs/1523008538297.jpg][画像]]
+
 来週は、double 変数のハックに飛び込みます。
 
-* Part 34 – Hacking Double Variables
+** Part 34 – Hacking Double Variables
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-コードを見直しましょう。
+コードを見直しましょう:
 
 #+begin_src c
 int main(void) {
@@ -3471,27 +4047,45 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1523615576064.jpg][画像]]
+
 デバッグしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1523615640968.jpg][画像]]
 
 main+24 にブレークポイントを置いて、続けましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1523615666432.jpg][画像]]
+
 strd r2, [r11, #-12] が見えます。これは、レジスタ r11 から -12 のオフセットにある位置に、r2 の値を格納している、という意味だと、しっかり理解する必要があります。そこに正確に何があるのか、調べましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1523615689648.jpg][画像]]
 
 ほら! そのオフセットの位置に、1337.77 があります。具体的には、メモリの 0x7efff230 に格納されています。
 
+[[https://0xinfection.github.io/reversing/imgs/1523615716304.jpg][画像]]
+
 2 回ステップインしましょう。これで vldr d0, [r11, #-12] が実行され、1337.77 が倍精度の数値演算コプロセッサの d0 レジスタにロードされることが分かります。その位置にある値を、下に出力しましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1523615745800.jpg][画像]]
 
 d0 レジスタをハックしましょう!
 
+[[https://0xinfection.github.io/reversing/imgs/1523615775560.jpg][画像]]
+
 では、d0 の中の値をもう一度確認しましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1523615802811.jpg][画像]]
+
 続けましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1523615835964.jpg][画像]]
 
 ハック成功です!
 
 来週は、SizeOf 演算子に飛び込みます。
 
-* Part 35 – SizeOf Operator
+** Part 35 – SizeOf Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3515,11 +4109,15 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1524218995477.jpg][画像]]
+
 これをコンパイルするには、次のように入力するだけです:
 
 g++ example8.cpp -o example8
 
 ./example8
+
+[[https://0xinfection.github.io/reversing/imgs/1524219035247.jpg][画像]]
 
 画面に 4 と表示されます。
 
@@ -3529,11 +4127,11 @@ g++ example8.cpp -o example8
 
 来週は、SizeOf 演算子のデバッグに飛び込みます。
 
-* Part 36 – Debugging SizeOf Operator
+** Part 36 – Debugging SizeOf Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-もう一度、コードを確認しましょう。
+もう一度、コードを確認しましょう:
 
 #+begin_src c
 #include <iostream>
@@ -3550,26 +4148,36 @@ int main(void) {
 
 }
 #+end_src
+
+[[https://0xinfection.github.io/reversing/imgs/1524823603695.jpg][画像]]
 
 変数 myNumber = 16 を作り、さらに、myNumber のサイズを保持する別の変数 myNumberSize を作ったことを思い出してください。コードを実行すると 4 が表示されることから、SizeOf 演算子が、整数は 4 バイト幅だと示していることが分かります。
 
 デバッグして、main でブレークしましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1524823663114.jpg][画像]]
+
 main+20 でブレークしましょう。値 4 が r3 に移されているのが分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1524823735285.jpg][画像]]
 
 main+16 で何が起きているか見てみましょう。r3 に入っているもの、この場合は 16 を、$r11-8 の値に格納しているのが分かります。元のコードを調べると、myNumber の値は確かに 16 だったので、納得できます。$r11-8 の中の値を調べると、ここでそれが確認できます。
 
+[[https://0xinfection.github.io/reversing/imgs/1524823766343.jpg][画像]]
+
 上のとおり、$r11-12 の中の値は 4 です。整数 16 が実際に 4 バイト幅なので、これは SizeOf が返している値を表しています。
+
+[[https://0xinfection.github.io/reversing/imgs/1524823791885.jpg][画像]]
 
 最後に、実行を続けると、確かに値 4 がターミナルにエコーされます。
 
 来週は、SizeOf 演算子のハックに飛び込みます。
 
-* Part 37 – Hacking SizeOf Operator
+** Part 37 – Hacking SizeOf Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-もう一度、コードを確認しましょう。
+もう一度、コードを確認しましょう:
 
 #+begin_src c
 #include <iostream>
@@ -3587,35 +4195,57 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1525429032559.jpg][画像]]
+
 変数 myNumber = 16 を作り、さらに、myNumber のサイズを保持する別の変数 myNumberSize を作ったことを思い出してください。コードを実行すると 4 が表示されることから、SizeOf 演算子が、整数は 4 バイト幅だと示していることが分かります。
 
 先週のコードを見直しましょう。まずデバッグして、main でブレークするところから始めます。
 
+[[https://0xinfection.github.io/reversing/imgs/1525429072643.jpg][画像]]
+
 main+20 でブレークしましょう。値 4 が r3 に移されているのが分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1525429109049.jpg][画像]]
 
 main+16 で何が起きているか見てみましょう。r3 に入っているもの、この場合は 16 を、$r11-8 の値に格納しているのが分かります。元のコードを調べると、myNumber の値は確かに 16 だったので、納得できます。$r11-8 の中の値を調べると、ここでそれが確認できます。
 
+[[https://0xinfection.github.io/reversing/imgs/1525429200465.jpg][画像]]
+
 上のとおり、$r11-12 の中の値は 4 です。整数 16 が実際に 4 バイト幅なので、これは SizeOf が返している値を表しています。
+
+[[https://0xinfection.github.io/reversing/imgs/1525429249458.jpg][画像]]
 
 最後に、実行を続けると、確かに値 4 がターミナルにエコーされます。
 
 ハックしましょう!
 
+[[https://0xinfection.github.io/reversing/imgs/1525429287002.jpg][画像]]
+
 実行して、main+28 でブレークします。
+
+[[https://0xinfection.github.io/reversing/imgs/1525429310244.jpg][画像]]
 
 r3 の値は 4 で、予想どおりです。
 
+[[https://0xinfection.github.io/reversing/imgs/1525429336631.jpg][画像]]
+
 main+36 でブレークします。
+
+[[https://0xinfection.github.io/reversing/imgs/1525429367083.jpg][画像]]
 
 r1 の値は 4 です。値が r3 から r11-12 に格納され、それから r1 に戻されたので、論理的に筋が通っているはずです。
 
+[[https://0xinfection.github.io/reversing/imgs/1525429391206.jpg][画像]]
+
 r1 の値をハックしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1525429414806.jpg][画像]]
 
 成功です! マシンをハックできました!
 
 来週は、前置インクリメント演算子に飛び込みます。
 
-* Part 38 – Pre-Increment Operator
+** Part 38 – Pre-Increment Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3639,11 +4269,15 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1526036616866.jpg][画像]]
+
 これをコンパイルするには、次のように入力するだけです:
 
 g++ example9.cpp -o example9
 
 ./example9
+
+[[https://0xinfection.github.io/reversing/imgs/1526036640627.jpg][画像]]
 
 画面に 17 と表示されます。
 
@@ -3655,11 +4289,11 @@ g++ example9.cpp -o example9
 
 来週は、前置インクリメント演算子のデバッグに飛び込みます。
 
-* Part 39 – Debugging Pre-Increment Operator
+** Part 39 – Debugging Pre-Increment Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-もう一度、コードを確認しましょう。
+もう一度、コードを確認しましょう:
 
 #+begin_src c
 #include <iostream>
@@ -3677,11 +4311,15 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1526639245794.jpg][画像]]
+
 これをコンパイルするには、次のように入力するだけです:
 
 g++ example9.cpp -o example9
 
 ./example9
+
+[[https://0xinfection.github.io/reversing/imgs/1526639272084.jpg][画像]]
 
 画面に 17 と表示されます。
 
@@ -3691,17 +4329,25 @@ g++ example9.cpp -o example9
 
 前置インクリメントでは、変数の値は、別の変数に代入される前にインクリメントされます。たとえば myNumber は 16 なので、myNewNumber に代入される前にインクリメントされ、その結果 17 になります。
 
-デバッグしましょう。
+デバッグしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1526639315124.jpg][画像]]
 
 いつものように gdb を起動して、main でブレークします。main+24 で、値 1 を r3 に移していることに注目してください。次に main+28 で、その値を r11-8 に格納しています。ここにブレークポイントを置いて、続けます。
 
+[[https://0xinfection.github.io/reversing/imgs/1526639338414.jpg][画像]]
+
 この段階で r3 の値を評価すると、17 が見えます。元のコードでは、myNumber 変数の値が 16 だったことを思い出してください。前置インクリメント演算子が、値を 1 だけインクリメントして、17 にしたことが分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1526639366619.jpg][画像]]
 
 コードを続けて進めると、予想どおり、値 17 がターミナルに正しくエコーされるのが分かります。
 
+[[https://0xinfection.github.io/reversing/imgs/1526639388837.jpg][画像]]
+
 来週は、前置インクリメント演算子のハックに飛び込みます。
 
-* Part 40 – Hacking Pre-Increment Operator
+** Part 40 – Hacking Pre-Increment Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3726,11 +4372,15 @@ myNewNumber = ++myNumber;
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1527247718232.jpg][画像]]
+
 これをコンパイルするには、次のように入力するだけです:
 
 g++ example9.cpp -o example9
 
 ./example9
+
+[[https://0xinfection.github.io/reversing/imgs/1527247743089.jpg][画像]]
 
 画面に 17 と表示されます。
 
@@ -3740,23 +4390,37 @@ g++ example9.cpp -o example9
 
 前置インクリメントでは、変数の値は、別の変数に代入される前にインクリメントされます。たとえば myNumber は 16 なので、myNewNumber に代入される前にインクリメントされ、その結果 17 になります。
 
-デバッグしましょう。
+デバッグしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1527247841094.jpg][画像]]
 
 いつものように gdb を起動して、main でブレークします。main+24 で、値 1 を r3 に移していることに注目してください。次に main+28 で、その値を r11-8 に格納しています。ここにブレークポイントを置いて、続けます。
 
+[[https://0xinfection.github.io/reversing/imgs/1527247877140.jpg][画像]]
+
 この段階で r3 の値を評価すると、17 が見えます。元のコードでは、myNumber 変数の値が 16 だったことを思い出してください。前置インクリメント演算子が、値を 1 だけインクリメントして、17 にしたことが分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1527247908955.jpg][画像]]
 
 コードを続けて進めると、予想どおり、値 17 がターミナルに正しくエコーされるのが分かります。
 
+[[https://0xinfection.github.io/reversing/imgs/1527247930003.jpg][画像]]
+
 プログラムを再実行しましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1527248017494.jpg][画像]]
 
 ハックしましょう! ここでは r3 の値を確認します。17 だと分かっています。これを別のものにハックしましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1527248050749.jpg][画像]]
+
 成功です! ご覧のとおり、続けると、ハックした値がターミナルにエコーされます。
+
+[[https://0xinfection.github.io/reversing/imgs/1527248118408.jpg][画像]]
 
 来週は、後置インクリメント演算子に飛び込みます。
 
-* Part 41 – Post-Increment Operator
+** Part 41 – Post-Increment Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -3775,11 +4439,15 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1527849027049.jpg][画像]]
+
 これをコンパイルするには、次のように入力するだけです:
 
 g++ example10.cpp -o example10
 
 ./example10
+
+[[https://0xinfection.github.io/reversing/imgs/1527849063244.jpg][画像]]
 
 画面に 16 と 17 が表示されます。
 
@@ -3791,11 +4459,11 @@ g++ example10.cpp -o example10
 
 来週は、後置インクリメント演算子のデバッグに飛び込みます。
 
-* Part 42 – Debugging Post-Increment Operator
+** Part 42 – Debugging Post-Increment Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-もう一度、コードを確認しましょう。
+もう一度、コードを確認しましょう:
 
 #+begin_src c
 #include <iostream>
@@ -3814,21 +4482,29 @@ int main(void) {
 
 後置インクリメントでは、変数の値は、別の変数に代入されたあとでインクリメントされます。たとえば myNumber は 16 なので、myNewNumber に代入されたあとでインクリメントされ、その結果 17 になります。
 
-デバッグしましょう。
+デバッグしましょう!
 
-*main+28 でブレークして、続けましょう。
+[[https://0xinfection.github.io/reversing/imgs/1528458112325.jpg][画像]]
+
+main+28 でブレークして、続けましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1528458131421.jpg][画像]]
 
 ご覧のとおり、r3 の値は 16、r2 の値は 17 です。*main+12 では、mov 命令でメモリからレジスタへ直接ロードされ、*main+24 では、r3 に 1 を足して、その値を r2 に入れているのが分かります。
 
+[[https://0xinfection.github.io/reversing/imgs/1528458142344.jpg][画像]]
+
 続けると、C++ の cout 関数が呼び出されて、予想どおり、値がターミナル(標準出力)にエコーされるのが分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1528458154804.jpg][画像]]
 
 来週は、後置インクリメント演算子のハックに飛び込みます。
 
-* Part 43 – Hacking Post-Increment Operator
+** Part 43 – Hacking Post-Increment Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-もう一度、コードを確認しましょう。
+もう一度、コードを確認しましょう:
 
 #+begin_src c
 #include <iostream>
@@ -3847,27 +4523,35 @@ int main(void) {
 
 後置インクリメントでは、変数の値は、別の変数に代入されたあとでインクリメントされます。たとえば myNumber は 16 なので、myNewNumber に代入されたあとでインクリメントされ、その結果 17 になります。
 
-デバッグしましょう。
+デバッグしましょう!
 
-*main+28 でブレークして、続けましょう。
+[[https://0xinfection.github.io/reversing/imgs/1529062708632.jpg][画像]]
+
+main+28 でブレークして、続けましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1529062741325.jpg][画像]]
 
 ご覧のとおり、r3 の値は 16、r2 の値は 17 です。*main+12 では、mov 命令でメモリからレジスタへ直接ロードされ、*main+24 では、r3 に 1 を足して、その値を r2 に入れているのが分かります。
 
 こいつをハックしましょう!
 
+[[https://0xinfection.github.io/reversing/imgs/1529062819877.jpg][画像]]
+
 これで、r3 の値を、思いのままに設定できると分かりました!
+
+[[https://0xinfection.github.io/reversing/imgs/1529062853544.jpg][画像]]
 
 続けると、C++ の cout 関数が、ハックした新しい値を画面にエコーするのが分かります!
 
 来週は、前置デクリメント演算子に飛び込みます。
 
-* Part 44 – Pre-Decrement Operator
+** Part 44 – Pre-Decrement Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 前置デクリメント演算子の例を見てみましょう。前置デクリメント演算子は、代入が行われる前に、与えられた値をデクリメントします。
 
-コードを確認しましょう。
+コードを見てみましょう。
 
 #+begin_src c
 #include <iostream>
@@ -3883,17 +4567,21 @@ int main(void) {
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1529666614196.jpg][画像]]
+
 コンパイルして実行すると、ターミナルに 15 がエコーされます。
+
+[[https://0xinfection.github.io/reversing/imgs/1529666685691.jpg][画像]]
 
 myNumber の値は 16 でした。前置デクリメント演算子を付けて代入すると、myNewNumber に代入される新しい値は 15 になることが分かります。
 
 来週は、前置デクリメント演算子のデバッグに飛び込みます。
 
-* Part 45 – Debugging Pre-Decrement Operator
+** Part 45 – Debugging Pre-Decrement Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-もう一度、コードを確認しましょう。
+もう一度、コードを確認しましょう:
 
 #+begin_src c
 #include <iostream>
@@ -3911,23 +4599,31 @@ int main(void) {
 
 コンパイルすると 15 になることは覚えています。
 
-デバッグしましょう。
+デバッグしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1530270075261.jpg][画像]]
 
 ブレークしましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1530270088297.jpg][画像]]
+
 ご覧のとおり、r3 は 15 を保持しています。この値をハックしても、それが最終的に格納される場所とは限らないことに注意してください。来週に備えて覚えておき、上のデバッグのコードをもう一度見直して、自分で答えを見つけられるか試してみてください。
 
+[[https://0xinfection.github.io/reversing/imgs/1530270183626.jpg][画像]]
+
 ご覧のとおり、r1 も 15 を保持しています。上の注意を覚えておいてください。
+
+[[https://0xinfection.github.io/reversing/imgs/1530270209438.jpg][画像]]
 
 続けると、予想どおり、cout 関数が、両方の箇所で 15 をエコーしているのが分かります。
 
 来週は、前置デクリメント演算子のハックに飛び込みます。
 
-* Part 46 – Hacking Pre-Decrement Operator
+** Part 46 – Hacking Pre-Decrement Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-もう一度、コードを確認しましょう。
+もう一度、コードを確認しましょう:
 
 #+begin_src c
 #include <iostream>
@@ -3945,55 +4641,75 @@ int main(void) {
 
 コンパイルすると 15 になることは覚えています。
 
-デバッグしましょう。
+デバッグしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1530875391750.jpg][画像]]
 
 ブレークしましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1530875474311.jpg][画像]]
+
 r3 の中身を確認して、ハックしましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1530875492398.jpg][画像]]
 
 続けてみると、ハックは成功しませんでした。なぜでしょう?
 
+[[https://0xinfection.github.io/reversing/imgs/1530875528881.jpg][画像]]
+
 バイナリを再実行してブレークすると、ここでは r1 が 15 を保持していることが分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1530875553276.jpg][画像]]
 
 続けると 15 になります。これは望んだ結果ではありません。
 
+[[https://0xinfection.github.io/reversing/imgs/1530875636786.jpg][画像]]
+
 もう一度ブレークして、値を出力しましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1530875661356.jpg][画像]]
+
 今度は r1 を設定すると、ハックに成功したのが分かります!
+
+[[https://0xinfection.github.io/reversing/imgs/1530875673374.jpg][画像]]
 
 これが、レジスタを本格的に分解して、物事がどこに格納され、それが結果にどう影響しうるのかを見る、最初の体験です。時間を取って、自分で実行してみて、しっかり理解してください。
 
 来週は、後置デクリメント演算子に飛び込みます。
 
-* Part 47 – Post-Decrement Operator
+** Part 47 – Post-Decrement Operator
 
 今週は、後置デクリメント演算子を扱います。コードを確認しましょう。
 
-#+begin_src c
-#include <iostream>
+#+begin_src text
+<span class="hljs-meta">#include <iostream></span>
 
-int main(void) {
-    int myNumber = 16;
-    int myNewNumber = myNumber--;
+<span class="hljs-function"><span class="hljs-keyword">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-keyword">void</span>)</span> </span>{
+    <span class="hljs-keyword">int</span> myNumber = <span class="hljs-number">16</span>;
+    <span class="hljs-keyword">int</span> myNewNumber = myNumber--;
 
-    std::cout << myNewNumber << std::endl;
-    std::cout << myNumber << std::endl;
+    <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> << myNewNumber << <span class="hljs-built_in">std</span>::<span class="hljs-built_in">endl</span>;
+    <span class="hljs-built_in">std</span>::<span class="hljs-built_in">cout</span> << myNumber << <span class="hljs-built_in">std</span>::<span class="hljs-built_in">endl</span>;
 
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 #+end_src
 
+[[https://0xinfection.github.io/reversing/imgs/1531481191370.jpg][画像]]
+
 コンパイルすると、16 と 15 がそれぞれ出力されます。
+
+[[https://0xinfection.github.io/reversing/imgs/1531481259797.jpg][画像]]
 
 この場面では、myNewNumber はデクリメントされます。myNumber-- が、値 16 を取って、15 に減らすからです。
 
 来週は、後置デクリメント演算子のデバッグに飛び込みます。
 
-* Part 48 – Debugging Post-Decrement Operator
+** Part 48 – Debugging Post-Decrement Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-もう一度、コードを確認しましょう。
+もう一度、コードを確認しましょう:
 
 #+begin_src c
 #include <iostream>
@@ -4011,15 +4727,21 @@ int main(void) {
 
 上の、ごく単純な C++ のコードでは、数値を変数に代入し、別の int 変数を初期化して、元の変数を後置デクリメントして代入するだけです。それから、それぞれの値をターミナルに出力します。
 
-デバッグしましょう。
+デバッグしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1532085310684.jpg][画像]]
 
 後置デクリメント演算子の値が、main+68 で r1 にロードされるのは明らかなので、main+72 でブレークしましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1532085326445.jpg][画像]]
+
 r1 が、元の値からデクリメントされた 15 を、確かに保持しているのが、はっきり分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1532085443370.jpg][画像]]
 
 来週は、後置デクリメント演算子のハックに飛び込みます。
 
-* Part 49 – Hacking Post-Decrement Operator
+** Part 49 – Hacking Post-Decrement Operator
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4041,17 +4763,23 @@ int main(void) {
 
 先週のデバッグを見直しましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1532690049930.jpg][画像]]
+
 ご覧のとおり、main+68 の r1 の値は 15 です。ハックしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1532690140517.jpg][画像]]
 
 もう一度、プログラムの実行を、こちらの思いどおりに操作し、変えてみせました。こうしたひと口サイズのレッスンを重ねるたびに、プロセッサと、それがバイナリとどうやり取りするのかを、より深くつかめるようになっていきます。
 
 このシリーズが、ARM プロセッサを理解するためのしっかりした枠組みになることを願っています。これでシリーズは終わりです。旅に最後までついてきてくれたみなさん、ありがとうございました!
 
+* x64 Course
+
 The x64 Architecture
 
 さっそく飛び込みましょう!
 
-* Part 1 – The Cyber Revolution
+** Part 1 – The Cyber Revolution
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4069,13 +4797,17 @@ The x64 Architecture
 
 x64 を理解すると、私たちがしていることのほとんどすべてを支えている、インフラそのものについて、よりよく理解できます。この無料のコースを受けるのに、コンピュータサイエンスの知識は必要ありません。週に 1 回、ほんの数分の時間があれば十分です。
 
+-----
+
 さあ、飛び込みましょう!
 
-* Part 2 - Transistors
+** Part 2 - Transistors
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 現代のコンピューティングを理解するには、いちばん基本的なレベルまで降りていかなければなりません。私たちの旅は、トランジスタから始まります。
+
+[[https://0xinfection.github.io/reversing/imgs/1535107553506.jpg][画像]]
 
 トランジスタは、複雑なリレーにほかなりません。電荷を加えることで、開いたり閉じたりできるスイッチだからです。この電荷は、制御用の配線を使うことで可能になります。制御用の配線は、電気を通したり、はばんだりできる材料につながっていて、その材料の反対側には、2 つの電極がつながっています。これが半導体の考え方です。制御用の配線は、ゲート電極につながっていて、ゲートの電荷を変えると、半導体の材料の導電性を操作できます。水を出したり止めたりできる、台所の簡単な蛇口を思い浮かべてください。考え方はよく似ています。
 
@@ -4087,7 +4819,7 @@ x64 を理解すると、私たちがしていることのほとんどすべて�
 
 プロセッサの基礎と、2 進数・16 進数の体系の入門を済ませたら、自分たちだけのブート可能なオペレーティングシステムを作ります。
 
-* Part 3 - Logic Gates
+** Part 3 - Logic Gates
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4095,27 +4827,33 @@ x64 を理解すると、私たちがしていることのほとんどすべて�
 
 まず、下の AND ゲートから始めましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1535712345568.jpg][画像]]
+
 AND ゲートには 2 つの 2 進数の値があり、両方の値が 1 のときにだけ、1 を出力します。
 
 NOT ゲートは下のように表されます。
+
+[[https://0xinfection.github.io/reversing/imgs/1535712373734.jpg][画像]]
 
 NOT ゲートは、1 つの 2 進数の値を受け取って、それを反転させるだけです。
 
 OR ゲートは下のように表されます。
 
+[[https://0xinfection.github.io/reversing/imgs/1535712396805.jpg][画像]]
+
 OR ゲートでは、入力のうち 1 つだけが 1 であれば、1 が出力されます。
 
 XOR ゲートは下のように表されます。
 
+[[https://0xinfection.github.io/reversing/imgs/1535712436598.jpg][画像]]
+
 XOR ゲートでは、両方の入力が 0 か、あるいは両方が 1 のとき、出力は 0 になります。
 
-「なぜ...」 さて、なぜこんな話をしているのでしょう? アセンブリやリバースエンジニアリングを理解するのに、これがどう関係するのか? それは... すべてのプロセッサのまさに「核心」には、こうした単純な論理ゲートがあって、それが組み合わさって複雑な命令を形づくっているからです。これを実際に示すだけで、文字どおり何年もかけられます。
-
-ですが、それは誰かほかの人に任せることにします。大切なのは、アセンブリでコードを書くときや、さらに重要なことに、リバースエンジニアリングをするときに、AND、OR、XOR などの命令が最終的に出てくる場面で、ここで何が起きているのかを、基本的に理解しておくことです。
+「なぜ...」 さて、なぜこんな話をしているのでしょう? アセンブリやリバースエンジニアリングを理解するのに、これがどう関係するのか? それは... すべてのプロセッサのまさに「核心」には、こうした単純な論理ゲートがあって、それが組み合わさって複雑な命令を形づくっているからです。これを実際に示すだけで、文字どおり何年もかけられます。ですが、それは誰かほかの人に任せることにします。大切なのは、アセンブリでコードを書くときや、さらに重要なことに、リバースエンジニアリングをするときに、AND、OR、XOR などの命令が最終的に出てくる場面で、ここで何が起きているのかを、基本的に理解しておくことです。
 
 お楽しみに! 近いうちに、自分たちだけの、とても「単純な」オペレーティングシステムを作ります!
 
-* Part 4 - Number Systems
+** Part 4 - Number Systems
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4127,13 +4865,21 @@ XOR ゲートでは、両方の入力が 0 か、あるいは両方が 1 のと�
 
 2 進数に飛び込む前に、なじみのある 10 進数を見てみましょう。2017 という数は、2 千と 17、つまり「二千十七」と理解しますね。
 
+[[https://0xinfection.github.io/reversing/imgs/1536316029655.jpg][画像]]
+
 2 進数の体系と、その動作の基本を見てみましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1536316062694.jpg][画像]]
+
 2 進数を 10 進数に変換するには、ごく簡単に次のようにします。2 進数の 0101 1101 を例にすると、ご覧のとおり、10 進数の 93 になります。
+
+[[https://0xinfection.github.io/reversing/imgs/1536316087192.jpg][画像]]
 
 値の列にある値を足すと、0 + 64 + 0 + 16 + 8 + 4 + 0 + 1 = 10 進数の 93 になります。
 
 10 進数を 2 進数に変換するには、最上位のビットから順に、引き算ができるかを確かめます。できるなら、2 進数の桁に 1 を置き、余りを次の行へ持ち越します。10 進数の 120 を例にしましょう。これは 2 進数の 0111 1000 です。
+
+[[https://0xinfection.github.io/reversing/imgs/1536316117407.jpg][画像]]
 
 1) 128 は 120 に収まるか: いいえ。したがって 0。
 
@@ -4153,19 +4899,29 @@ XOR ゲートでは、両方の入力が 0 か、あるいは両方が 1 のと�
 
 2 進数を 16 進数に変換したいときは、次の表を使うだけです。
 
+[[https://0xinfection.github.io/reversing/imgs/1536316179552.jpg][画像]]
+
 0101 1111 のような 2 進数を 16 進数に変換してみましょう。そのためには、表を見て、4 ビットの組み合わせであるニブルごとに照らし合わせるだけです。8 ビットは 1 バイトに等しく、2 ニブルは 1 バイトに等しいことを覚えておいてください。
+
+[[https://0xinfection.github.io/reversing/imgs/1536316203991.jpg][画像]]
 
 したがって、2 進数の 0101 1111 = 16 進数の 0x5f です。0x という表記は、16 進数を表します。
 
 16 進数から 2 進数へは、逆のことをするだけなので、とても簡単です。たとえば:
 
+[[https://0xinfection.github.io/reversing/imgs/1536316238835.jpg][画像]]
+
 16 進数の 1 桁が 1 ニブルの長さで、したがって 16 進数の 2 桁が 1 バイトの長さだ、ということを理解しておくのが大切です。
 
 16 進数から 10 進数に変換するには、次のようにします:
 
+[[https://0xinfection.github.io/reversing/imgs/1536316267782.jpg][画像]]
+
 したがって、80 + 15 = 95 で、これが 16 進数の 0x5f だと分かります。
 
 最後に、10 進数から 16 進数への変換です。10 進数の 850 を例にしましょう。これは 16 進数の 352 です。
+
+[[https://0xinfection.github.io/reversing/imgs/1536316294127.jpg][画像]]
 
 「コンピュータが全部やってくれるのに、なんだってこんなガラクタを学ぶために、貴重な時間をムダにしなきゃならないんだ!」
 
@@ -4179,27 +4935,35 @@ XOR ゲートでは、両方の入力が 0 か、あるいは両方が 1 のと�
 
 来週は、2 進数の足し算に飛び込みます! お楽しみに!
 
-* Part 5 - Binary Addition
+** Part 5 - Binary Addition
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 2 進数の足し算は、4 通りのどれかの形で起こります:
 
+[[https://0xinfection.github.io/reversing/imgs/1536919520880.jpg][画像]]
+
 (1) は桁上がりのビットを意味することを覚えておいてください。ごく単純に言えば、オーバーフローのことです。
 
 次の 4 ビットのニブルの例を見てみましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1536919547320.jpg][画像]]
 
 3 ビット目に、はっきりとした桁上がりがあります。もし 8 ビット目に桁上がりがあれば、CPU 内でキャリーフラグが生成されます。
 
 8 ビットの数を調べてみましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1536919574450.jpg][画像]]
+
 もし次のようなら:
+
+[[https://0xinfection.github.io/reversing/imgs/1536919592305.jpg][画像]]
 
 ここでは、桁上がりのビットがあり、CPU 内のキャリーフラグが 1、つまり真になります。キャリーフラグについては、後のチュートリアルで扱います。この例は参照できるように、覚えておいてください。理解することがとても重要です。
 
 来週は、2 進数の引き算に飛び込みます! お楽しみに!
 
-* Part 6 - Binary Subtraction
+** Part 6 - Binary Subtraction
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4207,23 +4971,33 @@ XOR ゲートでは、両方の入力が 0 か、あるいは両方が 1 のと�
 
 2 進数では符号ビットを使います。ビット 7 が数の符号を表し、0 が正、1 が負です。
 
+[[https://0xinfection.github.io/reversing/imgs/1537526862141.jpg][画像]]
+
 上の例は -2 を表しています。
 
 2 の補数という考え方を使います。各ビットを反転させて、最後に 1 を足します。
 
 2 進数の 2 を例にしましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1537526884698.jpg][画像]]
+
 ビットを反転させます。
+
+[[https://0xinfection.github.io/reversing/imgs/1537526902723.jpg][画像]]
 
 1 を足します。
 
+[[https://0xinfection.github.io/reversing/imgs/1537526921447.jpg][画像]]
+
 引き算の演算を見てみましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1537526940998.jpg][画像]]
 
 では (1) とは何か、と思うかもしれません。これはオーバーフローのビットです。今後のチュートリアルで、オーバーフローフラグやキャリーフラグと呼ばれるものを調べます。
 
 来週は、ワード長に飛び込みます! お楽しみに!
 
-* Part 7 - Word Lengths
+** Part 7 - Word Lengths
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4237,7 +5011,7 @@ Intel のプロセッサは、バイトを「リトルエンディアン」と�
 
 来週は、アーキテクチャ全般に飛び込みます! お楽しみに!
 
-* Part 8 - General Architecture
+** Part 8 - General Architecture
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4251,6 +5025,8 @@ x64 は、x86 の 8 つの汎用レジスタを 64 ビットに拡張し、さ�
 
 下の表は、各バイトの区別を示しています。
 
+[[https://0xinfection.github.io/reversing/imgs/1538735142722.jpg][画像]]
+
 32 ビットのサブレジスタへ出力する演算は、64 ビットのレジスタ全体へ自動的にゼロ拡張されます。8 ビットまたは 16 ビットのサブレジスタへ出力する演算は、ゼロ拡張されません(これは x86 と互換性のある動作です)。
 
 ax、bx、cx、dx の上位 8 ビットは、引き続き ah、bh、ch、dh としてアドレス指定できますが、すべての種類のオペランドで使えるわけではありません。
@@ -4259,13 +5035,11 @@ ax、bx、cx、dx の上位 8 ビットは、引き続き ah、bh、ch、dh と�
 
 x64 プロセッサは、浮動小数点レジスタの組も複数提供します:
 
-    80 ビットの x87 レジスタ 8 本。
-    64 ビットの MMX レジスタ 8 本。(x87 レジスタと重なっています。)
-    もとの 128 ビットの SSE レジスタ 8 本は、16 本に増えています。
+    80 ビットの x87 レジスタ 8 本。     64 ビットの MMX レジスタ 8 本。(x87 レジスタと重なっています。)     もとの 128 ビットの SSE レジスタ 8 本は、16 本に増えています。
 
 来週は、呼び出し規約に飛び込みます! お楽しみに!
 
-* Part 9 - Calling Conventions
+** Part 9 - Calling Conventions
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4283,13 +5057,15 @@ __fastcall 呼び出し規約は、可能な場合、関数への引数をレジ
 
 簡単な内訳で説明します:
 
+[[https://0xinfection.github.io/reversing/imgs/1539336219028.jpg][画像]]
+
 関数から 2 つのパラメータを渡す場合、たとえば int x と int y で、QWORD なら、x は rcx に、y は rdx に入ります。
 
 5 つのパラメータを渡す場合、たとえば int a、int b、int c、int d、int e で、長さが WORD なら、a は cx に、b は dx に、c は r8w に、d は r9w に入り、e はスタックに入ります。
 
 来週は、ブール命令に飛び込みます! お楽しみに!
 
-* Part 10 - Boolean Instructions
+** Part 10 - Boolean Instructions
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4355,7 +5131,7 @@ NOT = 1 つ目の数が 1 なら、2 つ目の数は 0 になります。
 
 来週は、ポインタに飛び込みます! お楽しみに!
 
-* Part 11 - Pointers
+** Part 11 - Pointers
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4385,7 +5161,7 @@ mov word ptr [rax], 0x66
 
 来週は、ロード実効アドレス(Load Effective Address)に飛び込みます! お楽しみに!
 
-* Part 12 - Load Effective Address
+** Part 12 - Load Effective Address
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4411,7 +5187,7 @@ rbx に値 0x20 が入っているとしましょう。上の命令は、値 0x2
 
 来週は、データセグメントに飛び込みます! お楽しみに!
 
-* Part 13 - The Data Segment
+** Part 13 - The Data Segment
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4447,7 +5223,7 @@ CPU とは別の SSE 数値演算レジスタがあり、次のものを保持�
 
 来週は、SHL に飛び込みます! お楽しみに!
 
-* Part 14 - SHL Instruction
+** Part 14 - SHL Instruction
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4457,7 +5233,7 @@ SHL コマンドは、シフト左(shift left)の略です。
 
    00010101
 
-00010101
+   00010101
 
 したがって、新しい値は次のとおりです:
 
@@ -4465,7 +5241,7 @@ SHL コマンドは、シフト左(shift left)の略です。
 
 来週は、SHR に飛び込みます! お楽しみに!
 
-* Part 15 - SHR Instruction
+** Part 15 - SHR Instruction
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4475,17 +5251,25 @@ SHR コマンドは、シフト右(shift right)の略です。
 
  00010100
 
-   00010100
+ 00010100
+
+[[https://0xinfection.github.io/reversing/imgs/1542995744073.jpg][画像]]
+
+[[https://0xinfection.github.io/reversing/imgs/1542995747116.jpg][画像]]
+
+[[https://0xinfection.github.io/reversing/imgs/1542995744391.jpg][画像]]
 
 00000101
 
 来週は、ROL に飛び込みます! お楽しみに!
 
-* Part 16 - ROL Instruction
+** Part 16 - ROL Instruction
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 ROL コマンドは、左ローテート(rotate left)の略です。
+
+[[https://0xinfection.github.io/reversing/imgs/1543575772711.jpg][画像]]
 
 上の、Ubuntu Linux マシン上のごく簡単な x64 の例では、al に 1 を mov して、1 ビット左へローテートしています。
 
@@ -4497,17 +5281,21 @@ nasm -f elf64 -o test.o test.asm
 
 ld -o test test.o
 
+[[https://0xinfection.github.io/reversing/imgs/1543575972607.jpg][画像]]
+
 デバッガで、al が 1 から始まり、左へローテートすると 10b になるのが分かります。
 
 ほかのビット数でも ROL できます。ロジックは同じで、上で示したのと同じように、ビットが左へローテートします。
 
 来週は、ROR に飛び込みます! お楽しみに!
 
-* Part 17 - ROR Instruction
+** Part 17 - ROR Instruction
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 ROR コマンドは、右ローテート(rotate right)の略です。
+
+[[https://0xinfection.github.io/reversing/imgs/1544181149655.jpg][画像]]
 
 上の、Ubuntu Linux マシン上のごく簡単な x64 の例では、al に 1 を mov して、1 ビット右へローテートしています。
 
@@ -4519,11 +5307,13 @@ nasm -f elf64 -o test.o test.asm
 
 ld -o test test.o
 
+[[https://0xinfection.github.io/reversing/imgs/1544181229818.jpg][画像]]
+
 デバッガで、al が 1 から始まり、右へローテートすると 10000000b になるのが分かります。
 
 来週は、ブートセクタの基本に飛び込みます! お楽しみに!
 
-* Part 18 - Boot Sector Basics [Part 1]
+** Part 18 - Boot Sector Basics [Part 1]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4537,7 +5327,7 @@ ld -o test test.o
 
 来週は、BIOS がブートセクタを読むとき、正確には何が起きるのかを話します。
 
-* Part 19 - Boot Sector Basics [Part 2]
+** Part 19 - Boot Sector Basics [Part 2]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4555,15 +5345,21 @@ sudo apt-get install nasm
 
 NASM は、ここで使うアセンブラで、Intel 構文に焦点を当てます。まずターミナルに入って Vim を起動し、次のように入力します:
 
+[[https://0xinfection.github.io/reversing/imgs/1545386856569.jpg][画像]]
+
 「i」と入力して挿入モードにし、そのあと「esc」と「wq」で、コマンドモードに入ってファイルを保存することを忘れないでください。
 
 上の行は、無限ループを設定するだけで、それ以外は何もしません。ループのラベルを作り、そこへ自分自身に jmp して戻ります。このコードそのものはコンパイルできますが、OS 上では動きません。BIOS がブートセクタの終わりだと理解するために探す、マジックナンバーと呼ばれるものを、引き起こさないからです。これについては、今後の講義でさらに扱います。
+
+[[https://0xinfection.github.io/reversing/imgs/1545387039903.jpg][画像]]
 
 上のコマンドは、vim で bootsector.asm というファイル名で保存したものとして入力します。これでバイナリファイルが作られ、その中身を 16 進エディタで調べます。16 進エディタは、ファイルにコンパイルされたデータを、1 バイトずつ調べられるアプリケーションです。上のアセンブリ命令が、最終的に、生のオペコードの値に変換されているのが分かります。プロセッサが理解するのは、単なる操作コードである、生のオペコードだけです。以下に、オペコードを特定するための表へのリンクを示します。Intel のデータセットは文字どおり数千ページ、数巻にもなるので、それを参照する手間は省いておきました:
 
 http://ref.x86asm.net/coder64.html
 
 ghex のような 16 進エディタを使って、bin ファイルを開きましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1545387311381.jpg][画像]]
 
 EB FE が見えます。これは 16 進数のバイトで、1 文字 1 文字がニブル(ニブルは 4 ビット、つまり半バイト)です。EB FE で、合わせてちょうど 2 バイトになります。プロセッサはディスクから、バイト順を逆にして読み込む、ということを覚えておいてください。つまり、FE が先に読まれ、そのあとに EB が読まれます。この仕組みがリトルエンディアンで、x64 プロセッサの動き方です。
 
@@ -4575,7 +5371,7 @@ EB FE が見えます。これは 16 進数のバイトで、1 文字 1 文字�
 
 来週は、このレッスンの内容を土台にして、バイナリに簡単なデータを加えます。
 
-* Part 20 - Boot Sector Basics [Part 3]
+** Part 20 - Boot Sector Basics [Part 3]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4585,25 +5381,37 @@ AWS や Azure、そしてほかの多くのクラウドサービスの大半は�
 
 ソースコードを見てみましょう。Vim か Nano で一緒に進めてください。
 
+[[https://0xinfection.github.io/reversing/imgs/1545990601552.jpg][画像]]
+
 先週、1 行目と 2 行目のオペコードを学んだので、見直す必要はありません。今日は、コードに 1 バイトのデータを加えます。これは 16 進数であり、調べればバイナリと一致することに注意してください。今後のレッスンで、10 進数やほかの体系で書くとどう見えるかも示します。
 
 コンパイルしましょう。NASM がインストールされていない場合は、sudo apt-get install nasm と入力してください。
 
+[[https://0xinfection.github.io/reversing/imgs/1545990746117.jpg][画像]]
+
 バイナリを 16 進エディタで見てみましょう。私は GHex を使います。GNU の流儀を守っているからです。今後のレッスンでは、GDB という GNU デバッガも使います。これらはすべて、あなたの Linux システムに入っています。このチュートリアルでは Ubuntu を使っています。
+
+[[https://0xinfection.github.io/reversing/imgs/1545990876404.jpg][画像]]
 
 先週、EB と FE が、INC 命令と JMP 命令に対応していることを見ました。分かりにくければ、先週の講義を読み直してください。3 バイト目は 10 です。これは 16 進数なので、10 進数では 16 になることを覚えておいてください。
 
 来週は、コードにさらに加えて、OS 開発シリーズを進めます。
 
-* Part 21 - Boot Sector Basics [Part 4]
+** Part 21 - Boot Sector Basics [Part 4]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 今日も、ブートセクタの基本を続けます。コードを見てみましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1546600881811.jpg][画像]]
+
 上のように、コードに文字列を加えてコンパイルします。
 
+[[https://0xinfection.github.io/reversing/imgs/1546600938007.jpg][画像]]
+
 バイナリを 16 進エディタで見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1546600963265.jpg][画像]]
 
 上をじっくり見てください。もとのコードは、見直さなくても分かります。今度は、ASCII 文字を表す 16 進数の数が並んでいるのが見えます。それぞれが 1 文字に対応しているのが分かります。最終的にすべてが 0 と 1 に行き着くと言いましたが、これがその実証です。ご覧のとおり、上では EB が選択されていて、その 16 進数の値が最終的に 2 進数の 11101011 に行き着くことが分かります。
 
@@ -4611,31 +5419,45 @@ AWS や Azure、そしてほかの多くのクラウドサービスの大半は�
 
 来週は、さらに次のレベルへ進みます。お楽しみに!
 
-* Part 22 - Boot Sector Basics [Part 5]
+** Part 22 - Boot Sector Basics [Part 5]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 まず、コードへの簡単な追加を見ていきます。今日仕上げるのは、起動する以外、文字どおり何もしない、簡単なオペレーティングシステムです。エミュレータには QEMU を使います。VirtualBox や VMWare を設定するのは面倒くさがりなものですから。ですが、お好みなら、.bin を簡単に .iso に移して、どちらからでも起動できます。
 
+[[https://0xinfection.github.io/reversing/imgs/1547203117260.jpg][画像]]
+
 7 行目に、パディングのアルゴリズムを加えています。これは、200h、つまり 512 を引いたあと、何バイト残っているかを調べて、残りのバイトをゼロで埋めるものです。最後には、マジックナンバーと呼ばれるものが見えます。0xaa55 というもので、CPU がブートセクタを見分けるために探すシグネチャです。このコードは、起動時にセクタ 0 にあることを覚えておいてください。ファイルシステムがないので、有効なシグネチャが見つかれば、それを起動しようとします。
+
+[[https://0xinfection.github.io/reversing/imgs/1547203262774.jpg][画像]]
 
 上のコードでバイナリをビルドします。では、16 進エディタでコードを見てみましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1547203298648.jpg][画像]]
+
 ご覧のとおり、予想どおり、残りのバイトが 200h、つまり 512 まで 0 で埋められています。以下は、バイナリの残りの部分です。
+
+[[https://0xinfection.github.io/reversing/imgs/1547203339833.jpg][画像]]
 
 ご覧のとおり、いちばん最後に 55 AA があります。プロセッサがリトルエンディアンであることを思い出してください。コードを書いたときは aa 55 で、それがマップされた形式です。CPU に入るとき、バイト順が逆になります。これを理解しておくことが決定的に重要です。
 
 来週は、新しいオペレーティングシステムを起動する以外、何もしません。お楽しみに。
 
-* Part 23 - Boot Sector Basics [Part 6]
+** Part 23 - Boot Sector Basics [Part 6]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 今週は、エミュレータである QEMU を使って、この簡単な新しい OS を起動する方法に焦点を当てます。
 
+[[https://0xinfection.github.io/reversing/imgs/1547804344026.jpg][画像]]
+
 上のように入力して、x86 システム専用の qemu を入手します。
 
+[[https://0xinfection.github.io/reversing/imgs/1547804375264.jpg][画像]]
+
 バイナリを指定して、エミュレータを実行します。
+
+[[https://0xinfection.github.io/reversing/imgs/1547804407713.jpg][画像]]
 
 次のように表示されます。これは、以前のレッスンで詳しく話した、無限ループのジャンプをするだけだということを覚えておいてください。ですが、これが、作れるもっとも基本的な x86 の OS です。
 
@@ -4643,9 +5465,11 @@ AWS や Azure、そしてほかの多くのクラウドサービスの大半は�
 
 興味があれば、アーキテクチャごとに異なるエミュレータがあります。
 
+[[https://0xinfection.github.io/reversing/imgs/1547804592522.jpg][画像]]
+
 来週は、メモリアドレッシングについて話します。この簡単な OS の中に、スタックを設定できるようにするためです。
 
-* Part 24 - Boot Sector Basics [Part 7]
+** Part 24 - Boot Sector Basics [Part 7]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4669,13 +5493,15 @@ AWS や Azure、そしてほかの多くのクラウドサービスの大半は�
 
 起動時にメモリがどう配置されているのかを理解しておくことが決定的に重要です。次のレッスンでは、0x7e00 に簡単なスタックを作ります。
 
-* Part 25 - Boot Sector Basics [Part 8]
+** Part 25 - Boot Sector Basics [Part 8]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 今日は、すべての部品を組み合わせます。起動して、ビデオモードを設定し、コンソールで数字だけを受け付ける、自分たちだけの OS を作ります。これは、ブートセクタの基本を扱うこのミニシリーズの最終回です。
 
-コードを見てみましょう:
+コードを見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1549024795636.jpg][画像]]
 
 最初にするのは、ブートセクタのコードのうち、アドレス 0x7c00 にあるプログラム可能な領域へ移ることです。次に、スタックのベースを設定し、スタック用の領域を特定して、ベースポインタをスタックポインタに設定します。
 
@@ -4683,7 +5509,11 @@ AWS や Azure、そしてほかの多くのクラウドサービスの大半は�
 
 コンパイルして実行しましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1549025055903.jpg][画像]]
+
 すると、qemu のコンソールが見えます:
+
+[[https://0xinfection.github.io/reversing/imgs/1549025085922.jpg][画像]]
 
 ご覧のとおり、この OS では、数字しか入力できません。ご自身で試してみてください。コードを書いて、qemu のエディタでコンパイルして実行します。qemu をインストールしていなければ、直前の 2 つのチュートリアルで、インストール方法を詳しく示してあります。
 
@@ -4691,7 +5521,7 @@ AWS や Azure、そしてほかの多くのクラウドサービスの大半は�
 
 来週は、あなたのコンピュータが 64 ビットの OS へどう橋渡しをしているのか、高水準の概念だけを話します。
 
-* Part 26 - Boot Sector Basics [Part 9]
+** Part 26 - Boot Sector Basics [Part 9]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4707,11 +5537,13 @@ x64 アセンブリに飛び込む前に、ロングモードと呼ばれるも�
 
 ここまで来るのに数か月かけたのは、アセンブリの基本的な理解を持ってもらうためです。このあとのチュートリアルから、実際の 64 ビットアセンブリに入っていきます。そして、C++ のチュートリアルでは、各コードブロックを 64 ビットのアセンブリにリバースエンジニアリングします。
 
-* Part 27 - x64 Assembly [Part 1]
+** Part 27 - x64 Assembly [Part 1]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 今日から、実際の x64 のコードの基本を始めます。これから数週間、x64 アーキテクチャをつかむために、ごく簡単な例を作っていきます。まず、基本的なコードブロックから始めましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1550227269983.jpg][画像]]
 
 まず、.data セクションを宣言します。ここに、すべてのグローバルデータが格納されます。文字列やほかの形式のハードコードされたデータがあれば、このブロックに入れます。ここでの例では、空のままにします。
 
@@ -4723,73 +5555,113 @@ x64 アセンブリに飛び込む前に、ロングモードと呼ばれるも�
 
 コンパイルして、リンクしましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1550227507149.jpg][画像]]
+
 GDB でデバッグしましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1550227529034.jpg][画像]]
 
 デバッガを Intel 構文に設定して、start にブレークを置きましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1550227565697.jpg][画像]]
+
 ご覧のとおり、10 進数の 16、つまり 16 進数の 10 が EAX に移されようとしています。ですが、ご覧のとおり、先へステップするまでは完了していません。
 
+[[https://0xinfection.github.io/reversing/imgs/1550227619555.jpg][画像]]
+
 では、レジスタを見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1550227646545.jpg][画像]]
 
 RAX に、10 進数の 16、つまり 16 進数の 10 が、正しく入っているのが分かります。
 
 こうした簡単な例に数週間をかけます。プロセッサがどう動作するのか、その内部の働きに慣れてもらうためです。
 
-* Part 28 - x64 Assembly [Part 2]
+** Part 28 - x64 Assembly [Part 2]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 別の例で続けましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1550829629337.jpg][画像]]
+
 ご覧のとおり、0x10 を RAX に移し、0x05 を RAX に足しています。
+
+[[https://0xinfection.github.io/reversing/imgs/1550829671542.jpg][画像]]
 
 コンパイルして、逆アセンブルしましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1550829696687.jpg][画像]]
+
 ご覧のとおり、予想どおり、デバッグ中のコードが見えます。
+
+[[https://0xinfection.github.io/reversing/imgs/1550829787663.jpg][画像]]
 
 2 回ステップして、それから...
 
+[[https://0xinfection.github.io/reversing/imgs/1550829821644.jpg][画像]]
+
 0x15、つまり 10 進数の 21 が RAX に移されたのが分かります。この先も、こうしたごく簡単な例を、時間をかけてていねいに試してください。
 
-* Part 29 - x64 Assembly [Part 3]
+** Part 29 - x64 Assembly [Part 3]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 今日は、簡単な引き算の例でチュートリアルを続けます。ソースコードを見てみましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1551437589689.jpg][画像]]
+
 コンパイルして、デバッガを実行しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1551437628625.jpg][画像]]
 
 実行して、逆アセンブルしましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1551437662831.jpg][画像]]
+
 ご覧のとおり、16、つまり 16 進数の 0x10 を EAX にロードして、次の命令でそこから 5 を引いています。
+
+[[https://0xinfection.github.io/reversing/imgs/1551437723578.jpg][画像]]
 
 2 回ステップして、結果として RAX に入った値を見ましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1551437759416.jpg][画像]]
+
 ご覧のとおり、結果は予想どおり、16 進数の 0xb、10 進数の 11 です。こうした簡単な例を試して、今後のチュートリアルで C++ のコードをデバッグし始めるとき、何が起きているのかをつかめるようにしておくことが大切です。
 
-* Part 30 - x64 Assembly [Part 4]
+** Part 30 - x64 Assembly [Part 4]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 今日は、x64 アセンブリで、簡単な「hello world」プログラムを書きます。
 
+[[https://0xinfection.github.io/reversing/imgs/1552041593157.jpg][画像]]
+
 .data セクションに文字列を作って、文の末尾に復帰文字(改行)を加えるだけです。それから、単純な write 呼び出しを行います。これは OS の割り込みベクタテーブルを使って、文字列を標準出力、つまりターミナルに吐き出します。
 
 以下でコンパイルして実行します:
 
+[[https://0xinfection.github.io/reversing/imgs/1552041719716.jpg][画像]]
+
 ご覧のとおり、「Hello World!」がターミナルにエコーされました。来週は、この簡単なプログラムを GDB でデバッグします。
 
-* Part 31 - x64 Assembly [Part 5]
+** Part 31 - x64 Assembly [Part 5]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 この講義は、ほかよりも少し長めですが、以下で話す内容を、時間をかけて本当にコードに書いて練習してもらうことが大切です。コードを見直しましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1552642996672.jpg][画像]]
+
 コンパイルして実行しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1552643024086.jpg][画像]]
 
 先週のとおり、簡単な「Hello World」プログラムを、問題なく作れました。
 
 以前のレッスンで、x64 のレジスタ群に触れましたが、この表でもう一度おさらいします:
+
+[[https://0xinfection.github.io/reversing/imgs/1552643419886.jpg][画像]]
 
 以前のレッスンで、これらのレジスタの基本的な機能が何で構成されているのかを説明しました。ですが、レジスタの 64 ビットから 8 ビットまでの部分を理解しておくことが大切です。レジスタは、一時的なメモリを保持します。ここでの肝心な持ち帰りポイントです。
 
@@ -4805,13 +5677,19 @@ Linux ベースのアセンブリには、3 つのセクションがあります
 
 文字列の 1 文字 1 文字は、1 バイトの長さで、2 桁の 16 進数で表されることを理解しておくのが大切です。Google で検索できる ASCII 表には、これらの値がすべて載っています。16 進数の 1 桁は、ニブル、つまり 4 ビットの長さです。たとえば「H」は 0x48、「e」は 0x65 です。16 進エディタでバイナリを見て、確かめましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1552644071133.jpg][画像]]
+
 先週の講義のコメントで、Aaron さんが、オペレーティングシステム上のアセンブリと、以前の講義で私たちの OS のために作ったコードのような、ファームウェア上のアセンブリを見比べるときに、理解しておくことが決定的に重要な点を指摘してくれました。
 
 Aaron さんが先週のコメントで丁寧に指摘してくれたとおり、SYSCALL は、オペレーティングシステムに完全に依存します。OS ごとにカーネルが違い、それぞれが独自のベクタ割り込みテーブルを持っていて、そこに対応する番号の値を持つ ID が付いているので、システムコールは OS によって異なります。
 
 SYSCALL は、バイナリが、それぞれのカーネルにサービスを要求することにほかなりません。カーネルは、引数、つまり入力のリストを受け取ります。x64 では、システムコールの引数、つまり入力が、特定のレジスタに対応していることを理解しておくのが大切です:
 
+[[https://0xinfection.github.io/reversing/imgs/1552644487957.jpg][画像]]
+
 従来の Linux カーネルには、328 個の SYSCALL があります。上のコードに見えるように、ここでは SYS_WRITE と SYS_EXIT の両方を使っています。説明しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1552644760322.jpg][画像]]
 
 少し時間を取って、上のコードを見て、これがどう動くのかを確かめてください。SYS_WRITE では、RAX に 1 をロードします。これが SYSCALL です。RDI に 1 をロードします。これが最初の引数で、標準出力を表します(0 = 標準入力、2 = 標準エラー)。2 番目の引数は RSI にロードされ、これは text というラベルです。コンパイルされると、実際のメモリアドレスを持つことになり、デバッガで確認できます。最後に、3 番目の引数は文字列の長さを保持し、ここでは 13 で、RDX にロードされます。練習として、SYS_EXIT が同じことをどうしているのかを、自分で書き出してみてください。そこで引数は 1 つしかないことに注意してください。先へ進む前に、確実に理解できるよう、上のコードを必ず見直してください!
 
@@ -4819,47 +5697,71 @@ SYSCALL は、バイナリが、それぞれのカーネルにサービスを要
 
 来週は、バイナリを GDB でデバッグします。
 
-* Part 32 - x64 Assembly [Part 6]
+** Part 32 - x64 Assembly [Part 6]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
-コードを見直しましょう。
+コードを見直しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1553248751760.jpg][画像]]
 
 コンパイル...
 
+[[https://0xinfection.github.io/reversing/imgs/1553248766003.jpg][画像]]
+
 デバッグ...
 
+[[https://0xinfection.github.io/reversing/imgs/1553248783477.jpg][画像]]
+
 メモリアドレス 0x6000d8 の中に何があるか、調べましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1553248844375.jpg][画像]]
 
 ご覧のとおり、復帰文字(改行)付きの「Hello World」が、これから RSI レジスタに移されます。
 
 来週は、これをもう少し近くで見ます。
 
-* Part 33 - x64 Assembly [Part 7]
+** Part 33 - x64 Assembly [Part 7]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 もう一度、ソースコードを見直しましょう。
 
-コンパイルしましょう...
+[[https://0xinfection.github.io/reversing/imgs/1553853169947.jpg][画像]]
+
+コンパイルしましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1553853185424.jpg][画像]]
 
 以前に見たとおり、文字列が出力されます。
 
+[[https://0xinfection.github.io/reversing/imgs/1553853213341.jpg][画像]]
+
 デバッグすると、文字列が 0x6000d8、続いて RSI に移されるのが分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1553853259407.jpg][画像]]
 
 確認のため、先ほどのアドレスにある文字列が見えます。さあ、ここから少しお楽しみです :)...
 
+[[https://0xinfection.github.io/reversing/imgs/1553853296959.jpg][画像]]
+
 ここでは、メモリ上の文字列を、ただハックして、定義し直す力が私たちにあることを示します。文字のバイト長を設定して、新しい文字列を設定するだけです。
+
+[[https://0xinfection.github.io/reversing/imgs/1553853373225.jpg][画像]]
 
 ご覧のとおり、メモリ上の文字列を書き換えることができました。
 
+[[https://0xinfection.github.io/reversing/imgs/1553853413835.jpg][画像]]
+
 続けて、バイナリを最後まで実行すると、ハックが RSI へと引き継がれていくのが分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1553853461475.jpg][画像]]
 
 最後に、バイナリを実行すると、その動作をハックできたことが分かります。これはごく簡単な例ですが、このレベルでアセンブリを本当に理解することの力を示しています。GUI のデバッガツールにも同じ機能はありますが、私はコマンドラインツールを使うのが好きです。どんな環境でも使えるからです。
 
 こうしたツールの目的は、これがどう行われるのか、そして、プロとしてリアルタイムでリバースするときに何を見るべきかを、「理解する」ことです。攻撃者がメモリや命令をどう書き換えられるのかを、理解する必要があります。世界中のインフラを守るために、もっと多くのプロの RE(リバースエンジニア)が必要です。このチュートリアルが、そうしたキャリアへ向かうきっかけになれば幸いです。
 
-* Part 34 - x64 C++ 1 Code [Part 1]
+** Part 34 - x64 C++ 1 Code [Part 1]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4869,23 +5771,35 @@ SYSCALL は、バイナリが、それぞれのカーネルにサービスを要
 
 C++ 1 のコード例から始めましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1561023464535.jpg][画像]]
+
 ここでは、main 関数を作って、C++ の出力ストリームライブラリを使い、末尾に改行を付けて、テキスト「Hello World」をターミナルに出力するだけです。コンパイルしてリンクしましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1561023530059.jpg][画像]]
+
 ターミナルで実行しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1561023550876.jpg][画像]]
 
 ご覧のとおり、「Hello World」がターミナルに正しくエコーされました。
 
 来週は、Radare 2 を紹介し、コードをデバッグして、x64 アセンブリでどう見えるのかを調べます。
 
-* Part 35 - x64 C++ 2 Debug [Part 2]
+** Part 35 - x64 C++ 2 Debug [Part 2]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 コードを見直しましょう:
 
-コンパイル:
+[[https://0xinfection.github.io/reversing/imgs/1561714810492.jpg][画像]]
+
+コンパイル...
+
+[[https://0xinfection.github.io/reversing/imgs/1561714836259.jpg][画像]]
 
 実行:
+
+[[https://0xinfection.github.io/reversing/imgs/1561714869555.jpg][画像]]
 
 文字どおり何年もの間、私は GDB をデバッガの定番として使ってきました。理由は、世界中のほぼすべての IoT やサーバを動かしている、あらゆる Linux ベースのシステムに入っているからです。さらに、Windows 版もあります。
 
@@ -4893,6 +5807,8 @@ C++ 1 のコード例から始めましょう:
 
 バイナリを書き込みモードで開いて、そのバイナリを解析しましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1561716186925.jpg][画像]]
+
 さて、ここではたくさんのことが起きています。分解しましょう。まず、「r2 -w ./1」と入力して、Radare 2 を書き込みモードで開きます。そして「aaa」コマンドで、バイナリを解析します。続いて「s sym.main」で、バイナリの main ルーチン、つまりエントリポイントへシークします。次に「pdf」コマンドで、バイナリを逆アセンブルします。
 
 プロローグと呼ばれるものが見えます。ここで、スタックのベースポインタである rbp をスタックにプッシュします。次に、安全のために rsp を rbp に移し、文字列のための領域を確保するために、スタック上に 16 進数の 0x10、10 進数の 16 バイトを確保します。
@@ -4902,24 +5818,34 @@ C++ 1 のコード例から始めましょう:
 メモリアドレス 0x2005 に、「Hello World\n」の qword がはっきり見えます。続いて、文字列をターミナルに表示するための、出力ストリーム cout の C++ ライブラリ呼び出しが見えます。
 
 0x2005 を調べて、そこに文字列があることを確かめましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1561715552920.jpg][画像]]
 
 来週は、値をハックして、バイナリを改変します。みなさんには、無料の VirtualBox を入れて、Kali Linux の VirtualBox イメージを入手し、Vim もインストールすることを、強くおすすめします。
 
 これらすべてについてのチュートリアルが、以前のシリーズにあります。来週のハックをお楽しみに!
 
-* Part 36 - x64 C++ 3 Hacking [Part 3]
+** Part 36 - x64 C++ 3 Hacking [Part 3]
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 コードを見直しましょう:
 
-コンパイル:
+[[https://0xinfection.github.io/reversing/imgs/1564757193950.jpg][画像]]
+
+コンパイル...
+
+[[https://0xinfection.github.io/reversing/imgs/1564758303402.jpg][画像]]
 
 実行:
+
+[[https://0xinfection.github.io/reversing/imgs/1564757239511.jpg][画像]]
 
 上の行を、ハックしたバイナリと比べるとき、思い出せるようにしておきましょう。
 
 バイナリを書き込みモードで開いて、そのバイナリを解析しましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1564757311281.jpg][画像]]
 
 さて、ここではたくさんのことが起きています。分解しましょう。まず、「r2 -w ./1」と入力して、Radare 2 を書き込みモードで開きます。そして「aaa」コマンドで、バイナリを解析します。続いて「s sym.main」で、バイナリの main ルーチン、つまりエントリポイントへシークします。次に「pdf」コマンドで、バイナリを逆アセンブルします。
 
@@ -4931,19 +5857,27 @@ C++ 1 のコード例から始めましょう:
 
 0x2005 を調べて、そこに文字列があることを確かめましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1564757423920.jpg][画像]]
+
 さあ、ハックの時間です!
 
 値を、次のようなものにハックしましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1564757454631.jpg][画像]]
+
 では、メモリの値 @ 0x2005 の中に、いま何があるか見てみましょう!
 
+[[https://0xinfection.github.io/reversing/imgs/1564757528202.jpg][画像]]
+
 ドーン! ご覧のとおり、値をハックできました。Radare 2 を終了すると、それが書き込まれて、バイナリがそのとおりに改変されます。
+
+[[https://0xinfection.github.io/reversing/imgs/1564757568026.jpg][画像]]
 
 ご覧のとおり、バイナリをハックできました! ごく基本的なことですが、これで、C++ のバイナリをリバースエンジニアリングする、初歩的なレベルの理解が身につきました。
 
 来週は、C への旅と、一歩ずつ進めるリバースエンジニアリングを続けます。
 
-* Part 37 - x64 C & Genesis Of Life
+** Part 37 - x64 C & Genesis Of Life
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4957,7 +5891,7 @@ C は、教会にいるようなものだと考えてください。Python や J
 
 次のレッスンでは、前回と同じように、基本的な「hello world」プログラムから始めますが、今度は C で作業します。アインシュタインの言葉を思い出してください。「私は神の思考を知りたい。あとは細かいことだ」。これが C とほかのどんな言語との違いです。あなたは、ポータブルなシステムの工学設計の「根源」に座っているのです!
 
-* Part 38 - x64 Networking Basics
+** Part 38 - x64 Networking Basics
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -4987,7 +5921,7 @@ PLEASE DO NOT THROW SAUSAGE PIZZA AWAY(どうかソーセージピザを捨て�
 
 これは、基本的なネットワークなら何でも理解しておくべき、一連の重要な概念です。これはネットワークの講座では「ありません」。これらの概念には「簡単に」触れるだけなので、行き詰まったなら、YouTube で無料のネットワークの講座を見つけることをおすすめします。C のネットワークアプリを扱えるように、基本的な理論を少し片づけておきたいのです。
 
-* Part 39 - Why C?
+** Part 39 - Why C?
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -5001,23 +5935,31 @@ C は、x64 の 010101000101001011 というバイナリや、0x90 0x45 0x22 0x2
 
 次は、最初の本物の C プログラムを作ります!
 
-* Part 40 - Hacking Hello World!
+** Part 40 - Hacking Hello World!
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 さて、いちばん基本的な C プログラムを見て、デバッグして、ハックするときが来ました。極めるつもりなら、領域を支配するために、作ることと壊すことを、ひとつの段階で行わなければなりません。
 
+[[https://0xinfection.github.io/reversing/imgs/1565910335250.jpg][画像]]
+
 VIM を起動して、次のように入力しましょう。標準ライブラリを include して、main 関数を作り、ライブラリ関数の printf を使って、文字の並びをエコーします。main の型は int、つまり整数なので、0 を返します。
 
 コンパイルして、実行すると何が起きるか見てみましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1565910684168.jpg][画像]]
 
 C++ の例と同じように、「Hello World!」が正しくエコーされたのが分かります。
 
 Radare でデバッグしましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1566057508295.jpg][画像]]
+
 簡単です。aaa でバイナリを解析し、s sym.main で main へシークします。
 
 アセンブリを見て、分析しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1566057552155.jpg][画像]]
 
 アセンブリ! 生の色気とは、まさにこのことです!
 
@@ -5033,29 +5975,45 @@ Radare でデバッグしましょう:
 
 「Hello World!」という文字列は、アドレス 0x2004 の、バージニア州アーリントンにある素敵な家に住んでいる、と思ってください。まあ、アーリントンではありませんが、マップされたメモリ内にあります(技術的には、デバッグをしているのではなく、マップされたコードをいじっているので、ディスク上と同じ値です)。
 
+[[https://0xinfection.github.io/reversing/imgs/1565911732441.jpg][画像]]
+
 0x2004 の値が「Hello World!」であることを確かめます。w コマンドを使って、その値を好きなものにハックして、そのマップされたメモリアドレスに直接書き込みましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1565911764019.jpg][画像]]
 
 アーリントンの私たちの家に、「いま」誰が住んでいるのか、もう一度確かめましょう!
 
+[[https://0xinfection.github.io/reversing/imgs/1565911840111.jpg][画像]]
+
 成功です! 値をハックできました。デバッガを終了すると、次のようになります:
+
+[[https://0xinfection.github.io/reversing/imgs/1565911868600.jpg][画像]]
 
 バイナリを書き換えることに成功しました。
 
 ここまでで、消化すべきことがたくさんあります。行き詰まったら、コメントで質問してください。お願いします! 先へ進まないでください。私がここで手助けします。先へ進む前に、これらのいちばん基本的なことを理解しておくことが「決定的に重要」です!
 
-* Part 41 - Hacking Variables!
+** Part 41 - Hacking Variables!
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 C には、変数を作れるデータ型がいくつかあります。簡単な例をいくつか使います:
 
+[[https://0xinfection.github.io/reversing/imgs/1566059490750.jpg][画像]]
+
 コンパイルして実行しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1566059504696.jpg][画像]]
 
 さて、ご覧のとおり、文字(character)、整数(integer)、倍精度浮動小数点数(double)があります。これらは C のもっとも基本的なデータ型のいくつかで、上のように、これらで一連の変数を作りました。
 
 バイナリを Radare に読み込みましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1566059659639.jpg][画像]]
+
 main で逆アセンブルしましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1566059725847.jpg][画像]]
 
 さて、ごく簡単に言うと、上のほうに、3 つの変数宣言が、逆の順序で定義されています。local_1h が char a、local_8h が int b、local_10h が double c です。rbp ベースポインタが、これらの変数のために領域を確保しているのも分かります。デバッガが上のほうに見せてくれる、きれいな疑似コードです。
 
@@ -5063,27 +6021,41 @@ main で逆アセンブルしましょう:
 
 メモリ上の 0x0000113d に、命令 mov byte [local1_h], 0x61 があります。0x61 は、ASCII 表では小文字の「a」です。[local1_h] が本物のコードではないことは分かっていますが、内部で起きているのは、これらの変数が、上で見えるとおり、逆の順序でスタックにプッシュされているということです。したがって、コードをたとえば mov byte [rbp-0x1], 0x62 のようにハックしたら、何が起きると思いますか? ごく簡単です。マップされたメモリアドレス 0x0000113d のコードは、実際には mov byte [rbp-0x1], 0x61 だと分かっています。つまり、いまやったのは、値を「a」から「b」へハックしたことです。これで、納得してもらえたと思います。
 
+[[https://0xinfection.github.io/reversing/imgs/1566060689050.jpg][画像]]
+
 では、バイナリをもう一度調べましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1566060755864.jpg][画像]]
+
 ご覧のとおり、メモリアドレス 0x0000113d に、確かに「b」が見えます。この部分のハックに成功しました。
+
+[[https://0xinfection.github.io/reversing/imgs/1566060872094.jpg][画像]]
 
 Radare を終了して、バイナリを再実行すると、値のハックに成功したのが分かります。
 
 宿題の時間です! この知識を使って、今度は int と double をハックしてください。結果は、下のコメント欄に書き込んでください。これらをすべて自分で入力して、練習問題を実際に探ってみることが「とても」重要です。みなさんのハックが、コメント欄に並ぶのを楽しみにしています!
 
-* Part 42 - Hacking Branches!
+** Part 42 - Hacking Branches!
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
 分岐のロジックを見てみましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1566729104643.jpg][画像]]
+
 ご覧のとおり、int を 1 で初期化して、変数が 1 に等しければ、最初の if 文が、標準出力に返事を出力します。
 
 コンパイルしましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1566729192665.jpg][画像]]
+
 実行しましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1566729212374.jpg][画像]]
+
 論理的に分かるとおり、最初の分岐が取られました。Radare に持ち込んで、アセンブリを見渡しましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1566729291450.jpg][画像]]
 
 水色の矢印で、分岐のロジックが分かります。0x0000114a で、最初の分岐が rdi にロードされているのが見えます。0x00001148 に jne 0x1158 があることに注目してください。0x00001158 で、2 番目の分岐が rdi にロードされているのが見えます。
 
@@ -5091,11 +6063,15 @@ jne は、jump if not equal(等しくなければジャンプ)の意味です。
 
 ハックするには、jne 文を je に変えるだけです。je は jump if equal(等しければジャンプ)で、cmp、つまり比較が等しいことは分かっているので、今度は「A is NOT 1!」へ分岐します。
 
+[[https://0xinfection.github.io/reversing/imgs/1566729757650.jpg][画像]]
+
 Radare を終了すると、バイナリのハックに成功したのが分かります:
+
+[[https://0xinfection.github.io/reversing/imgs/1566729786175.jpg][画像]]
 
 お楽しみに!
 
-* Part 43 - Hacking Pointers!
+** Part 43 - Hacking Pointers!
 
 全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。https://github.com/mytechnotalent/Reverse-Engineering-Tutorial
 
@@ -5103,50 +6079,97 @@ Radare を終了すると、バイナリのハックに成功したのが分か�
 
 ポインタとは何でしょう? 例から始めましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1567286671465.jpg][画像]]
+
 ポインタは、メモリアドレスにほかなりません。コンパイルすると、lottery_number がマップされたメモリのどこにあるのかが、はっきり分かります(これは、マップされていない Radare の例とは違って、実際に動いている例です)。
+
+[[https://0xinfection.github.io/reversing/imgs/1567286745307.jpg][画像]]
 
 例に、本物のポインタを加えましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1567287725406.jpg][画像]]
+
 同じ値が見えます:
+
+[[https://0xinfection.github.io/reversing/imgs/1567287787090.jpg][画像]]
 
 さらに試してみましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1567288396508.jpg][画像]]
+
 ポインタのアドレスが、新しいアドレスを指しているのが分かります:
+
+[[https://0xinfection.github.io/reversing/imgs/1567288456995.jpg][画像]]
 
 ポインタは、ほかの変数のメモリアドレスだということを覚えておいてください。別の角度から見てみましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1567289354121.jpg][画像]]
+
 コンパイルしましょう:
+
+[[https://0xinfection.github.io/reversing/imgs/1567289368216.jpg][画像]]
 
 次のようにして、デリファレンスします:
 
+[[https://0xinfection.github.io/reversing/imgs/1567289646596.jpg][画像]]
+
 それからコンパイルします:
+
+[[https://0xinfection.github.io/reversing/imgs/1567289657671.jpg][画像]]
 
 デリファレンスしたポインタが、777 に等しいことが分かります。
 
+[[https://0xinfection.github.io/reversing/imgs/1567290644015.jpg][画像]]
+
 配列を使った例を見てみましょう:
 
-デバッグしましょう:
+[[https://0xinfection.github.io/reversing/imgs/1567290665083.jpg][画像]]
+
+デバッグしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1567290786481.jpg][画像]]
 
 それから逆アセンブルします:
 
+[[https://0xinfection.github.io/reversing/imgs/1567290800965.jpg][画像]]
+
 ハックしましょう!
+
+[[https://0xinfection.github.io/reversing/imgs/1567292294462.jpg][画像]]
 
 バイナリをもう一度調べましょう:
 
+[[https://0xinfection.github.io/reversing/imgs/1567292311387.jpg][画像]]
+
 値 3 を 6 にハックしたのが分かります。
+
+[[https://0xinfection.github.io/reversing/imgs/1567292376880.jpg][画像]]
 
 ハックに成功したのが分かります。
 
 長年にわたる、文字どおり何百もの x86、ARM、x64 のチュートリアルを通じて、敵がどう動くのかを理解することで、重要なインフラを悪意ある手から守るために、「良いこと」をする方法の基礎知識が、あなたに身についていることを願っています。さあ、行って、「良い」仕事をしてください!
 
+* ARM-64 Course
+
 The 64-bit ARM Architecture
 
 さっそく飛び込みましょう!
 
-* Part 2 - Development Setup
+** Part 1 - The Meaning Of Life
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+
+なぜ C++ なのか? 私は仕事では、おもに自動化担当として Python で開発しています。しかし、日が経つごとに新しいランサムウェア攻撃が起こり、社会を壊滅的なかたちでさらに麻痺させています。
+
+このコースは、C++ のあらゆる側面と、それが ARM 64 アーキテクチャとどう関わるかを学ぶ、包括的なシリーズです。環境を完全に理解するために、各ステップを ARM 64 アセンブリ言語でリバースエンジニアリングします。
+
+世界では、1 日におよそ 2,000 件を超えるハッキングが起きていますが、そのハッキングが基本的なレベルでどう実行されるのかを、本当に理解している人はごくわずかです。このコースでは、ARM 64 に関わる低水準アーキテクチャを理解するために、ごく基本的で、一歩ずつ進めるアプローチを取ります。
+
+次のレッスンでは、開発環境をセットアップします。
+
+** Part 2 - Development Setup
+
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、開発環境をセットアップします。次のものが必要です:
 
@@ -5161,6 +6184,8 @@ OPTIONAL: Video [Load Kali RPI 4]
 How To Install VIM
 Git Clone & Build Radare2 Software
 #+end_src
+
+[[https://0xinfection.github.io/reversing/imgs/1606060809296.jpg][画像]]
 
 Raspberry Pi 4
 
@@ -5204,17 +6229,17 @@ https://github.com/radareorg/radare2
 
 #+begin_src sh
 cd Documents
-git clone https://github.com/radareorg/radare2.git sys/install.sh
+git clone https://github.com/radareorg/radare2.git
+sys/install.sh
 #+end_src
 
 最後に、コードを書くためのテキストエディタを使います。Kali には、VIM と Nano の両方のテキストエディタが入っています。ここでは VIM を使いますが、使い慣れたものなら、どれを使ってもかまいません。
 
 次のレッスンでは、最初の C++ プログラム、「Hello World!」を書きます。
 
-* Part 3 - "Hello World"
+** Part 3 - "Hello World"
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、最初から始めます。ごく簡単な C++ プログラムを取り上げます。これは、ストリーム挿入演算子を使って、文字列リテラルを stdout に送り、それから改行マニピュレータを使って、出力バッファをフラッシュするだけです。
 
@@ -5230,13 +6255,13 @@ int main()
 }
 #+end_src
 
-コンパイルして、リンクしましょう。
+コンパイルして、リンクしましょう:
 
 #+begin_src sh
 g++ -o 0x01_asm64_helloworld 0x01_asm64_helloworld.cpp
 #+end_src
 
-実行しましょう。
+実行しましょう:
 
 #+begin_src sh
 ./0x01_asm64_helloworld
@@ -5252,10 +6277,9 @@ Hello World!
 
 次のレッスンでは、このとても簡単なバイナリを、開発版のビルドの Radare2 を使ってデバッグします。
 
-* Part 4 - Debugging "Hello World"
+** Part 4 - Debugging "Hello World"
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、開発版のビルドの Radare2 を使って、最初のプログラムをデバッグします。
 
@@ -5322,6 +6346,8 @@ Hello World!
 #+begin_src text
 px @0x55629cab48
 #+end_src
+
+[[https://0xinfection.github.io/reversing/imgs/1606325962588.jpg][画像]]
 
 「Hello World!」という文字列が見え、それがマップされたメモリアドレス 0x55629cab48 から始まっていることが、もう一度分かります。
 
@@ -5399,10 +6425,9 @@ v
 
 次のレッスンでは、値をハックします。
 
-* Part 5 - Hacking "Hello World"
+** Part 5 - Hacking "Hello World"
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 前回のレッスンでは、バイナリの中で何が起きているのかを、本当に理解するために、かなりの時間を使いました。これが、簡単なハックの土台になりました。
 
@@ -5479,10 +6504,9 @@ Hacked World
 
 次のレッスンでは、簡単な入出力を扱います。
 
-* Part 6 - Basic I/O
+** Part 6 - Basic I/O
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、最小限の検証をする、基本的な入出力の C++ プログラムを見ます。
 
@@ -5496,7 +6520,7 @@ cin は、空白、タブ、改行を、入力ストリームの区切りとし�
 
 たとえば次のようなものがあったとします:
 
-#+begin_src c
+#+begin_src text
 std::cin >> val1;
 std::cin >> val2;
 #+end_src
@@ -5505,11 +6529,11 @@ std::cin >> val2;
 
 問題は、整数の代わりに「Hey  Jude」と入力したらどうなるか、です。整数を読もうとして失敗した状態になり、その時点から、取り出されるものはすべて信頼できなくなります。
 
-話を長くするつもりはありませんでしたが、素の cin を使うことは、「絶対に」してはいけない、「絶対に」だ、ということを、本当に強調したかったのです。
+話が長くなってしまうつもりはありませんでしたが、素の cin を使うことは、「絶対に」してはいけない、「絶対に」だ、ということを、本当に強調したかったのです。
 
 次のレッスンでデバッグする、基本的な入出力プログラムを見てみましょう。入力を検証する、ごく基本的な C++ プログラムです。
 
-#+begin_src c
+#+begin_src text
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -5559,13 +6583,13 @@ int main()
 
 最後に、問題がなければ、簡単な cout でエコーします。
 
-コンパイルして、リンクしましょう。
+コンパイルして、リンクしましょう:
 
 #+begin_src sh
 g++ -o 0x02_asm64_basicio 0x02_asm64_basicio.cpp
 #+end_src
 
-実行しましょう。
+実行しましょう:
 
 #+begin_src sh
 ./0x02_asm64_basicio
@@ -5575,10 +6599,9 @@ g++ -o 0x02_asm64_basicio 0x02_asm64_basicio.cpp
 
 次のレッスンでは、このとても簡単なバイナリを、開発版のビルドの Radare2 を使ってデバッグします。
 
-* Part 7 - Debugging Basic I/O
+** Part 7 - Debugging Basic I/O
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、前回の講義で作った、ごく基本的な入力検証プログラムをデバッグします。
 
@@ -5658,10 +6681,9 @@ Your are 33 years old, seems legit!
 
 次のレッスンでは、検証をハックします。
 
-* Part 8 - Hacking Basic I/O
+** Part 8 - Hacking Basic I/O
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、前回のレッスンの入力検証をハックします。
 
@@ -5702,6 +6724,8 @@ b.ne は「branch  if  not  equal」(等しくなければ分岐)の意味です
 この入力検証を無効にするには、その命令を b.eq、つまり「branch  if  equal」(等しければ分岐)に変える必要があります。
 
 そのコードブロックを見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1607710722312.jpg][画像]]
 
 それが真、つまり検証が正しくて、0 から 100 の間の整数が得られたなら、真を表す緑の線をたどって、次の関数へ進むのが分かります。
 
@@ -5747,10 +6771,9 @@ kali@kali:~/Documents/0x02_asm_64_basicio$
 
 次のレッスンでは、char のプリミティブデータ型を扱います。
 
-* Part 9 - Character Primitive Datatype
+** Part 9 - Character Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、C++ のプリミティブの最初の 1 つについて話します。char データ型は、1 文字を格納するために使い、シングルクォートで囲まなければなりません。
 
@@ -5773,13 +6796,13 @@ int main()
 
 それを stdout に出力するだけで、ほかには何もしません。
 
-コンパイルして、リンクしましょう。
+コンパイルして、リンクしましょう:
 
 #+begin_src sh
 g++ -o 0x03_asm64_char_primitive_datatype 0x03_asm64_char_primitive_datatype.cpp
 #+end_src
 
-実行しましょう。
+実行しましょう:
 
 #+begin_src sh
 ./0x03_asm64_char_primitive_datatype
@@ -5795,10 +6818,9 @@ c がターミナルの stdout に正しくエコーされました。とても�
 
 来週は、このごく簡単な例をデバッグします。
 
-* Part 10 - Debugging Character Primitive Datatype
+** Part 10 - Debugging Character Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、ごく簡単な文字のプリミティブデータ型をデバッグします。
 
@@ -5863,10 +6885,9 @@ c
 
 次のレッスンでは、char を、好きな別の値にハックします。
 
-* Part 11 - Hacking Character Primitive Datatype
+** Part 11 - Hacking Character Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、前回の char をハックします。
 
@@ -5920,10 +6941,9 @@ f
 
 次のレッスンでは、boolean のプリミティブデータ型を扱います。
 
-* Part 12 - Boolean Primitive Datatype
+** Part 12 - Boolean Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、C++ の boolean データ型について話します。0 か 1 のどちらかを格納し、0 は偽、1 は真であるものすべてを表します。
 
@@ -5932,26 +6952,25 @@ https://github.com/mytechnotalent/hacking\_c-\_arm64
 #+begin_src c
 #include <iostream>
 
-    int main()
-    {
-        bool my_bool = true;
+	int main()
+	{
+	    bool my_bool = true;
 
-        std::cout << my_bool << std::endl;
+	    std::cout << my_bool << std::endl;
 
-        return 0;
-    }
+	    return 0;
+	}
 #+end_src
 
 bool を作って、真(true)、つまり値 1 を代入し、それを出力しています。
 
-コンパイルして、リンクしましょう。
+コンパイルして、リンクしましょう:
 
 #+begin_src sh
-g++ -o 0x04_asm64_boolean_primitive_datatype
-0x04_asm64_boolean_primitive_datatype.cpp
+g++ -o 0x04_asm64_boolean_primitive_datatype 0x04_asm64_boolean_primitive_datatype.cpp
 #+end_src
 
-実行しましょう。
+実行しましょう:
 
 #+begin_src sh
 ./0x04_asm64_boolean_primitive_datatype
@@ -5967,10 +6986,9 @@ g++ -o 0x04_asm64_boolean_primitive_datatype
 
 来週は、このごく簡単な例をデバッグします。
 
-* Part 13 - Debugging Boolean Primitive Datatype
+** Part 13 - Debugging Boolean Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、ごく簡単な boolean のプリミティブデータ型をデバッグします。
 
@@ -6011,8 +7029,13 @@ v
 #+begin_src text
 [0x55718999b4]> db 0x55718999bc
 [0x55718999b4]> dc
+#+end_src
 
+#+begin_src text
 hit breakpoint at: 0x55718999bc
+#+end_src
+
+#+begin_src text
 [0x55718999bc]> ds
 [0x55718999bc]> dr w0
 0x00000001
@@ -6027,16 +7050,17 @@ hit breakpoint at: 0x55718999bc
 [0x55718999bc]> dc
 1
 (96445) Process exited with status=0x0
+#+end_src
 
+#+begin_src text
 [0x7fac4f903c]>
 #+end_src
 
 次のレッスンでは、boolean をハックして 0 にします。
 
-* Part 14 - Hacking Boolean Primitive Datatype
+** Part 14 - Hacking Boolean Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、前回の boolean をハックします。
 
@@ -6075,7 +7099,9 @@ q
 #+begin_src text
 [0x000009b4]> wa movz w0, 0x0 @ 0x00000009bc
 Written 4 byte(s) (movz w0, 0x0) = wx 00008052
+#+end_src
 
+#+begin_src text
 [0x000009b4]>
 #+end_src
 
@@ -6084,7 +7110,9 @@ Written 4 byte(s) (movz w0, 0x0) = wx 00008052
 #+begin_src text
 [0x000009b4]> q
 kali@kali:~/Documents/0x04_asm64_boolean_primitive_datatype$ ./0x04_asm64_boolean_primitive_datatype
+#+end_src
 
+#+begin_src text
 0
 #+end_src
 
@@ -6092,10 +7120,9 @@ kali@kali:~/Documents/0x04_asm64_boolean_primitive_datatype$ ./0x04_asm64_boolea
 
 次のレッスンでは、integer のプリミティブデータ型を扱います。
 
-* Part 15 - Float Primitive Datatype
+** Part 15 - Float Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、C++ の float データ型について話します。浮動小数点の値を格納します。
 
@@ -6114,13 +7141,13 @@ int main()
 
 ごく簡単に、float を作って、簡単な値を代入して、出力します。
 
-コンパイルして、リンクしましょう。
+コンパイルして、リンクしましょう:
 
 #+begin_src sh
 g++ -o 0x05_float_primitive_datatype 0x05_float_primitive_datatype.cpp
 #+end_src
 
-実行しましょう。
+実行しましょう:
 
 #+begin_src sh
 ./0x05_float_primitive_datatype
@@ -6136,10 +7163,9 @@ g++ -o 0x05_float_primitive_datatype 0x05_float_primitive_datatype.cpp
 
 来週は、このごく簡単な例をデバッグします。
 
-* Part 16 - Debugging Float Primitive Datatype
+** Part 16 - Debugging Float Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、ごく簡単な float のプリミティブデータ型をデバッグします。
 
@@ -6208,10 +7234,9 @@ w0 レジスタを s0 に移すので、s0 に入る前に、ここで値を変�
 
 次のレッスンでは、この値をハックします!
 
-* Part 17 - Hacking Float Primitive Datatype
+** Part 17 - Hacking Float Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、前回の float をハックします。
 
@@ -6373,10 +7398,9 @@ hit breakpoint at: 0x55931439c8
 
 次のレッスンでは、double を扱います。
 
-* Part 18 - Double Primitive Datatype
+** Part 18 - Double Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、C++ の double データ型について話します。倍精度の浮動小数点の値を格納します。
 
@@ -6395,13 +7419,13 @@ int main()
 
 ごく簡単に、float を作って、簡単な値を代入して、出力します。
 
-コンパイルして、リンクしましょう。
+コンパイルして、リンクしましょう:
 
 #+begin_src sh
 g++ -o 0x06_double_primitive_datatype 0x05_double_primitive_datatype.cpp
 #+end_src
 
-実行しましょう。
+実行しましょう:
 
 #+begin_src sh
 ./0x06_double_primitive_datatype
@@ -6417,10 +7441,9 @@ g++ -o 0x06_double_primitive_datatype 0x05_double_primitive_datatype.cpp
 
 来週は、このごく簡単な例をデバッグします。
 
-* Part 19 - Debugging Double Primitive Datatype
+** Part 19 - Debugging Double Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、ごく簡単な double のプリミティブデータ型をデバッグします。
 
@@ -6479,10 +7502,9 @@ w0 レジスタを d0 に移すので、d0 の値を変えなければ「なり�
 
 次のレッスンでは、この値をハックします!
 
-* Part 20 - Hacking Double Primitive Datatype
+** Part 20 - Hacking Double Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。
-https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
 
 今日は、前回の double をハックします。
 
@@ -6527,17 +7549,21 @@ q
 
 #+begin_src text
 kali@kali:~/Documents/0x06_double_primitive_datatype$ ./0x06_asm64_double_primitive_datatype
+#+end_src
 
+#+begin_src text
 10.2
 #+end_src
 
 このシリーズを楽しんでもらえて、ARM64 の RE を、しっかり理解してもらえたなら幸いです!
 
+* Pico Hacking Course
+
 Pico Hacking Course
 
 さっそく飛び込みましょう!
 
-Part 1 - The Why, The How...
+** Part 1 - The Why, The How...
 
 2021 年になりましたが、私たちはまた、新しいリバースエンジニアリングのコースを扱います。このコースは C プログラミング言語に焦点を当て、Radare2 デバッガを使って、Raspberry Pi Pico マイクロコントローラ向けにコンパイルされた ARM 32 の elf バイナリを、静的にリバースします。
 
@@ -6614,7 +7640,7 @@ blink.uf2 ファイルを、Pico にコピーします。
 
 次のレッスンでは、簡単な「Hello, World」プログラムを作ります。
 
-* Part 2 - Hello World
+** Part 2 - Hello World
 
 今日は、Raspberry Pi Pico で、自分のプロジェクトを作るための基本のセットアップを扱います。
 
@@ -6654,13 +7680,13 @@ int main()
 
 まず、すべての標準入出力を初期化する処理を行います。
 
-#+begin_src c
+#+begin_src text
 stdio_init_all();
 #+end_src
 
 最後に、無限ループの中で、1 秒ごとに「Hello  world!」を標準出力に出力します。
 
-#+begin_src c
+#+begin_src text
 while(1)
 {
   printf("Hello world!\n");
@@ -6718,6 +7744,8 @@ make
 
 Pico にリセットボタンを配線する時間を取りました。再書き込みのたびに、USB を抜き差ししたり、BOOTSEL を押したりしなくて済むようにするためです。その回路図がこれです。
 
+[[https://0xinfection.github.io/reversing/imgs/1616317867358.jpg][画像]]
+
 書き込むには、外付けのボタンを押し、それを押したまま、ボード上の BOOTSEL を押します。それから BOOTSEL を離し、最後に外付けのボタンを離します。
 
 それから、.uf2 ファイルをドライブにコピーするだけです。
@@ -6742,11 +7770,11 @@ screen /dev/tty.usbmodem0000000000001
 
 次のレッスンでは、.elf バイナリを Radare2 でデバッグします。
 
-* Part 3 - Debugging Hello World
+** Part 3 - Debugging Hello World
 
 今日は、ごく簡単な「Hello world!」プログラムのデバッグに飛び込みます。
 
-コードを見直しましょう。
+コードを見直しましょう:
 
 #+begin_src c
 #include <stdio.h>
@@ -6806,6 +7834,8 @@ s main
 #+end_src
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
+
+[[https://0xinfection.github.io/reversing/imgs/1616343654275.jpg][画像]]
 
 この簡単なプログラムを分解してみましょう。
 
@@ -6880,11 +7910,13 @@ b 0x328
 
 いまのウィンドウで、もう一度 V を押すと、グラフ表示も見られます。
 
+[[https://0xinfection.github.io/reversing/imgs/1616345144033.jpg][画像]]
+
 これは、より込み入ったコードをたどるのに優れた方法です。これからもっと大きな分析をするときに使えるので、みなさんに見せておきたかったのです。
 
 次のレッスンでは、この簡単なプログラムをハックして、.uf2 に戻し、Pico に再度書き込みます。
 
-* Part 4 - Hacking Hello World
+** Part 4 - Hacking Hello World
 
 前回のレッスンでは、ごく簡単なバイナリを Radare2 で正しくデバッグする方法を見ました。今日は、その静的な .elf バイナリをハックして、.uf2 形式に変換し、Pico に書き込んで、魔法が起きるのを見ます。
 
@@ -6935,6 +7967,8 @@ V
 
 簡単な ARM32 アセンブリを見直しましょう。
 
+[[https://0xinfection.github.io/reversing/imgs/1616443718242.jpg][画像]]
+
 このバイナリは、2 通りの方法でハックします。前回のレッスンで話したとおり、メモリ位置 0x00000338 の中には、文字列の値が入っています。コロン : を押して、Enter を押しましょう。
 
 #+begin_src text
@@ -6952,34 +7986,33 @@ Hello world!
 
 #+begin_src text
 [Strings]
-nth paddr      vaddr      len size section type    string ―――――――――――――――――――――――――――――――――――――――――――――――――――――――――
+nth paddr      vaddr      len size section type    string
+―――――――――――――――――――――――――――――――――――――――――――――――――――――――――
 0   0x00014cf8 0x00004cf8 12  13   .rodata ascii   Hello world!
 1   0x00014d08 0x00004d08 26  27   .rodata ascii   No spinlocks are available
-2   0x00014d24 0x00004d24 33  34   .rodata ascii Hardware alarm %d already claimed
+2   0x00014d24 0x00004d24 33  34   .rodata ascii   Hardware alarm %d already claimed
 3   0x00014d48 0x00004d48 15  16   .rodata ascii   \n*** PANIC ***\n
 4   0x00014d5c 0x00004d5c 11  12   .rodata ascii   Hard assert
-5   0x00014d68 0x00004d68 7   8    .rodata ascii
- Release
+5   0x00014d68 0x00004d68 7   8    .rodata ascii   Release
 6   0x00014d70 0x00004d70 5   6    .rodata ascii   1.0.0
 7   0x00014d78 0x00004d78 4   5    .rodata ascii   pico
-8   0x00014d80 0x00004d80 16  17   .rodata ascii 0x02_hello_world
+8   0x00014d80 0x00004d80 16  17   .rodata ascii   0x02_hello_world
 9   0x00014d94 0x00004d94 11  12   .rodata ascii   Mar 21 2021
 10  0x00014db2 0x00004db2 4   5    .rodata ascii   uBhM
 11  0x00014dbc 0x00004dbc 10  11   .rodata ascii   UART stdin
 12  0x00014dc8 0x00004dc8 11  12   .rodata ascii   UART stdout
 13  0x00014dd4 0x00004dd4 19  20   .rodata ascii   UART stdin / stdout
 14  0x00014dfc 0x00004dfc 18  19   .rodata ascii   USB stdin / stdout
-15  0x00014e1c 0x00004e1c 12  13   .rodata ascii Raspberry Pi
+15  0x00014e1c 0x00004e1c 12  13   .rodata ascii   Raspberry Pi
 16  0x00014e2c 0x00004e2c 4   5    .rodata ascii   Pico
-17  0x00014e34 0x00004e34 12  13   .rodata ascii 000000000000
+17  0x00014e34 0x00004e34 12  13   .rodata ascii   000000000000
 18  0x00014e44 0x00004e44 9   10   .rodata ascii   Board CDC
-19  0x00014ec4 0x00004ec4 19  20   .rodata ascii Unhandled IRQ 0x%x\n
-20  0x00014ed8 0x00004ed8 39  40   .rodata ascii Isochronous wMaxPacketSize %d too large
+19  0x00014ec4 0x00004ec4 19  20   .rodata ascii   Unhandled IRQ 0x%x\n
+20  0x00014ed8 0x00004ed8 39  40   .rodata ascii   Isochronous wMaxPacketSize %d too large
 21  0x00014f00 0x00004f00 30  31   .rodata ascii   ep %d %s was already available
 22  0x00014f20 0x00004f20 40  41   .rodata ascii   Can't continue xfer on inactive ep %d %s
-23  0x00014f4c 0x00004f4c 35  36   .rodata ascii Transferred more data than expected
-0   0x00020135 0x10000135 5   6    .data   ascii
- V\n`\eh
+23  0x00014f4c 0x00004f4c 35  36   .rodata ascii   Transferred more data than expected
+0   0x00020135 0x10000135 5   6    .data   ascii   V\n`\eh
 1   0x0002018b 0x1000018b 5   6    .data   ascii   &CF\eh
 2   0x000201a0 0x100001a0 4   5    .data   ascii   CF\ey
 3   0x000201a8 0x100001a8 4   5    .data   ascii   CF\eh
@@ -7086,7 +8119,7 @@ Hacked World!
 
 次のレッスンでは、変数を扱います。
 
-* Part 5 - char
+** Part 5 - char
 
 今日から、C のデータ型を扱います。まず char から始めます。char は、基本文字集合を含められる、マシンでアドレス指定できる最小の単位です。整数型で、符号付きにも符号なしにもなりえます。
 
@@ -7183,7 +8216,7 @@ x
 
 次のレッスンでは、char をデバッグします。
 
-* Part 6 - Debugging char
+** Part 6 - Debugging char
 
 今日は、char プログラムをデバッグします。コードを見直しましょう。
 
@@ -7227,6 +8260,8 @@ s main
 #+end_src
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
+
+[[https://0xinfection.github.io/reversing/imgs/1616704139039.jpg][画像]]
 
 まず、main の戻り値を設定するところから始まります。
 
@@ -7301,11 +8336,11 @@ b 0x328
 
 次のレッスンでは、char データ型をハックします。
 
-* Part 7 - Hacking char
+** Part 7 - Hacking char
 
 今日は、簡単な char プログラムをハックします。
 
-コードを見直しましょう。
+コードを見直しましょう:
 
 #+begin_src c
 #include <stdio.h>
@@ -7348,6 +8383,8 @@ s main
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
 
+[[https://0xinfection.github.io/reversing/imgs/1616750858178.jpg][画像]]
+
 前回のレッスンでは、各行を分解しました。ここでは、0x78 の値をハックして、好きなものに変えることに、はっきり関心があります。0x79 にしてみましょう。この簡単なハックで、char の 'x' が 'y' に変わります。
 
 #+begin_src text
@@ -7360,7 +8397,7 @@ Written 2 byte(s) (movs r1, 0x79) = wx 7921
 #+begin_src text
 :> pd 1 @ 0x00000328
 │           ; CODE XREF from main @ 0x338
-│           0x00000328      7921           movs r1, 0x79 ; 'y' ; arg1
+│           0x00000328      7921           movs r1, 0x79               ; 'y' ; arg1
 #+end_src
 
 この場合、デバッガは、それが確かに 'y' だと教えてくれます。さらに、16 進数の ASCII 値 0x79 を r1 に移していることも分かります。
@@ -7414,7 +8451,7 @@ y
 
 次のレッスンでは、int データ型を扱います。
 
-* Part 8 - int
+** Part 8 - int
 
 今日は、int データ型を扱います。これは整数にほかなりません。符号付きにも符号なしにもなります。
 
@@ -7519,7 +8556,7 @@ screen /dev/tty.usbmodem0000000000001
 
 次のレッスンでは、デバッグします。
 
-* Part 9 - Debugging int
+** Part 9 - Debugging int
 
 今日は、ごく簡単な int プログラムをデバッグします。コードを見直しましょう。
 
@@ -7565,6 +8602,8 @@ s main
 #+end_src
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
+
+[[https://0xinfection.github.io/reversing/imgs/1617350497179.jpg][画像]]
 
 まず、main の戻り値を設定するところから始まります。
 
@@ -7653,7 +8692,7 @@ b 0x328
 
 次のレッスンでは、このごく簡単なバイナリをハックします。
 
-* Part 10 - Hacking int
+** Part 10 - Hacking int
 
 今日は、簡単な int プログラムをハックします。コードを見直しましょう。
 
@@ -7699,6 +8738,8 @@ s main
 #+end_src
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
+
+[[https://0xinfection.github.io/reversing/imgs/1617616216893.jpg][画像]]
 
 まず、int の値をハックします。これは 10 進数の 40、16 進数の 28 だと分かっています。
 
@@ -7822,7 +8863,7 @@ screen /dev/tty.usbmodem0000000000001
 
 次のレッスンでは、float と、Pico がそれを扱う独特な方法を扱います。Pico にはコプロセッサがないからです。
 
-* Part 11 - float
+** Part 11 - float
 
 今日は、float データ型を扱います。Pico には、浮動小数点数を扱うコプロセッサがありません。API の中の一連のソフトウェア機能を通して扱われます。
 
@@ -7938,7 +8979,7 @@ screen /dev/tty.usbmodem0000000000001
 
 次のレッスンでは、デバッグします。
 
-* Part 12 - Debugging float
+** Part 12 - Debugging float
 
 例を見直しましょう。次のような 0x05_float.c です。
 
@@ -7982,6 +9023,8 @@ s main
 #+end_src
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
+
+[[https://0xinfection.github.io/reversing/imgs/1618059343816.jpg][画像]]
 
 書式指定子が [0x0000033c] に見えます。
 
@@ -8022,7 +9065,7 @@ etc...
 
 次のレッスンでは、float をハックして、このロジックを示します。
 
-* Part 13 - Hacking float
+** Part 13 - Hacking float
 
 例を見直しましょう。次のような 0x05_float.c です。
 
@@ -8066,6 +9109,8 @@ s main
 #+end_src
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
+
+[[https://0xinfection.github.io/reversing/imgs/1618389543453.jpg][画像]]
 
 float は [0x00000340] にあります。
 
@@ -8148,7 +9193,7 @@ screen /dev/tty.usbmodem0000000000001
 
 次のレッスンでは、double データ型を扱います。
 
-* Part 14 - double
+** Part 14 - double
 
 今日は、double データ型を扱います。述べたとおり、Pico には、浮動小数点数を扱うコプロセッサがなく、API の中の一連のソフトウェア機能を通して扱われます。倍精度でも同じです。
 
@@ -8264,7 +9309,7 @@ screen /dev/tty.usbmodem0000000000001
 
 次のレッスンでは、デバッグします。
 
-* Part 15 - Debugging double
+** Part 15 - Debugging double
 
 0x06_double.c を、次のように見直しましょう。
 
@@ -8308,6 +9353,8 @@ s main
 #+end_src
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
+
+[[https://0xinfection.github.io/reversing/imgs/1618860188501.jpg][画像]]
 
 書式指定子が [0x0000033c] に見えます。
 
@@ -8367,6 +9414,8 @@ int main()
 
 ここで、これを実行して、GDB ですべてをセットアップすることは、重要「ではありません」。手順がたくさんあるうえ、次のような構成には、もう 1 台の Pico が必要だからです。
 
+[[https://0xinfection.github.io/reversing/imgs/1618861896464.jpg][画像]]
+
 このコースの範囲は、静的リバースエンジニアリングを理解することです。ですが、脱線して、この新しいバイナリについて、GDB が何を見せてくれるのかを、お見せしたかったのです。
 
 動的リバースエンジニアリングを使うのは、パックされたバイナリを動的にロードして、コードを書き出さなければならない状況でもない限り、必要ありません。動的リバースエンジニアリングを使うと、作業が楽になるのは確かです。ですが、静的リバースエンジニアリングでも、バイナリを実際に動かすためのリモートプロセスを用意しなくても、必要なものはすべて得られることを、お見せしたいのです。
@@ -8403,6 +9452,8 @@ screen /dev/tty.usbmodem14101 115200
 #+end_src
 
 とはいえ、この簡単な説明を踏まえて、これを GDB で動的に見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1618862002127.jpg][画像]]
 
 0x10000340 と 0x10000344 に、2 つの値が見えます。
 
@@ -8452,14 +9503,14 @@ ARM 32 アセンブリでは、関数への引数は r0 〜 r3 で渡され、�
 
 #+begin_src text
 x/s $r0
-0x10007070:    "%.16f\n"
+0x10007070:	"%.16f\n"
 #+end_src
 
 r1 には、スタックを指す値があります。
 
 #+begin_src text
 x/w $r1
-0x0:    0x20041f00
+0x0:	0x20041f00
 
 p/x *0x20041f00
 0xa
@@ -8469,7 +9520,7 @@ p/x *0x20041f00
 
 次のレッスンでは、静的にハックします。
 
-* Part 16 - Hacking double
+** Part 16 - Hacking double
 
 0x06_double_MOD.c を、次のように見直しましょう。
 
@@ -8513,6 +9564,8 @@ s main
 #+end_src
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
+
+[[https://0xinfection.github.io/reversing/imgs/1620377345934.jpg][画像]]
 
 前に話したとおり、私たちのマイクロコントローラはリトルエンディアンのアーキテクチャなので、40.5555555560000000 を 1.0 に変えるなら、その値を逆のバイト順で入れる必要があります。したがって...
 
@@ -8574,7 +9627,7 @@ screen /dev/tty.usbmodem0000000000001
 
 次のレッスンでは、入力について話し始めます。
 
-* Part 17 - "ABSOLUTE POWER CORRUPTS ABSOLUTELY!", The Tragic Tale Of Input...
+** Part 17 - "ABSOLUTE POWER CORRUPTS ABSOLUTELY!", The Tragic Tale Of Input...
 
 「でも、僕はリバースエンジニアリングを学びに来ただけで、色気のないコーディングの部分には、全然興味がないんだ。リバースエンジニアリングという挑戦だけが欲しくて、スーパースターになりたいんだ!」
 
@@ -8586,7 +9639,7 @@ screen /dev/tty.usbmodem0000000000001
 
 みなさんが検討できるように、適切な入力関数を、ひとつ勝手に作ってみました。
 
-#+begin_src c
+#+begin_src text
 #include <stdio.h>
 #include <string.h>
 #include "pico/stdlib.h"
@@ -8666,7 +9719,7 @@ void input_proc(char type, char* p_usb_char, char* p_usb_string, const int* p_US
 
 次のレッスンでは、この天才的な作品を、きちんと分解して理解し、作り上げ、そして来たるべき未来で、最終的にリバースエンジニアリングします!
 
-* Part 18 - "FOR 800 YEARS HAVE I TRAINED JEDI!", The FORCE That IS Input...
+** Part 18 - "FOR 800 YEARS HAVE I TRAINED JEDI!", The FORCE That IS Input...
 
 「2021 年 7 か月目、アメリカ合衆国のガソリン 1 ガロンの平均価格は 7.51 ドルです。ほかに 4 つのアメリカのパイプラインがランサムウェアで侵害され、ファイブ・アイズが、アメリカの大都市の 1 つにある水道供給の 1 つで、侵害されたネットワークを発見しました。」
 
@@ -8682,7 +9735,7 @@ void input_proc(char type, char* p_usb_char, char* p_usb_string, const int* p_US
 
 入力関数を見直しましょう...
 
-#+begin_src c
+#+begin_src text
 #include <stdio.h>
 #include <string.h>
 #include "pico/stdlib.h"
@@ -8766,7 +9819,7 @@ void input_proc(char type, char* p_usb_char, char* p_usb_string, const int* p_US
 
 次に、削除キーやバックスペースキーを正しく扱うロジックを作ります。
 
-#+begin_src c
+#+begin_src text
 if(*p_usb_char == BACKSPACE || *p_usb_char == DEL)
 {
   if(p_usb_string[0] != '\0')
@@ -8781,7 +9834,7 @@ if(*p_usb_char == BACKSPACE || *p_usb_char == DEL)
 
 次に、main.c のプログラムが、浮動小数点数「だけ」を期待しているときに扱うロジックを作ります。上の物語のなかで、これが実装されていれば、ドローンは目標を外さなかったはずです。
 
-#+begin_src c
+#+begin_src text
 if(type == 'f')
 {
   char* period;
@@ -8810,7 +9863,7 @@ if(type == 'f')
 
 10 進数や文字列を扱う場合にも、同じようなロジックで処理します。
 
-#+begin_src c
+#+begin_src text
 else if(type == 'd')
 {
   while(*p_usb_char >= ZERO && *p_usb_char <= NINE)
@@ -8839,7 +9892,7 @@ else if(type == 's')
 
 次のレッスンでは、これを Pico マイクロコントローラで実装します。
 
-* Part 19 - Input
+** Part 19 - Input
 
 この 2 つのレッスンで、どんな本格的なアプリケーションでも、入力の扱いに、成熟したアプローチが必要だということが伝わったことを願っています。
 
@@ -8864,7 +9917,7 @@ void print_proc(char* p_usb_char, char* p_usb_string);
 
 次に、次のように input.c を作ります。
 
-#+begin_src c
+#+begin_src text
 #include <stdio.h>
 #include <string.h>
 #include "pico/stdlib.h"
@@ -9075,13 +10128,13 @@ screen /dev/tty.usbmodem0000000000001
 
 次のレッスンでは、デバッグします。
 
-* Part 20 - Debugging Input
+** Part 20 - Debugging Input
 
 今日は、入力関数をデバッグします。コードを見直しましょう。
 
 次のように input.c を見直しましょう。
 
-#+begin_src c
+#+begin_src text
 #include <stdio.h>
 #include <string.h>
 #include "pico/stdlib.h"
@@ -9232,9 +10285,13 @@ V と入力してビジュアルモードに入り、続けて p を 2 回押し
 
 まず、main を見ます。
 
+[[https://0xinfection.github.io/reversing/imgs/1622836839312.jpg][画像]]
+
 stdio_init_all の呼び出しが、IO を設定しているのが見えます。また、0x64 が r3 に入っています。これは、USB_STRING_SIZE を設定するための、10 進数の 100 の移動です。そして usb_char の値を設定して 0 に初期化し、最後に usb_string を 0 に初期化しています。
 
 print_proc 関数を見てみましょう。
+
+[[https://0xinfection.github.io/reversing/imgs/1622837104639.jpg][画像]]
 
 まず、usb_char へのポインタ、つまり p_usb_char が、RETURN キー、すなわち 0xd に等しいかどうかを確認し、等しければ分岐します。
 
@@ -9244,15 +10301,25 @@ print_proc 関数を見てみましょう。
 
 input_proc 関数は、もう少し複雑です。
 
+[[https://0xinfection.github.io/reversing/imgs/1622837449377.jpg][画像]]
+
 ここでは getchar_timeout_us 関数を使い、BACKSPACE キーと DELETE キーを扱います。
+
+[[https://0xinfection.github.io/reversing/imgs/1622837675957.jpg][画像]]
 
 次に、0 と 9 に対して putchar ラッパーを呼び出し、strlen を確認して、strncat で文字列を正しく組み立てます。
 
+[[https://0xinfection.github.io/reversing/imgs/1622837760991.jpg][画像]]
+
 次に、ピリオドのロジックを正しく扱い、ピリオドが 1 つだけ入力されるようにします。浮動小数点数は、ピリオドを 2 つ扱えないからです。
+
+[[https://0xinfection.github.io/reversing/imgs/1622837842045.jpg][画像]]
 
 次に、ループを正しく扱います。
 
 最後に、flush_input 関数があります。
+
+[[https://0xinfection.github.io/reversing/imgs/1622837919869.jpg][画像]]
 
 ここでは、p_usb_string にヌル文字を設定して、入力バッファをフラッシュするだけです。
 
@@ -9261,4 +10328,3 @@ input_proc 関数は、もう少し複雑です。
 これで、最初の学習の旅はおしまいです。この旅では、さまざまなアーキテクチャを通して、一緒に 197 のステップを歩みました。次は、あなたがこの訓練を実践に移して、すばらしいことを成し遂げる番です!
 
 この本は、課題にぶつかったときの、あなたのための参照ガイドになります。ですが、あなたに成し遂げられないことは何もありません!
-

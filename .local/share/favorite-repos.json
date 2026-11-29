@@ -82,6 +82,46 @@
           "owner": "trustedsec",
           "repo": "ptf",
           "url": "https://github.com/trustedsec/ptf.git"
+        },
+        {
+          "owner": "vulhub",
+          "repo": "vulhub",
+          "url": "https://github.com/vulhub/vulhub.git"
+        },
+        {
+          "owner": "vulhub",
+          "repo": "java-chains",
+          "url": "https://github.com/vulhub/java-chains.git"
+        },
+        {
+          "owner": "crond-jaist",
+          "repo": "cyris",
+          "url": "https://github.com/crond-jaist/cyris.git"
+        },
+        {
+          "owner": "crond-jaist",
+          "repo": "cylms",
+          "url": "https://github.com/crond-jaist/cylms.git"
+        },
+        {
+          "owner": "crond-jaist",
+          "repo": "cytrone",
+          "url": "https://github.com/crond-jaist/cytrone.git"
+        },
+        {
+          "owner": "telekom-security",
+          "repo": "tpotce",
+          "url": "https://github.com/telekom-security/tpotce.git"
+        },
+        {
+          "owner": "digininja",
+          "repo": "DVWA",
+          "url": "https://github.com/digininja/DVWA.git"
+        },
+        {
+          "owner": "rapid7",
+          "repo": "metasploit-framework",
+          "url": "https://github.com/rapid7/metasploit-framework.git"
         }
       ]
     },
@@ -122,6 +162,16 @@
           "owner": "radareorg",
           "repo": "radare2",
           "url": "https://github.com/radareorg/radare2.git"
+        },
+        {
+          "owner": "mytechnotalent",
+          "repo": "Reverse-Engineering",
+          "url": "https://github.com/mytechnotalent/Reverse-Engineering.git"
+        },
+        {
+          "owner": "mandiant",
+          "repo": "flare-fakenet-ng",
+          "url": "https://github.com/mandiant/flare-fakenet-ng.git"
         }
       ]
     },
@@ -187,6 +237,11 @@
           "owner": "xenodium",
           "repo": "dotsies",
           "url": "https://github.com/xenodium/dotsies.git"
+        },
+        {
+          "owner": "karthink",
+          "repo": "gptel",
+          "url": "https://github.com/karthink/gptel.git"
         }
       ]
     },
@@ -202,6 +257,11 @@
           "owner": "seagle0128",
           "repo": "dotfiles",
           "url": "https://github.com/seagle0128/dotfiles.git"
+        },
+        {
+          "owner": "alrra",
+          "repo": "dotfiles",
+          "url": "https://github.com/alrra/dotfiles.git"
         }
       ]
     },
@@ -222,6 +282,26 @@
           "owner": "wsargent",
           "repo": "docker-cheat-sheet",
           "url": "https://github.com/wsargent/docker-cheat-sheet.git"
+        },
+        {
+          "owner": "pixie-io",
+          "repo": "pixie",
+          "url": "https://github.com/pixie-io/pixie.git"
+        },
+        {
+          "owner": "helm",
+          "repo": "helm",
+          "url": "https://github.com/helm/helm.git"
+        },
+        {
+          "owner": "chocolatey-community",
+          "repo": "boxstarter",
+          "url": "https://github.com/chocolatey-community/boxstarter.git"
+        },
+        {
+          "owner": "buildbot",
+          "repo": "buildbot",
+          "url": "https://github.com/buildbot/buildbot.git"
         }
       ]
     },
@@ -247,6 +327,11 @@
           "owner": "tompurl",
           "repo": "kata-blog",
           "url": "https://github.com/tompurl/kata-blog.git"
+        },
+        {
+          "owner": "nunocoracao",
+          "repo": "blowfish",
+          "url": "https://github.com/nunocoracao/blowfish.git"
         }
       ]
     },
@@ -282,6 +367,46 @@
           "owner": "zplug",
           "repo": "zplug",
           "url": "https://github.com/zplug/zplug.git"
+        },
+        {
+          "owner": "rust-osdev",
+          "repo": "bootloader",
+          "url": "https://github.com/rust-osdev/bootloader.git"
+        },
+        {
+          "owner": "github",
+          "repo": "gitignore",
+          "url": "https://github.com/github/gitignore.git"
+        },
+        {
+          "owner": "twbs",
+          "repo": "bootstrap",
+          "url": "https://github.com/twbs/bootstrap.git"
+        },
+        {
+          "owner": "magnitudedev",
+          "repo": "magnitude",
+          "url": "https://github.com/magnitudedev/magnitude.git"
+        },
+        {
+          "owner": "connectbot",
+          "repo": "connectbot",
+          "url": "https://github.com/connectbot/connectbot.git"
+        },
+        {
+          "owner": "qtile",
+          "repo": "qtile",
+          "url": "https://github.com/qtile/qtile.git"
+        }
+      ]
+    },
+    {
+      "category": "powerline",
+      "repos": [
+        {
+          "owner": "powerline",
+          "repo": "powerline",
+          "url": "https://github.com/powerline/powerline.git"
         }
       ]
     }

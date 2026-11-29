@@ -5,7 +5,7 @@
 #+LANGUAGE: ja
 
 #+begin_quote
-GitBook 版「Reversing for Everyone」(Kevin Thomas 氏の LinkedIn 記事を 0xInfection 氏が GitBook にまとめたもの)の markdown ソースを、コードブロック付きの Org にして、散文を日本語に訳したもの。見出し、コード、コマンド、URL は原文のまま。訳は原文の語り口を残すようにしたが、公式の翻訳ではない。画像は、GitBook のサイトにある元の画像へのリンクにしてある。元のリポジトリにはライセンス表記がなく、本文の著者である Kevin Thomas 氏の mytechnotalent/Reverse-Engineering-Tutorial は GitHub 上で Apache-2.0 と表示されているが、この内容が同じ条件であることは確認していない。再配布や引用の前に原典で確認すること。
+GitBook 版「Reversing for Everyone」(Kevin Thomas 氏の LinkedIn 記事を 0xInfection 氏が GitBook にまとめたもの)の markdown ソースを、コードブロック付きの Org にして、散文を日本語に訳したもの。見出し、コード、コマンド、URL は原文のまま。訳は原文の語り口を残すようにしたが、公式の翻訳ではない。画像は、GitBook のリポジトリ(imgs/)から取り出して images/reversing-for-everyone/ に置き、そこへのリンクにしてある。元のリポジトリにはライセンス表記がなく、本文の著者である Kevin Thomas 氏の mytechnotalent/Reverse-Engineering-Tutorial は GitHub 上で Apache-2.0 と表示されているが、この内容が同じ条件であることは確認していない。再配布や引用の前に原典で確認すること。
 #+end_quote
 
 * Reverse Engineering For Everyone!
@@ -140,7 +140,7 @@ Linux はオープンソースでもあり、さまざまなバージョンが�
 
 2 進数も同じように働きますが、今度は基数が 2 です。同じ数を 2 進数で書くと 1111 になります。図にするとこうです:
 
-[[https://0xinfection.github.io/reversing/imgs/1520526607781.jpg][画像]]
+[[./images/reversing-for-everyone/1520526607781.jpg]]
 
 2 進数が重要なのは、10 進数の代わりに使うことで、コンピュータや関連技術の設計が単純になるからです。2 進数のいちばん簡単な定義は、先ほど述べたように、1〜9 と 0 の数字を使う代わりに、コンピュータのアーキテクチャに必要な数を 2 つの数字だけで表す数え方だ、ということです。
 
@@ -160,7 +160,7 @@ Linux はオープンソースでもあり、さまざまなバージョンが�
 
 簡単な表で、16 進数が 10 進数とどう対応するかを見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520241886257.jpg][画像]]
+[[./images/reversing-for-everyone/1520241886257.jpg]]
 
 耳から煙が出ているのが見えますが、大丈夫です! 10 進数では、すべてが 10 のべき乗で扱われます。42 という数を 10 進数で見てみましょう:
 
@@ -226,7 +226,7 @@ Linux はオープンソースでもあり、さまざまなバージョンが�
 
 2 進数と 16 進数の対応表を見てみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520145784508.jpg][画像]]
+[[./images/reversing-for-everyone/1520145784508.jpg]]
 
 
 
@@ -234,7 +234,7 @@ Linux はオープンソースでもあり、さまざまなバージョンが�
 
 別の角度からも見てみましょう。16 進数をもう少し使って、10 進数に変換してみます:
 
-[[https://0xinfection.github.io/reversing/imgs/1520236890634.jpg][画像]]
+[[./images/reversing-for-everyone/1520236890634.jpg]]
 
 F1CD を、簡単な変換としてもう一度確認しておきます:
 
@@ -250,19 +250,19 @@ F --- 15 x 4096 = 61,440
 
 16 進数の足し算は次のように行います。ここから先、16 進数の数にはすべて、数の横に「h」を付けます:
 
-[[https://0xinfection.github.io/reversing/imgs/1520242000178.jpg][画像]]
+[[./images/reversing-for-everyone/1520242000178.jpg]]
 
 もうひとつ例を挙げます:
 
-[[https://0xinfection.github.io/reversing/imgs/1520243446596.jpg][画像]]
+[[./images/reversing-for-everyone/1520243446596.jpg]]
 
 足し算の最後の例です:
 
-[[https://0xinfection.github.io/reversing/imgs/1520523392895.jpg][画像]]
+[[./images/reversing-for-everyone/1520523392895.jpg]]
 
 次は引き算に注目します:
 
-[[https://0xinfection.github.io/reversing/imgs/1520109978524.jpg][画像]]
+[[./images/reversing-for-everyone/1520109978524.jpg]]
 
 この人はどうしてこんなにいろいろなやり方で、同じことを長々と説明しているんだろう、と思っているかもしれませんね。答えは、人はそれぞれ少しずつ違った学び方をするからです。全体像をつかんでもらえるように、16 進数を 10 進数や 2 進数と比べる表現をいくつか見せたかったのです。
 
@@ -306,13 +306,13 @@ F --- 15 x 4096 = 61,440
 
 コンピュータのメモリの 1 バイト 1 バイトには、それぞれ固有のアドレスがあります。Linux 上の簡単な hello world アプリケーションの逆アセンブルされた命令を、main 関数にブレークポイントを置いて確認してみましょう。ここでは GDB デバッガを使います:
 
-[[https://0xinfection.github.io/reversing/imgs/1520519299095.jpg][画像]]
+[[./images/reversing-for-everyone/1520519299095.jpg]]
 
 まだ意味が分からなくても心配いりません。この例を使う目的は、これから調べる最初のプログラムをちらっと見てもらうことと、コンピュータのメモリについて学んでもらうことです。
 
 以下は ESP レジスタの調査です。これも、レジスタとは何か、ESP が何をするのかを、いま理解しなくても大丈夫です。メモリ上の位置がどんな見た目をしているのかを見たいだけです:
 
-[[https://0xinfection.github.io/reversing/imgs/1520519298916.jpg][画像]]
+[[./images/reversing-for-everyone/1520519298916.jpg]]
 
 メモリ上の位置 0xffffd040 が見えます。もちろん 16 進数です。ESP レジスタの中の値も見えていて、0xf7fac3dc です。これも 16 進数です。
 
@@ -332,7 +332,7 @@ F --- 15 x 4096 = 61,440
 
 基本的なアーキテクチャは、CPU、メモリ、そして I/O デバイス(入出力デバイス)でできていて、これらはすべて、以下に詳しく示すシステムバスでつながっています。
 
-[[https://0xinfection.github.io/reversing/imgs/1520249055678.jpg][画像]]
+[[./images/reversing-for-everyone/1520249055678.jpg]]
 
 CPU は 4 つの部分でできています:
 
@@ -344,7 +344,7 @@ CPU は 4 つの部分でできています:
 
 4) フラグ(Flags)- 実行中に起きた出来事を示します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520178351635.jpg][画像]]
+[[./images/reversing-for-everyone/1520178351635.jpg]]
 
 ここでは 32 ビットの x86 を扱うので、32 ビット CPU はまず、メモリ上の特定のアドレスからダブルワード(4 バイト、つまり 32 ビット長)を取り出し、それがメモリから読み出されて CPU に読み込まれます。ここで CPU は、そのダブルワードの中のビットパターンを見て、取り出した機械語命令が指示する手順を実行し始めます。
 
@@ -388,13 +388,13 @@ ESP: スタックポインタです(SS セグメント内)。現在のスタッ�
 
 コンピュータ工学を学んだことがない人には、少し混乱するかもしれません。下の表で説明させてください:
 
-[[https://0xinfection.github.io/reversing/imgs/1520145792750.jpg][画像]]
+[[./images/reversing-for-everyone/1520145792750.jpg]]
 
 EAX は 16 ビット部分として AX を持ち、AX はさらに、下位 8 ビットの AL と上位 8 ビットの AH に分けられます。EBX、ECX、EDX も同じです。EBX は 16 ビット部分として BX を持ち、BX はさらに下位 8 ビットの BL と上位 8 ビットの BH に分けられます。ECX は 16 ビット部分として CX を持ち、CX はさらに下位 8 ビットの CL と上位 8 ビットの CH に分けられます。EDX は 16 ビット部分として DX を持ち、DX はさらに下位 8 ビットの DL と上位 8 ビットの DH に分けられます。
 
 ESI、EDI、EBP、ESP は、次のように 16 ビット部分に分けられます:
 
-[[https://0xinfection.github.io/reversing/imgs/1520613988729.jpg][画像]]
+[[./images/reversing-for-everyone/1520613988729.jpg]]
 
 ESI は 16 ビット部分として SI を持ち、EDI は DI、EBP は BP、ESP は SP をそれぞれ 16 ビット部分として持ちます。
 
@@ -438,37 +438,37 @@ EIP レジスタと呼ばれる命令ポインタレジスタは、あらゆる�
 
 少し先に飛んで、コードを見てみましょう。これは C で書いた簡単な hello world アプリケーションの例で、チュートリアルシリーズのずっと先で詳しく扱います。今日のところは、アセンブリ言語、とりわけ EIP レジスタが持つ生の「パワー」と、それを使ってプログラムの制御を丸ごと乗っ取れることを見てもらいます。
 
-[[https://0xinfection.github.io/reversing/imgs/1520174518917.jpg][画像]]
+[[./images/reversing-for-everyone/1520174518917.jpg]]
 
 これが何をするのか、どういう機能なのかが分からなくても心配はいりません。注目してほしいのは、unreachableFunction という関数があって、main 関数から一度も呼ばれていない、という点です。これから見るように、EIP レジスタを制御できれば、このプログラムをハックして、そのコードを実行させられるのです!
 
-[[https://0xinfection.github.io/reversing/imgs/1520572373327.jpg][画像]]
+[[./images/reversing-for-everyone/1520572373327.jpg]]
 
 このコードを IA32 命令セット向けにコンパイルして、実行しただけです。ご覧のとおり、unreachableFunction を呼び出す部分はどこにもありません。通常の条件では到達できないからです。実行すると「Hello World!」が表示されているのが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520572374855.jpg][画像]]
+[[./images/reversing-for-everyone/1520572374855.jpg]]
 
 GDB デバッガを使ってプログラムを逆アセンブルしました。main 関数にブレークポイントを置き、プログラムを実行しています。=> は、次の命令へステップ実行するときの、EIP が指している場所を示します。通常のプログラムの流れどおりなら、「Hello World!」がコンソールに表示されて終了します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520191047777.jpg][画像]]
+[[./images/reversing-for-everyone/1520191047777.jpg]]
 
 もう一度プログラムを実行して、EIP が指している場所を調べると、次のようになります:
 
-[[https://0xinfection.github.io/reversing/imgs/1520173635003.jpg][画像]]
+[[./images/reversing-for-everyone/1520173635003.jpg]]
 
 EIP は main+17、つまりアドレス 0x680cec83 を指しているのが分かります。
 
 unreachableFunction を調べて、メモリ上のどこから始まるかを確認し、そのアドレスを書き留めておきましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520572373912.jpg][画像]]
+[[./images/reversing-for-everyone/1520572373912.jpg]]
 
 次のステップは、EIP をアドレス 0x0804843b に設定することです。これでプログラムの流れを乗っ取り、unreachableFunction を実行させます。
 
-[[https://0xinfection.github.io/reversing/imgs/1520572373288.jpg][画像]]
+[[./images/reversing-for-everyone/1520572373288.jpg]]
 
 EIP の制御をハックできたので、続きを実行して、実行中のプログラムの動作を、自分に都合のいいように乗っ取る様子を見てみましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520192688705.jpg][画像]]
+[[./images/reversing-for-everyone/1520192688705.jpg]]
 
 じゃーん! プログラムをハックできました!
 
@@ -596,7 +596,7 @@ ID フラグは、プロセッサが CPUID 命令に対応しているかどう�
 
 上のアドレスは適当なもので、プログラムごとにスタックポインタがどこにあるかは変わるので、絶対的なものではありません。スタックを抽象的な視点から見るとどんな様子か、見てみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520235829712.jpg][画像]]
+[[./images/reversing-for-everyone/1520235829712.jpg]]
 
 上の図は、頭の中にはっきり描いておいてほしい図です。実際にメモリの中で起きているのはこれだからです。このあとに続く一連の図は、上の図とは逆向きに描かれます。
 
@@ -616,31 +616,31 @@ ID フラグは、プロセッサが CPUID 命令に対応しているかどう�
 
 チュートリアル 12 で作成した C のプログラムを見て、main 関数がどんな姿をしているか確認しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520622740099.jpg][画像]]
+[[./images/reversing-for-everyone/1520622740099.jpg]]
 
 ここには 2 つの関数があります。1 つ目は unreachableFunction で、通常の状況では決して実行されません。もう 1 つは main 関数で、これは常に、スタックに最初に積まれて呼び出される関数です。
 
 このプログラムを実行すると、スタックは次のようになります:
 
-[[https://0xinfection.github.io/reversing/imgs/1520622738609.jpg][画像]]
+[[./images/reversing-for-everyone/1520622738609.jpg]]
 
 上に int main(void) のスタックフレームが見えます。これはアクティベーションレコードとも呼ばれます。スタックフレームは、関数が開始されてから、まだ完了していない間、存在します。たとえば、int main(void) の本体の中には int addMe(int a, int b) の呼び出しがあり、この関数は引数 a と b の 2 つを取ります。int main(void) の中には、int addMe(int a, int b) の引数をスタックにプッシュする、アセンブリ言語のコードが必要です。コードを見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520231875596.jpg][画像]]
+[[./images/reversing-for-everyone/1520231875596.jpg]]
 
 このプログラムをコンパイルして実行すると、次のように 5 という値が表示されるのが分かります:
 
-[[https://0xinfection.github.io/reversing/imgs/1520622737902.jpg][画像]]
+[[./images/reversing-for-everyone/1520622737902.jpg]]
 
 ごく単純に言うと、int main(void) が最初に int addMe(int a, int b) を呼び出し、次のようにスタックに積まれます:
 
-[[https://0xinfection.github.io/reversing/imgs/1520144504701.jpg][画像]]
+[[./images/reversing-for-everyone/1520144504701.jpg]]
 
 引数をスタックに置くことで、int main(void) のスタックフレームのサイズが大きくなったのが分かります。戻り値の領域も確保しました。これは int addMe(int a, int b) が計算するもので、関数が戻ると、int main(void) 内の戻り値が復元され、int main(void) は終わるまで実行を続けます。
 
 int addMe(int a, int b) の命令を得たら、その関数がローカル変数を必要とすることがあるので、関数はスタックに領域を確保する必要があります。それは次のようになります:
 
-[[https://0xinfection.github.io/reversing/imgs/1520622739277.jpg][画像]]
+[[./images/reversing-for-everyone/1520622739277.jpg]]
 
 int addMe(int a, int b) は、int main(void) から渡された引数にアクセスできます。int main(void) のコードが、int addMe(int a, int b) の期待どおりに引数を置いているからです。
 
@@ -668,7 +668,7 @@ int addMe(int a, int b) を抜けるときが来たら、スタックポイン�
 
 Basic Malware Reverse Engineering セクションの次のステップは、ヒープです。スタックは下向きに伸び、ヒープは上向きに伸びる、ということを覚えておいてください。この先のチュートリアルで進んでいくうえで、この概念を理解することは、とてもとても重要です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520241941781.jpg][画像]]
+[[./images/reversing-for-everyone/1520241941781.jpg]]
 
 ヒープは、コンピュータのメモリのうち、自動的には管理されず、CPU による管理もそこまで厳密ではない領域です。自由に浮いているメモリ領域で、スタックに割り当てられるメモリよりも大きくなります。
 
@@ -694,127 +694,127 @@ Basic Malware Reverse Engineering セクションの次のステップは、ヒ�
 
 https://www.virtualbox.org/wiki/Downloads
 
-[[https://0xinfection.github.io/reversing/imgs/1520546417805.jpg][画像]]
+[[./images/reversing-for-everyone/1520546417805.jpg]]
 
 さらに、Linux のコピーも必要です。私は Ubuntu を使います。Virtual Box をインストールしたら、そこにインストールする .iso ファイルを、以下のリンクからダウンロードしてください。
 
 http://www.ubuntu.com/download/desktop
 
-[[https://0xinfection.github.io/reversing/imgs/1520546418371.jpg][画像]]
+[[./images/reversing-for-everyone/1520546418371.jpg]]
 
 上の .iso をダウンロードしたら、ダウンロードフォルダへ行き、まず VirtualBox-5.0.24-108355-Win.exe(または、現時点で入手できるバージョンの VirtualBox)を実行します。Mac をお使いなら、.dmg ファイルをダウンロードします。ファイルをダブルクリックするだけで実行できます。
 
 VirtualBox-5.0.24-108355-Win.exe(または Mac の .dmg ファイル)をインストールすると、この画面が表示されます:
 
-[[https://0xinfection.github.io/reversing/imgs/1520142514292.jpg][画像]]
+[[./images/reversing-for-everyone/1520142514292.jpg]]
 
 上の「新規」ボタンをクリックします。画面の左上にある、青い歯車のように見える大きな円です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520546417629.jpg][画像]]
+[[./images/reversing-for-everyone/1520546417629.jpg]]
 
 上の名前欄に Ubuntu と入力して、「次へ」ボタンをクリックします。
 
-[[https://0xinfection.github.io/reversing/imgs/1520144655302.jpg][画像]]
+[[./images/reversing-for-everyone/1520144655302.jpg]]
 
 上の青いスライダーバーをクリックして、緑色の範囲を指す量の RAM を選ぶことが大切です。コンピュータのリソースを圧迫しないようにするためです。青いスライダーを動かしたら、「次へ」をクリックします。
 
-[[https://0xinfection.github.io/reversing/imgs/1520233999467.jpg][画像]]
+[[./images/reversing-for-everyone/1520233999467.jpg]]
 
 次に「作成」をクリックします。
 
-[[https://0xinfection.github.io/reversing/imgs/1520546417541.jpg][画像]]
+[[./images/reversing-for-everyone/1520546417541.jpg]]
 
 次に「次へ」をクリックします。
 
-[[https://0xinfection.github.io/reversing/imgs/1520192640954.jpg][画像]]
+[[./images/reversing-for-everyone/1520192640954.jpg]]
 
 次に「次へ」をクリックします。
 
-[[https://0xinfection.github.io/reversing/imgs/1520240833155.jpg][画像]]
+[[./images/reversing-for-everyone/1520240833155.jpg]]
 
 上に表示されている 8.00 GB ではなく、ダイヤルを 16.00 GB まで上げてから、「作成」をクリックしてください。
 
-[[https://0xinfection.github.io/reversing/imgs/1520546417943.jpg][画像]]
+[[./images/reversing-for-everyone/1520546417943.jpg]]
 
 次のステップは、緑色の「開始」ボタンをクリックすることです。
 
-[[https://0xinfection.github.io/reversing/imgs/1520546417750.jpg][画像]]
+[[./images/reversing-for-everyone/1520546417750.jpg]]
 
 次のステップは、「キャンセル」ボタンのすぐ上にある黄色いフォルダをクリックすることです。
 
-[[https://0xinfection.github.io/reversing/imgs/1520546417930.jpg][画像]]
+[[./images/reversing-for-everyone/1520546417930.jpg]]
 
 次のステップは、ダウンロードフォルダにあるはずの .iso ファイルをクリックして、「開く」をクリックすることです。
 
-[[https://0xinfection.github.io/reversing/imgs/1520546422759.jpg][画像]]
+[[./images/reversing-for-everyone/1520546422759.jpg]]
 
 次のステップは、「開始」をクリックすることです。
 
-[[https://0xinfection.github.io/reversing/imgs/1520233588958.jpg][画像]]
+[[./images/reversing-for-everyone/1520233588958.jpg]]
 
 次のステップは、インストールを始めさせて、「Install Ubuntu」をクリックすることです。
 
-[[https://0xinfection.github.io/reversing/imgs/1520145144109.jpg][画像]]
+[[./images/reversing-for-everyone/1520145144109.jpg]]
 
 次のステップは、「Ubuntu のインストール中にアップデートをダウンロードする」のチェックボックスをすべてチェックして、「続ける」をクリックすることです。
 
-[[https://0xinfection.github.io/reversing/imgs/1520174384316.jpg][画像]]
+[[./images/reversing-for-everyone/1520174384316.jpg]]
 
 次のステップは、「ディスクを削除して Ubuntu をインストール」を選んで、「いますぐインストール」をクリックすることです。
 
-[[https://0xinfection.github.io/reversing/imgs/1520191636429.jpg][画像]]
+[[./images/reversing-for-everyone/1520191636429.jpg]]
 
 次のステップは、「続ける」をクリックして、タイムゾーンを選ぶ画面まで進み、そこでも「続ける」を選ぶことです。
 
-[[https://0xinfection.github.io/reversing/imgs/1520096080463.jpg][画像]]
+[[./images/reversing-for-everyone/1520096080463.jpg]]
 
 次のステップは、キーボードレイアウトを選んで、「続ける」をクリックすることです。
 
-[[https://0xinfection.github.io/reversing/imgs/1520173585526.jpg][画像]]
+[[./images/reversing-for-everyone/1520173585526.jpg]]
 
 次のステップは、アカウントの名前を作ることです。私は noroot にして、ユーザー名も同じにしました。さらに、パスワードを作って、確認のためにもう一度入力し、「続ける」をクリックします。
 
-[[https://0xinfection.github.io/reversing/imgs/1520109220172.jpg][画像]]
+[[./images/reversing-for-everyone/1520109220172.jpg]]
 
 この時点で、オペレーティングシステムのインストールにはしばらく時間がかかります。処理が終わったら、「いますぐ再起動」をクリックします。ウィンドウがフリーズしたら、「マシンの電源を切る」をクリックして、「閉じる」か「次へ」をクリックしてください。
 
-[[https://0xinfection.github.io/reversing/imgs/1520546417404.jpg][画像]]
+[[./images/reversing-for-everyone/1520546417404.jpg]]
 
 この時点で、緑色の「開始」ボタンをクリックします。
 
-[[https://0xinfection.github.io/reversing/imgs/1520171098505.jpg][画像]]
+[[./images/reversing-for-everyone/1520171098505.jpg]]
 
 先ほど作ったパスワードを入力して、キーボードの Enter キーを押します。右上隅の青い x ボタンはクリックして閉じてかまいません。ただの案内だからです。
 
-[[https://0xinfection.github.io/reversing/imgs/1520230542621.jpg][画像]]
+[[./images/reversing-for-everyone/1520230542621.jpg]]
 
 おめでとうございます! 動く Linux ができました!
 
-[[https://0xinfection.github.io/reversing/imgs/1520546418198.jpg][画像]]
+[[./images/reversing-for-everyone/1520546418198.jpg]]
 
 左上のアイコンをクリックして terminal と入力し、ウィンドウ内に >_ の付いた最初のターミナルのアイコンをダブルクリックします。
 
-[[https://0xinfection.github.io/reversing/imgs/1520546419703.jpg][画像]]
+[[./images/reversing-for-everyone/1520546419703.jpg]]
 
 画面の左下にターミナルのアイコンが見えるはずです。それを右クリックして「ランチャーにロック」を選ぶと、ウィンドウを閉じたあとも使えるようになります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520143607467.jpg][画像]]
+[[./images/reversing-for-everyone/1520143607467.jpg]]
 
 ターミナルのウィンドウで cd Desktop と入力して Enter を押します。続いて mkdir Code と入力して Enter を押します。最初のコマンドは Desktop ディレクトリへ移動し、mkdir コマンドは、デスクトップに Code というフォルダを作ります。これで、作成するソフトウェアアプリケーションを置く場所ができました。
 
-[[https://0xinfection.github.io/reversing/imgs/1520546424769.jpg][画像]]
+[[./images/reversing-for-everyone/1520546424769.jpg]]
 
 Linux は常に最新の状態に保つことが大切です。ログインするたびに、次のコマンドを入力してください。まず sudo apt-get update と入力して Enter を押します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520244752356.jpg][画像]]
+[[./images/reversing-for-everyone/1520244752356.jpg]]
 
 次に sudo apt-get upgrade と入力して Enter を押します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520546418182.jpg][画像]]
+[[./images/reversing-for-everyone/1520546418182.jpg]]
 
 32 ビットのアセンブリを調べるには、調査用に 32 ビット版の C コードをコンパイルできるように、gcc multilib パッケージをインストールする必要があります。sudo apt-get install gcc-multilib と入力して Enter を押してください。
 
-[[https://0xinfection.github.io/reversing/imgs/1520546711790.jpg][画像]]
+[[./images/reversing-for-everyone/1520546711790.jpg]]
 
 最後に「デバイス」をクリックして「Guest Additions CD イメージの挿入…」をクリックします。これで、仮想マシンがもっと快適に使えるようになります。
 
@@ -830,11 +830,11 @@ Linux は常に最新の状態に保つことが大切です。ログインす�
 
 まず、ターミナルを開いて、次のように入力します:
 
-[[https://0xinfection.github.io/reversing/imgs/1520640641644.jpg][画像]]
+[[./images/reversing-for-everyone/1520640641644.jpg]]
 
 これで vi テキストエディタが開きます。最初に入力するのは文字「i」です。エディタを挿入モードにして、文字を入力できる状態にします。
 
-[[https://0xinfection.github.io/reversing/imgs/1520640642321.jpg][画像]]
+[[./images/reversing-for-everyone/1520640642321.jpg]]
 
 入力し終えたら、「esc」キーを押して「:wq」と入力し、Enter を押します。
 
@@ -878,7 +878,7 @@ u [ファイルへの直前の変更を元に戻す]
 
 vi の設定ができたので、もっと便利な機能を持つ vim をインストールしましょう。次のように入力するだけです:
 
-[[https://0xinfection.github.io/reversing/imgs/1520144566607.jpg][画像]]
+[[./images/reversing-for-everyone/1520144566607.jpg]]
 
 インストールが終わったら、vi の代わりに、これからは vim を使います。
 
@@ -926,21 +926,21 @@ CPU は、メモリに格納された命令コードを読み取ります。各�
 
 まずは、test.c という簡単な C プログラムを調べてみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520446165914.jpg][画像]]
+[[./images/reversing-for-everyone/1520446165914.jpg]]
 
 やっているのは、整数型で void 引数を取る main 関数を作って、0 を返すことだけです。このプログラムがすることは、OS に終了を返すことだけです。
 
 このプログラムをコンパイルして実行してみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520147571659.jpg][画像]]
+[[./images/reversing-for-everyone/1520147571659.jpg]]
 
 objdump ツールを使って、その中から main 関数を探してみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520190277217.jpg][画像]]
+[[./images/reversing-for-everyone/1520190277217.jpg]]
 
 上のコマンドを実行すると得られる結果の一部を示します。これは main 関数の内容です。前のチュートリアルで話したとおり、以下は Intel 構文であることに注意してください。
 
-[[https://0xinfection.github.io/reversing/imgs/1520446166055.jpg][画像]]
+[[./images/reversing-for-everyone/1520446166055.jpg]]
 
 一番左には、対応するメモリアドレスがあります。中央にはオペコードがあり、一番右には、Intel 構文の対応するアセンブリ言語があります。
 
@@ -964,43 +964,43 @@ b8 01 00 00 00
 
 先週の C プログラムをもう一度見て、そのソースコードを実行ファイルにする手順を、もっと深く見ていきましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520461365362.jpg][画像]]
+[[./images/reversing-for-everyone/1520461365362.jpg]]
 
 この C プログラムをコンパイルするには、次のように入力するだけです:
 
-[[https://0xinfection.github.io/reversing/imgs/1520190744251.jpg][画像]]
+[[./images/reversing-for-everyone/1520190744251.jpg]]
 
 この 1 つの手順で、バイナリのオブジェクトファイルである exit.o と、バイナリの実行ファイルである exit が作られます。
 
 この C のソースコードをアセンブリに変換したいなら、GNU コンパイラを次のように使う必要があります。ターミナルで次のコマンドを実行するところから始めましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520193559694.jpg][画像]]
+[[./images/reversing-for-everyone/1520193559694.jpg]]
 
 まず -S スイッチから見ていきます。-S スイッチは、同等の AT&T 構文のアセンブリソースコードを作ります。-m32 は 32 ビットの実行ファイルを作り、-O0 は、バイナリをコンパイルするときに、どれだけ最適化を行うかをコンパイラに伝えます。これは大文字のオーと、数字のゼロです。この場合の数字のゼロは「最適化なし」という意味で、人間にいちばん読みやすい命令セットになります。ここを 1、2、3 に変えると、値が大きくなるほど最適化の度合いが上がります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520230747774.jpg][画像]]
+[[./images/reversing-for-everyone/1520230747774.jpg]]
 
 上の手順で、先ほど述べた、同等のアセンブリ言語のソースコードである exit.s が作られます。
 
 次に、そのアセンブリのソースコードをバイナリのオブジェクトファイルにコンパイルする必要があり、exit.o ファイルが生成されます。
 
-[[https://0xinfection.github.io/reversing/imgs/1520191376275.jpg][画像]]
+[[./images/reversing-for-everyone/1520191376275.jpg]]
 
 最後にリンカを使って、そのバイナリのオブジェクトファイルから、実際のバイナリの実行コードを作る必要があります。exit という実行ファイルができあがります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520231891958.jpg][画像]]
+[[./images/reversing-for-everyone/1520231891958.jpg]]
 
 先週、実行ファイル exit を objdump というプログラムで調べて、main の部分を見たところ、次のような結果になりました。今回は、AT&T アセンブリ言語構文を使います:
 
-[[https://0xinfection.github.io/reversing/imgs/1520461365373.jpg][画像]]
+[[./images/reversing-for-everyone/1520461365373.jpg]]
 
 上のコマンドで、次のような出力が得られます:
 
-[[https://0xinfection.github.io/reversing/imgs/1520142510413.jpg][画像]]
+[[./images/reversing-for-everyone/1520142510413.jpg]]
 
 デバッガでコードを調べてみましょう。GNU デバッガである GDB を起動して、まず l と入力してソースコードを一覧表示し、main にブレークポイントを置いて、プログラムを実行します。最後に逆アセンブルして、以下の出力を確認します:
 
-[[https://0xinfection.github.io/reversing/imgs/1520461365667.jpg][画像]]
+[[./images/reversing-for-everyone/1520461365667.jpg]]
 
 上の 3 つの調べ方のどれでも、基本的には同じ命令の並びが見えるはずです。何が起きているのかは、今後のチュートリアルでもっと深く見ていきます。
 
@@ -1016,11 +1016,11 @@ Intel 構文: mov esp, ebp [ebp を esp に移す、という意味です。]
 
 上と同じことをする純粋なアセンブリコードのプログラムを作りたいなら、次のように入力します:
 
-[[https://0xinfection.github.io/reversing/imgs/1520248174155.jpg][画像]]
+[[./images/reversing-for-everyone/1520248174155.jpg]]
 
 これをコンパイルするには、GAS アセンブラとリンカを使います:
 
-[[https://0xinfection.github.io/reversing/imgs/1520170234389.jpg][画像]]
+[[./images/reversing-for-everyone/1520170234389.jpg]]
 
 Linux で実行ファイルを実行するには、./ に続けて、バイナリの実行ファイル名を入力します。この場合は ./exit と入力して、リターンを押します。すると、何も起こりません。それでいいのです。私たちが作ったのは、OS に終了を返すだけのプログラムなのですから。
 
@@ -1056,7 +1056,7 @@ Linux で実行ファイルを実行するには、./ に続けて、バイナ�
 
 VIM を開いて、moving_immediate_data.s というプログラムを作り、次のように入力しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520242191439.jpg][画像]]
+[[./images/reversing-for-everyone/1520242191439.jpg]]
 
 コンパイルするには、次のように入力します:
 
@@ -1070,7 +1070,7 @@ ld -m elf_i386 -o moving_immediate_data moving_immediate_data.o
 
 Intel 構文だとどうなるかも、お見せしたいと思います。この部分を調べる前に、コマンドプロンプトで sudo apt-get install nasm と入力して、Netwide Assembler をインストールしておく必要があります:
 
-[[https://0xinfection.github.io/reversing/imgs/1520145572968.jpg][画像]]
+[[./images/reversing-for-everyone/1520145572968.jpg]]
 
 コンパイルするには、次のように入力します:
 
@@ -1094,7 +1094,7 @@ Linux には、メモリの領域が 2 つはっきり分かれています。�
 
 どんなプログラムの実行でも、メモリのいちばん上にはユーザー空間があります。ここは、スタック、ヒープ、そして最後にあなたのコードでできていて、これらはすべて下の図で説明できます:
 
-[[https://0xinfection.github.io/reversing/imgs/1520146256303.jpg][画像]]
+[[./images/reversing-for-everyone/1520146256303.jpg]]
 
 上で示したように値をロードして INT 0x80 を呼び出すと、ユーザー空間の ASM コードのセクション(つまりあなたのコード)にある、すぐ次の命令のアドレスが、スタック内のリターンアドレスの領域に置かれます。これが決定的に重要です。INT 0x80 が仕事をするとき、次にどの命令を実行すべきかを正しく把握でき、プログラムを正しく順番どおりに実行できるようにするためです。
 
@@ -1118,7 +1118,7 @@ cat /usr/include/asm/unistd_32.h
 
 以下は、そのごく一部のスナップショットです。ご覧のとおり、exit 1 は、上のコードで使った sys_exit を表しています。
 
-[[https://0xinfection.github.io/reversing/imgs/1520194548094.jpg][画像]]
+[[./images/reversing-for-everyone/1520194548094.jpg]]
 
 このレッスンから、3 段階の進め方をとります:
 
@@ -1146,7 +1146,7 @@ GDB に読み込むには、次のように入力します:
 
 gdb -q moving_immediate_dat
 
-[[https://0xinfection.github.io/reversing/imgs/1520242394717.jpg][画像]]
+[[./images/reversing-for-everyone/1520242394717.jpg]]
 
 まず、b _start と入力して、start にブレークポイントを置きましょう。
 
@@ -1156,23 +1156,23 @@ gdb -q moving_immediate_dat
 
 適切にデバッグするために、nop(「何もしない」という意味で、オペコードの観点では 0x90)をコードに入れておきました。おかげでブレークポイントが正しくヒットします。アセンブリプログラムを作るときは、こうしておくのがよい習慣です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520193761435.jpg][画像]]
+[[./images/reversing-for-everyone/1520193761435.jpg]]
 
 これまで何度も述べたとおり、ネイティブな構文は、上に見える AT&T 構文です。どちらにも慣れてもらうために、わざと苦労して行き来していますが、これからは AT&T 構文を使い続けます。ただ、両方の例をいくつか見せたかったのです。もう一度言いますが、Intel 構文を見たくなったら、set-disassembly-flavor intel と入力するだけで、求めているものが手に入ります。
 
 まずコマンド si を使います。これは step-into の意味で、次の命令へ進みます。ここで _start+0 に見えるのは、16 進数の値 0x64 を EAX に移している、ということです。これは単に 10 進数の 100、コンピュータの目から見れば 16 進数の 0x64 を EAX に移しているだけで、即値をレジスタに移す例になっています。
 
-[[https://0xinfection.github.io/reversing/imgs/1520144825193.jpg][画像]]
+[[./images/reversing-for-everyone/1520144825193.jpg]]
 
 もう一度 step-into して、コマンド i r を使います。2 つの間にスペースがあることに注意してください。これで CPU のレジスタの状態が分かります。EAX の値が、16 進数の 0x64、10 進数の 100 になっているのが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520492698882.jpg][画像]]
+[[./images/reversing-for-everyone/1520492698882.jpg]]
 
 もう一度 step-into して disas すると、先週のソースコードを見返せば分かるとおり、値 0x50 を buffer ラベルに移したことが分かります。
 
 レジスタ以外のデータを扱うときは、上の print コマンドを使えます。print /x buffer と入力すると、buffer の中の値が 0x50 であることがはっきり分かります。/x という指定は、値を 16 進数で表示する、という意味です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520492696905.jpg][画像]]
+[[./images/reversing-for-everyone/1520492696905.jpg]]
 
 したがって、このチュートリアルの上のスライド 2 を見ると、_start+5 で、即値 0x50 が buffer ラベル、この場合は buffer のアドレスである 0x8049090 にロードされているのが分かります。examine 命令を使って x/xb 0x8049090 と入力すると、その位置にある 16 進数の 1 バイトが表示され、0x50 が得られます。
 
@@ -1190,7 +1190,7 @@ GDB に読み込むには、次のように入力します:
 
 gdb -q moving_immediate_data
 
-[[https://0xinfection.github.io/reversing/imgs/1520534645555.jpg][画像]]
+[[./images/reversing-for-everyone/1520534645555.jpg]]
 
 まず、b _start と入力して、start にブレークポイントを置きましょう。
 
@@ -1200,15 +1200,15 @@ gdb -q moving_immediate_data
 
 適切にデバッグするために、nop(「何もしない」という意味で、オペコードの観点では 0x90)をコードに入れておきました。おかげでブレークポイントが正しくヒットします。アセンブリプログラムを作るときは、こうしておくのがよい習慣です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520241969888.jpg][画像]]
+[[./images/reversing-for-everyone/1520241969888.jpg]]
 
 ちょっと楽しみましょう! この時点で si を 1 回実行し、i r で、0x64 が実際に EAX に移されたことを確認します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520148350561.jpg][画像]]
+[[./images/reversing-for-everyone/1520148350561.jpg]]
 
 EAX の値は 0x64、10 進数で 100 だと分かります。では、その値を「ハック」してみましょう。set $eax = 0x66 と入力して、EAX を、たとえば 0x66 のようなものにします。
 
-[[https://0xinfection.github.io/reversing/imgs/1520194300522.jpg][画像]]
+[[./images/reversing-for-everyone/1520194300522.jpg]]
 
 バン! できました! アセンブリの「究極の」パワーが見えましたね! 値を 0x64 から 0x66、10 進数の 100 から 102 にハックしました。これは些細な例ですが、こうした概念を使いこなせるようになれば、コンピュータに対してより大きな力を持てることが、はっきり分かるでしょう。作るプログラムごとに、このようなごく簡単なレッスンを用意して、コードの少なくとも一部を乗っ取ります。そうすれば、プログラムがどう作られ、どうデバッグされるかを見られるだけでなく、思いどおりに操作する方法も見られます。
 
@@ -1222,7 +1222,7 @@ EAX の値は 0x64、10 進数で 100 だと分かります。では、その値
 
 具体的には、EDX の値を EAX に移します。このプログラムは、10 進数の 22 という簡単な即値で初期化します。これが EDX に入り、最終的に EAX に入ります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520145020169.jpg][画像]]
+[[./images/reversing-for-everyone/1520145020169.jpg]]
 
 同じような種類のレジスタ同士でしか、データは移せないことに注意してください。EAX と EDX は 32 ビットレジスタです。どちらも、それぞれ 16 ビットの値の ax と dx として参照できることは分かっています。32 ビットの値を 16 ビットの値に移すことはできませんし、その逆もできません。
 
@@ -1234,19 +1234,19 @@ EAX の値は 0x64、10 進数で 100 だと分かります。では、その値
 
 次の 2 つ目のプログラムをデバッグしましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520143823093.jpg][画像]]
+[[./images/reversing-for-everyone/1520143823093.jpg]]
 
 GDB を起動して _start でブレークし、バイナリを実行して disas しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520559684472.jpg][画像]]
+[[./images/reversing-for-everyone/1520559684472.jpg]]
 
 では si を 2 回実行して、i r です:
 
-[[https://0xinfection.github.io/reversing/imgs/1520203219432.jpg][画像]]
+[[./images/reversing-for-everyone/1520203219432.jpg]]
 
 ご覧のとおり、値 0x16、10 進数の 22 は、正しく EDX に移されました。ではもう一度 si しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520144473531.jpg][画像]]
+[[./images/reversing-for-everyone/1520144473531.jpg]]
 
 ご覧のとおり、EDX から EAX への移動に成功しました。
 
@@ -1258,21 +1258,21 @@ GDB を起動して _start でブレークし、バイナリを実行して disa
 
 次の 2 つ目のプログラムをハックしましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520583727180.jpg][画像]]
+[[./images/reversing-for-everyone/1520583727180.jpg]]
 
 GDB を起動して _start でブレークし、バイナリを実行して disas しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520066773312.jpg][画像]]
+[[./images/reversing-for-everyone/1520066773312.jpg]]
 
 では si を 2 回実行して、i r です:
 
-[[https://0xinfection.github.io/reversing/imgs/1520143945686.jpg][画像]]
+[[./images/reversing-for-everyone/1520143945686.jpg]]
 
 ご覧のとおり、値 0x16、10 進数の 22 は、正しく EDX に移されました。これは前のレッスンでやったことですが、ここではその値を別のものにハックします。
 
 たとえば、set $edx = 0x19 とします:
 
-[[https://0xinfection.github.io/reversing/imgs/1520583727155.jpg][画像]]
+[[./images/reversing-for-everyone/1520583727155.jpg]]
 
 ご覧のとおり、EDX の値を 0x19、10 進数の 25 に、簡単にハックできました。
 
@@ -1288,7 +1288,7 @@ GDB を起動して _start でブレークし、バイナリを実行して disa
 
 3 つ目のプログラムでは、メモリとレジスタの間でデータを移す方法を示します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520175192505.jpg][画像]]
+[[./images/reversing-for-everyone/1520175192505.jpg]]
 
 具体的には、10 進数の 10 という定数の整数の中にある値を、ECX に移します。
 
@@ -1308,19 +1308,19 @@ ld -m elf_i386 -o moving_data_between_memory_and_registers moving_data_between_m
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520241537282.jpg][画像]]
+[[./images/reversing-for-everyone/1520241537282.jpg]]
 
 具体的には、10 進数の 10 という定数の整数の中にある値を、ECX に移します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520590508110.jpg][画像]]
+[[./images/reversing-for-everyone/1520590508110.jpg]]
 
 GDB をクワイエットモードで開き、上のコマンドに従って _start でブレークして実行します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520193652626.jpg][画像]]
+[[./images/reversing-for-everyone/1520193652626.jpg]]
 
 ご覧のとおり、info registers すると、ECX の値は 0 です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520590507589.jpg][画像]]
+[[./images/reversing-for-everyone/1520590507589.jpg]]
 
 2 回ステップインすると、ECX の値は 10 進数の 10、16 進数の 0xa になります。
 
@@ -1332,25 +1332,25 @@ GDB をクワイエットモードで開き、上のコマンドに従って _st
 
 ハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520588657073.jpg][画像]]
+[[./images/reversing-for-everyone/1520588657073.jpg]]
 
 具体的には、前回と同じく、10 進数の 10 という定数の整数の中にある値を、ECX に移します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520171419386.jpg][画像]]
+[[./images/reversing-for-everyone/1520171419386.jpg]]
 
 GDB をクワイエットモードで開き、上のコマンドに従って _start でブレークして実行します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520145740732.jpg][画像]]
+[[./images/reversing-for-everyone/1520145740732.jpg]]
 
 ご覧のとおり、info registers すると、ECX の値は 0 です。si をして、もう一度 si しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520198737146.jpg][画像]]
+[[./images/reversing-for-everyone/1520198737146.jpg]]
 
 ご覧のとおり、ECX の値は、前のレッスンと同じく、10 進数の 10、16 進数の 0xa です。ではこの値を別のものにハックしましょう。
 
 set $ecx = 1337 として、i r を実行しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520588657130.jpg][画像]]
+[[./images/reversing-for-everyone/1520588657130.jpg]]
 
 はっきり分かるとおり、ECX の値を 16 進数の 0x539、10 進数の 1337 にハックできました。
 
@@ -1364,7 +1364,7 @@ set $ecx = 1337 として、i r を実行しましょう。
 
 4 つ目のプログラムでは、レジスタとメモリの間でデータを移す方法を示します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520625191381.jpg][画像]]
+[[./images/reversing-for-everyone/1520625191381.jpg]]
 
 具体的には、10 進数の 777 という即値を EAX に移します。次に、その EAX に入っている値を、メモリ上の constant という値に移します。この値は、実行時には、最初は 10 進数の 10 でした。この値には好きな名前を付けられますが、.data セクションで定数として設定されていたので、constant と名付けたことに注意してください。
 
@@ -1388,11 +1388,11 @@ ld -m elf_i386 -o moving_data_between_registers_and_memory moving_data_between_r
 
 4 つ目のプログラムでは、レジスタとメモリの間でデータを移す方法を示します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520642123733.jpg][画像]]
+[[./images/reversing-for-everyone/1520642123733.jpg]]
 
 具体的には、10 進数の 777 という即値を EAX に移します。次に、その EAX に入っている値を、メモリ上の constant という値に移します。この値は、実行時には、最初は 10 進数の 10 でした。この値には好きな名前を付けられますが、.data セクションで定数として設定されていたので、constant と名付けたことに注意してください。
 
-[[https://0xinfection.github.io/reversing/imgs/1520642123169.jpg][画像]]
+[[./images/reversing-for-everyone/1520642123169.jpg]]
 
 上のとおり、GDB に入ると、constant の値が 10 進数の 777 に置き換わったことがはっきり分かります。このチュートリアルの冒頭のコードでは、6 行目で 10 進数の 10 と、はっきり設定されていました。
 
@@ -1406,11 +1406,11 @@ ld -m elf_i386 -o moving_data_between_registers_and_memory moving_data_between_r
 
 ソースコードをもう一度確認しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520234729924.jpg][画像]]
+[[./images/reversing-for-everyone/1520234729924.jpg]]
 
 上でもう一度確認できるとおり、10 進数の 777 という即値を EAX に移します。次に、その EAX に入っている値を、メモリ上の constant という値に移します。この値は、実行時には、最初は 10 進数の 10 でした。この値には好きな名前を付けられますが、.data セクションで定数として設定されていたので、constant と名付けたことに注意してください。
 
-[[https://0xinfection.github.io/reversing/imgs/1520242560352.jpg][画像]]
+[[./images/reversing-for-everyone/1520242560352.jpg]]
 
 上のとおり、GDB に入ると、constant の値が 10 進数の 777 に置き換わったことがはっきり分かります。このチュートリアルの冒頭のコードでは、6 行目で 10 進数の 10 と、はっきり設定されていました。
 
@@ -1418,7 +1418,7 @@ ld -m elf_i386 -o moving_data_between_registers_and_memory moving_data_between_r
 
 さあ、こいつをハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520174080965.jpg][画像]]
+[[./images/reversing-for-everyone/1520174080965.jpg]]
 
 前回のデバッグのレッスンとまったく同じ手順を踏みました。ここでは constant の値をハックして、777 から 666 に書き換えます。
 
@@ -1430,7 +1430,7 @@ ld -m elf_i386 -o moving_data_between_registers_and_memory moving_data_between_r
 
 5 つ目のプログラムでは、レジスタを使った間接アドレッシングを操作する方法を示します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520086819422.jpg][画像]]
+[[./images/reversing-for-everyone/1520086819422.jpg]]
 
 上のように、メモリには複数の値を置けます。これまでは、メモリ上の位置に値が 1 つだけ入っていました。上のように、constants の値には、11 個の別々の値が入っています。
 
@@ -1460,7 +1460,7 @@ ld -m elf_i386 -o indirect_addressing_with_registers indirect_addressing_with_re
 
 5 つ目のプログラムでは、レジスタを使った間接アドレッシングを操作する方法を示しました。
 
-[[https://0xinfection.github.io/reversing/imgs/1520483251669.jpg][画像]]
+[[./images/reversing-for-everyone/1520483251669.jpg]]
 
 まず、なぜ AT&T 構文を使うのかという疑問に答えたいと思います。以前のレッスンで、AT&T 構文と Intel 構文を簡単に行き来して変換する方法を、いくつも示しました。
 
@@ -1470,19 +1470,19 @@ ld -m elf_i386 -o indirect_addressing_with_registers indirect_addressing_with_re
 
 objdump -d -M intel indirect_addressing_with_registers | grep _start.: -A24
 
-[[https://0xinfection.github.io/reversing/imgs/1520148750030.jpg][画像]]
+[[./images/reversing-for-everyone/1520148750030.jpg]]
 
 では、通常の番組に戻りましょう。
 
 バイナリを GDB に読み込んで _start でブレークし、数ステップ進めて、constants ラベルの中の 11 個の値のうち 6 個を調べましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520145698959.jpg][画像]]
+[[./images/reversing-for-everyone/1520145698959.jpg]]
 
 次に、constants ラベルのメモリアドレスを edi に移し、10 進数の 25 という即値を、配列の 2 番目のインデックスに移します。これは本質的にはソースコードのハックです。元の値の 8 を 25 に変えているからです。
 
 ソースコードを調べると、18 行目で、値 1 を edi にロードしているのが分かります。配列は 0 始まりなので、これは 2 番目の値であることに注意してください。
 
-[[https://0xinfection.github.io/reversing/imgs/1520241367735.jpg][画像]]
+[[./images/reversing-for-everyone/1520241367735.jpg]]
 
 説明したとおり、10 進数の 8 を 25 に変えたことが分かります。
 
@@ -1498,11 +1498,11 @@ objdump -d -M intel indirect_addressing_with_registers | grep _start.: -A24
 
 もう一度、ソースを確認しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520173944761.jpg][画像]]
+[[./images/reversing-for-everyone/1520173944761.jpg]]
 
 もう一度、バイナリを GDB に読み込んで _start でブレークしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520175535307.jpg][画像]]
+[[./images/reversing-for-everyone/1520175535307.jpg]]
 
 上を見ると、print *0x804909e というコマンドがあります。これが 10 進数の 5 という値を返すことが分かります。このバイナリは、実行時に、constants ラベルの中の値を、それぞれのメモリアドレスに置きます。
 
@@ -1512,7 +1512,7 @@ objdump -d -M intel indirect_addressing_with_registers | grep _start.: -A24
 
 ハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520450492026.jpg][画像]]
+[[./images/reversing-for-everyone/1520450492026.jpg]]
 
 _start でブレークして実行したあと、前のレッスンと同じように、配列を調べました。ここでは、0x80490a2 の値を 10 進数の 8 ではなく 66 にハックして、配列の要素の 1 つを正しく書き換えられたことが分かります。
 
@@ -1572,7 +1572,7 @@ CMOVNS = Not Sign POSITIVE(符号が正) [符号フラグ = 0]
 
 CMOV 命令は、EFLAGS レジスタをセットする算術命令に頼って動作するので、プログラマは比較文のあとに JMP 文を使わずに済みます。ソースコードを見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520240921769.jpg][画像]]
+[[./images/reversing-for-everyone/1520240921769.jpg]]
 
 では、21 行目と 22 行目から始めましょう。ここは、これまでに経験してきたことと変わりません。配列を ebx に移しているだけです。
 
@@ -1598,15 +1598,15 @@ ld -m elf_i386 -o cmov_instructions cmov_instructions.o
 
 もう一度、ソースコードを確認しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520234974923.jpg][画像]]
+[[./images/reversing-for-everyone/1520234974923.jpg]]
 
 31 行目にあたる 0x08048092 でブレークしましょう。r で実行して、print $ebx と入力します。値が 7 だと分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520240729383.jpg][画像]]
+[[./images/reversing-for-everyone/1520240729383.jpg]]
 
 では次に、46 行目にあたる 0x080480b1 でブレークしましょう。answer の値を調べるときは、それが ASCII の表示可能な文字に変換されていることを思い出してください。したがって「7」という値を見るには、x/1c &answer と入力します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520498895208.jpg][画像]]
+[[./images/reversing-for-everyone/1520498895208.jpg]]
 
 来週は、6 つ目のアセンブリプログラムのハックに飛び込みます。お会いできるのを楽しみにしています!
 
@@ -1616,11 +1616,11 @@ ld -m elf_i386 -o cmov_instructions cmov_instructions.o
 
 バイナリを gdb に読み込みましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520490808741.jpg][画像]]
+[[./images/reversing-for-everyone/1520490808741.jpg]]
 
 では、バイナリを実行しましょう。最小の値は、予想どおり 7 だと分かります。このチュートリアルの最後の学習内容は、実行中の好きな場所へジャンプする方法です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520241582923.jpg][画像]]
+[[./images/reversing-for-everyone/1520241582923.jpg]]
 
 $eip = 0x080480dd と設定します。これは終了ルーチンです。_start でブレークしたとき、nop 命令から先のコードがすべてバイパスされたのが分かります。このコマンドを使えば、デバッガの中で、どんなバイナリの中のどこへでも、ジャンプできるようになりました。
 
@@ -1662,21 +1662,21 @@ The 32-bit ARM Architecture (Part 1)
 
 2 進数に飛び込む前に、なじみのある 10 進数を見てみましょう。2017 という数は、2 千と 17、つまり「二千十七」と理解しますね。
 
-[[https://0xinfection.github.io/reversing/imgs/1520147341286.jpg][画像]]
+[[./images/reversing-for-everyone/1520147341286.jpg]]
 
 2 進数の体系と、その動作の基本を見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520216778060.jpg][画像]]
+[[./images/reversing-for-everyone/1520216778060.jpg]]
 
 2 進数を 10 進数に変換するには、ごく簡単に次のようにします。2 進数の 0101 1101 を例にすると、ご覧のとおり、10 進数の 93 になります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520212802125.jpg][画像]]
+[[./images/reversing-for-everyone/1520212802125.jpg]]
 
 値の列にある値を足すと、0 + 64 + 0 + 16 + 8 + 4 + 0 + 1 = 10 進数の 93 になります。
 
 10 進数を 2 進数に変換するには、最上位のビットから順に、引き算ができるかを確かめます。できるなら、2 進数の桁に 1 を置き、余りを次の行へ持ち越します。10 進数の 120 を例にしましょう。これは 2 進数の 0111 1000 です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520194446121.jpg][画像]]
+[[./images/reversing-for-everyone/1520194446121.jpg]]
 
 1) 128 は 120 に収まるか: いいえ。したがって 0。
 
@@ -1696,7 +1696,7 @@ The 32-bit ARM Architecture (Part 1)
 
 2 進数を 16 進数に変換したいときは、次の表を使うだけです。
 
-[[https://0xinfection.github.io/reversing/imgs/1520211831076.jpg][画像]]
+[[./images/reversing-for-everyone/1520211831076.jpg]]
 
 0101 1111 のような 2 進数を 16 進数に変換してみましょう。そのためには、表を見て、4 ビットの組み合わせであるニブルごとに照らし合わせるだけです。8 ビットは 1 バイトに等しく、2 ニブルは 1 バイトに等しいことを覚えておいてください。
 
@@ -1728,7 +1728,7 @@ F = 15 x 16^0 = 15 x 1 = 15
 
 最後に、10 進数から 16 進数への変換です。10 進数の 850 を例にしましょう。これは 16 進数の 352 です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520238915130.jpg][画像]]
+[[./images/reversing-for-everyone/1520238915130.jpg]]
 
 数字を下から上へ並べると、16 進数の 352 になります。
 
@@ -1799,7 +1799,7 @@ F = 15 x 16^0 = 15 x 1 = 15
 
 2 進数では符号ビットを使います。ビット 7 が数の符号を表し、0 が正、1 が負です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520215170654.jpg][画像]]
+[[./images/reversing-for-everyone/1520215170654.jpg]]
 
 上の例は -2 を表しています。
 
@@ -1813,11 +1813,11 @@ F = 15 x 16^0 = 15 x 1 = 15
 
 11111101
 
-[[https://0xinfection.github.io/reversing/imgs/1520247605526.jpg][画像]]
+[[./images/reversing-for-everyone/1520247605526.jpg]]
 
 引き算の演算を見てみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520212177447.jpg][画像]]
+[[./images/reversing-for-everyone/1520212177447.jpg]]
 
 では (1) とは何か、と思うかもしれません。これはオーバーフローのビットです。今後のチュートリアルで、オーバーフローフラグやキャリーフラグと呼ばれるものを調べます。
 
@@ -1974,7 +1974,7 @@ BL が実行されると、リターンアドレス(次に実行される命令�
 
 コードの時間です! ここのコード例で、すべてを理解できなくても、落ち込まないでください。これから数レッスンのうちに、はっきりしてきます。
 
-[[https://0xinfection.github.io/reversing/imgs/1520232099195.jpg][画像]]
+[[./images/reversing-for-everyone/1520232099195.jpg]]
 
 コンパイルするには:
 
@@ -1986,13 +1986,13 @@ ld -o lr_demo lr_demo.o
 
 ここで作った簡単な例は、ほぼ見たとおりの内容です。開始して、no_return サブルーチンに進み、my_function サブルーチンに進み、次に wrap_up サブルーチンに進んで、最後に終了します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520190659000.jpg][画像]]
+[[./images/reversing-for-everyone/1520190659000.jpg]]
 
 デバッガである GDB に飛び込んで、各ステップで何が起きているのかを正確に見る必要があります:
 
 ご覧のとおり、デバッガ内でステップするたびに、no_return から my_function へ進み、プログラムカウンタがリンクレジスタからアドレスを受け取るまで wrap_up を飛ばす、という進み方が正確に分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520221355382.jpg][画像]]
+[[./images/reversing-for-everyone/1520221355382.jpg]]
 
 ここでは、wrap_up から exit への進み方が分かります。
 
@@ -2008,7 +2008,7 @@ ld -o lr_demo lr_demo.o
 
 コードの時間です! もう一度言いますが、ここのコード例で、すべてを理解できなくても、落ち込まないでください。これから数レッスンのうちに、はっきりしてきます。
 
-[[https://0xinfection.github.io/reversing/imgs/1520149187367.jpg][画像]]
+[[./images/reversing-for-everyone/1520149187367.jpg]]
 
 コンパイルするには:
 
@@ -2020,15 +2020,15 @@ ld -o sp_demo sp_demo.o
 
 もう一度、バイナリを GDB に読み込んで、何が起きているのかを見ましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520209893418.jpg][画像]]
+[[./images/reversing-for-everyone/1520209893418.jpg]]
 
 1 回ステップインしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520232603248.jpg][画像]]
+[[./images/reversing-for-everyone/1520232603248.jpg]]
 
 16 進数の 30、つまり 10 進数の 48 が r7 に移されたのが分かります。もう一度ステップインしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520238832288.jpg][画像]]
+[[./images/reversing-for-everyone/1520238832288.jpg]]
 
 sp の値が 0x7efff3a0 から 0xefff39c に変わったのが分かります。4 バイトだけ後ろへ動いたことになります。どうしてスタックポインタが後ろへ動いているんだ、と思うでしょう!
 
@@ -2036,29 +2036,29 @@ sp の値が 0x7efff3a0 から 0xefff39c に変わったのが分かります。
 
 もともと sp は 0x7efff3a0 にありました。
 
-[[https://0xinfection.github.io/reversing/imgs/1520218097215.jpg][画像]]
+[[./images/reversing-for-everyone/1520218097215.jpg]]
 
 r7 をスタックにプッシュしたので、スタックポインタの新しい値は 0x7efff39c です。スタックが、メモリ上で本当に「下向き」に伸びていることが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520239285552.jpg][画像]]
+[[./images/reversing-for-everyone/1520239285552.jpg]]
 
 もう一度ステップインしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520143279567.jpg][画像]]
+[[./images/reversing-for-everyone/1520143279567.jpg]]
 
 16 進数の 10、つまり 10 進数の 16 が r7 に移されたのが分かります。sp は変わっていないことに注意してください。
 
 もう一度ステップインする前に、sp の中の値を見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520216970660.jpg][画像]]
+[[./images/reversing-for-everyone/1520216970660.jpg]]
 
 もう一度ステップインしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520233070958.jpg][画像]]
+[[./images/reversing-for-everyone/1520233070958.jpg]]
 
 スタックの中の値がスタックからポップされて、r7 に戻されたのが分かります。したがって、16 進数の 30 が r7 に戻り、sp も 0x73fff3a0 に戻っています。
 
-[[https://0xinfection.github.io/reversing/imgs/1520232081853.jpg][画像]]
+[[./images/reversing-for-everyone/1520232081853.jpg]]
 
 ぜひ時間をかけて、コードを自分で入力し、コンパイルしてリンクし、GDB でバイナリをステップ実行してみてください。スタック操作は、リバースエンジニアリングとマルウェア解析を理解するうえで、またあらゆる種類のデバッグでも、決定的に重要です。
 
@@ -2142,7 +2142,7 @@ https://www.raspberrypi.org/wp-content/uploads/2012/02/BCM2835-ARM-Peripherals.p
 
 ARM はロード・ストア型のマシンで、算術論理演算装置はレジスタそのものにだけ作用します。RAM に書き出す必要があるデータは、制御ユニットが、同じデータバスを共有するメモリとレジスタの間で移動させます。
 
-[[https://0xinfection.github.io/reversing/imgs/1520233777770.jpg][画像]]
+[[./images/reversing-for-everyone/1520233777770.jpg]]
 
 このアーキテクチャの CPU チップには、制御ユニットと算術論理演算装置(それにローカルなメモリ)があり、メインメモリは、マザーボード上にある RAM スティックの形をとっています。
 
@@ -2164,7 +2164,7 @@ ARM はロード・ストア型のマシンで、算術論理演算装置はレ�
 
 プロセッサが命令 1 を処理しているとき、それはフェッチフェーズにある、と言います。プロセッサが命令 2 を処理しているときは、命令 1 がデコードフェーズに入り、命令 2 がフェッチフェーズに入ります。プロセッサが命令 3 を処理しているときは、命令 2 がデコードの段階に入り、命令 1 が実行の段階に入ります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520148744958.jpg][画像]]
+[[./images/reversing-for-everyone/1520148744958.jpg]]
 
 分岐命令が起きると、パイプラインが破棄されて、新しいサイクルの組で最初からやり直しになることがあります。この点を覚えておいてください。
 
@@ -2180,7 +2180,7 @@ ARM アセンブリには、足し算を扱う命令が 3 つあります。1 �
 
 例を見て説明しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520193949676.jpg][画像]]
+[[./images/reversing-for-everyone/1520193949676.jpg]]
 
 ここでは、10 進数の 67 を r1 に、10 進数の 53 を r2 に移しています。次に r1 と r2 を足して、結果を r0 に入れます。
 
@@ -2204,7 +2204,7 @@ ARM アセンブリには、足し算を扱う命令が 3 つあります。1 �
 
 下の ADD の例を見直しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520244359354.jpg][画像]]
+[[./images/reversing-for-everyone/1520244359354.jpg]]
 
 もう一度、10 進数の 67 を r1 に、10 進数の 53 を r2 に移しています。次に r1 と r2 を足して、結果を r0 に入れます。
 
@@ -2218,19 +2218,19 @@ ld -o add add.o
 
 gdb -q add
 
-[[https://0xinfection.github.io/reversing/imgs/1520594706178.jpg][画像]]
+[[./images/reversing-for-everyone/1520594706178.jpg]]
 
 b _start で start にブレークし、r で実行すると、逆アセンブルが見えます。i r を実行すると、info registers が見え、cpsr が 0x10 だと分かります。
 
 もう一度ステップして、info registers を見ます:
 
-[[https://0xinfection.github.io/reversing/imgs/1520213487826.jpg][画像]]
+[[./images/reversing-for-everyone/1520213487826.jpg]]
 
 r1 に 16 進数の 0x43、10 進数の 67 が入ったのが分かります。フラグが変わっていない(cpsr は 0x10)ことも分かります。
 
 もう一度ステップして、info registers を見ます:
 
-[[https://0xinfection.github.io/reversing/imgs/1520594706126.jpg][画像]]
+[[./images/reversing-for-everyone/1520594706126.jpg]]
 
 r0 に、16 進数の 0x78、10 進数の 120 が入ったのが分かります。add 命令が正しく働いたことが分かりました。また、この演算ではフラグレジスタ(cpsr)が変わっていないことも、もう一度分かります。
 
@@ -2242,23 +2242,23 @@ r0 に、16 進数の 0x78、10 進数の 120 が入ったのが分かります�
 
 もう一度、下の ADD の例を見直しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520148983155.jpg][画像]]
+[[./images/reversing-for-everyone/1520148983155.jpg]]
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520143258587.jpg][画像]]
+[[./images/reversing-for-everyone/1520143258587.jpg]]
 
 下で、10 進数の 67 が r1 に移されているのが分かります:
 
-[[https://0xinfection.github.io/reversing/imgs/1520171779364.jpg][画像]]
+[[./images/reversing-for-everyone/1520171779364.jpg]]
 
 ハックしましょう! r1 = 66 にしてみます!
 
-[[https://0xinfection.github.io/reversing/imgs/1520211664200.jpg][画像]]
+[[./images/reversing-for-everyone/1520211664200.jpg]]
 
 プログラムをハックできたので、値を足したとき、出力が変わります。前回の講義を思い出すと、r0 = 120 でした。ここでは r1 をハックしたので、r0 の値は 119 になりました!
 
-[[https://0xinfection.github.io/reversing/imgs/1520211540477.jpg][画像]]
+[[./images/reversing-for-everyone/1520211540477.jpg]]
 
 これがアセンブリを理解することの力です。これは「とても」簡単な例ですが、述べたとおり、新しいシリーズごとに、プログラムを作り、デバッグし、ハックします。
 
@@ -2274,7 +2274,7 @@ ADDS は ADD と同じですが、CPSR のフラグを、それに応じてセ�
 
 例を見て説明しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520241718373.jpg][画像]]
+[[./images/reversing-for-everyone/1520241718373.jpg]]
 
 10 進数の 100 を r1 に、4,294,967,295 を r2 に入れます。次に r1 と r2 を足して、r0 に入れます。
 
@@ -2317,13 +2317,13 @@ CPSR のビット 31、20、29、28 が、次のものを示すことを覚え�
 
 もう一度、コードを確認しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520230639459.jpg][画像]]
+[[./images/reversing-for-everyone/1520230639459.jpg]]
 
 もう一度、10 進数の 100 を r1 に、4,294,967,295 を r2 に入れます。次に r1 と r2 を足して、r0 に入れます。
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520149414710.jpg][画像]]
+[[./images/reversing-for-everyone/1520149414710.jpg]]
 
 もう一度、フラグを CPSR にセットする adds が見えます。GDB でデバッグするときは、CPSR の値が 16 進数であることを覚えておく必要があります。どのフラグがセットされているかを見るには、16 進数を 2 進数に変換しなければなりません。今後のチュートリアルで、この例をデバッグしたりハックしたりし始めると、意味がつかめてきます。
 
@@ -2353,11 +2353,11 @@ CPSR は 16 進数の 10 です。16 進数の 10 を 2 進数にすると 00010
 
 プログラムをステップ実行しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520609481159.jpg][画像]]
+[[./images/reversing-for-everyone/1520609481159.jpg]]
 
 16 進数の 64、つまり 10 進数の 100 が、予想どおり r1 に移されたのが分かります。CPSR に変化はありません。もう少しステップしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520042941149.jpg][画像]]
+[[./images/reversing-for-everyone/1520042941149.jpg]]
 
 上で行われる足し算が分かります。10 進数の 100 と 10 進数の 4294967295 を足したあと、r0 の値は 10 進数の 99 になっています。どうしてそんなことが起こりうるのでしょう? 答えは簡単です。この足し算で、r0 の 32 ビットレジスタがオーバーフローしたのです。
 
@@ -2385,13 +2385,13 @@ CPSR を調べると、16 進数の 20000010、つまり 2 進数の 0010 0000 0
 
 もう一度、コードを確認しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520215587042.jpg][画像]]
+[[./images/reversing-for-everyone/1520215587042.jpg]]
 
 もう一度、10 進数の 100 を r1 に、4,294,967,295 を r2 に入れます。次に r1 と r2 を足して、r0 に入れます。
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520594576879.jpg][画像]]
+[[./images/reversing-for-everyone/1520594576879.jpg]]
 
 もう一度、フラグを CPSR にセットする adds が見えます。GDB でデバッグするときは、CPSR の値が 16 進数であることを覚えておく必要があります。どのフラグがセットされているかを見るには、16 進数を 2 進数に変換しなければなりません。今後のチュートリアルで、この例をデバッグしたりハックしたりし始めると、意味がつかめてきます。
 
@@ -2419,7 +2419,7 @@ CPSR は 16 進数の 10 です。16 進数の 10 を 2 進数にすると 0001 
 
 もう一度ステップすると、どうなるか見てみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520149286284.jpg][画像]]
+[[./images/reversing-for-everyone/1520149286284.jpg]]
 
 r2 に、10 進数の 4294967295、つまり 0xffffffff が入っているのが分かります。もう一度ステップすると、CPSR が 0001 から 0010 に変わることは分かっています。それは次の意味です:
 
@@ -2435,11 +2435,11 @@ r2 に、10 進数の 4294967295、つまり 0xffffffff が入っているのが
 
 この動作で、キャリーフラグがセットされます。ですが、ハックしましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520147275008.jpg][画像]]
+[[./images/reversing-for-everyone/1520147275008.jpg]]
 
 r2 をハックして、値を 10 進数の 1、16 進数の 0x1 に変えました。前回は CPSR が 0010 になったことは、もう分かっています。今回はこれをハックしたので、ステップしたとき、CPSR がどうなるか見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520211562604.jpg][画像]]
+[[./images/reversing-for-everyone/1520211562604.jpg]]
 
 バン! ハック成功です。r0 は 101 になり、キャリーフラグは立たず、CPSR は 16 進数の 0x10、つまり 2 進数の 0001 のままです。それは次の意味です:
 
@@ -2465,7 +2465,7 @@ ADC は ADD と同じですが、キャリーフラグがセットされてい�
 
 例を見て説明しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520238027219.jpg][画像]]
+[[./images/reversing-for-everyone/1520238027219.jpg]]
 
 10 進数の 100 を r1 に、4,294,967,295 を r2 に、10 進数の 100 を r3 に、10 進数の 100 を r4 に入れます。次に r1 と r2 を足して r0 に入れ、続いて r3 と r4 を足して r5 に入れます。
 
@@ -2490,7 +2490,7 @@ ld -o adc adc.o
 
 コードを見直しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520042704437.jpg][画像]]
+[[./images/reversing-for-everyone/1520042704437.jpg]]
 
 10 進数の 100 を r1 に、4,294,967,295 を r2 に、10 進数の 100 を r3 に、10 進数の 100 を r4 に入れます。次に r1 と r2 を足して r0 に入れ、続いて r3 と r4 を足して r5 に入れます。
 
@@ -2498,7 +2498,7 @@ ld -o adc adc.o
 
 先週、自分に問いかけてほしい質問を出しました。r3(10 進数の 100)を r4(10 進数の 100)に足したら、何が起きるでしょう? フラグを adds の結果でセットする上の例で、r5 の値はいくつになると思いますか?
 
-[[https://0xinfection.github.io/reversing/imgs/1520150885116.jpg][画像]]
+[[./images/reversing-for-everyone/1520150885116.jpg]]
 
 さて、r3 と r4 の 10 進数の 100 と 100 を足すと、r5 には 10 進数の 201 が入ります! 何か壊れているのでしょうか? ADC は ADD と同じですが、キャリーフラグがセットされていれば 1 を足します。だから、r5 に余分な 1 が付いたのです。
 
@@ -2536,19 +2536,19 @@ CPSR は 16 進数の 20000010 です。16 進数の 20000010 の最上位ビッ
 
 もう一度、コードを見直しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520144168134.jpg][画像]]
+[[./images/reversing-for-everyone/1520144168134.jpg]]
 
 10 進数の 100 を r1 に、4,294,967,295 を r2 に、10 進数の 100 を r3 に、10 進数の 100 を r4 に入れます。次に r1 と r2 を足して r0 に入れ、続いて r3 と r4 を足して r5 に入れます。
 
-[[https://0xinfection.github.io/reversing/imgs/1520170920932.jpg][画像]]
+[[./images/reversing-for-everyone/1520170920932.jpg]]
 
 プログラムを実行して、4,294,967,295 を r2 に移すところまでステップします。この r2 の値をハックして、10 進数の 100 に変えましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520230872538.jpg][画像]]
+[[./images/reversing-for-everyone/1520230872538.jpg]]
 
 さらに何回かステップしましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520243287330.jpg][画像]]
+[[./images/reversing-for-everyone/1520243287330.jpg]]
 
 では、r3 と r4 の 10 進数の 100 と 100 を足すと、r5 には 10 進数の 200 が入ります! 先週は 201 だったのを覚えていますか? 下で CPSR を調べましょう。
 
@@ -2588,7 +2588,7 @@ SUBS、SBCS、RSBS、RSCS のように、それぞれの末尾に S を付ける
 
 SUB の例を見てみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520194165815.jpg][画像]]
+[[./images/reversing-for-everyone/1520194165815.jpg]]
 
 コンパイルするには:
 
@@ -2611,17 +2611,17 @@ SUBS、SBCS、RSBS、RSCS のように、それぞれの末尾に S を付ける
 
 SUB の例をもう一度確認しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520242319262.jpg][画像]]
+[[./images/reversing-for-everyone/1520242319262.jpg]]
 
 10 進数の 67 を r1 に、10 進数の 53 を r2 に移し、r1 – r2 を引いて、結果を r0 に入れるだけです。
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520211071860.jpg][画像]]
+[[./images/reversing-for-everyone/1520211071860.jpg]]
 
 ご覧のとおり、レジスタはクリアされています。ステップを進めて、r0 の値がどうなるか見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520241790816.jpg][画像]]
+[[./images/reversing-for-everyone/1520241790816.jpg]]
 
 上のとおり、r0 には 10 進数の 14 が入りました。予想どおりの結果です。
 
@@ -2637,17 +2637,17 @@ SUBS、SBCS、RSBS、RSCS のように、それぞれの末尾に S を付ける
 
 SUB の例をもう一度確認しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520108821352.jpg][画像]]
+[[./images/reversing-for-everyone/1520108821352.jpg]]
 
 10 進数の 67 を r1 に、10 進数の 53 を r2 に移し、r1 – r2 を引いて、結果を r0 に入れるだけです。
 
 ハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520481500035.jpg][画像]]
+[[./images/reversing-for-everyone/1520481500035.jpg]]
 
 ご覧のとおり、レジスタはクリアされています。ステップを進めて、少しハックを加えたとき、r0 の値がどうなるか見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520195082047.jpg][画像]]
+[[./images/reversing-for-everyone/1520195082047.jpg]]
 
 上のとおり、r0 には 10 進数の 17 が入りました。r2 の値を 10 進数の 53 ではなく 50 にハックしたので、予想どおりの結果です。
 
@@ -2705,21 +2705,21 @@ ARM は、高度な RISC マシンです。複雑きわまる CISC のアーキ�
 
 2 進数に飛び込む前に、なじみのある 10 進数を見てみましょう。2017 という数は、2 千と 17、つまり「二千十七」と理解しますね。
 
-[[https://0xinfection.github.io/reversing/imgs/1520147341286.jpg][画像]]
+[[./images/reversing-for-everyone/1520147341286.jpg]]
 
 2 進数の体系と、その動作の基本を見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520216778060.jpg][画像]]
+[[./images/reversing-for-everyone/1520216778060.jpg]]
 
 2 進数を 10 進数に変換するには、ごく簡単に次のようにします。2 進数の 0101 1101 を例にすると、ご覧のとおり、10 進数の 93 になります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520212802125.jpg][画像]]
+[[./images/reversing-for-everyone/1520212802125.jpg]]
 
 値の列にある値を足すと、0 + 64 + 0 + 16 + 8 + 4 + 0 + 1 = 10 進数の 93 になります。
 
 10 進数を 2 進数に変換するには、最上位のビットから順に、引き算ができるかを確かめます。できるなら、2 進数の桁に 1 を置き、余りを次の行へ持ち越します。10 進数の 120 を例にしましょう。これは 2 進数の 0111 1000 です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520194446121.jpg][画像]]
+[[./images/reversing-for-everyone/1520194446121.jpg]]
 
 1) 128 は 120 に収まるか: いいえ。したがって 0。
 
@@ -2739,7 +2739,7 @@ ARM は、高度な RISC マシンです。複雑きわまる CISC のアーキ�
 
 2 進数を 16 進数に変換したいときは、次の表を使うだけです。
 
-[[https://0xinfection.github.io/reversing/imgs/1520211831076.jpg][画像]]
+[[./images/reversing-for-everyone/1520211831076.jpg]]
 
 0101 1111 のような 2 進数を 16 進数に変換してみましょう。そのためには、表を見て、4 ビットの組み合わせであるニブルごとに照らし合わせるだけです。8 ビットは 1 バイトに等しく、2 ニブルは 1 バイトに等しいことを覚えておいてください。
 
@@ -2771,7 +2771,7 @@ F = 15 x 16^0 = 15 x 1 = 15
 
 最後に、10 進数から 16 進数への変換です。10 進数の 850 を例にしましょう。これは 16 進数の 352 です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520238915130.jpg][画像]]
+[[./images/reversing-for-everyone/1520238915130.jpg]]
 
 数字を下から上へ並べると、16 進数の 352 になります。
 
@@ -2842,7 +2842,7 @@ F = 15 x 16^0 = 15 x 1 = 15
 
 2 進数では符号ビットを使います。ビット 7 が数の符号を表し、0 が正、1 が負です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520215170654.jpg][画像]]
+[[./images/reversing-for-everyone/1520215170654.jpg]]
 
 上の例は -2 を表しています。
 
@@ -2856,11 +2856,11 @@ F = 15 x 16^0 = 15 x 1 = 15
 
 11111101
 
-[[https://0xinfection.github.io/reversing/imgs/1520247605526.jpg][画像]]
+[[./images/reversing-for-everyone/1520247605526.jpg]]
 
 引き算の演算を見てみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520212177447.jpg][画像]]
+[[./images/reversing-for-everyone/1520212177447.jpg]]
 
 では (1) とは何か、と思うかもしれません。これはオーバーフローのビットです。今後のチュートリアルで、オーバーフローフラグやキャリーフラグと呼ばれるものを調べます。
 
@@ -3017,7 +3017,7 @@ BL が実行されると、リターンアドレス(次に実行される命令�
 
 コードの時間です! ここのコード例で、すべてを理解できなくても、落ち込まないでください。これから数レッスンのうちに、はっきりしてきます。
 
-[[https://0xinfection.github.io/reversing/imgs/1520232099195.jpg][画像]]
+[[./images/reversing-for-everyone/1520232099195.jpg]]
 
 コンパイルするには:
 
@@ -3029,13 +3029,13 @@ ld -o lr_demo lr_demo.o
 
 ここで作った簡単な例は、ほぼ見たとおりの内容です。開始して、no_return サブルーチンに進み、my_function サブルーチンに進み、次に wrap_up サブルーチンに進んで、最後に終了します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520190659000.jpg][画像]]
+[[./images/reversing-for-everyone/1520190659000.jpg]]
 
 デバッガである GDB に飛び込んで、各ステップで何が起きているのかを正確に見る必要があります:
 
 ご覧のとおり、デバッガ内でステップするたびに、no_return から my_function へ進み、プログラムカウンタがリンクレジスタからアドレスを受け取るまで wrap_up を飛ばす、という進み方が正確に分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520221355382.jpg][画像]]
+[[./images/reversing-for-everyone/1520221355382.jpg]]
 
 ここでは、wrap_up から exit への進み方が分かります。
 
@@ -3051,7 +3051,7 @@ ld -o lr_demo lr_demo.o
 
 コードの時間です! もう一度言いますが、ここのコード例で、すべてを理解できなくても、落ち込まないでください。これから数レッスンのうちに、はっきりしてきます。
 
-[[https://0xinfection.github.io/reversing/imgs/1520149187367.jpg][画像]]
+[[./images/reversing-for-everyone/1520149187367.jpg]]
 
 コンパイルするには:
 
@@ -3063,15 +3063,15 @@ ld -o sp_demo sp_demo.o
 
 もう一度、バイナリを GDB に読み込んで、何が起きているのかを見ましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520209893418.jpg][画像]]
+[[./images/reversing-for-everyone/1520209893418.jpg]]
 
 1 回ステップインしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520232603248.jpg][画像]]
+[[./images/reversing-for-everyone/1520232603248.jpg]]
 
 16 進数の 30、つまり 10 進数の 48 が r7 に移されたのが分かります。もう一度ステップインしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520238832288.jpg][画像]]
+[[./images/reversing-for-everyone/1520238832288.jpg]]
 
 sp の値が 0x7efff3a0 から 0xefff39c に変わったのが分かります。4 バイトだけ後ろへ動いたことになります。どうしてスタックポインタが後ろへ動いているんだ、と思うでしょう!
 
@@ -3079,29 +3079,29 @@ sp の値が 0x7efff3a0 から 0xefff39c に変わったのが分かります。
 
 もともと sp は 0x7efff3a0 にありました。
 
-[[https://0xinfection.github.io/reversing/imgs/1520218097215.jpg][画像]]
+[[./images/reversing-for-everyone/1520218097215.jpg]]
 
 r7 をスタックにプッシュしたので、スタックポインタの新しい値は 0x7efff39c です。スタックが、メモリ上で本当に「下向き」に伸びていることが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520239285552.jpg][画像]]
+[[./images/reversing-for-everyone/1520239285552.jpg]]
 
 もう一度ステップインしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520143279567.jpg][画像]]
+[[./images/reversing-for-everyone/1520143279567.jpg]]
 
 16 進数の 10、つまり 10 進数の 16 が r7 に移されたのが分かります。sp は変わっていないことに注意してください。
 
 もう一度ステップインする前に、sp の中の値を見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520216970660.jpg][画像]]
+[[./images/reversing-for-everyone/1520216970660.jpg]]
 
 もう一度ステップインしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520233070958.jpg][画像]]
+[[./images/reversing-for-everyone/1520233070958.jpg]]
 
 スタックの中の値がスタックからポップされて、r7 に戻されたのが分かります。したがって、16 進数の 30 が r7 に戻り、sp も 0x73fff3a0 に戻っています。
 
-[[https://0xinfection.github.io/reversing/imgs/1520232081853.jpg][画像]]
+[[./images/reversing-for-everyone/1520232081853.jpg]]
 
 ぜひ時間をかけて、コードを自分で入力し、コンパイルしてリンクし、GDB でバイナリをステップ実行してみてください。スタック操作は、リバースエンジニアリングとマルウェア解析を理解するうえで、またあらゆる種類のデバッグでも、決定的に重要です。
 
@@ -3185,7 +3185,7 @@ https://www.raspberrypi.org/wp-content/uploads/2012/02/BCM2835-ARM-Peripherals.p
 
 ARM はロード・ストア型のマシンで、算術論理演算装置はレジスタそのものにだけ作用します。RAM に書き出す必要があるデータは、制御ユニットが、同じデータバスを共有するメモリとレジスタの間で移動させます。
 
-[[https://0xinfection.github.io/reversing/imgs/1520233777770.jpg][画像]]
+[[./images/reversing-for-everyone/1520233777770.jpg]]
 
 このアーキテクチャの CPU チップには、制御ユニットと算術論理演算装置(それにローカルなメモリ)があり、メインメモリは、マザーボード上にある RAM スティックの形をとっています。
 
@@ -3207,7 +3207,7 @@ ARM はロード・ストア型のマシンで、算術論理演算装置はレ�
 
 プロセッサが命令 1 を処理しているとき、それはフェッチフェーズにある、と言います。プロセッサが命令 2 を処理しているときは、命令 1 がデコードフェーズに入り、命令 2 がフェッチフェーズに入ります。プロセッサが命令 3 を処理しているときは、命令 2 がデコードの段階に入り、命令 1 が実行の段階に入ります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520148744958.jpg][画像]]
+[[./images/reversing-for-everyone/1520148744958.jpg]]
 
 分岐命令が起きると、パイプラインが破棄されて、新しいサイクルの組で最初からやり直しになることがあります。この点を覚えておいてください。
 
@@ -3235,7 +3235,7 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1520191083072.jpg][画像]]
+[[./images/reversing-for-everyone/1520191083072.jpg]]
 
 これをコンパイルするには、次のように入力するだけです:
 
@@ -3249,7 +3249,7 @@ g++ example1.cpp -o example1
 ./example1
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1520237920732.jpg][画像]]
+[[./images/reversing-for-everyone/1520237920732.jpg]]
 
 成功です! 標準出力、つまりターミナルに「Hello World」と表示されました!
 
@@ -3287,11 +3287,11 @@ using namespace std; と宣言する例を、たくさん目にするでしょ�
 
 先週のコードを見直しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520191246374.jpg][画像]]
+[[./images/reversing-for-everyone/1520191246374.jpg]]
 
 デバッグしましょう! GNU デバッガである GDB を起動して、C++ のバイナリを分解し、ARM アセンブリで 1 行ずつステップ実行します。
 
-[[https://0xinfection.github.io/reversing/imgs/1520232284963.jpg][画像]]
+[[./images/reversing-for-everyone/1520232284963.jpg]]
 
 これが、いま目にしている ARM の逆アセンブルです。どんな言語でプログラムを書いても、最終的にはこのレベルまで降りてきます。
 
@@ -3307,25 +3307,25 @@ IDA のような見やすいグラフィカルなデバッガではなく、こ�
 
 メモリアドレス 0x10750 が、メモリからレジスタ r1 にロードされているのが分かります。文字列を調べて、そのアドレスに何があるか見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520233136878.jpg][画像]]
+[[./images/reversing-for-everyone/1520233136878.jpg]]
 
 ほら! 文字列が見えました。そのメモリアドレスに「Hello World!」があります。
 
 main+16 にブレークポイントを置きましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520202291983.jpg][画像]]
+[[./images/reversing-for-everyone/1520202291983.jpg]]
 
 レジスタの値を見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520193660539.jpg][画像]]
+[[./images/reversing-for-everyone/1520193660539.jpg]]
 
 今度は r1 レジスタの中身を見て、それからバイナリをステップ実行しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520235567544.jpg][画像]]
+[[./images/reversing-for-everyone/1520235567544.jpg]]
 
 「Hello World!」という文字列が、いま r1 の中にあり、それはメモリアドレス 0x10848 にあるのが分かります。最後に、バイナリを最後まで進めましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520190662835.jpg][画像]]
+[[./images/reversing-for-everyone/1520190662835.jpg]]
 
 アセンブリを理解し、1 ステップずつデバッグできれば、どんなバイナリでも完全に、究極的に制御できます! もっと複雑なバイナリを本当にリバースエンジニアリングするには、数時間、数日、数週間かかることもあります。ですが、技法は同じで、時間がかかるだけです。
 
@@ -3339,33 +3339,33 @@ main+16 にブレークポイントを置きましょう。
 
 2 週間前のコードを見直しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520191330889.jpg][画像]]
+[[./images/reversing-for-everyone/1520191330889.jpg]]
 
 もう一度、デバッグしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520233045514.jpg][画像]]
+[[./images/reversing-for-everyone/1520233045514.jpg]]
 
 もう一度、メモリアドレス 0x10750 にある文字列の中身を調べて、プログラムの実行を続けましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520200292099.jpg][画像]]
+[[./images/reversing-for-everyone/1520200292099.jpg]]
 
 ご覧のとおり、そこには「Hello World!」という文字列が入っていて、実行を続けると、そのとおりにターミナルに出力されます。
 
 ハックしましょう! そのメモリアドレスの中身を、「Hacked World!」という文字列で上書きして、実行を続けます。
 
-[[https://0xinfection.github.io/reversing/imgs/1520148428152.jpg][画像]]
+[[./images/reversing-for-everyone/1520148428152.jpg]]
 
 やった! 初めてのハックです! ご覧のとおり、アセンブリを理解すれば、どんな言語で書かれていても、バイナリ全体を「絶対的に」制御できます。このごく簡単な例では、メモリアドレス 0x10750 の中身をハックできました。実行すると、ターミナル、つまり標準出力に「Hacked World!」と出力されたのです。
 
 もう一度、バイナリを実行して、逆アセンブルしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520230658310.jpg][画像]]
+[[./images/reversing-for-everyone/1520230658310.jpg]]
 
 今度は同じ手順を踏みますが、si を 3 回して、r1 の中の文字列を調べましょう。「Hello World!」が入っているのが分かります。main+12 で、ldr(メモリからレジスタへのロード)が正しく行われたからです。
 
 今度は、r1 を「Hacked World!」にして、実行を続けましょう。ご覧のとおり、今回はメモリではなく、レジスタから出てくる値をハックしました。何かをハックする方法は、いくつもあることが、はっきり見えてきたと思います。ここにあるのは、そのうちの 2 つの簡単な例です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520231520333.jpg][画像]]
+[[./images/reversing-for-everyone/1520231520333.jpg]]
 
 リバースエンジニアリングとは、プログラムがどう実行されるのかを理解し、実行の流れを乗っ取り、値を自分の目的に合わせて書き換えることです! 今日、あなたはこのすばらしい旅の、最初の一歩を踏み出しました!
 
@@ -3395,7 +3395,7 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1520149852856.jpg][画像]]
+[[./images/reversing-for-everyone/1520149852856.jpg]]
 
 これをコンパイルするには、次のように入力するだけです:
 
@@ -3409,7 +3409,7 @@ g++ example2.cpp -o example2
 ./example2
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1520148263310.jpg][画像]]
+[[./images/reversing-for-everyone/1520148263310.jpg]]
 
 成功です! 標準出力、つまりターミナルに「2017」と表示されました!
 
@@ -3429,15 +3429,15 @@ const キーワードを使って定数であることを示し、そこに整�
 
 先週のコードを見直しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520147783406.jpg][画像]]
+[[./images/reversing-for-everyone/1520147783406.jpg]]
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520194203208.jpg][画像]]
+[[./images/reversing-for-everyone/1520194203208.jpg]]
 
 ご覧のとおり、メモリアドレス 0x10730 の値は 2017 に等しくなっています。先週実行したときと同じように、続けて、値が標準出力(ターミナル)に出力されるのを見ましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520152068447.jpg][画像]]
+[[./images/reversing-for-everyone/1520152068447.jpg]]
 
 値がメモリから r1 に移され、それから cout 関数へ分岐してターミナルに出力される様子が、とてもはっきり分かります。この段階で、上のアセンブリが何をしているのか、少し自信を持って理解できるようになっているはずです。
 
@@ -3449,21 +3449,21 @@ const キーワードを使って定数であることを示し、そこに整�
 
 元のコードを見直しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520195148562.jpg][画像]]
+[[./images/reversing-for-everyone/1520195148562.jpg]]
 
 ハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520144504108.jpg][画像]]
+[[./images/reversing-for-everyone/1520144504108.jpg]]
 
 ご覧のとおり、メモリアドレス 0x10730 の値は 2017 に等しくなっています。メモリ上のその値を 1981 に変えましょう。続けて、値が 1981 に変わるのを見ましょう! ハック成功です!
 
 別の方法でもハックしましょう! プログラムを再起動して、main+28 にブレークポイントを置き、そのブレークポイントまで進めます。
 
-[[https://0xinfection.github.io/reversing/imgs/1520146785758.jpg][画像]]
+[[./images/reversing-for-everyone/1520146785758.jpg]]
 
 続けると、r1 の値が 2017 だと分かります。r1 の値を 1981 に変えましょう。続けると、プログラムが 1981 にハックされたのが分かります!
 
-[[https://0xinfection.github.io/reversing/imgs/1520148769675.jpg][画像]]
+[[./images/reversing-for-everyone/1520148769675.jpg]]
 
 来週は、文字変数に飛び込みます。
 
@@ -3495,7 +3495,7 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1520190636660.jpg][画像]]
+[[./images/reversing-for-everyone/1520190636660.jpg]]
 
 これをコンパイルするには、次のように入力するだけです:
 
@@ -3505,7 +3505,7 @@ g++ example3.cpp -o example3
 
 ./example3
 
-[[https://0xinfection.github.io/reversing/imgs/1520211586776.jpg][画像]]
+[[./images/reversing-for-everyone/1520211586776.jpg]]
 
 成功です! 標準出力、つまりターミナルに「n」と表示されました!
 
@@ -3525,11 +3525,11 @@ char キーワードを使って文字変数であることを示し、そこに
 
 コードを見直しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520147096734.jpg][画像]]
+[[./images/reversing-for-everyone/1520147096734.jpg]]
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520229910793.jpg][画像]]
+[[./images/reversing-for-everyone/1520229910793.jpg]]
 
 うわっ! 分かりにくいですね。データを操作するためにレジスタへロードされているメモリアドレスが、はっきりとは見えません。
 
@@ -3539,13 +3539,13 @@ char キーワードを使って文字変数であることを示し、そこに
 
 main+12 に 0x6e があります。これが文字「n」です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520209360741.jpg][画像]]
+[[./images/reversing-for-everyone/1520209360741.jpg]]
 
 何回かステップインすると、値が r3 に置かれたのが分かります。r3 の値を出力すると、「n」という文字が見えます。
 
 続けましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520149197565.jpg][画像]]
+[[./images/reversing-for-everyone/1520149197565.jpg]]
 
 予想どおり、「n」が標準出力に出力されたのが分かります。
 
@@ -3559,23 +3559,23 @@ main+12 に 0x6e があります。これが文字「n」です。
 
 コードを見直しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520232430320.jpg][画像]]
+[[./images/reversing-for-everyone/1520232430320.jpg]]
 
 ハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520194771044.jpg][画像]]
+[[./images/reversing-for-everyone/1520194771044.jpg]]
 
 もう一度、直接の値 0x6e が、main+12 で r3 に移されているのが分かります。これが「n」です。
 
-[[https://0xinfection.github.io/reversing/imgs/1520195499705.jpg][画像]]
+[[./images/reversing-for-everyone/1520195499705.jpg]]
 
 4 回ステップインして、r3 の値を確認すると、はっきりと「n」だと分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520233196032.jpg][画像]]
+[[./images/reversing-for-everyone/1520233196032.jpg]]
 
 r3 の値を「y」にハックして、もう一度 r3 の値を確認しましょう。「y」に変わったことがはっきり分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520232999022.jpg][画像]]
+[[./images/reversing-for-everyone/1520232999022.jpg]]
 
 続けると、ハックがうまくいったのが分かります。「y」という値が標準出力に出力されました。
 
@@ -3605,7 +3605,7 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1520192758105.jpg][画像]]
+[[./images/reversing-for-everyone/1520192758105.jpg]]
 
 これをコンパイルするには、次のように入力するだけです:
 
@@ -3615,7 +3615,7 @@ g++ example4.cpp -o example4
 ./example4
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1520196655358.jpg][画像]]
+[[./images/reversing-for-everyone/1520196655358.jpg]]
 
 成功です! 標準出力、つまりターミナルに 0 と表示されました!
 
@@ -3631,19 +3631,19 @@ isHacked というブール変数を作って、そこに偽、つまり 0 と�
 
 もう一度、コードを確認しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520236715844.jpg][画像]]
+[[./images/reversing-for-everyone/1520236715844.jpg]]
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520194325794.jpg][画像]]
+[[./images/reversing-for-everyone/1520194325794.jpg]]
 
 4 回ステップして、逆アセンブルしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520190876822.jpg][画像]]
+[[./images/reversing-for-everyone/1520190876822.jpg]]
 
 いま r3 に何が入っているか見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520171350771.jpg][画像]]
+[[./images/reversing-for-everyone/1520171350771.jpg]]
 
 ご覧のとおり、isHacked の値は 0、つまり偽です。C++ のソースコードからして、納得できる結果です。
 
@@ -3657,19 +3657,19 @@ isHacked というブール変数を作って、そこに偽、つまり 0 と�
 
 もう一度、コードを確認しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1520191957701.jpg][画像]]
+[[./images/reversing-for-everyone/1520191957701.jpg]]
 
 ハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520210981189.jpg][画像]]
+[[./images/reversing-for-everyone/1520210981189.jpg]]
 
 main でブレークして、実行して、disas して、さらに 4 回ステップインしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520146846926.jpg][画像]]
+[[./images/reversing-for-everyone/1520146846926.jpg]]
 
 main+12 で、0、つまり FALSE が r3 に移されているのが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1520218746699.jpg][画像]]
+[[./images/reversing-for-everyone/1520218746699.jpg]]
 
 ごく簡単に、r3 を 1、つまり TRUE にして、実行を続けると、ブール変数 isHacked が TRUE になったのが分かります。
 
@@ -3703,7 +3703,7 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1520215369999.jpg][画像]]
+[[./images/reversing-for-everyone/1520215369999.jpg]]
 
 これをコンパイルするには、次のように入力するだけです:
 
@@ -3711,7 +3711,7 @@ g++ example5.cpp -o example5
 
 ./example5
 
-[[https://0xinfection.github.io/reversing/imgs/1520195285687.jpg][画像]]
+[[./images/reversing-for-everyone/1520195285687.jpg]]
 
 成功です! 標準出力、つまりターミナルに 777 と表示されました!
 
@@ -3731,15 +3731,15 @@ g++ example5.cpp -o example5
 
 32 ビットのメモリアドレスでは、バイト単位でアドレス指定できるメモリに直接アクセスできる量が、最大 4 GB だということを覚えておいてください。
 
-[[https://0xinfection.github.io/reversing/imgs/1520217390524.jpg][画像]]
+[[./images/reversing-for-everyone/1520217390524.jpg]]
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1520233314454.jpg][画像]]
+[[./images/reversing-for-everyone/1520233314454.jpg]]
 
 main+12 で、アドレス 0x10730 のデータが r3 にロードされているのが分かります。もう少し詳しく見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1520192010424.jpg][画像]]
+[[./images/reversing-for-everyone/1520192010424.jpg]]
 
 0x10730 の中のデータを調べると、整数 777 が入っているのがはっきり分かります。続けると、777 がターミナルにエコーされます。C++ の cout 関数を使ったのだから、納得できる結果です。#linux #arm #asm #cplusplus #reverseengineering
 
@@ -3751,21 +3751,21 @@ main+12 で、アドレス 0x10730 のデータが r3 にロードされてい�
 
 コードを見直しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1519988583160.jpg][画像]]
+[[./images/reversing-for-everyone/1519988583160.jpg]]
 
 ハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1519988510636.jpg][画像]]
+[[./images/reversing-for-everyone/1519988510636.jpg]]
 
 もう一度、メモリ位置 0x10730 の中を見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1519988543593.jpg][画像]]
+[[./images/reversing-for-everyone/1519988543593.jpg]]
 
 ご覧のとおり、整数値の 777 が現れます。続けると、その 777 がターミナルにエコーされます。これは、C++ の cout 関数に対応しています。
 
 0x10730 の中の値をハックして、666 に設定し、もう一度 0x10730 の中の値を確認してから、続けましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1519988571825.jpg][画像]]
+[[./images/reversing-for-everyone/1519988571825.jpg]]
 
 成功です! ご覧のとおり、値を 666 にハックできました。続けると、それが stdout にエコーされるのが分かります。
 
@@ -3795,7 +3795,7 @@ float main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1520592872663.jpg][画像]]
+[[./images/reversing-for-everyone/1520592872663.jpg]]
 
 これをコンパイルするには、次のように入力するだけです:
 
@@ -3833,39 +3833,39 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1521196070985.jpg][画像]]
+[[./images/reversing-for-everyone/1521196070985.jpg]]
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1521196099167.jpg][画像]]
+[[./images/reversing-for-everyone/1521196099167.jpg]]
 
 main+20 でブレークして、そこまで続けましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1521196123405.jpg][画像]]
+[[./images/reversing-for-everyone/1521196123405.jpg]]
 
 r11-8 の中の値を調べましょう。はっきりと 1337.09998 だと分かります。元の C++ のコードの値の近似値です。float の精度は 10 進数でおよそ 7 桁なので、1337.1 とは表示されません。先へ進むうえで、覚えておいてください。
 
-[[https://0xinfection.github.io/reversing/imgs/1521196151522.jpg][画像]]
+[[./images/reversing-for-everyone/1521196151522.jpg]]
 
 この値は、上位のメモリでも見えます。
 
-[[https://0xinfection.github.io/reversing/imgs/1521196178255.jpg][画像]]
+[[./images/reversing-for-everyone/1521196178255.jpg]]
 
 main+28 でブレークして、続けましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1521196203419.jpg][画像]]
+[[./images/reversing-for-everyone/1521196203419.jpg]]
 
 見慣れない新しい命令があります。vldr で、r11、#8 の中の値を s0 に移しています。では s0 とは何でしょう? 数値演算コプロセッサには、小数や浮動小数点数を扱う、追加のレジスタ群があります。ここでは、その例が見えていて、1337.09998 という値が s0 に移されています。vldr 命令は、s0 のような単精度または倍精度レジスタの各要素に、定数値をロードします。
 
-[[https://0xinfection.github.io/reversing/imgs/1521196373197.jpg][画像]]
+[[./images/reversing-for-everyone/1521196373197.jpg]]
 
 これらの特別なレジスタは、下のように info registers all コマンドを実行しないと見えません。
 
-[[https://0xinfection.github.io/reversing/imgs/1521196414932.jpg][画像]]
+[[./images/reversing-for-everyone/1521196414932.jpg]]
 
 下では、値がいま s0 に移されているのが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1521196439893.jpg][画像]]
+[[./images/reversing-for-everyone/1521196439893.jpg]]
 
 来週は、浮動小数点変数のハックに飛び込みます。
 
@@ -3889,53 +3889,53 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1521799049547.jpg][画像]]
+[[./images/reversing-for-everyone/1521799049547.jpg]]
 
 先週のチュートリアルを見直しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1521799097861.jpg][画像]]
+[[./images/reversing-for-everyone/1521799097861.jpg]]
 
 main+20 でブレークして、そこまで続けましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1521799125882.jpg][画像]]
+[[./images/reversing-for-everyone/1521799125882.jpg]]
 
 r11-8 の中の値を調べましょう。はっきりと 1337.09998 だと分かります。元の C++ のコードの値の近似値です。float の精度は 10 進数でおよそ 7 桁なので、1337.1 とは表示されません。先へ進むうえで、覚えておいてください。
 
-[[https://0xinfection.github.io/reversing/imgs/1521799166328.jpg][画像]]
+[[./images/reversing-for-everyone/1521799166328.jpg]]
 
 この値は、上位のメモリでも見えます。
 
-[[https://0xinfection.github.io/reversing/imgs/1521799204709.jpg][画像]]
+[[./images/reversing-for-everyone/1521799204709.jpg]]
 
 main+28 でブレークして、続けましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1521799242840.jpg][画像]]
+[[./images/reversing-for-everyone/1521799242840.jpg]]
 
 見慣れない新しい命令があります。vldr で、r11、#8 の中の値を s0 に移しています。では s0 とは何でしょう? 数値演算コプロセッサには、小数や浮動小数点数を扱う、追加のレジスタ群があります。ここでは、その例が見えていて、1337.09998 という値が s0 に移されています。vldr 命令は、s0 のような単精度または倍精度レジスタの各要素に、定数値をロードします。
 
-[[https://0xinfection.github.io/reversing/imgs/1521799279756.jpg][画像]]
+[[./images/reversing-for-everyone/1521799279756.jpg]]
 
 これらの特別なレジスタは、下のように info registers all コマンドを実行しないと見えません。
 
-[[https://0xinfection.github.io/reversing/imgs/1521799307421.jpg][画像]]
+[[./images/reversing-for-everyone/1521799307421.jpg]]
 
 下では、値がいま s0 に移されているのが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1521799331767.jpg][画像]]
+[[./images/reversing-for-everyone/1521799331767.jpg]]
 
 ハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1521799362535.jpg][画像]]
+[[./images/reversing-for-everyone/1521799362535.jpg]]
 
 レジスタを見て、何が起きたのかを確認しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1521799386349.jpg][画像]]
+[[./images/reversing-for-everyone/1521799386349.jpg]]
 
-[[https://0xinfection.github.io/reversing/imgs/1521799407513.jpg][画像]]
+[[./images/reversing-for-everyone/1521799407513.jpg]]
 
 ご覧のとおり、値をハックできました(float 変数の精度が小数点以下 6 桁までという問題を除いて)!
 
-[[https://0xinfection.github.io/reversing/imgs/1521799441419.jpg][画像]]
+[[./images/reversing-for-everyone/1521799441419.jpg]]
 
 最後に、続けると、C++ の cout 関数が実行されたとき、ハックした値がターミナルにエコーされるのが分かります。
 
@@ -3965,7 +3965,7 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1522403579256.jpg][画像]]
+[[./images/reversing-for-everyone/1522403579256.jpg]]
 
 これをコンパイルするには、次のように入力するだけです:
 
@@ -3973,7 +3973,7 @@ g++ example7.cpp -o example7
 
 ./example7
 
-[[https://0xinfection.github.io/reversing/imgs/1522403604790.jpg][画像]]
+[[./images/reversing-for-everyone/1522403604790.jpg]]
 
 成功です! 標準出力、つまりターミナルに 1337.77 と表示されました!
 
@@ -4001,31 +4001,31 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1523008391034.jpg][画像]]
+[[./images/reversing-for-everyone/1523008391034.jpg]]
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1523008417137.jpg][画像]]
+[[./images/reversing-for-everyone/1523008417137.jpg]]
 
 main+24 にブレークポイントを置いて、続けましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1523008442868.jpg][画像]]
+[[./images/reversing-for-everyone/1523008442868.jpg]]
 
 strd r2, [r11, #-12] が見えます。これは、レジスタ r11 から -12 のオフセットにある位置に、r2 の値を格納している、という意味だと、しっかり理解する必要があります。そこに正確に何があるのか、調べましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1523008470513.jpg][画像]]
+[[./images/reversing-for-everyone/1523008470513.jpg]]
 
 ほら! そのオフセットの位置に、1337.77 があります。具体的には、メモリの 0x7efff230 に格納されています。
 
-[[https://0xinfection.github.io/reversing/imgs/1523008491495.jpg][画像]]
+[[./images/reversing-for-everyone/1523008491495.jpg]]
 
 2 回ステップインしましょう。これで vldr d0, [r11, #-12] が実行され、1337.77 が倍精度の数値演算コプロセッサの d0 レジスタにロードされることが分かります。その位置にある値を、下に出力しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1523008515533.jpg][画像]]
+[[./images/reversing-for-everyone/1523008515533.jpg]]
 
 最後に、続けて、値がターミナルにエコーされるのを見ましょう。これで、C++ の cout 関数が完了します。
 
-[[https://0xinfection.github.io/reversing/imgs/1523008538297.jpg][画像]]
+[[./images/reversing-for-everyone/1523008538297.jpg]]
 
 来週は、double 変数のハックに飛び込みます。
 
@@ -4047,39 +4047,39 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1523615576064.jpg][画像]]
+[[./images/reversing-for-everyone/1523615576064.jpg]]
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1523615640968.jpg][画像]]
+[[./images/reversing-for-everyone/1523615640968.jpg]]
 
 main+24 にブレークポイントを置いて、続けましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1523615666432.jpg][画像]]
+[[./images/reversing-for-everyone/1523615666432.jpg]]
 
 strd r2, [r11, #-12] が見えます。これは、レジスタ r11 から -12 のオフセットにある位置に、r2 の値を格納している、という意味だと、しっかり理解する必要があります。そこに正確に何があるのか、調べましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1523615689648.jpg][画像]]
+[[./images/reversing-for-everyone/1523615689648.jpg]]
 
 ほら! そのオフセットの位置に、1337.77 があります。具体的には、メモリの 0x7efff230 に格納されています。
 
-[[https://0xinfection.github.io/reversing/imgs/1523615716304.jpg][画像]]
+[[./images/reversing-for-everyone/1523615716304.jpg]]
 
 2 回ステップインしましょう。これで vldr d0, [r11, #-12] が実行され、1337.77 が倍精度の数値演算コプロセッサの d0 レジスタにロードされることが分かります。その位置にある値を、下に出力しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1523615745800.jpg][画像]]
+[[./images/reversing-for-everyone/1523615745800.jpg]]
 
 d0 レジスタをハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1523615775560.jpg][画像]]
+[[./images/reversing-for-everyone/1523615775560.jpg]]
 
 では、d0 の中の値をもう一度確認しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1523615802811.jpg][画像]]
+[[./images/reversing-for-everyone/1523615802811.jpg]]
 
 続けましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1523615835964.jpg][画像]]
+[[./images/reversing-for-everyone/1523615835964.jpg]]
 
 ハック成功です!
 
@@ -4109,7 +4109,7 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1524218995477.jpg][画像]]
+[[./images/reversing-for-everyone/1524218995477.jpg]]
 
 これをコンパイルするには、次のように入力するだけです:
 
@@ -4117,7 +4117,7 @@ g++ example8.cpp -o example8
 
 ./example8
 
-[[https://0xinfection.github.io/reversing/imgs/1524219035247.jpg][画像]]
+[[./images/reversing-for-everyone/1524219035247.jpg]]
 
 画面に 4 と表示されます。
 
@@ -4149,25 +4149,25 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1524823603695.jpg][画像]]
+[[./images/reversing-for-everyone/1524823603695.jpg]]
 
 変数 myNumber = 16 を作り、さらに、myNumber のサイズを保持する別の変数 myNumberSize を作ったことを思い出してください。コードを実行すると 4 が表示されることから、SizeOf 演算子が、整数は 4 バイト幅だと示していることが分かります。
 
 デバッグして、main でブレークしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1524823663114.jpg][画像]]
+[[./images/reversing-for-everyone/1524823663114.jpg]]
 
 main+20 でブレークしましょう。値 4 が r3 に移されているのが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1524823735285.jpg][画像]]
+[[./images/reversing-for-everyone/1524823735285.jpg]]
 
 main+16 で何が起きているか見てみましょう。r3 に入っているもの、この場合は 16 を、$r11-8 の値に格納しているのが分かります。元のコードを調べると、myNumber の値は確かに 16 だったので、納得できます。$r11-8 の中の値を調べると、ここでそれが確認できます。
 
-[[https://0xinfection.github.io/reversing/imgs/1524823766343.jpg][画像]]
+[[./images/reversing-for-everyone/1524823766343.jpg]]
 
 上のとおり、$r11-12 の中の値は 4 です。整数 16 が実際に 4 バイト幅なので、これは SizeOf が返している値を表しています。
 
-[[https://0xinfection.github.io/reversing/imgs/1524823791885.jpg][画像]]
+[[./images/reversing-for-everyone/1524823791885.jpg]]
 
 最後に、実行を続けると、確かに値 4 がターミナルにエコーされます。
 
@@ -4195,51 +4195,51 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1525429032559.jpg][画像]]
+[[./images/reversing-for-everyone/1525429032559.jpg]]
 
 変数 myNumber = 16 を作り、さらに、myNumber のサイズを保持する別の変数 myNumberSize を作ったことを思い出してください。コードを実行すると 4 が表示されることから、SizeOf 演算子が、整数は 4 バイト幅だと示していることが分かります。
 
 先週のコードを見直しましょう。まずデバッグして、main でブレークするところから始めます。
 
-[[https://0xinfection.github.io/reversing/imgs/1525429072643.jpg][画像]]
+[[./images/reversing-for-everyone/1525429072643.jpg]]
 
 main+20 でブレークしましょう。値 4 が r3 に移されているのが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1525429109049.jpg][画像]]
+[[./images/reversing-for-everyone/1525429109049.jpg]]
 
 main+16 で何が起きているか見てみましょう。r3 に入っているもの、この場合は 16 を、$r11-8 の値に格納しているのが分かります。元のコードを調べると、myNumber の値は確かに 16 だったので、納得できます。$r11-8 の中の値を調べると、ここでそれが確認できます。
 
-[[https://0xinfection.github.io/reversing/imgs/1525429200465.jpg][画像]]
+[[./images/reversing-for-everyone/1525429200465.jpg]]
 
 上のとおり、$r11-12 の中の値は 4 です。整数 16 が実際に 4 バイト幅なので、これは SizeOf が返している値を表しています。
 
-[[https://0xinfection.github.io/reversing/imgs/1525429249458.jpg][画像]]
+[[./images/reversing-for-everyone/1525429249458.jpg]]
 
 最後に、実行を続けると、確かに値 4 がターミナルにエコーされます。
 
 ハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1525429287002.jpg][画像]]
+[[./images/reversing-for-everyone/1525429287002.jpg]]
 
 実行して、main+28 でブレークします。
 
-[[https://0xinfection.github.io/reversing/imgs/1525429310244.jpg][画像]]
+[[./images/reversing-for-everyone/1525429310244.jpg]]
 
 r3 の値は 4 で、予想どおりです。
 
-[[https://0xinfection.github.io/reversing/imgs/1525429336631.jpg][画像]]
+[[./images/reversing-for-everyone/1525429336631.jpg]]
 
 main+36 でブレークします。
 
-[[https://0xinfection.github.io/reversing/imgs/1525429367083.jpg][画像]]
+[[./images/reversing-for-everyone/1525429367083.jpg]]
 
 r1 の値は 4 です。値が r3 から r11-12 に格納され、それから r1 に戻されたので、論理的に筋が通っているはずです。
 
-[[https://0xinfection.github.io/reversing/imgs/1525429391206.jpg][画像]]
+[[./images/reversing-for-everyone/1525429391206.jpg]]
 
 r1 の値をハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1525429414806.jpg][画像]]
+[[./images/reversing-for-everyone/1525429414806.jpg]]
 
 成功です! マシンをハックできました!
 
@@ -4269,7 +4269,7 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1526036616866.jpg][画像]]
+[[./images/reversing-for-everyone/1526036616866.jpg]]
 
 これをコンパイルするには、次のように入力するだけです:
 
@@ -4277,7 +4277,7 @@ g++ example9.cpp -o example9
 
 ./example9
 
-[[https://0xinfection.github.io/reversing/imgs/1526036640627.jpg][画像]]
+[[./images/reversing-for-everyone/1526036640627.jpg]]
 
 画面に 17 と表示されます。
 
@@ -4311,7 +4311,7 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1526639245794.jpg][画像]]
+[[./images/reversing-for-everyone/1526639245794.jpg]]
 
 これをコンパイルするには、次のように入力するだけです:
 
@@ -4319,7 +4319,7 @@ g++ example9.cpp -o example9
 
 ./example9
 
-[[https://0xinfection.github.io/reversing/imgs/1526639272084.jpg][画像]]
+[[./images/reversing-for-everyone/1526639272084.jpg]]
 
 画面に 17 と表示されます。
 
@@ -4331,19 +4331,19 @@ g++ example9.cpp -o example9
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1526639315124.jpg][画像]]
+[[./images/reversing-for-everyone/1526639315124.jpg]]
 
 いつものように gdb を起動して、main でブレークします。main+24 で、値 1 を r3 に移していることに注目してください。次に main+28 で、その値を r11-8 に格納しています。ここにブレークポイントを置いて、続けます。
 
-[[https://0xinfection.github.io/reversing/imgs/1526639338414.jpg][画像]]
+[[./images/reversing-for-everyone/1526639338414.jpg]]
 
 この段階で r3 の値を評価すると、17 が見えます。元のコードでは、myNumber 変数の値が 16 だったことを思い出してください。前置インクリメント演算子が、値を 1 だけインクリメントして、17 にしたことが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1526639366619.jpg][画像]]
+[[./images/reversing-for-everyone/1526639366619.jpg]]
 
 コードを続けて進めると、予想どおり、値 17 がターミナルに正しくエコーされるのが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1526639388837.jpg][画像]]
+[[./images/reversing-for-everyone/1526639388837.jpg]]
 
 来週は、前置インクリメント演算子のハックに飛び込みます。
 
@@ -4372,7 +4372,7 @@ myNewNumber = ++myNumber;
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1527247718232.jpg][画像]]
+[[./images/reversing-for-everyone/1527247718232.jpg]]
 
 これをコンパイルするには、次のように入力するだけです:
 
@@ -4380,7 +4380,7 @@ g++ example9.cpp -o example9
 
 ./example9
 
-[[https://0xinfection.github.io/reversing/imgs/1527247743089.jpg][画像]]
+[[./images/reversing-for-everyone/1527247743089.jpg]]
 
 画面に 17 と表示されます。
 
@@ -4392,31 +4392,31 @@ g++ example9.cpp -o example9
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1527247841094.jpg][画像]]
+[[./images/reversing-for-everyone/1527247841094.jpg]]
 
 いつものように gdb を起動して、main でブレークします。main+24 で、値 1 を r3 に移していることに注目してください。次に main+28 で、その値を r11-8 に格納しています。ここにブレークポイントを置いて、続けます。
 
-[[https://0xinfection.github.io/reversing/imgs/1527247877140.jpg][画像]]
+[[./images/reversing-for-everyone/1527247877140.jpg]]
 
 この段階で r3 の値を評価すると、17 が見えます。元のコードでは、myNumber 変数の値が 16 だったことを思い出してください。前置インクリメント演算子が、値を 1 だけインクリメントして、17 にしたことが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1527247908955.jpg][画像]]
+[[./images/reversing-for-everyone/1527247908955.jpg]]
 
 コードを続けて進めると、予想どおり、値 17 がターミナルに正しくエコーされるのが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1527247930003.jpg][画像]]
+[[./images/reversing-for-everyone/1527247930003.jpg]]
 
 プログラムを再実行しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1527248017494.jpg][画像]]
+[[./images/reversing-for-everyone/1527248017494.jpg]]
 
 ハックしましょう! ここでは r3 の値を確認します。17 だと分かっています。これを別のものにハックしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1527248050749.jpg][画像]]
+[[./images/reversing-for-everyone/1527248050749.jpg]]
 
 成功です! ご覧のとおり、続けると、ハックした値がターミナルにエコーされます。
 
-[[https://0xinfection.github.io/reversing/imgs/1527248118408.jpg][画像]]
+[[./images/reversing-for-everyone/1527248118408.jpg]]
 
 来週は、後置インクリメント演算子に飛び込みます。
 
@@ -4439,7 +4439,7 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1527849027049.jpg][画像]]
+[[./images/reversing-for-everyone/1527849027049.jpg]]
 
 これをコンパイルするには、次のように入力するだけです:
 
@@ -4447,7 +4447,7 @@ g++ example10.cpp -o example10
 
 ./example10
 
-[[https://0xinfection.github.io/reversing/imgs/1527849063244.jpg][画像]]
+[[./images/reversing-for-everyone/1527849063244.jpg]]
 
 画面に 16 と 17 が表示されます。
 
@@ -4484,19 +4484,19 @@ int main(void) {
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1528458112325.jpg][画像]]
+[[./images/reversing-for-everyone/1528458112325.jpg]]
 
 main+28 でブレークして、続けましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1528458131421.jpg][画像]]
+[[./images/reversing-for-everyone/1528458131421.jpg]]
 
 ご覧のとおり、r3 の値は 16、r2 の値は 17 です。*main+12 では、mov 命令でメモリからレジスタへ直接ロードされ、*main+24 では、r3 に 1 を足して、その値を r2 に入れているのが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1528458142344.jpg][画像]]
+[[./images/reversing-for-everyone/1528458142344.jpg]]
 
 続けると、C++ の cout 関数が呼び出されて、予想どおり、値がターミナル(標準出力)にエコーされるのが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1528458154804.jpg][画像]]
+[[./images/reversing-for-everyone/1528458154804.jpg]]
 
 来週は、後置インクリメント演算子のハックに飛び込みます。
 
@@ -4525,21 +4525,21 @@ int main(void) {
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1529062708632.jpg][画像]]
+[[./images/reversing-for-everyone/1529062708632.jpg]]
 
 main+28 でブレークして、続けましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1529062741325.jpg][画像]]
+[[./images/reversing-for-everyone/1529062741325.jpg]]
 
 ご覧のとおり、r3 の値は 16、r2 の値は 17 です。*main+12 では、mov 命令でメモリからレジスタへ直接ロードされ、*main+24 では、r3 に 1 を足して、その値を r2 に入れているのが分かります。
 
 こいつをハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1529062819877.jpg][画像]]
+[[./images/reversing-for-everyone/1529062819877.jpg]]
 
 これで、r3 の値を、思いのままに設定できると分かりました!
 
-[[https://0xinfection.github.io/reversing/imgs/1529062853544.jpg][画像]]
+[[./images/reversing-for-everyone/1529062853544.jpg]]
 
 続けると、C++ の cout 関数が、ハックした新しい値を画面にエコーするのが分かります!
 
@@ -4567,11 +4567,11 @@ int main(void) {
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1529666614196.jpg][画像]]
+[[./images/reversing-for-everyone/1529666614196.jpg]]
 
 コンパイルして実行すると、ターミナルに 15 がエコーされます。
 
-[[https://0xinfection.github.io/reversing/imgs/1529666685691.jpg][画像]]
+[[./images/reversing-for-everyone/1529666685691.jpg]]
 
 myNumber の値は 16 でした。前置デクリメント演算子を付けて代入すると、myNewNumber に代入される新しい値は 15 になることが分かります。
 
@@ -4601,19 +4601,19 @@ int main(void) {
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1530270075261.jpg][画像]]
+[[./images/reversing-for-everyone/1530270075261.jpg]]
 
 ブレークしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1530270088297.jpg][画像]]
+[[./images/reversing-for-everyone/1530270088297.jpg]]
 
 ご覧のとおり、r3 は 15 を保持しています。この値をハックしても、それが最終的に格納される場所とは限らないことに注意してください。来週に備えて覚えておき、上のデバッグのコードをもう一度見直して、自分で答えを見つけられるか試してみてください。
 
-[[https://0xinfection.github.io/reversing/imgs/1530270183626.jpg][画像]]
+[[./images/reversing-for-everyone/1530270183626.jpg]]
 
 ご覧のとおり、r1 も 15 を保持しています。上の注意を覚えておいてください。
 
-[[https://0xinfection.github.io/reversing/imgs/1530270209438.jpg][画像]]
+[[./images/reversing-for-everyone/1530270209438.jpg]]
 
 続けると、予想どおり、cout 関数が、両方の箇所で 15 をエコーしているのが分かります。
 
@@ -4643,35 +4643,35 @@ int main(void) {
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1530875391750.jpg][画像]]
+[[./images/reversing-for-everyone/1530875391750.jpg]]
 
 ブレークしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1530875474311.jpg][画像]]
+[[./images/reversing-for-everyone/1530875474311.jpg]]
 
 r3 の中身を確認して、ハックしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1530875492398.jpg][画像]]
+[[./images/reversing-for-everyone/1530875492398.jpg]]
 
 続けてみると、ハックは成功しませんでした。なぜでしょう?
 
-[[https://0xinfection.github.io/reversing/imgs/1530875528881.jpg][画像]]
+[[./images/reversing-for-everyone/1530875528881.jpg]]
 
 バイナリを再実行してブレークすると、ここでは r1 が 15 を保持していることが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1530875553276.jpg][画像]]
+[[./images/reversing-for-everyone/1530875553276.jpg]]
 
 続けると 15 になります。これは望んだ結果ではありません。
 
-[[https://0xinfection.github.io/reversing/imgs/1530875636786.jpg][画像]]
+[[./images/reversing-for-everyone/1530875636786.jpg]]
 
 もう一度ブレークして、値を出力しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1530875661356.jpg][画像]]
+[[./images/reversing-for-everyone/1530875661356.jpg]]
 
 今度は r1 を設定すると、ハックに成功したのが分かります!
 
-[[https://0xinfection.github.io/reversing/imgs/1530875673374.jpg][画像]]
+[[./images/reversing-for-everyone/1530875673374.jpg]]
 
 これが、レジスタを本格的に分解して、物事がどこに格納され、それが結果にどう影響しうるのかを見る、最初の体験です。時間を取って、自分で実行してみて、しっかり理解してください。
 
@@ -4695,11 +4695,11 @@ r3 の中身を確認して、ハックしましょう。
 }
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1531481191370.jpg][画像]]
+[[./images/reversing-for-everyone/1531481191370.jpg]]
 
 コンパイルすると、16 と 15 がそれぞれ出力されます。
 
-[[https://0xinfection.github.io/reversing/imgs/1531481259797.jpg][画像]]
+[[./images/reversing-for-everyone/1531481259797.jpg]]
 
 この場面では、myNewNumber はデクリメントされます。myNumber-- が、値 16 を取って、15 に減らすからです。
 
@@ -4729,15 +4729,15 @@ int main(void) {
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1532085310684.jpg][画像]]
+[[./images/reversing-for-everyone/1532085310684.jpg]]
 
 後置デクリメント演算子の値が、main+68 で r1 にロードされるのは明らかなので、main+72 でブレークしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1532085326445.jpg][画像]]
+[[./images/reversing-for-everyone/1532085326445.jpg]]
 
 r1 が、元の値からデクリメントされた 15 を、確かに保持しているのが、はっきり分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1532085443370.jpg][画像]]
+[[./images/reversing-for-everyone/1532085443370.jpg]]
 
 来週は、後置デクリメント演算子のハックに飛び込みます。
 
@@ -4763,11 +4763,11 @@ int main(void) {
 
 先週のデバッグを見直しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1532690049930.jpg][画像]]
+[[./images/reversing-for-everyone/1532690049930.jpg]]
 
 ご覧のとおり、main+68 の r1 の値は 15 です。ハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1532690140517.jpg][画像]]
+[[./images/reversing-for-everyone/1532690140517.jpg]]
 
 もう一度、プログラムの実行を、こちらの思いどおりに操作し、変えてみせました。こうしたひと口サイズのレッスンを重ねるたびに、プロセッサと、それがバイナリとどうやり取りするのかを、より深くつかめるようになっていきます。
 
@@ -4807,7 +4807,7 @@ x64 を理解すると、私たちがしていることのほとんどすべて�
 
 現代のコンピューティングを理解するには、いちばん基本的なレベルまで降りていかなければなりません。私たちの旅は、トランジスタから始まります。
 
-[[https://0xinfection.github.io/reversing/imgs/1535107553506.jpg][画像]]
+[[./images/reversing-for-everyone/1535107553506.jpg]]
 
 トランジスタは、複雑なリレーにほかなりません。電荷を加えることで、開いたり閉じたりできるスイッチだからです。この電荷は、制御用の配線を使うことで可能になります。制御用の配線は、電気を通したり、はばんだりできる材料につながっていて、その材料の反対側には、2 つの電極がつながっています。これが半導体の考え方です。制御用の配線は、ゲート電極につながっていて、ゲートの電荷を変えると、半導体の材料の導電性を操作できます。水を出したり止めたりできる、台所の簡単な蛇口を思い浮かべてください。考え方はよく似ています。
 
@@ -4827,25 +4827,25 @@ x64 を理解すると、私たちがしていることのほとんどすべて�
 
 まず、下の AND ゲートから始めましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1535712345568.jpg][画像]]
+[[./images/reversing-for-everyone/1535712345568.jpg]]
 
 AND ゲートには 2 つの 2 進数の値があり、両方の値が 1 のときにだけ、1 を出力します。
 
 NOT ゲートは下のように表されます。
 
-[[https://0xinfection.github.io/reversing/imgs/1535712373734.jpg][画像]]
+[[./images/reversing-for-everyone/1535712373734.jpg]]
 
 NOT ゲートは、1 つの 2 進数の値を受け取って、それを反転させるだけです。
 
 OR ゲートは下のように表されます。
 
-[[https://0xinfection.github.io/reversing/imgs/1535712396805.jpg][画像]]
+[[./images/reversing-for-everyone/1535712396805.jpg]]
 
 OR ゲートでは、入力のうち 1 つだけが 1 であれば、1 が出力されます。
 
 XOR ゲートは下のように表されます。
 
-[[https://0xinfection.github.io/reversing/imgs/1535712436598.jpg][画像]]
+[[./images/reversing-for-everyone/1535712436598.jpg]]
 
 XOR ゲートでは、両方の入力が 0 か、あるいは両方が 1 のとき、出力は 0 になります。
 
@@ -4865,21 +4865,21 @@ XOR ゲートでは、両方の入力が 0 か、あるいは両方が 1 のと�
 
 2 進数に飛び込む前に、なじみのある 10 進数を見てみましょう。2017 という数は、2 千と 17、つまり「二千十七」と理解しますね。
 
-[[https://0xinfection.github.io/reversing/imgs/1536316029655.jpg][画像]]
+[[./images/reversing-for-everyone/1536316029655.jpg]]
 
 2 進数の体系と、その動作の基本を見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1536316062694.jpg][画像]]
+[[./images/reversing-for-everyone/1536316062694.jpg]]
 
 2 進数を 10 進数に変換するには、ごく簡単に次のようにします。2 進数の 0101 1101 を例にすると、ご覧のとおり、10 進数の 93 になります。
 
-[[https://0xinfection.github.io/reversing/imgs/1536316087192.jpg][画像]]
+[[./images/reversing-for-everyone/1536316087192.jpg]]
 
 値の列にある値を足すと、0 + 64 + 0 + 16 + 8 + 4 + 0 + 1 = 10 進数の 93 になります。
 
 10 進数を 2 進数に変換するには、最上位のビットから順に、引き算ができるかを確かめます。できるなら、2 進数の桁に 1 を置き、余りを次の行へ持ち越します。10 進数の 120 を例にしましょう。これは 2 進数の 0111 1000 です。
 
-[[https://0xinfection.github.io/reversing/imgs/1536316117407.jpg][画像]]
+[[./images/reversing-for-everyone/1536316117407.jpg]]
 
 1) 128 は 120 に収まるか: いいえ。したがって 0。
 
@@ -4899,29 +4899,29 @@ XOR ゲートでは、両方の入力が 0 か、あるいは両方が 1 のと�
 
 2 進数を 16 進数に変換したいときは、次の表を使うだけです。
 
-[[https://0xinfection.github.io/reversing/imgs/1536316179552.jpg][画像]]
+[[./images/reversing-for-everyone/1536316179552.jpg]]
 
 0101 1111 のような 2 進数を 16 進数に変換してみましょう。そのためには、表を見て、4 ビットの組み合わせであるニブルごとに照らし合わせるだけです。8 ビットは 1 バイトに等しく、2 ニブルは 1 バイトに等しいことを覚えておいてください。
 
-[[https://0xinfection.github.io/reversing/imgs/1536316203991.jpg][画像]]
+[[./images/reversing-for-everyone/1536316203991.jpg]]
 
 したがって、2 進数の 0101 1111 = 16 進数の 0x5f です。0x という表記は、16 進数を表します。
 
 16 進数から 2 進数へは、逆のことをするだけなので、とても簡単です。たとえば:
 
-[[https://0xinfection.github.io/reversing/imgs/1536316238835.jpg][画像]]
+[[./images/reversing-for-everyone/1536316238835.jpg]]
 
 16 進数の 1 桁が 1 ニブルの長さで、したがって 16 進数の 2 桁が 1 バイトの長さだ、ということを理解しておくのが大切です。
 
 16 進数から 10 進数に変換するには、次のようにします:
 
-[[https://0xinfection.github.io/reversing/imgs/1536316267782.jpg][画像]]
+[[./images/reversing-for-everyone/1536316267782.jpg]]
 
 したがって、80 + 15 = 95 で、これが 16 進数の 0x5f だと分かります。
 
 最後に、10 進数から 16 進数への変換です。10 進数の 850 を例にしましょう。これは 16 進数の 352 です。
 
-[[https://0xinfection.github.io/reversing/imgs/1536316294127.jpg][画像]]
+[[./images/reversing-for-everyone/1536316294127.jpg]]
 
 「コンピュータが全部やってくれるのに、なんだってこんなガラクタを学ぶために、貴重な時間をムダにしなきゃならないんだ!」
 
@@ -4941,23 +4941,23 @@ XOR ゲートでは、両方の入力が 0 か、あるいは両方が 1 のと�
 
 2 進数の足し算は、4 通りのどれかの形で起こります:
 
-[[https://0xinfection.github.io/reversing/imgs/1536919520880.jpg][画像]]
+[[./images/reversing-for-everyone/1536919520880.jpg]]
 
 (1) は桁上がりのビットを意味することを覚えておいてください。ごく単純に言えば、オーバーフローのことです。
 
 次の 4 ビットのニブルの例を見てみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1536919547320.jpg][画像]]
+[[./images/reversing-for-everyone/1536919547320.jpg]]
 
 3 ビット目に、はっきりとした桁上がりがあります。もし 8 ビット目に桁上がりがあれば、CPU 内でキャリーフラグが生成されます。
 
 8 ビットの数を調べてみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1536919574450.jpg][画像]]
+[[./images/reversing-for-everyone/1536919574450.jpg]]
 
 もし次のようなら:
 
-[[https://0xinfection.github.io/reversing/imgs/1536919592305.jpg][画像]]
+[[./images/reversing-for-everyone/1536919592305.jpg]]
 
 ここでは、桁上がりのビットがあり、CPU 内のキャリーフラグが 1、つまり真になります。キャリーフラグについては、後のチュートリアルで扱います。この例は参照できるように、覚えておいてください。理解することがとても重要です。
 
@@ -4971,7 +4971,7 @@ XOR ゲートでは、両方の入力が 0 か、あるいは両方が 1 のと�
 
 2 進数では符号ビットを使います。ビット 7 が数の符号を表し、0 が正、1 が負です。
 
-[[https://0xinfection.github.io/reversing/imgs/1537526862141.jpg][画像]]
+[[./images/reversing-for-everyone/1537526862141.jpg]]
 
 上の例は -2 を表しています。
 
@@ -4979,19 +4979,19 @@ XOR ゲートでは、両方の入力が 0 か、あるいは両方が 1 のと�
 
 2 進数の 2 を例にしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1537526884698.jpg][画像]]
+[[./images/reversing-for-everyone/1537526884698.jpg]]
 
 ビットを反転させます。
 
-[[https://0xinfection.github.io/reversing/imgs/1537526902723.jpg][画像]]
+[[./images/reversing-for-everyone/1537526902723.jpg]]
 
 1 を足します。
 
-[[https://0xinfection.github.io/reversing/imgs/1537526921447.jpg][画像]]
+[[./images/reversing-for-everyone/1537526921447.jpg]]
 
 引き算の演算を見てみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1537526940998.jpg][画像]]
+[[./images/reversing-for-everyone/1537526940998.jpg]]
 
 では (1) とは何か、と思うかもしれません。これはオーバーフローのビットです。今後のチュートリアルで、オーバーフローフラグやキャリーフラグと呼ばれるものを調べます。
 
@@ -5025,7 +5025,7 @@ x64 は、x86 の 8 つの汎用レジスタを 64 ビットに拡張し、さ�
 
 下の表は、各バイトの区別を示しています。
 
-[[https://0xinfection.github.io/reversing/imgs/1538735142722.jpg][画像]]
+[[./images/reversing-for-everyone/1538735142722.jpg]]
 
 32 ビットのサブレジスタへ出力する演算は、64 ビットのレジスタ全体へ自動的にゼロ拡張されます。8 ビットまたは 16 ビットのサブレジスタへ出力する演算は、ゼロ拡張されません(これは x86 と互換性のある動作です)。
 
@@ -5057,7 +5057,7 @@ __fastcall 呼び出し規約は、可能な場合、関数への引数をレジ
 
 簡単な内訳で説明します:
 
-[[https://0xinfection.github.io/reversing/imgs/1539336219028.jpg][画像]]
+[[./images/reversing-for-everyone/1539336219028.jpg]]
 
 関数から 2 つのパラメータを渡す場合、たとえば int x と int y で、QWORD なら、x は rcx に、y は rdx に入ります。
 
@@ -5253,11 +5253,11 @@ SHR コマンドは、シフト右(shift right)の略です。
 
  00010100
 
-[[https://0xinfection.github.io/reversing/imgs/1542995744073.jpg][画像]]
+[[./images/reversing-for-everyone/1542995744073.jpg]]
 
-[[https://0xinfection.github.io/reversing/imgs/1542995747116.jpg][画像]]
+[[./images/reversing-for-everyone/1542995747116.jpg]]
 
-[[https://0xinfection.github.io/reversing/imgs/1542995744391.jpg][画像]]
+[[./images/reversing-for-everyone/1542995744391.jpg]]
 
 00000101
 
@@ -5269,7 +5269,7 @@ SHR コマンドは、シフト右(shift right)の略です。
 
 ROL コマンドは、左ローテート(rotate left)の略です。
 
-[[https://0xinfection.github.io/reversing/imgs/1543575772711.jpg][画像]]
+[[./images/reversing-for-everyone/1543575772711.jpg]]
 
 上の、Ubuntu Linux マシン上のごく簡単な x64 の例では、al に 1 を mov して、1 ビット左へローテートしています。
 
@@ -5281,7 +5281,7 @@ nasm -f elf64 -o test.o test.asm
 
 ld -o test test.o
 
-[[https://0xinfection.github.io/reversing/imgs/1543575972607.jpg][画像]]
+[[./images/reversing-for-everyone/1543575972607.jpg]]
 
 デバッガで、al が 1 から始まり、左へローテートすると 10b になるのが分かります。
 
@@ -5295,7 +5295,7 @@ ld -o test test.o
 
 ROR コマンドは、右ローテート(rotate right)の略です。
 
-[[https://0xinfection.github.io/reversing/imgs/1544181149655.jpg][画像]]
+[[./images/reversing-for-everyone/1544181149655.jpg]]
 
 上の、Ubuntu Linux マシン上のごく簡単な x64 の例では、al に 1 を mov して、1 ビット右へローテートしています。
 
@@ -5307,7 +5307,7 @@ nasm -f elf64 -o test.o test.asm
 
 ld -o test test.o
 
-[[https://0xinfection.github.io/reversing/imgs/1544181229818.jpg][画像]]
+[[./images/reversing-for-everyone/1544181229818.jpg]]
 
 デバッガで、al が 1 から始まり、右へローテートすると 10000000b になるのが分かります。
 
@@ -5345,13 +5345,13 @@ sudo apt-get install nasm
 
 NASM は、ここで使うアセンブラで、Intel 構文に焦点を当てます。まずターミナルに入って Vim を起動し、次のように入力します:
 
-[[https://0xinfection.github.io/reversing/imgs/1545386856569.jpg][画像]]
+[[./images/reversing-for-everyone/1545386856569.jpg]]
 
 「i」と入力して挿入モードにし、そのあと「esc」と「wq」で、コマンドモードに入ってファイルを保存することを忘れないでください。
 
 上の行は、無限ループを設定するだけで、それ以外は何もしません。ループのラベルを作り、そこへ自分自身に jmp して戻ります。このコードそのものはコンパイルできますが、OS 上では動きません。BIOS がブートセクタの終わりだと理解するために探す、マジックナンバーと呼ばれるものを、引き起こさないからです。これについては、今後の講義でさらに扱います。
 
-[[https://0xinfection.github.io/reversing/imgs/1545387039903.jpg][画像]]
+[[./images/reversing-for-everyone/1545387039903.jpg]]
 
 上のコマンドは、vim で bootsector.asm というファイル名で保存したものとして入力します。これでバイナリファイルが作られ、その中身を 16 進エディタで調べます。16 進エディタは、ファイルにコンパイルされたデータを、1 バイトずつ調べられるアプリケーションです。上のアセンブリ命令が、最終的に、生のオペコードの値に変換されているのが分かります。プロセッサが理解するのは、単なる操作コードである、生のオペコードだけです。以下に、オペコードを特定するための表へのリンクを示します。Intel のデータセットは文字どおり数千ページ、数巻にもなるので、それを参照する手間は省いておきました:
 
@@ -5359,7 +5359,7 @@ http://ref.x86asm.net/coder64.html
 
 ghex のような 16 進エディタを使って、bin ファイルを開きましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1545387311381.jpg][画像]]
+[[./images/reversing-for-everyone/1545387311381.jpg]]
 
 EB FE が見えます。これは 16 進数のバイトで、1 文字 1 文字がニブル(ニブルは 4 ビット、つまり半バイト)です。EB FE で、合わせてちょうど 2 バイトになります。プロセッサはディスクから、バイト順を逆にして読み込む、ということを覚えておいてください。つまり、FE が先に読まれ、そのあとに EB が読まれます。この仕組みがリトルエンディアンで、x64 プロセッサの動き方です。
 
@@ -5381,17 +5381,17 @@ AWS や Azure、そしてほかの多くのクラウドサービスの大半は�
 
 ソースコードを見てみましょう。Vim か Nano で一緒に進めてください。
 
-[[https://0xinfection.github.io/reversing/imgs/1545990601552.jpg][画像]]
+[[./images/reversing-for-everyone/1545990601552.jpg]]
 
 先週、1 行目と 2 行目のオペコードを学んだので、見直す必要はありません。今日は、コードに 1 バイトのデータを加えます。これは 16 進数であり、調べればバイナリと一致することに注意してください。今後のレッスンで、10 進数やほかの体系で書くとどう見えるかも示します。
 
 コンパイルしましょう。NASM がインストールされていない場合は、sudo apt-get install nasm と入力してください。
 
-[[https://0xinfection.github.io/reversing/imgs/1545990746117.jpg][画像]]
+[[./images/reversing-for-everyone/1545990746117.jpg]]
 
 バイナリを 16 進エディタで見てみましょう。私は GHex を使います。GNU の流儀を守っているからです。今後のレッスンでは、GDB という GNU デバッガも使います。これらはすべて、あなたの Linux システムに入っています。このチュートリアルでは Ubuntu を使っています。
 
-[[https://0xinfection.github.io/reversing/imgs/1545990876404.jpg][画像]]
+[[./images/reversing-for-everyone/1545990876404.jpg]]
 
 先週、EB と FE が、INC 命令と JMP 命令に対応していることを見ました。分かりにくければ、先週の講義を読み直してください。3 バイト目は 10 です。これは 16 進数なので、10 進数では 16 になることを覚えておいてください。
 
@@ -5403,15 +5403,15 @@ AWS や Azure、そしてほかの多くのクラウドサービスの大半は�
 
 今日も、ブートセクタの基本を続けます。コードを見てみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1546600881811.jpg][画像]]
+[[./images/reversing-for-everyone/1546600881811.jpg]]
 
 上のように、コードに文字列を加えてコンパイルします。
 
-[[https://0xinfection.github.io/reversing/imgs/1546600938007.jpg][画像]]
+[[./images/reversing-for-everyone/1546600938007.jpg]]
 
 バイナリを 16 進エディタで見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1546600963265.jpg][画像]]
+[[./images/reversing-for-everyone/1546600963265.jpg]]
 
 上をじっくり見てください。もとのコードは、見直さなくても分かります。今度は、ASCII 文字を表す 16 進数の数が並んでいるのが見えます。それぞれが 1 文字に対応しているのが分かります。最終的にすべてが 0 と 1 に行き着くと言いましたが、これがその実証です。ご覧のとおり、上では EB が選択されていて、その 16 進数の値が最終的に 2 進数の 11101011 に行き着くことが分かります。
 
@@ -5425,19 +5425,19 @@ AWS や Azure、そしてほかの多くのクラウドサービスの大半は�
 
 まず、コードへの簡単な追加を見ていきます。今日仕上げるのは、起動する以外、文字どおり何もしない、簡単なオペレーティングシステムです。エミュレータには QEMU を使います。VirtualBox や VMWare を設定するのは面倒くさがりなものですから。ですが、お好みなら、.bin を簡単に .iso に移して、どちらからでも起動できます。
 
-[[https://0xinfection.github.io/reversing/imgs/1547203117260.jpg][画像]]
+[[./images/reversing-for-everyone/1547203117260.jpg]]
 
 7 行目に、パディングのアルゴリズムを加えています。これは、200h、つまり 512 を引いたあと、何バイト残っているかを調べて、残りのバイトをゼロで埋めるものです。最後には、マジックナンバーと呼ばれるものが見えます。0xaa55 というもので、CPU がブートセクタを見分けるために探すシグネチャです。このコードは、起動時にセクタ 0 にあることを覚えておいてください。ファイルシステムがないので、有効なシグネチャが見つかれば、それを起動しようとします。
 
-[[https://0xinfection.github.io/reversing/imgs/1547203262774.jpg][画像]]
+[[./images/reversing-for-everyone/1547203262774.jpg]]
 
 上のコードでバイナリをビルドします。では、16 進エディタでコードを見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1547203298648.jpg][画像]]
+[[./images/reversing-for-everyone/1547203298648.jpg]]
 
 ご覧のとおり、予想どおり、残りのバイトが 200h、つまり 512 まで 0 で埋められています。以下は、バイナリの残りの部分です。
 
-[[https://0xinfection.github.io/reversing/imgs/1547203339833.jpg][画像]]
+[[./images/reversing-for-everyone/1547203339833.jpg]]
 
 ご覧のとおり、いちばん最後に 55 AA があります。プロセッサがリトルエンディアンであることを思い出してください。コードを書いたときは aa 55 で、それがマップされた形式です。CPU に入るとき、バイト順が逆になります。これを理解しておくことが決定的に重要です。
 
@@ -5449,15 +5449,15 @@ AWS や Azure、そしてほかの多くのクラウドサービスの大半は�
 
 今週は、エミュレータである QEMU を使って、この簡単な新しい OS を起動する方法に焦点を当てます。
 
-[[https://0xinfection.github.io/reversing/imgs/1547804344026.jpg][画像]]
+[[./images/reversing-for-everyone/1547804344026.jpg]]
 
 上のように入力して、x86 システム専用の qemu を入手します。
 
-[[https://0xinfection.github.io/reversing/imgs/1547804375264.jpg][画像]]
+[[./images/reversing-for-everyone/1547804375264.jpg]]
 
 バイナリを指定して、エミュレータを実行します。
 
-[[https://0xinfection.github.io/reversing/imgs/1547804407713.jpg][画像]]
+[[./images/reversing-for-everyone/1547804407713.jpg]]
 
 次のように表示されます。これは、以前のレッスンで詳しく話した、無限ループのジャンプをするだけだということを覚えておいてください。ですが、これが、作れるもっとも基本的な x86 の OS です。
 
@@ -5465,7 +5465,7 @@ AWS や Azure、そしてほかの多くのクラウドサービスの大半は�
 
 興味があれば、アーキテクチャごとに異なるエミュレータがあります。
 
-[[https://0xinfection.github.io/reversing/imgs/1547804592522.jpg][画像]]
+[[./images/reversing-for-everyone/1547804592522.jpg]]
 
 来週は、メモリアドレッシングについて話します。この簡単な OS の中に、スタックを設定できるようにするためです。
 
@@ -5501,7 +5501,7 @@ AWS や Azure、そしてほかの多くのクラウドサービスの大半は�
 
 コードを見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1549024795636.jpg][画像]]
+[[./images/reversing-for-everyone/1549024795636.jpg]]
 
 最初にするのは、ブートセクタのコードのうち、アドレス 0x7c00 にあるプログラム可能な領域へ移ることです。次に、スタックのベースを設定し、スタック用の領域を特定して、ベースポインタをスタックポインタに設定します。
 
@@ -5509,11 +5509,11 @@ AWS や Azure、そしてほかの多くのクラウドサービスの大半は�
 
 コンパイルして実行しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1549025055903.jpg][画像]]
+[[./images/reversing-for-everyone/1549025055903.jpg]]
 
 すると、qemu のコンソールが見えます:
 
-[[https://0xinfection.github.io/reversing/imgs/1549025085922.jpg][画像]]
+[[./images/reversing-for-everyone/1549025085922.jpg]]
 
 ご覧のとおり、この OS では、数字しか入力できません。ご自身で試してみてください。コードを書いて、qemu のエディタでコンパイルして実行します。qemu をインストールしていなければ、直前の 2 つのチュートリアルで、インストール方法を詳しく示してあります。
 
@@ -5543,7 +5543,7 @@ x64 アセンブリに飛び込む前に、ロングモードと呼ばれるも�
 
 今日から、実際の x64 のコードの基本を始めます。これから数週間、x64 アーキテクチャをつかむために、ごく簡単な例を作っていきます。まず、基本的なコードブロックから始めましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1550227269983.jpg][画像]]
+[[./images/reversing-for-everyone/1550227269983.jpg]]
 
 まず、.data セクションを宣言します。ここに、すべてのグローバルデータが格納されます。文字列やほかの形式のハードコードされたデータがあれば、このブロックに入れます。ここでの例では、空のままにします。
 
@@ -5555,23 +5555,23 @@ x64 アセンブリに飛び込む前に、ロングモードと呼ばれるも�
 
 コンパイルして、リンクしましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1550227507149.jpg][画像]]
+[[./images/reversing-for-everyone/1550227507149.jpg]]
 
 GDB でデバッグしましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1550227529034.jpg][画像]]
+[[./images/reversing-for-everyone/1550227529034.jpg]]
 
 デバッガを Intel 構文に設定して、start にブレークを置きましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1550227565697.jpg][画像]]
+[[./images/reversing-for-everyone/1550227565697.jpg]]
 
 ご覧のとおり、10 進数の 16、つまり 16 進数の 10 が EAX に移されようとしています。ですが、ご覧のとおり、先へステップするまでは完了していません。
 
-[[https://0xinfection.github.io/reversing/imgs/1550227619555.jpg][画像]]
+[[./images/reversing-for-everyone/1550227619555.jpg]]
 
 では、レジスタを見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1550227646545.jpg][画像]]
+[[./images/reversing-for-everyone/1550227646545.jpg]]
 
 RAX に、10 進数の 16、つまり 16 進数の 10 が、正しく入っているのが分かります。
 
@@ -5583,23 +5583,23 @@ RAX に、10 進数の 16、つまり 16 進数の 10 が、正しく入って�
 
 別の例で続けましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1550829629337.jpg][画像]]
+[[./images/reversing-for-everyone/1550829629337.jpg]]
 
 ご覧のとおり、0x10 を RAX に移し、0x05 を RAX に足しています。
 
-[[https://0xinfection.github.io/reversing/imgs/1550829671542.jpg][画像]]
+[[./images/reversing-for-everyone/1550829671542.jpg]]
 
 コンパイルして、逆アセンブルしましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1550829696687.jpg][画像]]
+[[./images/reversing-for-everyone/1550829696687.jpg]]
 
 ご覧のとおり、予想どおり、デバッグ中のコードが見えます。
 
-[[https://0xinfection.github.io/reversing/imgs/1550829787663.jpg][画像]]
+[[./images/reversing-for-everyone/1550829787663.jpg]]
 
 2 回ステップして、それから...
 
-[[https://0xinfection.github.io/reversing/imgs/1550829821644.jpg][画像]]
+[[./images/reversing-for-everyone/1550829821644.jpg]]
 
 0x15、つまり 10 進数の 21 が RAX に移されたのが分かります。この先も、こうしたごく簡単な例を、時間をかけてていねいに試してください。
 
@@ -5609,23 +5609,23 @@ RAX に、10 進数の 16、つまり 16 進数の 10 が、正しく入って�
 
 今日は、簡単な引き算の例でチュートリアルを続けます。ソースコードを見てみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1551437589689.jpg][画像]]
+[[./images/reversing-for-everyone/1551437589689.jpg]]
 
 コンパイルして、デバッガを実行しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1551437628625.jpg][画像]]
+[[./images/reversing-for-everyone/1551437628625.jpg]]
 
 実行して、逆アセンブルしましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1551437662831.jpg][画像]]
+[[./images/reversing-for-everyone/1551437662831.jpg]]
 
 ご覧のとおり、16、つまり 16 進数の 0x10 を EAX にロードして、次の命令でそこから 5 を引いています。
 
-[[https://0xinfection.github.io/reversing/imgs/1551437723578.jpg][画像]]
+[[./images/reversing-for-everyone/1551437723578.jpg]]
 
 2 回ステップして、結果として RAX に入った値を見ましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1551437759416.jpg][画像]]
+[[./images/reversing-for-everyone/1551437759416.jpg]]
 
 ご覧のとおり、結果は予想どおり、16 進数の 0xb、10 進数の 11 です。こうした簡単な例を試して、今後のチュートリアルで C++ のコードをデバッグし始めるとき、何が起きているのかをつかめるようにしておくことが大切です。
 
@@ -5635,13 +5635,13 @@ RAX に、10 進数の 16、つまり 16 進数の 10 が、正しく入って�
 
 今日は、x64 アセンブリで、簡単な「hello world」プログラムを書きます。
 
-[[https://0xinfection.github.io/reversing/imgs/1552041593157.jpg][画像]]
+[[./images/reversing-for-everyone/1552041593157.jpg]]
 
 .data セクションに文字列を作って、文の末尾に復帰文字(改行)を加えるだけです。それから、単純な write 呼び出しを行います。これは OS の割り込みベクタテーブルを使って、文字列を標準出力、つまりターミナルに吐き出します。
 
 以下でコンパイルして実行します:
 
-[[https://0xinfection.github.io/reversing/imgs/1552041719716.jpg][画像]]
+[[./images/reversing-for-everyone/1552041719716.jpg]]
 
 ご覧のとおり、「Hello World!」がターミナルにエコーされました。来週は、この簡単なプログラムを GDB でデバッグします。
 
@@ -5651,17 +5651,17 @@ RAX に、10 進数の 16、つまり 16 進数の 10 が、正しく入って�
 
 この講義は、ほかよりも少し長めですが、以下で話す内容を、時間をかけて本当にコードに書いて練習してもらうことが大切です。コードを見直しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1552642996672.jpg][画像]]
+[[./images/reversing-for-everyone/1552642996672.jpg]]
 
 コンパイルして実行しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1552643024086.jpg][画像]]
+[[./images/reversing-for-everyone/1552643024086.jpg]]
 
 先週のとおり、簡単な「Hello World」プログラムを、問題なく作れました。
 
 以前のレッスンで、x64 のレジスタ群に触れましたが、この表でもう一度おさらいします:
 
-[[https://0xinfection.github.io/reversing/imgs/1552643419886.jpg][画像]]
+[[./images/reversing-for-everyone/1552643419886.jpg]]
 
 以前のレッスンで、これらのレジスタの基本的な機能が何で構成されているのかを説明しました。ですが、レジスタの 64 ビットから 8 ビットまでの部分を理解しておくことが大切です。レジスタは、一時的なメモリを保持します。ここでの肝心な持ち帰りポイントです。
 
@@ -5677,7 +5677,7 @@ Linux ベースのアセンブリには、3 つのセクションがあります
 
 文字列の 1 文字 1 文字は、1 バイトの長さで、2 桁の 16 進数で表されることを理解しておくのが大切です。Google で検索できる ASCII 表には、これらの値がすべて載っています。16 進数の 1 桁は、ニブル、つまり 4 ビットの長さです。たとえば「H」は 0x48、「e」は 0x65 です。16 進エディタでバイナリを見て、確かめましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1552644071133.jpg][画像]]
+[[./images/reversing-for-everyone/1552644071133.jpg]]
 
 先週の講義のコメントで、Aaron さんが、オペレーティングシステム上のアセンブリと、以前の講義で私たちの OS のために作ったコードのような、ファームウェア上のアセンブリを見比べるときに、理解しておくことが決定的に重要な点を指摘してくれました。
 
@@ -5685,11 +5685,11 @@ Aaron さんが先週のコメントで丁寧に指摘してくれたとおり�
 
 SYSCALL は、バイナリが、それぞれのカーネルにサービスを要求することにほかなりません。カーネルは、引数、つまり入力のリストを受け取ります。x64 では、システムコールの引数、つまり入力が、特定のレジスタに対応していることを理解しておくのが大切です:
 
-[[https://0xinfection.github.io/reversing/imgs/1552644487957.jpg][画像]]
+[[./images/reversing-for-everyone/1552644487957.jpg]]
 
 従来の Linux カーネルには、328 個の SYSCALL があります。上のコードに見えるように、ここでは SYS_WRITE と SYS_EXIT の両方を使っています。説明しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1552644760322.jpg][画像]]
+[[./images/reversing-for-everyone/1552644760322.jpg]]
 
 少し時間を取って、上のコードを見て、これがどう動くのかを確かめてください。SYS_WRITE では、RAX に 1 をロードします。これが SYSCALL です。RDI に 1 をロードします。これが最初の引数で、標準出力を表します(0 = 標準入力、2 = 標準エラー)。2 番目の引数は RSI にロードされ、これは text というラベルです。コンパイルされると、実際のメモリアドレスを持つことになり、デバッガで確認できます。最後に、3 番目の引数は文字列の長さを保持し、ここでは 13 で、RDX にロードされます。練習として、SYS_EXIT が同じことをどうしているのかを、自分で書き出してみてください。そこで引数は 1 つしかないことに注意してください。先へ進む前に、確実に理解できるよう、上のコードを必ず見直してください!
 
@@ -5703,19 +5703,19 @@ SYSCALL は、バイナリが、それぞれのカーネルにサービスを要
 
 コードを見直しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1553248751760.jpg][画像]]
+[[./images/reversing-for-everyone/1553248751760.jpg]]
 
 コンパイル...
 
-[[https://0xinfection.github.io/reversing/imgs/1553248766003.jpg][画像]]
+[[./images/reversing-for-everyone/1553248766003.jpg]]
 
 デバッグ...
 
-[[https://0xinfection.github.io/reversing/imgs/1553248783477.jpg][画像]]
+[[./images/reversing-for-everyone/1553248783477.jpg]]
 
 メモリアドレス 0x6000d8 の中に何があるか、調べましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1553248844375.jpg][画像]]
+[[./images/reversing-for-everyone/1553248844375.jpg]]
 
 ご覧のとおり、復帰文字(改行)付きの「Hello World」が、これから RSI レジスタに移されます。
 
@@ -5727,35 +5727,35 @@ SYSCALL は、バイナリが、それぞれのカーネルにサービスを要
 
 もう一度、ソースコードを見直しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1553853169947.jpg][画像]]
+[[./images/reversing-for-everyone/1553853169947.jpg]]
 
 コンパイルしましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1553853185424.jpg][画像]]
+[[./images/reversing-for-everyone/1553853185424.jpg]]
 
 以前に見たとおり、文字列が出力されます。
 
-[[https://0xinfection.github.io/reversing/imgs/1553853213341.jpg][画像]]
+[[./images/reversing-for-everyone/1553853213341.jpg]]
 
 デバッグすると、文字列が 0x6000d8、続いて RSI に移されるのが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1553853259407.jpg][画像]]
+[[./images/reversing-for-everyone/1553853259407.jpg]]
 
 確認のため、先ほどのアドレスにある文字列が見えます。さあ、ここから少しお楽しみです :)...
 
-[[https://0xinfection.github.io/reversing/imgs/1553853296959.jpg][画像]]
+[[./images/reversing-for-everyone/1553853296959.jpg]]
 
 ここでは、メモリ上の文字列を、ただハックして、定義し直す力が私たちにあることを示します。文字のバイト長を設定して、新しい文字列を設定するだけです。
 
-[[https://0xinfection.github.io/reversing/imgs/1553853373225.jpg][画像]]
+[[./images/reversing-for-everyone/1553853373225.jpg]]
 
 ご覧のとおり、メモリ上の文字列を書き換えることができました。
 
-[[https://0xinfection.github.io/reversing/imgs/1553853413835.jpg][画像]]
+[[./images/reversing-for-everyone/1553853413835.jpg]]
 
 続けて、バイナリを最後まで実行すると、ハックが RSI へと引き継がれていくのが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1553853461475.jpg][画像]]
+[[./images/reversing-for-everyone/1553853461475.jpg]]
 
 最後に、バイナリを実行すると、その動作をハックできたことが分かります。これはごく簡単な例ですが、このレベルでアセンブリを本当に理解することの力を示しています。GUI のデバッガツールにも同じ機能はありますが、私はコマンドラインツールを使うのが好きです。どんな環境でも使えるからです。
 
@@ -5771,15 +5771,15 @@ SYSCALL は、バイナリが、それぞれのカーネルにサービスを要
 
 C++ 1 のコード例から始めましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1561023464535.jpg][画像]]
+[[./images/reversing-for-everyone/1561023464535.jpg]]
 
 ここでは、main 関数を作って、C++ の出力ストリームライブラリを使い、末尾に改行を付けて、テキスト「Hello World」をターミナルに出力するだけです。コンパイルしてリンクしましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1561023530059.jpg][画像]]
+[[./images/reversing-for-everyone/1561023530059.jpg]]
 
 ターミナルで実行しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1561023550876.jpg][画像]]
+[[./images/reversing-for-everyone/1561023550876.jpg]]
 
 ご覧のとおり、「Hello World」がターミナルに正しくエコーされました。
 
@@ -5791,15 +5791,15 @@ C++ 1 のコード例から始めましょう:
 
 コードを見直しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1561714810492.jpg][画像]]
+[[./images/reversing-for-everyone/1561714810492.jpg]]
 
 コンパイル...
 
-[[https://0xinfection.github.io/reversing/imgs/1561714836259.jpg][画像]]
+[[./images/reversing-for-everyone/1561714836259.jpg]]
 
 実行:
 
-[[https://0xinfection.github.io/reversing/imgs/1561714869555.jpg][画像]]
+[[./images/reversing-for-everyone/1561714869555.jpg]]
 
 文字どおり何年もの間、私は GDB をデバッガの定番として使ってきました。理由は、世界中のほぼすべての IoT やサーバを動かしている、あらゆる Linux ベースのシステムに入っているからです。さらに、Windows 版もあります。
 
@@ -5807,7 +5807,7 @@ C++ 1 のコード例から始めましょう:
 
 バイナリを書き込みモードで開いて、そのバイナリを解析しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1561716186925.jpg][画像]]
+[[./images/reversing-for-everyone/1561716186925.jpg]]
 
 さて、ここではたくさんのことが起きています。分解しましょう。まず、「r2 -w ./1」と入力して、Radare 2 を書き込みモードで開きます。そして「aaa」コマンドで、バイナリを解析します。続いて「s sym.main」で、バイナリの main ルーチン、つまりエントリポイントへシークします。次に「pdf」コマンドで、バイナリを逆アセンブルします。
 
@@ -5819,7 +5819,7 @@ C++ 1 のコード例から始めましょう:
 
 0x2005 を調べて、そこに文字列があることを確かめましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1561715552920.jpg][画像]]
+[[./images/reversing-for-everyone/1561715552920.jpg]]
 
 来週は、値をハックして、バイナリを改変します。みなさんには、無料の VirtualBox を入れて、Kali Linux の VirtualBox イメージを入手し、Vim もインストールすることを、強くおすすめします。
 
@@ -5831,21 +5831,21 @@ C++ 1 のコード例から始めましょう:
 
 コードを見直しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1564757193950.jpg][画像]]
+[[./images/reversing-for-everyone/1564757193950.jpg]]
 
 コンパイル...
 
-[[https://0xinfection.github.io/reversing/imgs/1564758303402.jpg][画像]]
+[[./images/reversing-for-everyone/1564758303402.jpg]]
 
 実行:
 
-[[https://0xinfection.github.io/reversing/imgs/1564757239511.jpg][画像]]
+[[./images/reversing-for-everyone/1564757239511.jpg]]
 
 上の行を、ハックしたバイナリと比べるとき、思い出せるようにしておきましょう。
 
 バイナリを書き込みモードで開いて、そのバイナリを解析しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1564757311281.jpg][画像]]
+[[./images/reversing-for-everyone/1564757311281.jpg]]
 
 さて、ここではたくさんのことが起きています。分解しましょう。まず、「r2 -w ./1」と入力して、Radare 2 を書き込みモードで開きます。そして「aaa」コマンドで、バイナリを解析します。続いて「s sym.main」で、バイナリの main ルーチン、つまりエントリポイントへシークします。次に「pdf」コマンドで、バイナリを逆アセンブルします。
 
@@ -5857,21 +5857,21 @@ C++ 1 のコード例から始めましょう:
 
 0x2005 を調べて、そこに文字列があることを確かめましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1564757423920.jpg][画像]]
+[[./images/reversing-for-everyone/1564757423920.jpg]]
 
 さあ、ハックの時間です!
 
 値を、次のようなものにハックしましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1564757454631.jpg][画像]]
+[[./images/reversing-for-everyone/1564757454631.jpg]]
 
 では、メモリの値 @ 0x2005 の中に、いま何があるか見てみましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1564757528202.jpg][画像]]
+[[./images/reversing-for-everyone/1564757528202.jpg]]
 
 ドーン! ご覧のとおり、値をハックできました。Radare 2 を終了すると、それが書き込まれて、バイナリがそのとおりに改変されます。
 
-[[https://0xinfection.github.io/reversing/imgs/1564757568026.jpg][画像]]
+[[./images/reversing-for-everyone/1564757568026.jpg]]
 
 ご覧のとおり、バイナリをハックできました! ごく基本的なことですが、これで、C++ のバイナリをリバースエンジニアリングする、初歩的なレベルの理解が身につきました。
 
@@ -5941,25 +5941,25 @@ C は、x64 の 010101000101001011 というバイナリや、0x90 0x45 0x22 0x2
 
 さて、いちばん基本的な C プログラムを見て、デバッグして、ハックするときが来ました。極めるつもりなら、領域を支配するために、作ることと壊すことを、ひとつの段階で行わなければなりません。
 
-[[https://0xinfection.github.io/reversing/imgs/1565910335250.jpg][画像]]
+[[./images/reversing-for-everyone/1565910335250.jpg]]
 
 VIM を起動して、次のように入力しましょう。標準ライブラリを include して、main 関数を作り、ライブラリ関数の printf を使って、文字の並びをエコーします。main の型は int、つまり整数なので、0 を返します。
 
 コンパイルして、実行すると何が起きるか見てみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1565910684168.jpg][画像]]
+[[./images/reversing-for-everyone/1565910684168.jpg]]
 
 C++ の例と同じように、「Hello World!」が正しくエコーされたのが分かります。
 
 Radare でデバッグしましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1566057508295.jpg][画像]]
+[[./images/reversing-for-everyone/1566057508295.jpg]]
 
 簡単です。aaa でバイナリを解析し、s sym.main で main へシークします。
 
 アセンブリを見て、分析しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1566057552155.jpg][画像]]
+[[./images/reversing-for-everyone/1566057552155.jpg]]
 
 アセンブリ! 生の色気とは、まさにこのことです!
 
@@ -5975,19 +5975,19 @@ Radare でデバッグしましょう:
 
 「Hello World!」という文字列は、アドレス 0x2004 の、バージニア州アーリントンにある素敵な家に住んでいる、と思ってください。まあ、アーリントンではありませんが、マップされたメモリ内にあります(技術的には、デバッグをしているのではなく、マップされたコードをいじっているので、ディスク上と同じ値です)。
 
-[[https://0xinfection.github.io/reversing/imgs/1565911732441.jpg][画像]]
+[[./images/reversing-for-everyone/1565911732441.jpg]]
 
 0x2004 の値が「Hello World!」であることを確かめます。w コマンドを使って、その値を好きなものにハックして、そのマップされたメモリアドレスに直接書き込みましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1565911764019.jpg][画像]]
+[[./images/reversing-for-everyone/1565911764019.jpg]]
 
 アーリントンの私たちの家に、「いま」誰が住んでいるのか、もう一度確かめましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1565911840111.jpg][画像]]
+[[./images/reversing-for-everyone/1565911840111.jpg]]
 
 成功です! 値をハックできました。デバッガを終了すると、次のようになります:
 
-[[https://0xinfection.github.io/reversing/imgs/1565911868600.jpg][画像]]
+[[./images/reversing-for-everyone/1565911868600.jpg]]
 
 バイナリを書き換えることに成功しました。
 
@@ -5999,21 +5999,21 @@ Radare でデバッグしましょう:
 
 C には、変数を作れるデータ型がいくつかあります。簡単な例をいくつか使います:
 
-[[https://0xinfection.github.io/reversing/imgs/1566059490750.jpg][画像]]
+[[./images/reversing-for-everyone/1566059490750.jpg]]
 
 コンパイルして実行しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1566059504696.jpg][画像]]
+[[./images/reversing-for-everyone/1566059504696.jpg]]
 
 さて、ご覧のとおり、文字(character)、整数(integer)、倍精度浮動小数点数(double)があります。これらは C のもっとも基本的なデータ型のいくつかで、上のように、これらで一連の変数を作りました。
 
 バイナリを Radare に読み込みましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1566059659639.jpg][画像]]
+[[./images/reversing-for-everyone/1566059659639.jpg]]
 
 main で逆アセンブルしましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1566059725847.jpg][画像]]
+[[./images/reversing-for-everyone/1566059725847.jpg]]
 
 さて、ごく簡単に言うと、上のほうに、3 つの変数宣言が、逆の順序で定義されています。local_1h が char a、local_8h が int b、local_10h が double c です。rbp ベースポインタが、これらの変数のために領域を確保しているのも分かります。デバッガが上のほうに見せてくれる、きれいな疑似コードです。
 
@@ -6021,15 +6021,15 @@ main で逆アセンブルしましょう:
 
 メモリ上の 0x0000113d に、命令 mov byte [local1_h], 0x61 があります。0x61 は、ASCII 表では小文字の「a」です。[local1_h] が本物のコードではないことは分かっていますが、内部で起きているのは、これらの変数が、上で見えるとおり、逆の順序でスタックにプッシュされているということです。したがって、コードをたとえば mov byte [rbp-0x1], 0x62 のようにハックしたら、何が起きると思いますか? ごく簡単です。マップされたメモリアドレス 0x0000113d のコードは、実際には mov byte [rbp-0x1], 0x61 だと分かっています。つまり、いまやったのは、値を「a」から「b」へハックしたことです。これで、納得してもらえたと思います。
 
-[[https://0xinfection.github.io/reversing/imgs/1566060689050.jpg][画像]]
+[[./images/reversing-for-everyone/1566060689050.jpg]]
 
 では、バイナリをもう一度調べましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1566060755864.jpg][画像]]
+[[./images/reversing-for-everyone/1566060755864.jpg]]
 
 ご覧のとおり、メモリアドレス 0x0000113d に、確かに「b」が見えます。この部分のハックに成功しました。
 
-[[https://0xinfection.github.io/reversing/imgs/1566060872094.jpg][画像]]
+[[./images/reversing-for-everyone/1566060872094.jpg]]
 
 Radare を終了して、バイナリを再実行すると、値のハックに成功したのが分かります。
 
@@ -6041,21 +6041,21 @@ Radare を終了して、バイナリを再実行すると、値のハックに�
 
 分岐のロジックを見てみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1566729104643.jpg][画像]]
+[[./images/reversing-for-everyone/1566729104643.jpg]]
 
 ご覧のとおり、int を 1 で初期化して、変数が 1 に等しければ、最初の if 文が、標準出力に返事を出力します。
 
 コンパイルしましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1566729192665.jpg][画像]]
+[[./images/reversing-for-everyone/1566729192665.jpg]]
 
 実行しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1566729212374.jpg][画像]]
+[[./images/reversing-for-everyone/1566729212374.jpg]]
 
 論理的に分かるとおり、最初の分岐が取られました。Radare に持ち込んで、アセンブリを見渡しましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1566729291450.jpg][画像]]
+[[./images/reversing-for-everyone/1566729291450.jpg]]
 
 水色の矢印で、分岐のロジックが分かります。0x0000114a で、最初の分岐が rdi にロードされているのが見えます。0x00001148 に jne 0x1158 があることに注目してください。0x00001158 で、2 番目の分岐が rdi にロードされているのが見えます。
 
@@ -6063,11 +6063,11 @@ jne は、jump if not equal(等しくなければジャンプ)の意味です。
 
 ハックするには、jne 文を je に変えるだけです。je は jump if equal(等しければジャンプ)で、cmp、つまり比較が等しいことは分かっているので、今度は「A is NOT 1!」へ分岐します。
 
-[[https://0xinfection.github.io/reversing/imgs/1566729757650.jpg][画像]]
+[[./images/reversing-for-everyone/1566729757650.jpg]]
 
 Radare を終了すると、バイナリのハックに成功したのが分かります:
 
-[[https://0xinfection.github.io/reversing/imgs/1566729786175.jpg][画像]]
+[[./images/reversing-for-everyone/1566729786175.jpg]]
 
 お楽しみに!
 
@@ -6079,71 +6079,71 @@ Radare を終了すると、バイナリのハックに成功したのが分か�
 
 ポインタとは何でしょう? 例から始めましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1567286671465.jpg][画像]]
+[[./images/reversing-for-everyone/1567286671465.jpg]]
 
 ポインタは、メモリアドレスにほかなりません。コンパイルすると、lottery_number がマップされたメモリのどこにあるのかが、はっきり分かります(これは、マップされていない Radare の例とは違って、実際に動いている例です)。
 
-[[https://0xinfection.github.io/reversing/imgs/1567286745307.jpg][画像]]
+[[./images/reversing-for-everyone/1567286745307.jpg]]
 
 例に、本物のポインタを加えましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1567287725406.jpg][画像]]
+[[./images/reversing-for-everyone/1567287725406.jpg]]
 
 同じ値が見えます:
 
-[[https://0xinfection.github.io/reversing/imgs/1567287787090.jpg][画像]]
+[[./images/reversing-for-everyone/1567287787090.jpg]]
 
 さらに試してみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1567288396508.jpg][画像]]
+[[./images/reversing-for-everyone/1567288396508.jpg]]
 
 ポインタのアドレスが、新しいアドレスを指しているのが分かります:
 
-[[https://0xinfection.github.io/reversing/imgs/1567288456995.jpg][画像]]
+[[./images/reversing-for-everyone/1567288456995.jpg]]
 
 ポインタは、ほかの変数のメモリアドレスだということを覚えておいてください。別の角度から見てみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1567289354121.jpg][画像]]
+[[./images/reversing-for-everyone/1567289354121.jpg]]
 
 コンパイルしましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1567289368216.jpg][画像]]
+[[./images/reversing-for-everyone/1567289368216.jpg]]
 
 次のようにして、デリファレンスします:
 
-[[https://0xinfection.github.io/reversing/imgs/1567289646596.jpg][画像]]
+[[./images/reversing-for-everyone/1567289646596.jpg]]
 
 それからコンパイルします:
 
-[[https://0xinfection.github.io/reversing/imgs/1567289657671.jpg][画像]]
+[[./images/reversing-for-everyone/1567289657671.jpg]]
 
 デリファレンスしたポインタが、777 に等しいことが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1567290644015.jpg][画像]]
+[[./images/reversing-for-everyone/1567290644015.jpg]]
 
 配列を使った例を見てみましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1567290665083.jpg][画像]]
+[[./images/reversing-for-everyone/1567290665083.jpg]]
 
 デバッグしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1567290786481.jpg][画像]]
+[[./images/reversing-for-everyone/1567290786481.jpg]]
 
 それから逆アセンブルします:
 
-[[https://0xinfection.github.io/reversing/imgs/1567290800965.jpg][画像]]
+[[./images/reversing-for-everyone/1567290800965.jpg]]
 
 ハックしましょう!
 
-[[https://0xinfection.github.io/reversing/imgs/1567292294462.jpg][画像]]
+[[./images/reversing-for-everyone/1567292294462.jpg]]
 
 バイナリをもう一度調べましょう:
 
-[[https://0xinfection.github.io/reversing/imgs/1567292311387.jpg][画像]]
+[[./images/reversing-for-everyone/1567292311387.jpg]]
 
 値 3 を 6 にハックしたのが分かります。
 
-[[https://0xinfection.github.io/reversing/imgs/1567292376880.jpg][画像]]
+[[./images/reversing-for-everyone/1567292376880.jpg]]
 
 ハックに成功したのが分かります。
 
@@ -6185,7 +6185,7 @@ How To Install VIM
 Git Clone & Build Radare2 Software
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1606060809296.jpg][画像]]
+[[./images/reversing-for-everyone/1606060809296.jpg]]
 
 Raspberry Pi 4
 
@@ -6347,7 +6347,7 @@ Hello World!
 px @0x55629cab48
 #+end_src
 
-[[https://0xinfection.github.io/reversing/imgs/1606325962588.jpg][画像]]
+[[./images/reversing-for-everyone/1606325962588.jpg]]
 
 「Hello World!」という文字列が見え、それがマップされたメモリアドレス 0x55629cab48 から始まっていることが、もう一度分かります。
 
@@ -6725,7 +6725,7 @@ b.ne は「branch  if  not  equal」(等しくなければ分岐)の意味です
 
 そのコードブロックを見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1607710722312.jpg][画像]]
+[[./images/reversing-for-everyone/1607710722312.jpg]]
 
 それが真、つまり検証が正しくて、0 から 100 の間の整数が得られたなら、真を表す緑の線をたどって、次の関数へ進むのが分かります。
 
@@ -7744,7 +7744,7 @@ make
 
 Pico にリセットボタンを配線する時間を取りました。再書き込みのたびに、USB を抜き差ししたり、BOOTSEL を押したりしなくて済むようにするためです。その回路図がこれです。
 
-[[https://0xinfection.github.io/reversing/imgs/1616317867358.jpg][画像]]
+[[./images/reversing-for-everyone/1616317867358.jpg]]
 
 書き込むには、外付けのボタンを押し、それを押したまま、ボード上の BOOTSEL を押します。それから BOOTSEL を離し、最後に外付けのボタンを離します。
 
@@ -7835,7 +7835,7 @@ s main
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
 
-[[https://0xinfection.github.io/reversing/imgs/1616343654275.jpg][画像]]
+[[./images/reversing-for-everyone/1616343654275.jpg]]
 
 この簡単なプログラムを分解してみましょう。
 
@@ -7910,7 +7910,7 @@ b 0x328
 
 いまのウィンドウで、もう一度 V を押すと、グラフ表示も見られます。
 
-[[https://0xinfection.github.io/reversing/imgs/1616345144033.jpg][画像]]
+[[./images/reversing-for-everyone/1616345144033.jpg]]
 
 これは、より込み入ったコードをたどるのに優れた方法です。これからもっと大きな分析をするときに使えるので、みなさんに見せておきたかったのです。
 
@@ -7967,7 +7967,7 @@ V
 
 簡単な ARM32 アセンブリを見直しましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1616443718242.jpg][画像]]
+[[./images/reversing-for-everyone/1616443718242.jpg]]
 
 このバイナリは、2 通りの方法でハックします。前回のレッスンで話したとおり、メモリ位置 0x00000338 の中には、文字列の値が入っています。コロン : を押して、Enter を押しましょう。
 
@@ -8261,7 +8261,7 @@ s main
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
 
-[[https://0xinfection.github.io/reversing/imgs/1616704139039.jpg][画像]]
+[[./images/reversing-for-everyone/1616704139039.jpg]]
 
 まず、main の戻り値を設定するところから始まります。
 
@@ -8383,7 +8383,7 @@ s main
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
 
-[[https://0xinfection.github.io/reversing/imgs/1616750858178.jpg][画像]]
+[[./images/reversing-for-everyone/1616750858178.jpg]]
 
 前回のレッスンでは、各行を分解しました。ここでは、0x78 の値をハックして、好きなものに変えることに、はっきり関心があります。0x79 にしてみましょう。この簡単なハックで、char の 'x' が 'y' に変わります。
 
@@ -8603,7 +8603,7 @@ s main
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
 
-[[https://0xinfection.github.io/reversing/imgs/1617350497179.jpg][画像]]
+[[./images/reversing-for-everyone/1617350497179.jpg]]
 
 まず、main の戻り値を設定するところから始まります。
 
@@ -8739,7 +8739,7 @@ s main
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
 
-[[https://0xinfection.github.io/reversing/imgs/1617616216893.jpg][画像]]
+[[./images/reversing-for-everyone/1617616216893.jpg]]
 
 まず、int の値をハックします。これは 10 進数の 40、16 進数の 28 だと分かっています。
 
@@ -9024,7 +9024,7 @@ s main
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
 
-[[https://0xinfection.github.io/reversing/imgs/1618059343816.jpg][画像]]
+[[./images/reversing-for-everyone/1618059343816.jpg]]
 
 書式指定子が [0x0000033c] に見えます。
 
@@ -9110,7 +9110,7 @@ s main
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
 
-[[https://0xinfection.github.io/reversing/imgs/1618389543453.jpg][画像]]
+[[./images/reversing-for-everyone/1618389543453.jpg]]
 
 float は [0x00000340] にあります。
 
@@ -9354,7 +9354,7 @@ s main
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
 
-[[https://0xinfection.github.io/reversing/imgs/1618860188501.jpg][画像]]
+[[./images/reversing-for-everyone/1618860188501.jpg]]
 
 書式指定子が [0x0000033c] に見えます。
 
@@ -9414,7 +9414,7 @@ int main()
 
 ここで、これを実行して、GDB ですべてをセットアップすることは、重要「ではありません」。手順がたくさんあるうえ、次のような構成には、もう 1 台の Pico が必要だからです。
 
-[[https://0xinfection.github.io/reversing/imgs/1618861896464.jpg][画像]]
+[[./images/reversing-for-everyone/1618861896464.jpg]]
 
 このコースの範囲は、静的リバースエンジニアリングを理解することです。ですが、脱線して、この新しいバイナリについて、GDB が何を見せてくれるのかを、お見せしたかったのです。
 
@@ -9453,7 +9453,7 @@ screen /dev/tty.usbmodem14101 115200
 
 とはいえ、この簡単な説明を踏まえて、これを GDB で動的に見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1618862002127.jpg][画像]]
+[[./images/reversing-for-everyone/1618862002127.jpg]]
 
 0x10000340 と 0x10000344 に、2 つの値が見えます。
 
@@ -9565,7 +9565,7 @@ s main
 
 V と入力してビジュアルモードに入り、続けて p を 2 回押して、使いやすいデバッガの表示にします。
 
-[[https://0xinfection.github.io/reversing/imgs/1620377345934.jpg][画像]]
+[[./images/reversing-for-everyone/1620377345934.jpg]]
 
 前に話したとおり、私たちのマイクロコントローラはリトルエンディアンのアーキテクチャなので、40.5555555560000000 を 1.0 に変えるなら、その値を逆のバイト順で入れる必要があります。したがって...
 
@@ -10285,13 +10285,13 @@ V と入力してビジュアルモードに入り、続けて p を 2 回押し
 
 まず、main を見ます。
 
-[[https://0xinfection.github.io/reversing/imgs/1622836839312.jpg][画像]]
+[[./images/reversing-for-everyone/1622836839312.jpg]]
 
 stdio_init_all の呼び出しが、IO を設定しているのが見えます。また、0x64 が r3 に入っています。これは、USB_STRING_SIZE を設定するための、10 進数の 100 の移動です。そして usb_char の値を設定して 0 に初期化し、最後に usb_string を 0 に初期化しています。
 
 print_proc 関数を見てみましょう。
 
-[[https://0xinfection.github.io/reversing/imgs/1622837104639.jpg][画像]]
+[[./images/reversing-for-everyone/1622837104639.jpg]]
 
 まず、usb_char へのポインタ、つまり p_usb_char が、RETURN キー、すなわち 0xd に等しいかどうかを確認し、等しければ分岐します。
 
@@ -10301,25 +10301,25 @@ print_proc 関数を見てみましょう。
 
 input_proc 関数は、もう少し複雑です。
 
-[[https://0xinfection.github.io/reversing/imgs/1622837449377.jpg][画像]]
+[[./images/reversing-for-everyone/1622837449377.jpg]]
 
 ここでは getchar_timeout_us 関数を使い、BACKSPACE キーと DELETE キーを扱います。
 
-[[https://0xinfection.github.io/reversing/imgs/1622837675957.jpg][画像]]
+[[./images/reversing-for-everyone/1622837675957.jpg]]
 
 次に、0 と 9 に対して putchar ラッパーを呼び出し、strlen を確認して、strncat で文字列を正しく組み立てます。
 
-[[https://0xinfection.github.io/reversing/imgs/1622837760991.jpg][画像]]
+[[./images/reversing-for-everyone/1622837760991.jpg]]
 
 次に、ピリオドのロジックを正しく扱い、ピリオドが 1 つだけ入力されるようにします。浮動小数点数は、ピリオドを 2 つ扱えないからです。
 
-[[https://0xinfection.github.io/reversing/imgs/1622837842045.jpg][画像]]
+[[./images/reversing-for-everyone/1622837842045.jpg]]
 
 次に、ループを正しく扱います。
 
 最後に、flush_input 関数があります。
 
-[[https://0xinfection.github.io/reversing/imgs/1622837919869.jpg][画像]]
+[[./images/reversing-for-everyone/1622837919869.jpg]]
 
 ここでは、p_usb_string にヌル文字を設定して、入力バッファをフラッシュするだけです。
 

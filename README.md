@@ -16,6 +16,7 @@ Personal dotfiles for macOS (Apple Silicon / Intel), managed with Homebrew and G
   - [Emacs](#emacs)
   - [gen-commit-msg.sh(コミットメッセージ生成)](#gen-commit-msgshコミットメッセージ生成)
   - [git-bundle-create.zsh(Git bundle の作成)](#git-bundle-createzshgit-bundle-の作成)
+  - [star-sort.sh(GitHub の star の整理)](#star-sortshgithub-の-star-の整理)
 - [プライベートファイルの管理](#プライベートファイルの管理)
   - [macOS システム環境設定(defaults)の永続化](#macos-システム環境設定defaultsの永続化)
 - [dotfiles の自動同期とロールバック](#dotfiles-の自動同期とロールバック)
@@ -283,6 +284,29 @@ git-bundle-create.zsh -n ~/Projects/dotfiles                    # 作成せず�
 - 復元は `git clone <file>.bundle <dir>`。
 - 複数指定時は、1 件失敗しても残りを処理し、失敗があれば終了コード 1 で終わる。コミットが無いリポジトリや Git リポジトリでないパスはスキップ(失敗扱い)する。
 - `-h` は使い方を表示して終了コード 99 で終わる(他のスクリプトと同じ)。
+
+### star-sort.sh(GitHub の star の整理)
+
+[.local/bin/star-sort.sh](.local/bin/star-sort.sh) は、GitHub で star したリポジトリをカテゴリ別に整理し、お気に入りを管理するスクリプト。管理先は `.local/share/favorite-repos.json` で、`clone-favorite-repos.sh` と同じ形式(`{category, repos:[{owner,repo,url}]}`)のため、整理した結果をそのまま一括 clone に使える。要 `gh`(`gh auth login` 済み)と `jq`。
+
+```bash
+star-sort.sh sync                      # 未登録の star をカテゴリ判定して表示(dry-run)
+star-sort.sh sync --llm --ask --apply  # misc を LLM で再分類 → 残りを fzf で選択 → 書き込み
+star-sort.sh list -f                   # お気に入り(★)だけをカテゴリ別に表示
+star-sort.sh fav rapid7/metasploit-framework          # お気に入りに設定(--off で解除)
+star-sort.sh stale                     # archived / 2 年以上更新のない star を表示
+star-sort.sh stale --unstar --apply    # 全件一括または 1 件ずつ確認して star を解除
+```
+
+- `sync` の既定は dry-run。`--apply` を付けたときだけ `favorite-repos.json` を更新し、更新前に `.bak` を残す。
+- カテゴリ判定は、topics / 言語 / 名前 / description に対するスクリプト内の正規表現ルール(`CATEGORY_RULES`)を上から順に評価し、最初に一致したものを採用する。どれにも当たらなければ `misc`。
+- `--llm` は `misc` だけをローカルの Magnitude(`claude -p --bare`、接続先は `MAGNITUDE_BASE_URL`)で再分類する。接続先がループバック以外なら中止するので、description などは外部へ送られない。LLM が返したカテゴリは許可リストにあるものだけ採用し、それ以外は `misc` のまま残す。
+- `--ask` は、それでも `misc` に残ったものを `fzf` で 1 件ずつ選ぶ(`(skip)` で取り込まない)。
+- お気に入りは `favorite-repos.json` の各リポジトリに付ける任意の `"favorite": true`。既存のキーは変えない。
+- `stale --unstar --apply` は GitHub 上の star を解除する。最初に `[a]全件 / [i]1 件ずつ / [q]中止` を選び、`i` では 1 件ごとに `y/N/a/q` を聞く。`--apply` なしでは何も解除しない。
+- `-j PATH` で `favorite-repos.json` を指定できる。`-h` は使い方を表示して終了コード 99 で終わる。
+
+---
 
 ---
 

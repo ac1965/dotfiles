@@ -18,6 +18,7 @@ Personal dotfiles for macOS (Apple Silicon / Intel), managed with Homebrew and G
   - [git-bundle-create.zsh(Git bundle の作成)](#git-bundle-createzshgit-bundle-の作成)
   - [star-sort.sh(GitHub の star の整理)](#star-sortshgithub-の-star-の整理)
   - [pdf2org.sh(PDF を Org に変換)](#pdf2orgshpdf-を-org-に変換)
+  - [md2org.sh(Markdown を Org に変換)](#md2orgshmarkdown-を-org-に変換)
 - [プライベートファイルの管理](#プライベートファイルの管理)
   - [macOS システム環境設定(defaults)の永続化](#macos-システム環境設定defaultsの永続化)
 - [dotfiles の自動同期とロールバック](#dotfiles-の自動同期とロールバック)
@@ -326,6 +327,26 @@ pdf2org.sh INPUT.pdf -n               # 書き込まず統計(ページ数・見
 - 等幅フォント(Mono / Courier / Consolas / Menlo / Monaco)だけで組まれた行は `#+begin_src` ブロックにする。言語は `sh` / `c` / `asm` を簡易判定し、判定できなければ `text`。文中の等幅部分は `=...=`。ページをまたぐコードは別ブロックになる。
 - 本文の行の折り返しはそのまま残す。表の判別や画像の取り込みはしない。行頭の `*` と `#+` は Org の構文と衝突するため `,` を前置する。
 - 他人の著作物を変換する場合は、`--note` に出典とライセンスの扱いを書いておく(例: [.docs/reversing-for-everyone-tutorial.org](.docs/reversing-for-everyone-tutorial.org))。
+- `-h` は使い方を表示して終了コード 99 で終わる。
+
+---
+
+### md2org.sh(Markdown を Org に変換)
+
+[.local/bin/md2org.sh](.local/bin/md2org.sh) は、Markdown(GFM)を Org-mode ファイルに変換するスクリプト。`pandoc` で変換して、Org として扱いやすいように整え、`.docs/` に出力する。複数ファイルは、入力順に 1 つの Org にまとめる。要 `pandoc`(`brew install pandoc`)と `perl`。
+
+```bash
+md2org.sh README.md                                    # .docs/README.org へ出力
+md2org.sh README.md lessons/*/lesson.md -t Assembler -s https://github.com/OWNER/REPO --license LICENSE -o assembler.org
+md2org.sh page.md --note "出典やライセンスの注記"       # 冒頭に引用ブロックで注記を入れる
+md2org.sh page.md -n                                   # 書き込まず統計(見出し数・コードブロック数)だけ表示
+```
+
+- HTML の `<pre>...</pre>` は、エンティティを戻してコードブロックにする。GitBook 由来の `<div><img></div>` は画像リンクにし、`<br>` は取り除く。
+- コードブロックの言語名は、Org の babel 名に寄せる(`assembly` → `asm`、`bash` / `shell` → `sh`)。言語指定のないコードは `text` にする。
+- pandoc が付ける `:PROPERTIES:` ドロワーを取り除き、見出しとコードブロックの前後に空行を入れる。
+- `--license FILE` で、末尾に「License」節としてライセンス全文を載せる(MIT のように、複製にライセンス表示を求めるものに使う)。
+- 翻訳はしない。`.docs/assembler-avr-tutorial.org` は、この変換のあとに、散文を日本語にしたもの。
 - `-h` は使い方を表示して終了コード 99 で終わる。
 
 ---

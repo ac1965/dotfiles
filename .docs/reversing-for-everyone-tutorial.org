@@ -1644,7 +1644,7 @@ The 32-bit ARM Architecture (Part 1)
 
 ** Part 1 – The Meaning Of Life
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 なぜ C++ なのか? 私は仕事では、おもに自動化担当として Python で開発しています。しかし、日が経つごとに新しいランサムウェア攻撃が起こり、社会を壊滅的なかたちでさらに麻痺させています。
 
@@ -5035,7 +5035,9 @@ ax、bx、cx、dx の上位 8 ビットは、引き続き ah、bh、ch、dh と�
 
 x64 プロセッサは、浮動小数点レジスタの組も複数提供します:
 
-    80 ビットの x87 レジスタ 8 本。     64 ビットの MMX レジスタ 8 本。(x87 レジスタと重なっています。)     もとの 128 ビットの SSE レジスタ 8 本は、16 本に増えています。
+- 80 ビットの x87 レジスタ 8 本。
+- 64 ビットの MMX レジスタ 8 本。(x87 レジスタと重なっています。)
+- もとの 128 ビットの SSE レジスタ 8 本は、16 本に増えています。
 
 来週は、呼び出し規約に飛び込みます! お楽しみに!
 
@@ -6157,7 +6159,7 @@ The 64-bit ARM Architecture
 
 ** Part 1 - The Meaning Of Life
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 なぜ C++ なのか? 私は仕事では、おもに自動化担当として Python で開発しています。しかし、日が経つごとに新しいランサムウェア攻撃が起こり、社会を壊滅的なかたちでさらに麻痺させています。
 
@@ -6169,7 +6171,7 @@ The 64-bit ARM Architecture
 
 ** Part 2 - Development Setup
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、開発環境をセットアップします。次のものが必要です:
 
@@ -6239,7 +6241,7 @@ sys/install.sh
 
 ** Part 3 - "Hello World"
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、最初から始めます。ごく簡単な C++ プログラムを取り上げます。これは、ストリーム挿入演算子を使って、文字列リテラルを stdout に送り、それから改行マニピュレータを使って、出力バッファをフラッシュするだけです。
 
@@ -6279,7 +6281,7 @@ Hello World!
 
 ** Part 4 - Debugging "Hello World"
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、開発版のビルドの Radare2 を使って、最初のプログラムをデバッグします。
 
@@ -6427,7 +6429,7 @@ v
 
 ** Part 5 - Hacking "Hello World"
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 前回のレッスンでは、バイナリの中で何が起きているのかを、本当に理解するために、かなりの時間を使いました。これが、簡単なハックの土台になりました。
 
@@ -6506,7 +6508,7 @@ Hacked World
 
 ** Part 6 - Basic I/O
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、最小限の検証をする、基本的な入出力の C++ プログラムを見ます。
 
@@ -6529,7 +6531,7 @@ std::cin >> val2;
 
 問題は、整数の代わりに「Hey  Jude」と入力したらどうなるか、です。整数を読もうとして失敗した状態になり、その時点から、取り出されるものはすべて信頼できなくなります。
 
-話が長くなってしまうつもりはありませんでしたが、素の cin を使うことは、「絶対に」してはいけない、「絶対に」だ、ということを、本当に強調したかったのです。
+話を長くするつもりはありませんでしたが、素の cin を使うことは、「絶対に」してはいけない、「絶対に」だ、ということを、本当に強調したかったのです。
 
 次のレッスンでデバッグする、基本的な入出力プログラムを見てみましょう。入力を検証する、ごく基本的な C++ プログラムです。
 
@@ -6601,7 +6603,7 @@ g++ -o 0x02_asm64_basicio 0x02_asm64_basicio.cpp
 
 ** Part 7 - Debugging Basic I/O
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、前回の講義で作った、ごく基本的な入力検証プログラムをデバッグします。
 
@@ -6683,7 +6685,7 @@ Your are 33 years old, seems legit!
 
 ** Part 8 - Hacking Basic I/O
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、前回のレッスンの入力検証をハックします。
 
@@ -6773,7 +6775,7 @@ kali@kali:~/Documents/0x02_asm_64_basicio$
 
 ** Part 9 - Character Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、C++ のプリミティブの最初の 1 つについて話します。char データ型は、1 文字を格納するために使い、シングルクォートで囲まなければなりません。
 
@@ -6820,7 +6822,7 @@ c がターミナルの stdout に正しくエコーされました。とても�
 
 ** Part 10 - Debugging Character Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、ごく簡単な文字のプリミティブデータ型をデバッグします。
 
@@ -6887,7 +6889,7 @@ c
 
 ** Part 11 - Hacking Character Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、前回の char をハックします。
 
@@ -6943,7 +6945,7 @@ f
 
 ** Part 12 - Boolean Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、C++ の boolean データ型について話します。0 か 1 のどちらかを格納し、0 は偽、1 は真であるものすべてを表します。
 
@@ -6988,7 +6990,7 @@ g++ -o 0x04_asm64_boolean_primitive_datatype 0x04_asm64_boolean_primitive_dataty
 
 ** Part 13 - Debugging Boolean Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、ごく簡単な boolean のプリミティブデータ型をデバッグします。
 
@@ -7060,7 +7062,7 @@ hit breakpoint at: 0x55718999bc
 
 ** Part 14 - Hacking Boolean Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、前回の boolean をハックします。
 
@@ -7122,7 +7124,7 @@ kali@kali:~/Documents/0x04_asm64_boolean_primitive_datatype$ ./0x04_asm64_boolea
 
 ** Part 15 - Float Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、C++ の float データ型について話します。浮動小数点の値を格納します。
 
@@ -7165,7 +7167,7 @@ g++ -o 0x05_float_primitive_datatype 0x05_float_primitive_datatype.cpp
 
 ** Part 16 - Debugging Float Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、ごく簡単な float のプリミティブデータ型をデバッグします。
 
@@ -7236,7 +7238,7 @@ w0 レジスタを s0 に移すので、s0 に入る前に、ここで値を変�
 
 ** Part 17 - Hacking Float Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、前回の float をハックします。
 
@@ -7400,7 +7402,7 @@ hit breakpoint at: 0x55931439c8
 
 ** Part 18 - Double Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、C++ の double データ型について話します。倍精度の浮動小数点の値を格納します。
 
@@ -7443,7 +7445,7 @@ g++ -o 0x06_double_primitive_datatype 0x05_double_primitive_datatype.cpp
 
 ** Part 19 - Debugging Double Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、ごく簡単な double のプリミティブデータ型をデバッグします。
 
@@ -7504,7 +7506,7 @@ w0 レジスタを d0 に移すので、d0 の値を変えなければ「なり�
 
 ** Part 20 - Hacking Double Primitive Datatype
 
-全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking\_c-\_arm64
+全レッスンの完全な目次は、下のリンクからご覧ください。各レッスンの概要と、扱うトピックの一覧が載っています。 https://github.com/mytechnotalent/hacking_c-_arm64
 
 今日は、前回の double をハックします。
 
@@ -9426,7 +9428,7 @@ https://datasheets.raspberrypi.org/pico/getting-started-with-pico.pdf
 
 次に、下のページへ行って、「Debugging using another Raspberry Pi Pico」にある uf2 をダウンロードし、最初の Pico にその uf2 を書き込む必要があります。
 
-https://www.raspberrypi.org/documentation/rp2040/getting-started/\#board-specifications
+https://www.raspberrypi.org/documentation/rp2040/getting-started/#board-specifications
 
 ターミナル 1: 最初のターミナルを用意し、openocd フォルダに入って、次を実行する必要があります。
 

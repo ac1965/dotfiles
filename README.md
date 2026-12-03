@@ -5,8 +5,8 @@ Personal dotfiles for macOS (Apple Silicon / Intel), managed with Homebrew and G
 ## 目次
 
 - [クイックスタート](#クイックスタート)
-- [リカバリ後のフルセットアップ](#リカバリ後のフルセットアップ)
 - [macOS のセットアップ](#macos-のセットアップ)
+- [リカバリ後のフルセットアップ](#リカバリ後のフルセットアップ)
 - [Homebrew](#homebrew)
 - [Zsh 環境](#zsh-環境)
 - [ツール別セットアップ](#ツール別セットアップ)
@@ -47,36 +47,9 @@ dotfiles/dotfiles.zsh deploy
 
 ---
 
-## リカバリ後のフルセットアップ
-
-macOS をクリーンインストール/初期化した直後は、`dotfiles.zsh` 単体ではなく **`bootstrap.zsh`** を使うと、Homebrew 導入から Emacs ビルドまでを1コマンドで通しで実行できる。
-
-```bash
-git clone https://github.com/ac1965/dotfiles.git
-cd dotfiles
-./bootstrap.zsh
-```
-
-実行順序は以下の通り(各ステップの実体は既存スクリプトへの委譲で、`bootstrap.zsh` 自体は新しい処理を持たない):
-
-1. Xcode Command Line Tools / Homebrew / iTerm2 インストール(`.local/bin/init-setup.zsh`)
-2. `Brewfile` 一括インストール(`brew bundle`)
-3. 公開 dotfiles の配置(`dotfiles.zsh deploy`)
-4. private アーカイブの復号・配置(`cd private && zsh dotfiles.zsh deploy`)
-5. macOS システム環境設定(defaults)の復元(`.local/bin/defaults.zsh restore-all`)
-6. Emacs ビルド(`.local/bin/build-emacs-macos.sh`)
-
-> **Note** ステップ4・5は**既定でスキップ**され、`--with-private` を付けたときだけ実行される。ステップ4は `private.tar.xz.enc` が **`dotfiles` リポジトリの親ディレクトリ**(上記の例では `cd dotfiles` する前にいた場所)に存在する場合のみ実行される。リポジトリの中には置かない([プライベートファイルの管理](#プライベートファイルの管理)参照)。iCloud Drive / NAS 等からまだ配置していない新規マシンでは自動的にスキップされるので、後から配置して `./bootstrap.zsh --with-private --skip-brew --skip-dotfiles --skip-emacs` のように private だけ個別に再実行すればよい(ステップ5も続けて実行され、private アーカイブに含まれる macOS 設定バックアップが復元される)。
-
-> **Note** ステップ5はステップ4で `~/.local/state/mac-defaults-backup/` にバックアップが実際に配置された場合のみ実行される(private 未配置・復号失敗時は中断せず自動スキップ)。詳細は[macOS システム環境設定(defaults)の永続化](#macos-システム環境設定defaultsの永続化)参照。
-
-> **Note** `-n`/`--dry-run` で副作用のあるコマンドを実行せず対象を確認できる。個別のステップを飛ばしたい場合は `--skip-brew` / `--skip-dotfiles` / `--skip-defaults` / `--skip-emacs` を組み合わせる(`-h`/`--help` で一覧表示)。`brew bundle` は mas(App Store)未サインイン等で一部パッケージが失敗しても、後続のステップは続行する。
-
----
-
 ## macOS のセットアップ
 
-クリーンインストール(初期化)の手順の要約。Apple シリコン / T2 搭載 Intel Mac では、macOS を入れ直さずに「すべてのコンテンツと設定を消去」で初期化するのが最も簡単。
+Apple シリコン / T2 搭載 Intel Mac では、macOS を入れ直さずに「すべてのコンテンツと設定を消去」で初期化するのが最も簡単。
 
 **対象機種**
 
@@ -106,6 +79,33 @@ cd dotfiles
 
 - アクティベーションロック解除など Apple サポートの手順: <https://support.apple.com/ja-jp/HT212749>
 - 手順の元にした記事: <https://macsell.jp/blog/2024/8086/>
+
+---
+
+## リカバリ後のフルセットアップ
+
+macOS をクリーンインストール/初期化した直後は、`dotfiles.zsh` 単体ではなく **`bootstrap.zsh`** を使うと、Homebrew 導入から Emacs ビルドまでを1コマンドで通しで実行できる。
+
+```bash
+git clone https://github.com/ac1965/dotfiles.git
+cd dotfiles
+./bootstrap.zsh
+```
+
+実行順序は以下の通り(各ステップの実体は既存スクリプトへの委譲で、`bootstrap.zsh` 自体は新しい処理を持たない):
+
+1. Xcode Command Line Tools / Homebrew / iTerm2 インストール(`.local/bin/init-setup.zsh`)
+2. `Brewfile` 一括インストール(`brew bundle`)
+3. 公開 dotfiles の配置(`dotfiles.zsh deploy`)
+4. private アーカイブの復号・配置(`cd private && zsh dotfiles.zsh deploy`)
+5. macOS システム環境設定(defaults)の復元(`.local/bin/defaults.zsh restore-all`)
+6. Emacs ビルド(`.local/bin/build-emacs-macos.sh`)
+
+> **Note** ステップ4・5は**既定でスキップ**され、`--with-private` を付けたときだけ実行される。ステップ4は `private.tar.xz.enc` が **`dotfiles` リポジトリの親ディレクトリ**(上記の例では `cd dotfiles` する前にいた場所)に存在する場合のみ実行される。リポジトリの中には置かない([プライベートファイルの管理](#プライベートファイルの管理)参照)。iCloud Drive / NAS 等からまだ配置していない新規マシンでは自動的にスキップされるので、後から配置して `./bootstrap.zsh --with-private --skip-brew --skip-dotfiles --skip-emacs` のように private だけ個別に再実行すればよい(ステップ5も続けて実行され、private アーカイブに含まれる macOS 設定バックアップが復元される)。
+
+> **Note** ステップ5はステップ4で `~/.local/state/mac-defaults-backup/` にバックアップが実際に配置された場合のみ実行される(private 未配置・復号失敗時は中断せず自動スキップ)。詳細は[macOS システム環境設定(defaults)の永続化](#macos-システム環境設定defaultsの永続化)参照。
+
+> **Note** `-n`/`--dry-run` で副作用のあるコマンドを実行せず対象を確認できる。個別のステップを飛ばしたい場合は `--skip-brew` / `--skip-dotfiles` / `--skip-defaults` / `--skip-emacs` を組み合わせる(`-h`/`--help` で一覧表示)。`brew bundle` は mas(App Store)未サインイン等で一部パッケージが失敗しても、後続のステップは続行する。
 
 ---
 

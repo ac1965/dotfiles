@@ -453,7 +453,7 @@ Dock・Finder・トラックパッド等の `defaults` domain は [.local/bin/de
 
 1. `defaults.zsh backup-all` で、設定を `~/.local/state/mac-defaults-backup/` に plist として出力する。
 2. `cd private && zsh dotfiles.zsh reverse` で、`$HOME` から `private/` へ取り込む(このディレクトリは `HOME_FILES` に含まれるため一緒に取り込まれる)。
-3. `private/` を `tar` → `xz` → `encrypt` で暗号化し、`private.tar.xz.enc` にする(下の「アーカイブして暗号化」の手順)。
+3. `private-archive.zsh` で `private/` を `tar` → `xz` → `encrypt` で暗号化し、`private.tar.xz.enc` にする(3 世代管理。下の「アーカイブして暗号化」参照)。
 4. 新しい Mac で `private.tar.xz.enc` を復号し、`cd private && zsh dotfiles.zsh deploy` で `$HOME` の同じ場所へ plist を戻す。
 5. `defaults.zsh restore-all` で設定に反映する(`bootstrap.zsh` ではステップ5として自動実行)。
 
@@ -467,7 +467,27 @@ zsh .local/bin/defaults.zsh restore-all
 
 > **Note** `restore-all` はリストア後、反映のため `Dock`/`Finder`/`SystemUIServer`/`cfprefsd` を `killall` する。実行中のウィンドウ配置等が一瞬リセットされる点に注意。
 
-**アーカイブして暗号化**
+**アーカイブして暗号化(3 世代管理)**
+
+[.local/bin/private-archive.zsh](.local/bin/private-archive.zsh) が、`private/` の `tar` → `xz` → `encrypt` と世代の入れ替えを行う。`private/` のある親ディレクトリ(`private.tar.xz.enc` を置く場所)で実行する。
+
+```bash
+cd ~/Projects
+private-archive.zsh          # 3 世代で管理(最新 + 旧 2 世代)
+private-archive.zsh -g 5     # 5 世代にする
+private-archive.zsh -n       # 何も変更せず、現在の世代と実行内容だけ表示
+```
+
+```
+private.tar.xz.enc     最新
+private.tar.xz.enc.1   1 つ前
+private.tar.xz.enc.2   2 つ前
+```
+
+- 作成のたびに `.enc.1` → `.enc.2`、`.enc` → `.enc.1` とずらし、最古の世代は暗号化に成功してから消す。`encrypt` が失敗したら世代を元へ戻す(平文の `private.tar.xz` は残るので、確認して手で消す)。
+- 古い世代は、ファイル名をそのまま `decrypt` に渡して復号する: `decrypt private.tar.xz.enc.1 | tar -xvJ`
+- 平文の `private.tar.xz` が残っていると実行を拒否する。`-g 1` は世代管理なしで、既存の `.enc.N` は消さない。
+- 実体は次のコマンドと同じ(`pv`・`gdu` が必要):
 
 ```bash
 COPYFILE_DISABLE=1 tar --exclude='private/.ssh/agent' -cf - private \

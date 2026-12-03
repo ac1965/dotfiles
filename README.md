@@ -134,9 +134,10 @@ brew bundle --global
 |---|---|
 | `.zshenv` | `$HOME` |
 | `.zshrc` / `.zstyles` | `$ZDOTDIR`(`.config/zsh` 経由でデプロイ) |
-| `.antidote` / `.p10k.zsh` / `.zshrc.d/` | `$ZDOTDIR`(private アーカイブ経由でデプロイ) |
+| `.p10k.zsh` / `.zshrc.d/` | `$ZDOTDIR`(private アーカイブ経由でデプロイ) |
+| `.antidote` | デプロイしない(`.zshrc` が無ければ `git clone` する) |
 
-プラグイン管理は [antidote](https://antidote.sh) を使用。`$ZDOTDIR/.zsh_plugins.txt` にプラグインと `.zshrc.d/*.zsh` の個別バンドル(`path:` アノテーション)を列挙し、`.zshrc` から `antidote load` で一括読み込みする。`.zshrc.d/` 自体は for ループでソースせず、antidote の `path:` バンドルに一本化している(`kind:zsh` はディレクトリ内の1ファイルしか拾わない仕様のため、ファイルごとに `path:` を明示する必要がある)。
+プラグイン管理は [antidote](https://antidote.sh) を使用。本体は `.zshrc` が `$ZDOTDIR/.antidote` が無いときに `git clone` するため、dotfiles・private アーカイブのどちらにも含めない。`$ZDOTDIR/.zsh_plugins.txt` にプラグインと `.zshrc.d/*.zsh` の個別バンドル(`path:` アノテーション)を列挙し、`.zshrc` から `antidote load` で一括読み込みする。`.zshrc.d/` 自体は for ループでソースせず、antidote の `path:` バンドルに一本化している(`kind:zsh` はディレクトリ内の1ファイルしか拾わない仕様のため、ファイルごとに `path:` を明示する必要がある)。
 
 ---
 

@@ -83,13 +83,6 @@
 !.local/share/commit-rewrite/
 !.local/share/commit-rewrite/*
 
-# ===== .docs =====
-!.docs/
-!.docs/*.org
-!.docs/images/
-!.docs/images/*/
-!.docs/images/*/*.jpg
-
 # ===== iterm2-colors =====
 !iterm2-colors/
 !iterm2-colors/*.itermcolors

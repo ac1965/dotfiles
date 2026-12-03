@@ -253,18 +253,7 @@ latexmk foo.tex
 build-emacs-macos.sh
 ```
 
-長文の解説は [.docs/](.docs/) に Org 形式で置いている。
-
-| ファイル | 内容 |
-|---|---|
-| [emacs-org-magit-guide.org](.docs/emacs-org-magit-guide.org) | Org mode と Magit の活用ガイド |
-| [emacs-usage-guide.org](.docs/emacs-usage-guide.org) | Emacs 31 の使いこなしガイド(新機能・設定例・キーバインド) |
-| [emacs-architecture.org](.docs/emacs-architecture.org) | GNU Emacs の内部アーキテクチャ設計書 |
-| [safari-macos-guide.org](.docs/safari-macos-guide.org) | macOS Safari の使いこなしガイド |
-| [reversing-for-everyone-tutorial.org](.docs/reversing-for-everyone-tutorial.org) | リバースエンジニアリング入門(GitBook 版の markdown ソースを Org 化し、散文を日本語に訳したもの。見出し・コードは原文のまま。出典・ライセンス注記は冒頭) |
-| [assembler-avr-tutorial.org](.docs/assembler-avr-tutorial.org) | AVR マイクロコントローラで学ぶアセンブリ言語(mytechnotalent/Assembler の markdown を Org 化し、散文を日本語に訳したもの。MIT ライセンスの全文を末尾に掲載) |
-
-ファイル名は `<対象>-<種類>.org`(小文字・ハイフン区切り)に揃えている。
+> **Note** Emacs の長文解説(Org)を置いていた `.docs/` は private 扱いのため、このリポジトリでは管理していない(`dotfiles.zsh` の同期対象にも含めない)。
 
 ### gen-commit-msg.sh(コミットメッセージ生成)
 
@@ -334,7 +323,7 @@ star-sort.sh stale --unstar --apply    # 全件一括または 1 件ずつ確認
 
 ### pdf2org.sh(PDF を Org に変換)
 
-[.local/bin/pdf2org.sh](.local/bin/pdf2org.sh) は、テキスト埋め込み型の PDF を Org-mode ファイルに変換するスクリプト。`pdftohtml -xml`(位置とフォント付きのテキスト)を整形して `.docs/` に出力する。要 `pdftohtml`(`brew install poppler`)。スキャン画像の PDF(テキスト層なし)は対象外で、その場合はエラーで止まる。
+[.local/bin/pdf2org.sh](.local/bin/pdf2org.sh) は、テキスト埋め込み型の PDF を Org-mode ファイルに変換するスクリプト。`pdftohtml -xml`(位置とフォント付きのテキスト)を整形して `<リポジトリ>/.docs/`(無ければカレントディレクトリ)に出力する。`.docs/` は git 管理外。要 `pdftohtml`(`brew install poppler`)。スキャン画像の PDF(テキスト層なし)は対象外で、その場合はエラーで止まる。
 
 ```bash
 pdf2org.sh INPUT.pdf                  # .docs/<入力名>.org へ出力
@@ -346,14 +335,14 @@ pdf2org.sh INPUT.pdf -n               # 書き込まず統計(ページ数・見
 - 見出し行(既定: `Part` / `Lesson` / `Chapter` + 番号 + `:` `-` `.` など。`--heading-re` で変更可)を `* ` 見出しに変換する。先頭 15 ページ内の目次ページは見出しにせず、`- ` のリストにする。
 - 等幅フォント(Mono / Courier / Consolas / Menlo / Monaco)だけで組まれた行は `#+begin_src` ブロックにする。言語は `sh` / `c` / `asm` を簡易判定し、判定できなければ `text`。文中の等幅部分は `=...=`。ページをまたぐコードは別ブロックになる。
 - 本文の行の折り返しはそのまま残す。表の判別や画像の取り込みはしない。行頭の `*` と `#+` は Org の構文と衝突するため `,` を前置する。
-- 他人の著作物を変換する場合は、`--note` に出典とライセンスの扱いを書いておく(例: [.docs/reversing-for-everyone-tutorial.org](.docs/reversing-for-everyone-tutorial.org))。
+- 他人の著作物を変換する場合は、`--note` に出典とライセンスの扱いを書いておく(変換結果の冒頭に出典・ライセンス注記を入れる)。
 - `-h` は使い方を表示して終了コード 99 で終わる。
 
 ---
 
 ### md2org.sh(Markdown を Org に変換)
 
-[.local/bin/md2org.sh](.local/bin/md2org.sh) は、Markdown(GFM)を Org-mode ファイルに変換するスクリプト。`pandoc` で変換して、Org として扱いやすいように整え、`.docs/` に出力する。複数ファイルは、入力順に 1 つの Org にまとめる。要 `pandoc`(`brew install pandoc`)と `perl`。
+[.local/bin/md2org.sh](.local/bin/md2org.sh) は、Markdown(GFM)を Org-mode ファイルに変換するスクリプト。`pandoc` で変換して、Org として扱いやすいように整え、`<リポジトリ>/.docs/`(無ければカレントディレクトリ)に出力する。`.docs/` は git 管理外。複数ファイルは、入力順に 1 つの Org にまとめる。要 `pandoc`(`brew install pandoc`)と `perl`。
 
 ```bash
 md2org.sh README.md                                    # .docs/README.org へ出力
@@ -366,7 +355,7 @@ md2org.sh page.md -n                                   # 書き込まず統計(�
 - コードブロックの言語名は、Org の babel 名に寄せる(`assembly` → `asm`、`bash` / `shell` → `sh`)。言語指定のないコードは `text` にする。
 - pandoc が付ける `:PROPERTIES:` ドロワーを取り除き、見出しとコードブロックの前後に空行を入れる。
 - `--license FILE` で、末尾に「License」節としてライセンス全文を載せる(MIT のように、複製にライセンス表示を求めるものに使う)。
-- 翻訳はしない。`.docs/assembler-avr-tutorial.org` は、この変換のあとに、散文を日本語にしたもの。
+- 翻訳はしない。`assembler-avr-tutorial.org` は、この変換のあとに、散文を日本語にしたもの。
 - `-h` は使い方を表示して終了コード 99 で終わる。
 
 ---

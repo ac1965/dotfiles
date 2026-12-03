@@ -11,7 +11,6 @@ set -euo pipefail
 readonly DOTFILES=(
   .Brewfile
   .config
-  .docs
   .docker-alias
   .gitconfig_global
   .gitignore_global

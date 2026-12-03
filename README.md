@@ -16,6 +16,7 @@ Personal dotfiles for macOS (Apple Silicon / Intel), managed with Homebrew and G
   - [Emacs](#emacs)
   - [gen-commit-msg.sh(コミットメッセージ生成)](#gen-commit-msgshコミットメッセージ生成)
   - [git-bundle-create.zsh(Git bundle の作成)](#git-bundle-createzshgit-bundle-の作成)
+  - [proj-archive(Git プロジェクトの安全な削除と復元)](#proj-archivegit-プロジェクトの安全な削除と復元)
   - [star-sort.sh(GitHub の star の整理)](#star-sortshgithub-の-star-の整理)
   - [pdf2org.sh(PDF を Org に変換)](#pdf2orgshpdf-を-org-に変換)
   - [md2org.sh(Markdown を Org に変換)](#md2orgshmarkdown-を-org-に変換)
@@ -293,10 +294,32 @@ git-bundle-create.zsh -o ~/Backups/bundles ~/Projects/dotfiles ~/Projects/blog/m
 git-bundle-create.zsh -n ~/Projects/dotfiles                    # 作成せず対象と出力先だけ確認
 ```
 
-- 出力ファイル名は `<リポジトリ名>-YYYYMMDD-HHMMSS.bundle`。出力先は `-o DIR`、省略時は環境変数 `BUNDLE_DIR`、それも未設定ならカレントディレクトリ。
+- 出力ファイル名は `<リポジトリ名>-YYYYMMDD-HHMMSS.bundle`。出力先は `-o DIR`、省略時は環境変数 `BUNDLE_DIR`、それも未設定ならカレントディレクトリ。`.zshenv` が `BUNDLE_DIR` の既定値を iCloud Drive 配下(`~/Library/Mobile Documents/com~apple~CloudDocs/bundles`)にしているので、引数なしなら iCloud に出力され、新しい Mac へ同期される。履歴を含む大きなバイナリで private アーカイブには向かないため、別チャネルで運ぶ方針。
 - 復元は `git clone <file>.bundle <dir>`。
 - 複数指定時は、1 件失敗しても残りを処理し、失敗があれば終了コード 1 で終わる。コミットが無いリポジトリや Git リポジトリでないパスはスキップ(失敗扱い)する。
 - `-h` は使い方を表示して終了コード 99 で終わる(他のスクリプトと同じ)。
+
+### proj-archive(Git プロジェクトの安全な削除と復元)
+
+[.local/bin/proj-archive](.local/bin/proj-archive) は、`~/Projects` 直下の Git プロジェクトを、復元に必要な情報を残してから削除し、後で復元するスクリプト。履歴はリモートに任せ、リモートに無い無視ファイル(`.env` など)だけを手元に保存する。
+
+```bash
+proj-archive delete -n               # 全プロジェクトを検査し、削除できるものだけ表示(削除しない)
+proj-archive delete dotfiles         # 検査 → 記録 → ディレクトリ削除(名前は前方一致・大文字小文字無視)
+proj-archive delete -y               # 名前省略時の確認プロンプトを省略
+proj-archive restore dotfiles        # 記録から clone し、保存した無視ファイルを展開
+proj-archive list                    # 記録の一覧(削除済 / 復元済)
+```
+
+- `delete` は、リモートと完全に一致している場合だけ削除する。次のいずれかなら理由を表示して `SKIP` し、何も削除しない: `origin` が無い / fetch に失敗 / 未コミット・未追跡の変更 / stash / サブモジュール / detached HEAD / upstream 未設定 / リモートと不一致のブランチ。
+- 名前を省略すると `~/Projects` 内の Git リポジトリをすべて走査する。実削除は確認プロンプトを経る(`-y` で省略、`-n` は確認のみ)。`private` と `blog`、および `$ARCHIVE_DIR/exclude`(1行1名、`#` 以降はコメント)に書いた名前は対象外。
+- 保存する無視ファイルは、再生成できるもの(`node_modules`、`.venv`、`build`、`dist`、各種キャッシュなど)を除いて `extras.tar.xz` にまとめる。記録は `manifest`(clone 元・ブランチ・HEAD)、`extras.tar.xz`、`extras.list` で、保存先は `$ARCHIVE_DIR`(既定 `~/.local/share/proj-archive`)。`.env` など秘密が含まれうるため、権限は所有者のみにしている。
+- `restore` は `manifest` の clone 元・ブランチから `git clone` し、無視ファイルを展開する。リモートが記録より進んでいれば最新のまま残して注意を表示し、記録した HEAD がリモートから消えていれば警告する。記録は復元後も残る。
+- `PROJECTS_DIR`(対象の親ディレクトリ、既定 `~/Projects`)と `ARCHIVE_DIR` は環境変数で変更できる。
+
+> **Note — 新しい Mac への引き継ぎ** 記録(`$ARCHIVE_DIR`)は公開リポジトリの `dotfiles.zsh` の同期対象ではなく、private アーカイブ(`private/dotfiles.zsh` の `HOME_FILES` の `.local/share/proj-archive`)に含める。`private/dotfiles.zsh reverse` で取り込み、新しい Mac では `deploy` で戻したあと `proj-archive restore <名前>` で復元する。`.env` など秘密を含みうるため、`deploy` / `reverse` の後に権限を所有者のみ(`go-rwx`)へ絞り直す。記録の量だけアーカイブが大きくなる(目安: 記録 228MB で private 約 76MB → 約 300MB)ので、不要な記録は `~/.local/share/proj-archive/<名前>` を消して整理する。
+>
+> [git-bundle-create.zsh](#git-bundle-createzshgit-bundle-の作成) は履歴ごとの完全バックアップ(リモート不要)で、こちらは「リモートがある前提の安全な削除と復元」。用途が違うため統合していない。
 
 ### star-sort.sh(GitHub の star の整理)
 

@@ -11,6 +11,10 @@ export XDG_DATA_HOME=${XDG_DATA_HOME:-$HOME/.local/share}
 export XDG_CACHE_HOME=${XDG_CACHE_HOME:-$HOME/.cache}
 export ZDOTDIR=${ZDOTDIR:-$XDG_CONFIG_HOME/zsh}
 
+# git-bundle-create.zsh の出力先。iCloud Drive 配下に置き、別の Mac へ
+# 同期する(出力先が無ければスクリプトが作成する)。
+export BUNDLE_DIR=${BUNDLE_DIR:-"$HOME/Library/Mobile Documents/com~apple~CloudDocs/bundles"}
+
 # $ZDOTDIR/.zshenv is never picked up by zsh's own startup sequence
 # (ZDOTDIR isn't known until this file has already been chosen), so
 # chain into it explicitly now that ZDOTDIR is set.

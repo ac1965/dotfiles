@@ -436,6 +436,14 @@ Dock・Finder・トラックパッド等の `defaults` domain は [.local/bin/de
 - 対象ドメインの**名前**は公開リポジトリの [.config/macos-defaults/domains.txt](.config/macos-defaults/domains.txt) に列挙する(ドメイン名のみで実データは含まない。追加/削除は自由)。
 - 実データ(plist)は `~/.local/state/mac-defaults-backup/` にエクスポートされ、`private/dotfiles.zsh` の `HOME_FILES` 経由で private アーカイブに取り込まれる。Finder のサイドバーパスなど個人情報が混ざりうるため、公開リポジトリには置かない。
 
+**バックアップから復元までの流れ**
+
+1. `defaults.zsh backup-all` で、設定を `~/.local/state/mac-defaults-backup/` に plist として出力する。
+2. `cd private && zsh dotfiles.zsh reverse` で、`$HOME` から `private/` へ取り込む(このディレクトリは `HOME_FILES` に含まれるため一緒に取り込まれる)。
+3. `private/` を `tar` → `xz` → `encrypt` で暗号化し、`private.tar.xz.enc` にする(下の「アーカイブして暗号化」の手順)。
+4. 新しい Mac で `private.tar.xz.enc` を復号し、`cd private && zsh dotfiles.zsh deploy` で `$HOME` の同じ場所へ plist を戻す。
+5. `defaults.zsh restore-all` で設定に反映する(`bootstrap.zsh` ではステップ5として自動実行)。
+
 ```bash
 # バックアップ(private アーカイブを作り直す前に実行)
 zsh .local/bin/defaults.zsh backup-all

@@ -116,6 +116,8 @@
 .local/bin/aider
 .local/bin/bagoup
 .local/bin/claude
+.local/bin/hugo
+.local/bin/hugo.bak
 .viminfo
 .markdown-preview.html
 .vimperator/.vimperator*

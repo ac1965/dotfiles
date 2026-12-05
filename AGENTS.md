@@ -51,6 +51,36 @@ macOS クリーンインストール直後のフルセットアップは `bootst
 - 引数パースは `case` ベース、`-h/--help` と `-n/--dry-run` を用意するものが多い。
 - 新規スクリプトを追加したら実行権限を付与し（`chmod +x`）、`.gitignore` の `.local/bin/*.sh` 等の許可ルールに引っかかることを確認する。
 
+## Emacs デーモン（launchd 常駐）
+
+Emacs は launchd の LaunchAgent `~/Library/LaunchAgents/com.ac1965.emacs-daemon.plist` で `~/.local/bin/emacs --fg-daemon` を常駐させている。plist 自体はこのリポジトリにも `~/.emacs.d` にも無く（`git ls-files` に無く、`dotfiles.zsh` の deploy 対象でもない）、`~/Library/LaunchAgents` に直接置かれた手作業のファイルで、バックアップもない。リポジトリにあるのは切り替え用の `.local/bin/toggle-emacs-daemon.sh` だけ（plist が無いと「plist が見つかりません」と通知して終了する）。そのため、plist を削除・退避すると deploy では復元できない。
+
+macOS Ventura 以降は、LaunchAgent が新しく登録されると「アプリのバックグラウンドでのアクティビティ “emacs” はバックグラウンドで実行できます」という通知が出る。エラーではなく、常駐項目の登録を知らせるだけの通知。オン/オフは システム設定 → 一般 → ログイン項目と機能拡張 でも切り替えられる。
+
+plist の要点:
+
+- `RunAtLoad=true`: ログイン時に自動起動する。
+- `KeepAlive` は `SuccessfulExit=false`: 異常終了のときだけ再起動する。ログは `~/.emacs.d/.var/log/emacs-daemon{,.err}.log`。
+
+### 止め方・起動の仕方
+
+- **切り替え（推奨）**: `~/.local/bin/toggle-emacs-daemon.sh`。稼働中なら停止、停止中なら起動し、結果を通知で知らせる。
+  - 停止は `launchctl bootout gui/$(id -u) <plist>`、起動は `launchctl bootstrap gui/$(id -u) <plist>`。`bootout` はジョブ定義ごと launchd から外すので、`KeepAlive` による自動復帰は起きない。
+  - 一時的な停止であり、次回ログイン時は `RunAtLoad` で再び起動する。
+- **状態確認**: `launchctl print gui/$(id -u)/com.ac1965.emacs-daemon`
+- **自動起動もやめる**: 先に `bootout` で止めてから、plist を削除せず `.disabled` に退避する（復元元が無いので、削除する前に必ずバックアップを取る）。
+
+```sh
+launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.ac1965.emacs-daemon.plist
+mv ~/Library/LaunchAgents/com.ac1965.emacs-daemon.plist ~/Library/LaunchAgents/com.ac1965.emacs-daemon.plist.disabled
+```
+
+### 注意
+
+- **`kill` や `launchctl kickstart/kill` で止めない**: SIGTERM 相当の停止は異常終了とみなされ、`KeepAlive` で即座に再起動される。
+- 停止中は `emacsclient` がデーモンに接続できない。
+- エージェントは、ユーザーの指示なしにデーモンを止めたり plist を変更したりしない。
+
 ## `private/` ディレクトリと暗号化アーカイブ
 
 個人情報は `private.tar.xz.enc`（AES-256-CBC, PBKDF2）として管理し、**このリポジトリには含めない**（`.gitignore` で除外済み・86MB 超のバイナリ）。`private/dotfiles.zsh` が同様の deploy/reverse を private アーカイブ展開先に対して行う。エージェントは `private/` 配下の復号済みファイルや `.gnupg` のようなランタイム鍵ディレクトリを **読む・コミットする対象にしない**。`.gnupg` は永続鍵とプロセス生存期間限定のランタイムファイル（`.#lk*`, `S.gpg-agent*`, `random_seed` 等）が混在しており、後者を巻き込むと stale lock で `gpg` がタイムアウトする既知の問題があるため特に注意（README.md 参照）。

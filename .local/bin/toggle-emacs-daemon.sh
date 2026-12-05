@@ -20,6 +20,10 @@ if [ ! -f "$PLIST" ]; then
   exit 1
 fi
 
+# plist の StandardOutPath/StandardErrorPath の親ディレクトリは launchd が作らない。
+# 無いと daemon が起動しないことがあるため、起動前に必ず作る。
+mkdir -p -- "$HOME/.emacs.d/.var/log"
+
 if launchctl print "${DOMAIN}/${LABEL}" >/dev/null 2>&1; then
   # 稼働中 → 停止
   launchctl bootout "${DOMAIN}" "${PLIST}"

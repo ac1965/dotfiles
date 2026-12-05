@@ -53,7 +53,9 @@ macOS クリーンインストール直後のフルセットアップは `bootst
 
 ## Emacs デーモン（launchd 常駐）
 
-Emacs は launchd の LaunchAgent `~/Library/LaunchAgents/com.ac1965.emacs-daemon.plist` で `~/.local/bin/emacs --fg-daemon` を常駐させている。plist 自体はこのリポジトリにも `~/.emacs.d` にも無く（`git ls-files` に無く、`dotfiles.zsh` の deploy 対象でもない）、`~/Library/LaunchAgents` に直接置かれた手作業のファイルで、バックアップもない。リポジトリにあるのは切り替え用の `.local/bin/toggle-emacs-daemon.sh` だけ（plist が無いと「plist が見つかりません」と通知して終了する）。そのため、plist を削除・退避すると deploy では復元できない。
+Emacs は launchd の LaunchAgent `~/Library/LaunchAgents/com.ac1965.emacs-daemon.plist` で `~/.local/bin/emacs --fg-daemon` を常駐させている。plist は個人設定なのでこのリポジトリではなく、暗号化アーカイブ `private.tar.xz.enc` の `private/Library/LaunchAgents/com.ac1965.emacs-daemon.plist` で管理する（`private/dotfiles.zsh` の `HOME_FILES` に登録済み。この `dotfiles.zsh` の deploy 対象ではない）。復元は `bootstrap.zsh --with-private` か `cd private && zsh dotfiles.zsh deploy`。plist を変更したら `~/Library/LaunchAgents` を直接直すのではなく、private 側にも反映して再アーカイブする（`private-archive.zsh`）。リポジトリにあるのは切り替え用の `.local/bin/toggle-emacs-daemon.sh` だけ（plist が無いと「plist が見つかりません」と通知して終了する）。
+
+deploy は plist を置くだけで launchd には登録しない。更新後は toggle を2回（停止→起動）実行する。クリーンインストール後は次回ログインで `RunAtLoad` により起動する。
 
 macOS Ventura 以降は、LaunchAgent が新しく登録されると「アプリのバックグラウンドでのアクティビティ “emacs” はバックグラウンドで実行できます」という通知が出る。エラーではなく、常駐項目の登録を知らせるだけの通知。オン/オフは システム設定 → 一般 → ログイン項目と機能拡張 でも切り替えられる。
 
@@ -68,7 +70,7 @@ plist の要点:
   - 停止は `launchctl bootout gui/$(id -u) <plist>`、起動は `launchctl bootstrap gui/$(id -u) <plist>`。`bootout` はジョブ定義ごと launchd から外すので、`KeepAlive` による自動復帰は起きない。
   - 一時的な停止であり、次回ログイン時は `RunAtLoad` で再び起動する。
 - **状態確認**: `launchctl print gui/$(id -u)/com.ac1965.emacs-daemon`
-- **自動起動もやめる**: 先に `bootout` で止めてから、plist を削除せず `.disabled` に退避する（復元元が無いので、削除する前に必ずバックアップを取る）。
+- **自動起動もやめる**: 先に `bootout` で止めてから、plist を削除せず `.disabled` に退避する（復元元は private のアーカイブ。private 側に反映済みか確認してから削除する）。
 
 ```sh
 launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.ac1965.emacs-daemon.plist
@@ -79,6 +81,7 @@ mv ~/Library/LaunchAgents/com.ac1965.emacs-daemon.plist ~/Library/LaunchAgents/c
 
 - **`kill` や `launchctl kickstart/kill` で止めない**: SIGTERM 相当の停止は異常終了とみなされ、`KeepAlive` で即座に再起動される。
 - 停止中は `emacsclient` がデーモンに接続できない。
+- **ログ出力先 `~/.emacs.d/.var/log/` は launchd が作らない**: 無いとデーモンが起動せず、`launchctl print` で `state = not running` のままになったことがある（ディレクトリを `mkdir -p` で作ってから `launchctl kickstart gui/$(id -u)/com.ac1965.emacs-daemon` で起動できた）。クリーンインストール後や `.emacs.d/.var` を消した後は、先にディレクトリを作る。起動確認は `emacsclient -e t` が `t` を返すこと。
 - エージェントは、ユーザーの指示なしにデーモンを止めたり plist を変更したりしない。
 
 ## `private/` ディレクトリと暗号化アーカイブ

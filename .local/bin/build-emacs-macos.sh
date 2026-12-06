@@ -286,9 +286,13 @@ require_cmd pkg-config
 require_cmd xcrun
 require_cmd clang
 
+# gcc: libgccjit が JIT のコードを組み立てるときに、gcc のドライバと
+# libemutls_w（gcc の formula にある）を使う。無いと configure の libgccjit の
+# テストが "ld: library 'emutls_w' not found" で失敗する
+# （gcc を入れていない新しい Mac や GitHub Actions の runner で起きる）。
 BREW_FORMULAS=(
 	autoconf texinfo pkg-config
-	libgccjit gnutls jansson libxml2
+	gcc libgccjit gnutls jansson libxml2
 	tree-sitter gmp
 )
 

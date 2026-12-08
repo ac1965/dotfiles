@@ -3,6 +3,12 @@ tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
 tap "jorgelbg/tap"
 tap "laishulu/homebrew"
 tap "nikitabobko/tap"
+# GNU multiple precision arithmetic library
+brew "gmp"
+# Static analysis and lint tool, for (ba)sh scripts
+brew "shellcheck"
+# Static checker for GitHub Actions workflow files
+brew "actionlint"
 # Simple, modern, secure file encryption
 brew "age"
 # Asciicast to GIF converter
@@ -29,8 +35,6 @@ brew "bear"
 brew "libxrender"
 # Record CDs in Disk-At-Once mode
 brew "cdrdao"
-# GNU multiple precision arithmetic library
-brew "gmp"
 # C library for multiple-precision floating-point computations
 brew "mpfr"
 # C library for the arithmetic of high precision complex numbers
@@ -113,8 +117,6 @@ brew "grype"
 brew "gtk+3"
 # Smarter Dockerfile linter to validate best practices
 brew "hadolint"
-# Configurable static site generator
-brew "hugo"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
 # Cryptography and SSL/TLS Toolkit
@@ -283,27 +285,44 @@ brew "watchexec"
 brew "wget"
 # Generate your Xcode project from a spec file and your folder structure
 brew "xcodegen"
+# Linter for YAML files
+brew "yamllint"
 # General-purpose lossless data-compression library
 brew "zlib"
 # AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace", trusted: true
 # Utility that prevents the system from going to sleep
 cask "caffeine"
+# Monospaced coding typeface with ligatures and Nerd Fonts icons
 cask "font-cascadia-code-nf"
+# Monospaced coding typeface with ligatures for programming operators
 cask "font-fira-code"
+# Japanese Hack variant with Nerd Fonts icons
 cask "font-hackgen-nerd"
+# Iosevka patched with Nerd Fonts developer icons
 cask "font-iosevka-nerd-font"
+# Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
+# Display typeface by Font Diner
 cask "font-jolly-lodger"
+# Monospaced Meslo font with icons for the Powerlevel10k shell prompt
 cask "font-meslo-for-powerlevel10k"
+# Colour font for Unicode emoji
 cask "font-noto-color-emoji"
+# Sans serif typeface for Chinese, Japanese and Korean
 cask "font-noto-sans-cjk"
+# Sans serif typeface for Japanese
 cask "font-noto-sans-jp"
+# Supplementary Noto font for pictographs, dingbats and other Unicode symbols
 cask "font-noto-sans-symbols-2"
+# Roboto Mono patched with Nerd Fonts developer icons
 cask "font-roboto-mono-nerd-font"
+# Monospaced Adobe typeface designed for coding
 cask "font-source-code-pro"
 # Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
+# Open-source keystroke visualiser
+cask "keycastr"
 # Free cross-platform office suite, fresh version
 cask "libreoffice"
 # Full TeX Live distribution without GUI applications

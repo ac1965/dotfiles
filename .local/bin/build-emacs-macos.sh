@@ -649,6 +649,33 @@ if ! "$BUILD_DIR/bin/emacs" -Q --batch \
 fi
 
 # ============================================================
+# Restart the Emacs daemon
+# ============================================================
+#
+# 古い本体のまま動き続ける daemon は、native-comp の保存先
+# (eln-cache/<version>-<hash>/) の名前が新しい本体と食い違う。
+# その状態で advice を付けると、食い違った subr--trampoline-*.eln が作られ、
+# "eln file inconsistent with current runtime configuration" で失敗する。
+# ビルドのたびに launchd の daemon を新しい本体で起動し直す。
+# daemon が無い、または再起動に失敗しても、ビルド自体は失敗にしない。
+
+DAEMON_LABEL="com.ac1965.emacs-daemon"
+DAEMON_TARGET="gui/$(id -u)/$DAEMON_LABEL"
+
+heading "Restarting Emacs daemon ($DAEMON_LABEL)"
+
+if launchctl print "$DAEMON_TARGET" >/dev/null 2>&1; then
+	if launchctl kickstart -k "$DAEMON_TARGET"; then
+		echo "restarted: $DAEMON_TARGET"
+	else
+		echo "⚠️  daemon restart failed: $DAEMON_TARGET" >&2
+		echo "    手で再起動してください: launchctl kickstart -k $DAEMON_TARGET" >&2
+	fi
+else
+	echo "skip: $DAEMON_LABEL は launchd に登録されていません"
+fi
+
+# ============================================================
 # Summary
 # ============================================================
 

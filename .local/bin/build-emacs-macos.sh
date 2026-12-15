@@ -361,6 +361,9 @@ SRC_DIR="$REPO_DIR"
 
 if [[ -d "$SRC_DIR/.git" ]]; then
 	cd "$SRC_DIR"
+	# ソースは常にきれいに保つ方針。追跡ファイルの削除・変更が残っていると
+	# pull --rebase が失敗するため、先に HEAD へ戻す (無視ファイルは後段の clean が掃除する)
+	git reset --hard HEAD
 	git pull --rebase
 else
 	git clone "$SRC_REPO" "$SRC_DIR"

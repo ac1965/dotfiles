@@ -679,6 +679,17 @@ else
 fi
 
 # ============================================================
+# Cleanup (正常終了時のみ obj dir を削除する。
+# ここに来るのは全工程が成功した場合だけ。失敗時は調査用に残す)
+# ============================================================
+
+heading "Removing obj dir"
+
+cd "$SRC_DIR"
+rm -rf "$OBJ_DIR"
+echo "removed: $OBJ_DIR"
+
+# ============================================================
 # Summary
 # ============================================================
 
@@ -688,7 +699,7 @@ echo "Build complete"
 echo "Arch:        $ARCH"
 echo "CC:          $CC"
 echo "Repository:  $REPO_DIR   (source, unmodified by build)"
-echo "Obj dir:     $OBJ_DIR   (rebuilt from scratch every run)"
+echo "Obj dir:     $OBJ_DIR   (removed after successful build)"
 echo "Prefix:      $BUILD_DIR"
 echo "App bundle:  $APP_DST"
 echo "CLI wrapper: $BUILD_DIR/bin/emacs -> $APP_DST/Contents/MacOS/Emacs"

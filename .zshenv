@@ -15,6 +15,10 @@ export ZDOTDIR=${ZDOTDIR:-$XDG_CONFIG_HOME/zsh}
 # 同期する(出力先が無ければスクリプトが作成する)。
 export BUNDLE_DIR=${BUNDLE_DIR:-"$HOME/Library/Mobile Documents/com~apple~CloudDocs/bundles"}
 
+# proj-archive の記録(clone 元・無視ファイルのアーカイブ)の保存先。
+# iCloud Drive 配下に置き、別の Mac へ同期する。値は proj-archive の既定と同じ。
+export ARCHIVE_DIR=${ARCHIVE_DIR:-"$HOME/Library/Mobile Documents/com~apple~CloudDocs/proj-archive"}
+
 # $ZDOTDIR/.zshenv is never picked up by zsh's own startup sequence
 # (ZDOTDIR isn't known until this file has already been chosen), so
 # chain into it explicitly now that ZDOTDIR is set.

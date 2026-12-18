@@ -314,11 +314,11 @@ proj-archive list                    # 記録の一覧(削除済 / 復元済)
 
 - `delete` は、リモートと完全に一致している場合だけ削除する。次のいずれかなら理由を表示して `SKIP` し、何も削除しない: `origin` が無い / fetch に失敗 / 未コミット・未追跡の変更 / stash / サブモジュール / detached HEAD / upstream 未設定 / リモートと不一致のブランチ。
 - 名前を省略すると `~/Projects` 内の Git リポジトリをすべて走査する。実削除は確認プロンプトを経る(`-y` で省略、`-n` は確認のみ)。`private` と `blog`、および `$ARCHIVE_DIR/exclude`(1行1名、`#` 以降はコメント)に書いた名前は対象外。
-- 保存する無視ファイルは、再生成できるもの(`node_modules`、`.venv`、`build`、`dist`、各種キャッシュなど)を除いて `extras.tar.xz` にまとめる。記録は `manifest`(clone 元・ブランチ・HEAD)、`extras.tar.xz`、`extras.list` で、保存先は `$ARCHIVE_DIR`(既定 `~/.local/share/proj-archive`)。`.env` など秘密が含まれうるため、権限は所有者のみにしている。
+- 保存する無視ファイルは、再生成できるもの(`node_modules`、`.venv`、`build`、`dist`、各種キャッシュなど)を除いて `extras.tar.xz` にまとめる。記録は `manifest`(clone 元・ブランチ・HEAD)、`extras.tar.xz`、`extras.list` で、保存先は `$ARCHIVE_DIR`(既定は iCloud Drive 配下の `~/Library/Mobile Documents/com~apple~CloudDocs/proj-archive`。`.zshenv` で設定)。`.env` など秘密が含まれうるため、権限は所有者のみにしている。
 - `restore` は `manifest` の clone 元・ブランチから `git clone` し、無視ファイルを展開する。リモートが記録より進んでいれば最新のまま残して注意を表示し、記録した HEAD がリモートから消えていれば警告する。記録は復元後も残る。
 - `PROJECTS_DIR`(対象の親ディレクトリ、既定 `~/Projects`)と `ARCHIVE_DIR` は環境変数で変更できる。
 
-> **Note — 新しい Mac への引き継ぎ** 記録(`$ARCHIVE_DIR`)は公開リポジトリの `dotfiles.zsh` の同期対象ではなく、private アーカイブ(`private/dotfiles.zsh` の `HOME_FILES` の `.local/share/proj-archive`)に含める。`private/dotfiles.zsh reverse` で取り込み、新しい Mac では `deploy` で戻したあと `proj-archive restore <名前>` で復元する。`.env` など秘密を含みうるため、`deploy` / `reverse` の後に権限を所有者のみ(`go-rwx`)へ絞り直す。記録の量だけアーカイブが大きくなる(目安: 記録 228MB で private 約 76MB → 約 300MB)ので、不要な記録は `~/.local/share/proj-archive/<名前>` を消して整理する。
+> **Note — 新しい Mac への引き継ぎ** 記録(`$ARCHIVE_DIR`)は iCloud Drive 配下にあるので、新しい Mac には iCloud の同期で届く。同期が終わったら、そのまま `proj-archive restore <名前>` で復元する。`.env` など秘密を含みうるため、iCloud 側でもディレクトリの権限は所有者のみ(700)にしてある。記録は約 500MB あるので、不要な記録は `$ARCHIVE_DIR/<名前>` を消して整理する。旧保存先 `~/.local/share/proj-archive` は 2026-12-18 に iCloud へ移した(private アーカイブの `HOME_FILES` に同パスが残っていれば、取り除く)。
 >
 > [git-bundle-create.zsh](#git-bundle-createzshgit-bundle-の作成) は履歴ごとの完全バックアップ(リモート不要)で、こちらは「リモートがある前提の安全な削除と復元」。用途が違うため統合していない。
 

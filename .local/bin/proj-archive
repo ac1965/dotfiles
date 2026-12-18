@@ -13,13 +13,13 @@
 #
 # 環境変数:
 #   PROJECTS_DIR  対象の親ディレクトリ (既定: ~/Projects)
-#   ARCHIVE_DIR   記録の保存先        (既定: ~/.local/share/proj-archive)
+#   ARCHIVE_DIR   記録の保存先        (既定: ~/Library/Mobile Documents/com~apple~CloudDocs/proj-archive)
 set -euo pipefail
 # 記録(無視ファイルのアーカイブには .env など秘密が含まれうる)を他ユーザーに読ませない
 umask 077
 
 PROJECTS_DIR="${PROJECTS_DIR:-$HOME/Projects}"
-ARCHIVE_DIR="${ARCHIVE_DIR:-$HOME/.local/share/proj-archive}"
+ARCHIVE_DIR="${ARCHIVE_DIR:-$HOME/Library/Mobile Documents/com~apple~CloudDocs/proj-archive}"
 
 # 再生成できるため保存しない無視ファイルの basename パターン
 REGEN_RE='^(\.build|build|dist|node_modules|\.venv.*|venv|__pycache__|\.mypy_cache|\.pytest_cache|\.ruff_cache|\.astro|\.swiftpm|\.DS_Store|.*\.egg-info|\.cache|\.aider.*)$'

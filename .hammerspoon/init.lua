@@ -11,8 +11,8 @@
 --   N          次のモニターへ送る *
 --   0          アプリを定位置に並べる
 --   A          アプリ起動。続けて E Emacs / S Safari / T iTerm / M Music
---   W          仕事をまとめて開く (Safari / iTerm / Emacs の gtd.org)
---   H          趣味をまとめて開く (Music / Emacs の hobby.org)
+--   W          デスクトップ 1 で仕事を開く (Safari / iTerm / Emacs の gtd.org)
+--   H          デスクトップ 2 で趣味を開く (Music / Emacs の hobby.org)
 --   E          Emacs。続けて A アジェンダ / C キャプチャ / J 日誌 / R org-roam /
 --              P プロジェクト / D org の Dired
 --   O          音声の出力先を選ぶ

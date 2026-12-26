@@ -1,6 +1,7 @@
 -- アプリの起動と切り替え。起動済みなら前面に出し、二重には起動しない
 local settings = require("config.settings")
 local log = require("lib.util").logger("launcher")
+local spaces = require("modules.spaces")
 
 local M = {}
 M.tasks = {}   -- 実行中の hs.task を保持する (保持しないと途中で止まることがある)
@@ -21,15 +22,24 @@ end
 -- デーモンのウィンドウを持たないフレームや子フレームは除いて、1 つ選んで前面に出す
 local FOCUS = [[(let ((f (seq-find (lambda (f) (and (display-graphic-p f) (not (frame-parent f)))) (frame-list)))) (when f (select-frame-set-input-focus f) %s t))]]
 
+-- ワークスペース専用のフレームを選ぶ式。hs-workspace という目印で見分ける。
+-- なければ、今のデスクトップに作る。claim は、開いたばかりのフレームに目印を付ける
+local WORKSPACE_FRAME = [[(let ((f (or (seq-find (lambda (f) (equal (frame-parameter f 'hs-workspace) "%s")) (frame-list)) %s))) (when f (select-frame-set-input-focus f) %s t))]]
+local NEW_FRAME = [[(make-frame '((window-system . ns) (hs-workspace . "%s")))]]
+local CLAIM_FRAME = [[(let ((g (seq-find (lambda (f) (and (display-graphic-p f) (not (frame-parent f)))) (frame-list)))) (when g (set-frame-parameter g 'hs-workspace "%s") g))]]
+
 -- file があれば開き、form があれば実行する式を作る。
 -- form は入力を待つことがあるので、emacsclient を待たせないように少し後で実行する
-local function focusForm(file, form)
+local function focusForm(file, form, tag, claim)
   local body = ""
   if file then
     local quoted = file:gsub("\\", "\\\\"):gsub('"', '\\"')
     body = ('(with-selected-window (frame-selected-window f) (find-file "%s"))'):format(quoted)
   elseif form then
     body = ("(run-at-time 0.1 nil (lambda () %s))"):format(form)
+  end
+  if tag then
+    return WORKSPACE_FRAME:format(tag, (claim and CLAIM_FRAME or NEW_FRAME):format(tag), body)
   end
   return FOCUS:format(body)
 end
@@ -40,18 +50,19 @@ local function activateEmacs()
 end
 
 -- フレームがなければ開く。retried は、開いたあとの 2 回目かどうか
-local function openEmacs(file, form, retried)
+local function openEmacs(file, form, retried, tag)
   local cfg = settings.emacs
   local function fail(detail)
     log.ef("Emacs を開けません: %s", detail)
     hs.alert.show("Emacs を開けません (Console を確認)")
   end
-  run("Emacs", cfg.client, { "-e", focusForm(file, form) }, function(code, out, err)
+  run("Emacs", cfg.client, { "-e", focusForm(file, form, tag, retried) }, function(code, out, err)
     if code == 0 and out:match("^t") then return activateEmacs() end
     if retried then return fail(err) end
-    run("Emacs", cfg.openScript, { file }, function(c, _, e)
+    run("Emacs", cfg.openScript, { not tag and file or nil }, function(c, _, e)
       if c ~= 0 then return fail(e) end
-      if form then openEmacs(nil, form, true) end   -- 開いたフレームで実行する
+      -- 開いたフレームで実行する。専用フレームは、目印を付けてからファイルを開く
+      if form or tag then openEmacs(file, form, true, tag) end
     end)
   end)
 end
@@ -79,15 +90,38 @@ function M.open(app)
   end
 end
 
--- ワークスペースの items を上から順に開く
+-- ワークスペースの 1 件を、デスクトップ space に開く。
+-- 別のデスクトップのウィンドウを前面に出すと画面が移ってしまうので、先に場所を調べる
+local function openOn(item, ws, space)
+  return function()
+    if item.emacs then return openEmacs(item.file, nil, false, ws.key) end
+    local app = hs.application.get(item.bundleID)
+    if not app or spaces.whereIs(app, space) ~= "elsewhere" then return M.open(item)() end
+    if not item.newWindow then
+      hs.alert.show(item.name .. " のウィンドウは別のデスクトップにあります", 4)
+      return
+    end
+    local ok, _, err = hs.osascript.applescript(item.newWindow)
+    if not ok then
+      log.ef("新しいウィンドウを作れません: %s\n%s", item.name, hs.inspect(err))
+      hs.alert.show(item.name .. " の新しいウィンドウを作れません")
+      return
+    end
+    M.activateTimer = hs.timer.doAfter(0.5, function() app:activate() end)
+  end
+end
+
+-- デスクトップに移ってから、ワークスペースの items を上から順に開く
 function M.openWorkspace(ws)
   return function()
     log.f("ワークスペースを開きます: %s", ws.name)
-    hs.alert.show(ws.name .. " を開きます")
-    M.timers = {}
-    for i, item in ipairs(ws.items) do
-      M.timers[i] = hs.timer.doAfter((i - 1) * settings.workspaceDelay, M.open(item))
-    end
+    spaces.go(ws.desktop, function(space)
+      hs.alert.show(ws.name .. " を開きます")
+      M.timers = {}
+      for i, item in ipairs(ws.items) do
+        M.timers[i] = hs.timer.doAfter((i - 1) * settings.workspaceDelay, openOn(item, ws, space))
+      end
+    end)
   end
 end
 

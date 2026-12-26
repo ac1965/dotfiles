@@ -17,20 +17,25 @@ return {
   },
 
   -- 呼び出し → key でまとめて開く。items は上から順に開き、最後のものが前面になる
+  --   desktop   : 開くデスクトップの番号 (主モニターの左から数える)
+  --   newWindow : 別のデスクトップにしかウィンドウがないとき、ここに新しく作る AppleScript
   --   dir  : そのアプリが起動していないときだけ、このディレクトリを開いて起動する
   --   file : Emacs で開くファイル (なければ、保存したときに作られる)
   workspaces = {
-    { key = "w", name = "仕事", items = {
-      { name = "Safari", bundleID = "com.apple.Safari" },
-      { name = "iTerm",  bundleID = "com.googlecode.iterm2", dir = HOME .. "/Projects" },
+    { key = "w", name = "仕事", desktop = 1, items = {
+      { name = "Safari", bundleID = "com.apple.Safari",
+        newWindow = 'tell application id "com.apple.Safari" to make new document' },
+      { name = "iTerm",  bundleID = "com.googlecode.iterm2", dir = HOME .. "/Projects",
+        newWindow = 'tell application id "com.googlecode.iterm2" to create window with default profile' },
       { name = "Emacs",  emacs = true, file = ORG .. "/gtd.org" },
     } },
-    { key = "h", name = "趣味", items = {
+    { key = "h", name = "趣味", desktop = 2, items = {
       { name = "Music",  bundleID = "com.apple.Music" },
       { name = "Emacs",  emacs = true, file = ORG .. "/hobby.org" },   -- 読書・音楽・ウイスキーの記録
     } },
   },
   workspaceDelay = 1.0,       -- 次のアプリを開くまでの秒数
+  spaceSwitchDelay = 0.6,     -- デスクトップを 1 つ移るたびに待つ秒数
 
   emacs = {
     client = HOME .. "/.local/bin/emacsclient",

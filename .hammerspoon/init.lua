@@ -1,18 +1,21 @@
 -- Hammerspoon の設定 (~/.hammerspoon/init.lua)
 --
--- 修飾キーは Ctrl + Option + Cmd にそろえる (以下 hyper)。理由:
---   - Ctrl + Option は Emacs の C-M- と重なる (C-M-f, C-M-v, C-M-<left> など)
---   - Ctrl + Cmd は Emacs の C-s- と重なる (C-s-<up>/<down>)
+-- ウィンドウ操作は「呼び出し方式」。Ctrl + Cmd + ; を 1 回押してから、
+-- 次のキーを単独で押す。常に押さえるキーがなく、Emacs のキー操作とも重ならない。
 --
---   hyper + 矢印       左半分 / 右半分 / 上半分 / 下半分
---   hyper + [ ]        幅を狭くする / 広くする
---   hyper + G / S      グリッドで配置 / 最寄りのマス目へ
---   hyper + 1 2 3      左から数えたモニターへ送る
---   hyper + N          次のモニターへ送る
---   hyper + 0          アプリを定位置に並べる
---   hyper + V          クリップボード履歴
---   hyper + T          クリップボード整形
---   Ctrl + Cmd + 左右  隣のデスクトップへ送り、一緒に移る
+--   矢印       左半分 / 右半分 / 上半分 / 下半分 *
+--   [ ]        幅を狭くする / 広くする *
+--   G / S      グリッドで配置 / 最寄りのマス目へ
+--   1 2 3      左から数えたモニターへ送る
+--   N          次のモニターへ送る *
+--   0          アプリを定位置に並べる
+--   V          クリップボード履歴
+--   T          クリップボード整形
+--   Esc        やめる
+--
+-- * の操作は続けて押せる。3 秒間何も押さないと自動で終わる。
+--
+-- これとは別に、Ctrl + Cmd + 左右矢印で、隣のデスクトップへ送り、一緒に移る。
 --
 -- 前提: Hammerspoon にアクセシビリティの許可があること。
 -- デスクトップの移動は、Mission Control の「左右の操作スペースに移動」が
@@ -21,7 +24,6 @@
 -- ログイン時に Hammerspoon を自動起動する
 hs.autoLaunch(true)
 
-local hyper = { "ctrl", "alt", "cmd" }
 hs.window.animationDuration = 0
 
 local function withWindow(fn)
@@ -31,6 +33,36 @@ local function withWindow(fn)
   end
 end
 
+---------------------------------------------------------------- 呼び出し
+local TIMEOUT = 3   -- 何も押さないと終わるまでの秒数
+local leader = hs.hotkey.modal.new({ "ctrl", "cmd" }, ";")
+local idleTimer, hint
+
+local function restartTimer()
+  if idleTimer then idleTimer:stop() end
+  idleTimer = hs.timer.doAfter(TIMEOUT, function() leader:exit() end)
+end
+
+function leader:entered()
+  hint = hs.alert.show("矢印 [ ] 配置 / G S / 1 2 3 N / 0 / V T / Esc", true)
+  restartTimer()
+end
+
+function leader:exited()
+  if idleTimer then idleTimer:stop() end
+  if hint then hs.alert.closeSpecific(hint) end
+end
+
+-- stay が true のキーは、押したあとも続けて操作できる
+local function bindKey(key, fn, stay)
+  leader:bind({}, key, function()
+    if stay then restartTimer() else leader:exit() end
+    fn()
+  end)
+end
+
+leader:bind({}, "escape", function() leader:exit() end)
+
 ---------------------------------------------------------------- 半分配置
 local halves = {
   left  = {0,   0,   0.5, 1},
@@ -39,9 +71,9 @@ local halves = {
   down  = {0,   0.5, 1,   0.5},
 }
 for key, u in pairs(halves) do
-  hs.hotkey.bind(hyper, key, withWindow(function(win)
+  bindKey(key, withWindow(function(win)
     win:moveToUnit({x = u[1], y = u[2], w = u[3], h = u[4]})
-  end))
+  end), true)
 end
 
 ---------------------------------------------------------------- 幅をずらす
@@ -59,14 +91,14 @@ local function resizeWidth(dir)
     win:setFrame(f)
   end)
 end
-hs.hotkey.bind(hyper, "[", resizeWidth(-1))
-hs.hotkey.bind(hyper, "]", resizeWidth(1))
+bindKey("[", resizeWidth(-1), true)
+bindKey("]", resizeWidth(1), true)
 
 ---------------------------------------------------------------- グリッド
 hs.grid.setGrid("6x4")       -- 横6 x 縦4
 hs.grid.setMargins({0, 0})
-hs.hotkey.bind(hyper, "g", function() hs.grid.show() end)          -- マス目を選んで配置
-hs.hotkey.bind(hyper, "s", withWindow(function(win) hs.grid.snap(win) end)) -- 最寄りのマス目へ
+bindKey("g", function() hs.grid.show() end)          -- マス目を選んで配置
+bindKey("s", withWindow(function(win) hs.grid.snap(win) end)) -- 最寄りのマス目へ
 
 ---------------------------------------------------------------- モニター
 -- 左から順に 1, 2, 3
@@ -77,15 +109,15 @@ local function screensByX()
 end
 
 for i = 1, 3 do
-  hs.hotkey.bind(hyper, tostring(i), withWindow(function(win)
+  bindKey(tostring(i), withWindow(function(win)
     local scr = screensByX()[i]
     if scr then win:moveToScreen(scr, false, true)
     else hs.alert.show("モニター" .. i .. "はありません") end
   end))
 end
-hs.hotkey.bind(hyper, "n", withWindow(function(win)
+bindKey("n", withWindow(function(win)
   win:moveToScreen(win:screen():next(), false, true)
-end))
+end), true)
 
 -- アプリごとの定位置。{アプリ名, モニター番号, 位置} を自分の環境に合わせて編集
 local placements = {
@@ -93,7 +125,7 @@ local placements = {
   {"Safari",        1, hs.layout.right50},
   {"Google Chrome", 2, hs.layout.maximized},
 }
-hs.hotkey.bind(hyper, "0", function()
+bindKey("0", function()
   local screens, layout = screensByX(), {}
   for _, p in ipairs(placements) do
     local scr = screens[p[2]] or hs.screen.primaryScreen()
@@ -197,7 +229,7 @@ local historyChooser = hs.chooser.new(function(choice)
   hs.timer.doAfter(0.2, function() hs.eventtap.keyStroke({"cmd"}, "v") end)
 end)
 
-hs.hotkey.bind(hyper, "v", function()
+bindKey("v", function()
   local choices = {}
   for i, text in ipairs(history) do
     choices[i] = {text = preview(text), subText = #text .. " bytes", index = i}
@@ -255,7 +287,7 @@ local formatChooser = hs.chooser.new(function(choice)
   hs.alert.show("整形しました。⌘Vで貼り付けできます")
 end)
 
-hs.hotkey.bind(hyper, "t", function()
+bindKey("t", function()
   local choices = {}
   for i, f in ipairs(formatters) do choices[i] = {text = f.text, index = i} end
   formatChooser:choices(choices)

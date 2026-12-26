@@ -34,7 +34,7 @@ macOS primitive(macOS が標準で持つウィンドウ・Space・Mission Contro
 
 ### ウィンドウ操作(Hammerspoon)
 
-ウィンドウの配置や隣のデスクトップへの移動、クリップボード履歴は [Hammerspoon](https://www.hammerspoon.org/) で行います。修飾キーは、Emacs のキー操作と重ならないように `Ctrl+Option+Cmd` にそろえています(隣のデスクトップへの移動は `Ctrl+Cmd+左右矢印`)。キーの一覧は [.hammerspoon/init.lua](.hammerspoon/init.lua) の冒頭にあります。
+ウィンドウの配置や隣のデスクトップへの移動、クリップボード履歴は [Hammerspoon](https://www.hammerspoon.org/) で行います。`Ctrl+Cmd+;` を 1 回押してから、矢印などのキーを単独で押します(隣のデスクトップへの移動だけは `Ctrl+Cmd+左右矢印`)。キーの一覧は [.hammerspoon/init.lua](.hammerspoon/init.lua) の冒頭にあります。
 
 ---
 

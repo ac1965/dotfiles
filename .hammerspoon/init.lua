@@ -30,6 +30,10 @@
 -- デスクトップの移動は、Mission Control の「左右の操作スペースに移動」が
 -- Ctrl + 矢印のままであること。
 --
+-- キー操作のほかに、次のことを自動で行います (config/settings.lua の automation)。
+--   指定の音声機器がつながったら、出力先にする
+--   設定の Lua ファイルが変わったら、再読み込みする (クリップボード履歴は消えます)
+--
 -- このファイルは読み込みの順番だけを決めます。
 --   config/settings.lua     アプリ名、秒数などの値
 --   config/keybindings.lua  キーの割り当て
@@ -42,6 +46,8 @@ local settings = require("config.settings")
 local util = require("lib.util")
 
 hs.autoLaunch(settings.autoLaunch)
+
+util.safeRequire("modules.automation")
 
 if util.safeRequire("config.keybindings") then
   hs.alert.show("Hammerspoon 設定を読み込みました")

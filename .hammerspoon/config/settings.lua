@@ -49,6 +49,13 @@ return {
     { key = "d", name = "org の Dired", form = string.format("(dired %q)", ORG) },
   },
 
+  -- イベントに応じた自動処理。使わないものは nil や false にする
+  automation = {
+    audioDevice = "JPRiDE QUEST",   -- この機器がつながったら出力先にする
+    autoReload = true,              -- 設定の Lua ファイルが変わったら再読み込みする
+    reloadDelay = 1.0,              -- 変更のあと、再読み込みまで待つ秒数
+  },
+
   window = {
     step = 0.1,               -- 幅・高さを 1 回で変える量 (画面に対する割合)
     min = 0.2,                -- 幅・高さの下限 (画面に対する割合)

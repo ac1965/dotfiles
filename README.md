@@ -36,6 +36,8 @@ macOS primitive(macOS が標準で持つウィンドウ・Space・Mission Contro
 
 ウィンドウの配置や隣のデスクトップへの移動、クリップボード履歴は [Hammerspoon](https://www.hammerspoon.org/) で行います。`Ctrl+Cmd+;` を 1 回押してから、矢印などのキーを単独で押します(隣のデスクトップへの移動だけは `Ctrl+Cmd+左右矢印`)。キーの一覧は [.hammerspoon/init.lua](.hammerspoon/init.lua) の冒頭にあります。`Ctrl+Cmd+;` → `A` のあとに `E` `S` `T` `M` を押すと、Emacs・Safari・iTerm・ミュージックを開きます(起動するアプリは `config/settings.lua` で変えられます)。`W` は仕事(Safari・iTerm・`gtd.org`)、`H` は趣味(ミュージック・`hobby.org`)をまとめて開きます。起動済みのアプリは二重に起動せず、前面に出します。`P` は定型文の一覧です。文面は `config/snippets.lua` で変えられます。個人情報を含む文は `~/.hammerspoon/snippets_local.lua`(Git と自動同期の対象外)に書きます。`E` のあとに `A`(アジェンダ)、`C`(キャプチャ)、`J`(日誌)、`R`(org-roam)、`P`(プロジェクト)、`D`(org の Dired)を押すと、Emacs でそのコマンドを実行します。`O` は音声の出力先の切り替えです。
 
+キー操作のほかに、`JPRiDE QUEST` がつながると出力先を自動で切り替え、設定の Lua ファイルが変わると自動で再読み込みします(書き間違いがあるときは読み込みません。再読み込みするとクリップボード履歴は消えます)。どちらも `config/settings.lua` の `automation` で変えたり止めたりできます。
+
 設定は次のように分かれています。`Ctrl+Cmd+;` のあとに `R` を押すと設定を再読み込みします(クリップボード履歴は消えます)。エラーは Hammerspoon の Console で確認します。
 
 | 場所 | 内容 |
@@ -43,7 +45,7 @@ macOS primitive(macOS が標準で持つウィンドウ・Space・Mission Contro
 | `init.lua` | 読み込みの順番 |
 | `config/settings.lua` | アプリ名、定位置、秒数などの値 |
 | `config/keybindings.lua` | キーの割り当て |
-| `modules/` | 呼び出し、ウィンドウ、クリップボード、アプリ起動、定型文、音声の処理 |
+| `modules/` | 呼び出し、ウィンドウ、クリップボード、アプリ起動、定型文、音声、自動化の処理 |
 | `lib/` | 共通の関数 |
 
 ---

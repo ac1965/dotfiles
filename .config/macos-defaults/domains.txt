@@ -49,3 +49,6 @@ com.apple.menuextra.clock
 
 # ウインドウ管理(画面端へのドラッグで並べる機能・ステージマネージャ等)
 com.apple.WindowManager
+
+# 操作スペース(ディスプレイごとに個別の操作スペース)
+com.apple.spaces

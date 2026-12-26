@@ -5,6 +5,7 @@
 --
 --   矢印       左半分 / 右半分 / 上半分 / 下半分 *
 --   [ ]        幅を狭くする / 広くする *
+--   Shift+[ ]  高さを低くする / 高くする *
 --   G / S      グリッドで配置 / 最寄りのマス目へ
 --   1 2 3      左から数えたモニターへ送る
 --   N          次のモニターへ送る *
@@ -44,7 +45,7 @@ local function restartTimer()
 end
 
 function leader:entered()
-  hint = hs.alert.show("矢印 [ ] 配置 / G S / 1 2 3 N / 0 / V T / Esc", true)
+  hint = hs.alert.show("矢印 [ ] ⇧[ ] 配置 / G S / 1 2 3 N / 0 / V T / Esc", true)
   restartTimer()
 end
 
@@ -54,8 +55,8 @@ function leader:exited()
 end
 
 -- stay が true のキーは、押したあとも続けて操作できる
-local function bindKey(key, fn, stay)
-  leader:bind({}, key, function()
+local function bindKey(key, fn, stay, mods)
+  leader:bind(mods or {}, key, function()
     if stay then restartTimer() else leader:exit() end
     fn()
   end)
@@ -76,23 +77,26 @@ for key, u in pairs(halves) do
   end), true)
 end
 
----------------------------------------------------------------- 幅をずらす
-local STEP, MIN = 0.1, 0.2   -- 画面幅に対する割合
+---------------------------------------------------------------- 幅と高さをずらす
+local STEP, MIN = 0.1, 0.2   -- 画面の幅・高さに対する割合
 
-local function resizeWidth(dir)
+-- pos, size は、幅なら "x", "w"、高さなら "y", "h"
+local function resize(pos, size, dir)
   return withWindow(function(win)
     local f, s = win:frame(), win:screen():frame()
-    local right = s.x + s.w
-    -- 右端に接している窓は、右端を固定して左側を伸び縮みさせる
-    local anchorRight = math.abs((f.x + f.w) - right) < 10
-                        and math.abs(f.x - s.x) >= 10
-    f.w = math.max(s.w * MIN, math.min(s.w, f.w + dir * s.w * STEP))
-    if anchorRight or f.x + f.w > right then f.x = right - f.w end
+    local last = s[pos] + s[size]   -- 画面の右端または下端
+    -- 右端(下端)に接している窓は、その端を固定して反対側を伸び縮みさせる
+    local anchorLast = math.abs((f[pos] + f[size]) - last) < 10
+                       and math.abs(f[pos] - s[pos]) >= 10
+    f[size] = math.max(s[size] * MIN, math.min(s[size], f[size] + dir * s[size] * STEP))
+    if anchorLast or f[pos] + f[size] > last then f[pos] = last - f[size] end
     win:setFrame(f)
   end)
 end
-bindKey("[", resizeWidth(-1), true)
-bindKey("]", resizeWidth(1), true)
+bindKey("[", resize("x", "w", -1), true)
+bindKey("]", resize("x", "w", 1), true)
+bindKey("[", resize("y", "h", -1), true, { "shift" })
+bindKey("]", resize("y", "h", 1), true, { "shift" })
 
 ---------------------------------------------------------------- グリッド
 hs.grid.setGrid("6x4")       -- 横6 x 縦4

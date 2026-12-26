@@ -46,3 +46,6 @@ com.apple.controlcenter
 
 # メニューバー時計の表示形式(24時間表記など)
 com.apple.menuextra.clock
+
+# ウインドウ管理(画面端へのドラッグで並べる機能・ステージマネージャ等)
+com.apple.WindowManager

@@ -39,6 +39,16 @@ return {
     bundleID = "org.gnu.Emacs",
   },
 
+  -- 呼び出し → E で実行する Emacs のコマンド。form は Emacs Lisp の式
+  emacsCommands = {
+    { key = "a", name = "アジェンダ", form = "(call-interactively 'org-agenda)" },
+    { key = "c", name = "キャプチャ", form = "(call-interactively 'org-capture)" },
+    { key = "j", name = "日誌",       form = "(call-interactively 'org-journal-new-entry)" },
+    { key = "r", name = "org-roam",   form = "(call-interactively 'org-roam-node-find)" },
+    { key = "p", name = "プロジェクト", form = "(call-interactively 'project-switch-project)" },
+    { key = "d", name = "org の Dired", form = string.format("(dired %q)", ORG) },
+  },
+
   window = {
     step = 0.1,               -- 幅・高さを 1 回で変える量 (画面に対する割合)
     min = 0.2,                -- 幅・高さの下限 (画面に対する割合)

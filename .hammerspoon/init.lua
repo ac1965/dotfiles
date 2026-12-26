@@ -13,6 +13,9 @@
 --   A          アプリ起動。続けて E Emacs / S Safari / T iTerm / M Music
 --   W          仕事をまとめて開く (Safari / iTerm / Emacs の gtd.org)
 --   H          趣味をまとめて開く (Music / Emacs の hobby.org)
+--   E          Emacs。続けて A アジェンダ / C キャプチャ / J 日誌 / R org-roam /
+--              P プロジェクト / D org の Dired
+--   O          音声の出力先を選ぶ
 --   P          定型文を選んで貼り付け
 --   V          クリップボード履歴
 --   T          クリップボード整形

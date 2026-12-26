@@ -21,28 +21,44 @@ end
 -- デーモンのウィンドウを持たないフレームや子フレームは除いて、1 つ選んで前面に出す
 local FOCUS = [[(let ((f (seq-find (lambda (f) (and (display-graphic-p f) (not (frame-parent f)))) (frame-list)))) (when f (select-frame-set-input-focus f) %s t))]]
 
--- file があれば、前面に出したフレームでそのファイルを開く
-local function focusForm(file)
-  if not file then return FOCUS:format("") end
-  local quoted = file:gsub("\\", "\\\\"):gsub('"', '\\"')
-  return FOCUS:format(('(with-selected-window (frame-selected-window f) (find-file "%s")) '):format(quoted))
+-- file があれば開き、form があれば実行する式を作る。
+-- form は入力を待つことがあるので、emacsclient を待たせないように少し後で実行する
+local function focusForm(file, form)
+  local body = ""
+  if file then
+    local quoted = file:gsub("\\", "\\\\"):gsub('"', '\\"')
+    body = ('(with-selected-window (frame-selected-window f) (find-file "%s"))'):format(quoted)
+  elseif form then
+    body = ("(run-at-time 0.1 nil (lambda () %s))"):format(form)
+  end
+  return FOCUS:format(body)
 end
 
-local function openEmacs(file)
+local function activateEmacs()
+  local app = hs.application.applicationsForBundleID(settings.emacs.bundleID)[1]
+  if app then app:activate() end
+end
+
+-- フレームがなければ開く。retried は、開いたあとの 2 回目かどうか
+local function openEmacs(file, form, retried)
   local cfg = settings.emacs
-  run("Emacs", cfg.client, { "-e", focusForm(file) }, function(code, out)
-    if code == 0 and out:match("^t") then
-      local app = hs.application.applicationsForBundleID(cfg.bundleID)[1]
-      if app then app:activate() end
-      return
-    end
-    run("Emacs", cfg.openScript, { file }, function(c, _, err)
-      if c ~= 0 then
-        log.ef("Emacs を開けません: %s", err)
-        hs.alert.show("Emacs を開けません (Console を確認)")
-      end
+  local function fail(detail)
+    log.ef("Emacs を開けません: %s", detail)
+    hs.alert.show("Emacs を開けません (Console を確認)")
+  end
+  run("Emacs", cfg.client, { "-e", focusForm(file, form) }, function(code, out, err)
+    if code == 0 and out:match("^t") then return activateEmacs() end
+    if retried then return fail(err) end
+    run("Emacs", cfg.openScript, { file }, function(c, _, e)
+      if c ~= 0 then return fail(e) end
+      if form then openEmacs(nil, form, true) end   -- 開いたフレームで実行する
     end)
   end)
+end
+
+-- Emacs を前面に出して、Emacs Lisp の式を実行する
+function M.emacs(form)
+  return function() openEmacs(nil, form) end
 end
 
 function M.open(app)

@@ -5,9 +5,10 @@ local window = util.safeRequire("modules.window")
 local clipboard = util.safeRequire("modules.clipboard")
 local launcher = util.safeRequire("modules.launcher")
 local snippets = util.safeRequire("modules.snippets")
+local audio = util.safeRequire("modules.audio")
 
 local leader = Leader.new({ "ctrl", "cmd" }, ";",
-  "矢印 [ ] ⇧[ ] 配置 / G S / 1 2 3 N / 0 / V T P / A / W H / R / Esc")
+  "矢印 [ ] ⇧[ ] 配置 / G S / 1 2 3 N / 0 / V T P / A / W H / E O / R / Esc")
 
 -- 読み込みに失敗したモジュールのキーは割り当てない
 if window then
@@ -39,16 +40,26 @@ if snippets then
   leader.bind("p", snippets.show)
 end
 
-if launcher then
-  local apps = require("config.settings").apps
-  local names = {}
-  for _, app in ipairs(apps) do
-    names[#names + 1] = app.key:upper() .. " " .. app.name
-  end
-  local menu = leader.submenu("a", table.concat(names, " / ") .. " / Esc")
-  for _, app in ipairs(apps) do menu.bind(app.key, launcher.open(app)) end
+if audio then
+  leader.bind("o", audio.show)
+end
 
-  for _, ws in ipairs(require("config.settings").workspaces) do
+-- 下の段を作る。entries の key を押すと action(entry) の関数を実行する
+local function submenu(key, entries, action)
+  local names = {}
+  for _, e in ipairs(entries) do
+    names[#names + 1] = e.key:upper() .. " " .. e.name
+  end
+  local menu = leader.submenu(key, table.concat(names, " / ") .. " / Esc")
+  for _, e in ipairs(entries) do menu.bind(e.key, action(e)) end
+end
+
+if launcher then
+  local settings = require("config.settings")
+  submenu("a", settings.apps, launcher.open)
+  submenu("e", settings.emacsCommands, function(c) return launcher.emacs(c.form) end)
+
+  for _, ws in ipairs(settings.workspaces) do
     leader.bind(ws.key, launcher.openWorkspace(ws))
   end
 end

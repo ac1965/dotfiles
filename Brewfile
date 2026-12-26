@@ -340,7 +340,6 @@ cask "webkinz"
 mas "Amphetamine", id: 937984704
 mas "Apollo", id: 6448019325
 mas "Auto Scroll for Safari", id: 6745405563
-mas "Bookmarks", id: 1590304377
 mas "Command X", id: 6448461551
 mas "CotEditor", id: 1024640650
 mas "Declutter", id: 1574021257
@@ -355,6 +354,7 @@ mas "Numbers", id: 409203825
 mas "Numbers", id: 361304891
 mas "Pages", id: 409201541
 mas "Perplexity", id: 6714467650
+mas "Portals", id: 1590304377
 mas "Prime Video", id: 545519333
 mas "Slack", id: 803453959
 mas "Spark", id: 1176895641

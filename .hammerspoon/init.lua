@@ -4,7 +4,7 @@
 --   - Ctrl + Option は Emacs の C-M- と重なる (C-M-f, C-M-v, C-M-<left> など)
 --   - Ctrl + Cmd は Emacs の C-s- と重なる (C-s-<up>/<down>)
 --
---   hyper + H J K L    左半分 / 下半分 / 上半分 / 右半分
+--   hyper + 矢印       左半分 / 右半分 / 上半分 / 下半分
 --   hyper + [ ]        幅を狭くする / 広くする
 --   hyper + G / S      グリッドで配置 / 最寄りのマス目へ
 --   hyper + 1 2 3      左から数えたモニターへ送る
@@ -33,10 +33,10 @@ end
 
 ---------------------------------------------------------------- 半分配置
 local halves = {
-  h = {0,   0,   0.5, 1},    -- 左
-  l = {0.5, 0,   0.5, 1},    -- 右
-  k = {0,   0,   1,   0.5},  -- 上
-  j = {0,   0.5, 1,   0.5},  -- 下
+  left  = {0,   0,   0.5, 1},
+  right = {0.5, 0,   0.5, 1},
+  up    = {0,   0,   1,   0.5},
+  down  = {0,   0.5, 1,   0.5},
 }
 for key, u in pairs(halves) do
   hs.hotkey.bind(hyper, key, withWindow(function(win)

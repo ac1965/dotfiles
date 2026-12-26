@@ -3,9 +3,8 @@ local timeout = require("config.settings").leaderTimeout
 
 local M = {}
 
--- mods と key を押して呼び出す。hintText は呼び出し中に表示する案内
-function M.new(mods, key, hintText)
-  local modal = hs.hotkey.modal.new(mods, key)
+-- modal に、時間切れ・案内表示・Esc を付ける
+local function wrap(modal, hintText)
   local idleTimer, hint
 
   local function restartTimer()
@@ -25,17 +24,29 @@ function M.new(mods, key, hintText)
 
   modal:bind({}, "escape", function() modal:exit() end)
 
-  local leader = {}
+  local menu = {}
 
   -- stay が true のキーは、押したあとも続けて操作できる
-  function leader.bind(key, fn, stay, keyMods)
+  function menu.bind(key, fn, stay, keyMods)
     modal:bind(keyMods or {}, key, function()
       if stay then restartTimer() else modal:exit() end
       fn()
     end)
   end
 
-  return leader
+  -- key を押すと、次のキーを待つ下の段に移る
+  function menu.submenu(key, subHint)
+    local sub = hs.hotkey.modal.new()
+    menu.bind(key, function() sub:enter() end)
+    return wrap(sub, subHint)
+  end
+
+  return menu
+end
+
+-- mods と key を押して呼び出す。hintText は呼び出し中に表示する案内
+function M.new(mods, key, hintText)
+  return wrap(hs.hotkey.modal.new(mods, key), hintText)
 end
 
 return M

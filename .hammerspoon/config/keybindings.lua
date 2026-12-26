@@ -3,9 +3,10 @@ local util = require("lib.util")
 local Leader = util.safeRequire("modules.leader")
 local window = util.safeRequire("modules.window")
 local clipboard = util.safeRequire("modules.clipboard")
+local launcher = util.safeRequire("modules.launcher")
 
 local leader = Leader.new({ "ctrl", "cmd" }, ";",
-  "矢印 [ ] ⇧[ ] 配置 / G S / 1 2 3 N / 0 / V T / R / Esc")
+  "矢印 [ ] ⇧[ ] 配置 / G S / 1 2 3 N / 0 / V T / A / R / Esc")
 
 -- 読み込みに失敗したモジュールのキーは割り当てない
 if window then
@@ -31,6 +32,16 @@ end
 if clipboard then
   leader.bind("v", clipboard.showHistory)
   leader.bind("t", clipboard.showFormatter)
+end
+
+if launcher then
+  local apps = require("config.settings").apps
+  local names = {}
+  for _, app in ipairs(apps) do
+    names[#names + 1] = app.key:upper() .. " " .. app.name
+  end
+  local menu = leader.submenu("a", table.concat(names, " / ") .. " / Esc")
+  for _, app in ipairs(apps) do menu.bind(app.key, launcher.open(app)) end
 end
 
 leader.bind("r", hs.reload)

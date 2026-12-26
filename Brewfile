@@ -319,6 +319,8 @@ cask "font-noto-sans-symbols-2"
 cask "font-roboto-mono-nerd-font"
 # Monospaced Adobe typeface designed for coding
 cask "font-source-code-pro"
+# Desktop automation application
+cask "hammerspoon"
 # Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
 # Open-source keystroke visualiser

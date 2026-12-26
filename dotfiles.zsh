@@ -14,6 +14,7 @@ readonly DOTFILES=(
   .docker-alias
   .gitconfig_global
   .gitignore_global
+  .hammerspoon
   .latexmkrc
   .local
   .vim

@@ -21,6 +21,7 @@
 !/.vimperatorrc
 !/.vimperatorrc.js
 !/.docker-alias
+!/.hammerspoon/init.lua
 !/.user_rc
 !/.Brewfile
 !/Brewfile

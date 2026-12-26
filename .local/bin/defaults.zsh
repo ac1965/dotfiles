@@ -60,9 +60,10 @@ function backup() {
     # `defaults export` は存在しない/読めないドメインでも終了コード 0 で「空の plist(42バイト)」を
     # 書いてしまう。サンドボックス化アプリ(例: com.apple.Safari)は実体がコンテナ内にあり、
     # 通常は読めないため、事前に読み取れるかを確認して空のバックアップを作らない。
+    # 読み取れない場合も、前回のバックアップは削除せずに残す。
     if ! defaults read "$domain" >/dev/null 2>&1; then
         echo "❌ ドメインを読み取れません(存在しない、またはサンドボックス/権限により参照不可): ${domain}"
-        rm -f -- "$backup_file"
+        [[ -f "$backup_file" ]] && echo "ℹ️ 前回のバックアップを残しています: ${backup_file}"
         return 1
     fi
     if defaults export "$domain" "$backup_file" && [[ -f "$backup_file" ]]; then

@@ -4,9 +4,10 @@ local Leader = util.safeRequire("modules.leader")
 local window = util.safeRequire("modules.window")
 local clipboard = util.safeRequire("modules.clipboard")
 local launcher = util.safeRequire("modules.launcher")
+local snippets = util.safeRequire("modules.snippets")
 
 local leader = Leader.new({ "ctrl", "cmd" }, ";",
-  "矢印 [ ] ⇧[ ] 配置 / G S / 1 2 3 N / 0 / V T / A / W H / R / Esc")
+  "矢印 [ ] ⇧[ ] 配置 / G S / 1 2 3 N / 0 / V T P / A / W H / R / Esc")
 
 -- 読み込みに失敗したモジュールのキーは割り当てない
 if window then
@@ -32,6 +33,10 @@ end
 if clipboard then
   leader.bind("v", clipboard.showHistory)
   leader.bind("t", clipboard.showFormatter)
+end
+
+if snippets then
+  leader.bind("p", snippets.show)
 end
 
 if launcher then

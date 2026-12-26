@@ -6,7 +6,7 @@ local clipboard = util.safeRequire("modules.clipboard")
 local launcher = util.safeRequire("modules.launcher")
 
 local leader = Leader.new({ "ctrl", "cmd" }, ";",
-  "矢印 [ ] ⇧[ ] 配置 / G S / 1 2 3 N / 0 / V T / A / R / Esc")
+  "矢印 [ ] ⇧[ ] 配置 / G S / 1 2 3 N / 0 / V T / A / W H / R / Esc")
 
 -- 読み込みに失敗したモジュールのキーは割り当てない
 if window then
@@ -42,6 +42,10 @@ if launcher then
   end
   local menu = leader.submenu("a", table.concat(names, " / ") .. " / Esc")
   for _, app in ipairs(apps) do menu.bind(app.key, launcher.open(app)) end
+
+  for _, ws in ipairs(require("config.settings").workspaces) do
+    leader.bind(ws.key, launcher.openWorkspace(ws))
+  end
 end
 
 leader.bind("r", hs.reload)

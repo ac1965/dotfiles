@@ -1,4 +1,7 @@
 -- 環境に合わせて変える値 (アプリ名、秒数、上限など) はここに集めます。
+local HOME = os.getenv("HOME")
+local ORG = HOME .. "/Documents/org"
+
 return {
   autoLaunch = true,          -- ログイン時に Hammerspoon を自動起動する
   logLevel = "info",          -- "error" "warning" "info" "debug" "verbose"
@@ -13,10 +16,26 @@ return {
     { key = "m", name = "Music",   bundleID = "com.apple.Music" },
   },
 
+  -- 呼び出し → key でまとめて開く。items は上から順に開き、最後のものが前面になる
+  --   dir  : そのアプリが起動していないときだけ、このディレクトリを開いて起動する
+  --   file : Emacs で開くファイル (なければ、保存したときに作られる)
+  workspaces = {
+    { key = "w", name = "仕事", items = {
+      { name = "Safari", bundleID = "com.apple.Safari" },
+      { name = "iTerm",  bundleID = "com.googlecode.iterm2", dir = HOME .. "/Projects" },
+      { name = "Emacs",  emacs = true, file = ORG .. "/gtd.org" },
+    } },
+    { key = "h", name = "趣味", items = {
+      { name = "Music",  bundleID = "com.apple.Music" },
+      { name = "Emacs",  emacs = true, file = ORG .. "/hobby.org" },   -- 読書・音楽・ウイスキーの記録
+    } },
+  },
+  workspaceDelay = 1.0,       -- 次のアプリを開くまでの秒数
+
   emacs = {
-    client = os.getenv("HOME") .. "/.local/bin/emacsclient",
+    client = HOME .. "/.local/bin/emacsclient",
     -- フレームがないときに開くスクリプト (デーモンが止まっていても起動する)
-    openScript = os.getenv("HOME") .. "/.local/bin/open-emacs-client.sh",
+    openScript = HOME .. "/.local/bin/open-emacs-client.sh",
     bundleID = "org.gnu.Emacs",
   },
 

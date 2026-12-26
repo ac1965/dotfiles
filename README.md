@@ -34,7 +34,7 @@ macOS primitive(macOS が標準で持つウィンドウ・Space・Mission Contro
 
 ### ウィンドウ操作(Hammerspoon)
 
-ウィンドウの配置や隣のデスクトップへの移動、クリップボード履歴は [Hammerspoon](https://www.hammerspoon.org/) で行います。`Ctrl+Cmd+;` を 1 回押してから、矢印などのキーを単独で押します(隣のデスクトップへの移動だけは `Ctrl+Cmd+左右矢印`)。キーの一覧は [.hammerspoon/init.lua](.hammerspoon/init.lua) の冒頭にあります。`Ctrl+Cmd+;` → `A` のあとに `E` `S` `T` `M` を押すと、Emacs・Safari・iTerm・ミュージックを開きます(起動するアプリは `config/settings.lua` で変えられます)。
+ウィンドウの配置や隣のデスクトップへの移動、クリップボード履歴は [Hammerspoon](https://www.hammerspoon.org/) で行います。`Ctrl+Cmd+;` を 1 回押してから、矢印などのキーを単独で押します(隣のデスクトップへの移動だけは `Ctrl+Cmd+左右矢印`)。キーの一覧は [.hammerspoon/init.lua](.hammerspoon/init.lua) の冒頭にあります。`Ctrl+Cmd+;` → `A` のあとに `E` `S` `T` `M` を押すと、Emacs・Safari・iTerm・ミュージックを開きます(起動するアプリは `config/settings.lua` で変えられます)。`W` は仕事(Safari・iTerm・`gtd.org`)、`H` は趣味(ミュージック・`hobby.org`)をまとめて開きます。起動済みのアプリは二重に起動せず、前面に出します。
 
 設定は次のように分かれています。`Ctrl+Cmd+;` のあとに `R` を押すと設定を再読み込みします(クリップボード履歴は消えます)。エラーは Hammerspoon の Console で確認します。
 

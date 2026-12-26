@@ -34,7 +34,7 @@ macOS primitive(macOS が標準で持つウィンドウ・Space・Mission Contro
 
 ### ウィンドウ操作(Hammerspoon)
 
-ウィンドウの配置や隣のデスクトップへの移動、クリップボード履歴は [Hammerspoon](https://www.hammerspoon.org/) で行います。`Ctrl+Cmd+;` を 1 回押してから、矢印などのキーを単独で押します(隣のデスクトップへの移動だけは `Ctrl+Cmd+左右矢印`)。キーの一覧は [.hammerspoon/init.lua](.hammerspoon/init.lua) の冒頭にあります。
+ウィンドウの配置や隣のデスクトップへの移動、クリップボード履歴は [Hammerspoon](https://www.hammerspoon.org/) で行います。`Ctrl+Cmd+;` を 1 回押してから、矢印などのキーを単独で押します(隣のデスクトップへの移動だけは `Ctrl+Cmd+左右矢印`)。キーの一覧は [.hammerspoon/init.lua](.hammerspoon/init.lua) の冒頭にあります。`Ctrl+Cmd+;` → `A` のあとに `E` `S` `T` `M` を押すと、Emacs・Safari・iTerm・ミュージックを開きます(起動するアプリは `config/settings.lua` で変えられます)。
 
 設定は次のように分かれています。`Ctrl+Cmd+;` のあとに `R` を押すと設定を再読み込みします(クリップボード履歴は消えます)。エラーは Hammerspoon の Console で確認します。
 
@@ -43,7 +43,7 @@ macOS primitive(macOS が標準で持つウィンドウ・Space・Mission Contro
 | `init.lua` | 読み込みの順番 |
 | `config/settings.lua` | アプリ名、定位置、秒数などの値 |
 | `config/keybindings.lua` | キーの割り当て |
-| `modules/` | 呼び出し、ウィンドウ、クリップボードの処理 |
+| `modules/` | 呼び出し、ウィンドウ、クリップボード、アプリ起動の処理 |
 | `lib/` | 共通の関数 |
 
 ---

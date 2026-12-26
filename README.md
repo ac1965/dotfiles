@@ -5,7 +5,7 @@ Personal dotfiles for macOS (Apple Silicon / Intel), managed with Homebrew and G
 ## 目次
 
 - [操作性の原則](#操作性の原則)
-  - [AeroSpace(検証中)](#aerospace検証中)
+  - [ウィンドウ操作(Hammerspoon)](#ウィンドウ操作hammerspoon)
 - [クイックスタート](#クイックスタート)
 - [macOS のセットアップ](#macos-のセットアップ)
 - [リカバリ後のフルセットアップ](#リカバリ後のフルセットアップ)
@@ -32,12 +32,9 @@ Personal dotfiles for macOS (Apple Silicon / Intel), managed with Homebrew and G
 
 macOS primitive(macOS が標準で持つウィンドウ・Space・Mission Control などの仕組みと操作)を基本にする。
 
-### AeroSpace(検証中)
+### ウィンドウ操作(Hammerspoon)
 
-[AeroSpace](https://github.com/nikitabobko/AeroSpace) の導入・利用は **検証中** で、この環境の標準の操作方法としては扱わない。
-
-- 上の原則と、AeroSpace の独自概念であるワークスペースが合わない。AeroSpace は macOS 標準の Space を使わず、仮想ワークスペースを独自に実装している。非アクティブなワークスペースのウィンドウは、画面の右下か左下の表示領域外へ移される([公式ガイド: Emulation of virtual workspaces](https://nikitabobko.github.io/AeroSpace/guide#emulation-of-virtual-workspaces))。
-- `Brewfile` には `cask "nikitabobko/tap/aerospace"` が残っているため、`brew bundle` を実行するとインストールされる。
+ウィンドウの配置や隣のデスクトップへの移動、クリップボード履歴は [Hammerspoon](https://www.hammerspoon.org/) で行います。修飾キーは、Emacs のキー操作と重ならないように `Ctrl+Option+Cmd` にそろえています(隣のデスクトップへの移動は `Ctrl+Cmd+左右矢印`)。キーの一覧は [.hammerspoon/init.lua](.hammerspoon/init.lua) の冒頭にあります。
 
 ---
 

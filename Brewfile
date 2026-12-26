@@ -2,7 +2,6 @@ tap "anomalyco/tap"
 tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
 tap "jorgelbg/tap"
 tap "laishulu/homebrew"
-tap "nikitabobko/tap"
 # GNU multiple precision arithmetic library
 brew "gmp"
 # Static analysis and lint tool, for (ba)sh scripts
@@ -289,8 +288,6 @@ brew "xcodegen"
 brew "yamllint"
 # General-purpose lossless data-compression library
 brew "zlib"
-# AeroSpace is an i3-like tiling window manager for macOS
-cask "nikitabobko/tap/aerospace", trusted: true
 # Utility that prevents the system from going to sleep
 cask "caffeine"
 # Monospaced coding typeface with ligatures and Nerd Fonts icons

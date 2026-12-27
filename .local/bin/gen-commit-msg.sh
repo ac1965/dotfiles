@@ -10,7 +10,7 @@
 #   通常インストール済み)。
 #   推論バックエンドは次の3つから選ぶ(既定は magnitude)。
 #     - 既定(magnitude): ローカルの Magnitude 推論エンジンを Anthropic 互換
-#       エンドポイント経由で使う。diff は外部へ送信されない。
+#       エンドポイント経由で使う。diff は外部へ送信されない(失敗時の切り替えは下記)。
 #       Magnitude サービスが起動し、モデルが取得済みであること。
 #       接続先・モデルは環境変数で上書き可能:
 #         MAGNITUDE_BASE_URL (既定 http://127.0.0.1:10100/inference/anthropic)
@@ -19,6 +19,15 @@
 #     - --api 指定: Anthropic API。ANTHROPIC_API_KEY 必須、--bare で軽量実行、
 #       既定モデルは Sonnet 5.5。
 #     - --oauth 指定: 通常の OAuth/キーチェーンログインで実行、既定モデルは haiku。
+#
+# haiku への切り替え:
+#   --model を指定せず、既定モデルが見つからないかエラー(接続失敗・タイムアウト・
+#   空応答を含む)になった場合は、haiku で1回だけやり直す。
+#     - magnitude / --oauth: ANTHROPIC_API_KEY があれば API(--bare)、
+#       無ければ OAuth ログインで実行する(--oauth は元が haiku のため対象外)。
+#     - --api: API(--bare)のまま claude-haiku-5-5 を使う。
+#   magnitude からの切り替えでは diff が Anthropic API へ送信される。
+#   送信したくない場合は GEN_COMMIT_MSG_NO_FALLBACK=1 を付ける。
 #   API key はこのdotfilesリポジトリには含めない方針のため、private/ アーカイブ
 #   側の秘匿情報として別途用意すること(README.md「プライベートファイルの管理」
 #   参照)。
@@ -86,6 +95,7 @@ MODEL=""   # 空ならバックエンドに応じて後段で決定(magnitude: M
 DO_COMMIT=0
 DO_EDIT=0
 BACKEND="magnitude"   # magnitude | api | oauth
+MODEL_SPECIFIED=0     # --model 指定時は haiku へ切り替えない
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -94,7 +104,7 @@ while [[ $# -gt 0 ]]; do
         echo "[ERROR] --model にはモデル名が必要です(例: --model sonnet)" >&2
         exit 1
       fi
-      MODEL="$2"; shift 2 ;;
+      MODEL="$2"; MODEL_SPECIFIED=1; shift 2 ;;
     --commit) DO_COMMIT=1; shift ;;
     --edit)   DO_EDIT=1; shift ;;
     --api)    BACKEND="api"; shift ;;
@@ -179,7 +189,7 @@ fi
 
 # バックエンドで実行モードを切り替える。既定は magnitude(ローカル)。
 #   既定(magnitude): --bare + ローカルの Anthropic 互換エンドポイント。
-#                    モデルは MAGNITUDE_MODEL_ID。外部通信なし。
+#                    モデルは MAGNITUDE_MODEL_ID。外部通信なし(失敗時は haiku へ切り替え)。
 #   --api          : --bare(軽量・低コスト)+ 既定モデル Sonnet 5.5。
 #                    ANTHROPIC_API_KEY が必須。未設定ならエラーで止める。
 #   --oauth        : 通常呼び出し(OAuth/キーチェーンログイン)+ 既定モデル haiku
@@ -205,6 +215,8 @@ case "$BACKEND" in
       ANTHROPIC_BASE_URL="$MAGNITUDE_BASE_URL"
       ANTHROPIC_API_KEY="$MAGNITUDE_API_KEY"
       MAX_THINKING_TOKENS=0
+      # サービス停止時に再試行で長く待たず、早めに haiku へ切り替える
+      CLAUDE_CODE_MAX_RETRIES=2
     )
     BARE_ARGS=(--bare)
     AUTH_MODE="Magnitude (local, ${MAGNITUDE_BASE_URL})"
@@ -325,49 +337,57 @@ ${DIFF}
 # --output-format json: レスポンスをJSONで受け取り、"result"フィールドを
 # 生成テキストとして扱う。
 
-echo "[INFO] model=$MODEL 認証=$AUTH_MODE でメッセージを生成中..." >&2
-[[ $BACKEND == magnitude ]] && echo "[INFO] ローカル推論は2分前後かかることがあります(タイムアウト${GEN_COMMIT_MSG_TIMEOUT:-300}秒)" >&2
-
 # API が詰まるとロックを持ったまま待ち続けるため、timeout があれば使う
 # (macOS 標準には無く、coreutils の gtimeout)。
-# ローカルモデルは遅いので magnitude は長め(300秒)にする。
-CLAUDE_TIMEOUT="${GEN_COMMIT_MSG_TIMEOUT:-$([[ $BACKEND == magnitude ]] && echo 300 || echo 90)}"
-TIMEOUT_CMD=()
+TIMEOUT_BIN=""
 if command -v timeout >/dev/null 2>&1; then
-  TIMEOUT_CMD=(timeout "$CLAUDE_TIMEOUT")
+  TIMEOUT_BIN=timeout
 elif command -v gtimeout >/dev/null 2>&1; then
-  TIMEOUT_CMD=(gtimeout "$CLAUDE_TIMEOUT")
+  TIMEOUT_BIN=gtimeout
 else
   echo "[WARN] timeout/gtimeout が無いためタイムアウトなしで実行します(brew install coreutils)" >&2
 fi
 
-# set -e に任せず終了コードと stderr を自分で扱い、失敗理由を表示する。
 CLAUDE_ERR_FILE="$(mktemp)"
 trap 'rm -f -- "$CLAUDE_ERR_FILE"' EXIT
-CLAUDE_RC=0
-RESPONSE="$(
-  printf '%s' "$USER_PROMPT" | env "${CLAUDE_ENV[@]}" "${TIMEOUT_CMD[@]}" claude -p \
-    "${BARE_ARGS[@]}" \
-    --restricted \
-    --model "$MODEL" \
-    --output-format json \
-    --system-prompt "$SYSTEM_PROMPT" 2>"$CLAUDE_ERR_FILE"
-)" || CLAUDE_RC=$?
 
-if [[ $CLAUDE_RC -ne 0 ]]; then
-  if [[ $CLAUDE_RC -eq 124 ]]; then
-    echo "[ERROR] claude が ${CLAUDE_TIMEOUT} 秒以内に応答しませんでした(タイムアウト)。" >&2
-  else
-    echo "[ERROR] claude の実行に失敗しました(終了コード: $CLAUDE_RC)。" >&2
+# 現在の BACKEND / MODEL で claude を1回呼び、COMMIT_MSG を設定する。
+# 失敗した場合は理由を表示して 1 を返す(set -e に任せず自分で扱う)。
+generate_message() {
+  # ローカルモデルは遅いので magnitude は長め(300秒)にする。
+  local default_timeout=90
+  [[ $BACKEND == magnitude ]] && default_timeout=300
+  local claude_timeout="${GEN_COMMIT_MSG_TIMEOUT:-$default_timeout}"
+  local -a timeout_cmd
+  [[ -n "$TIMEOUT_BIN" ]] && timeout_cmd=("$TIMEOUT_BIN" "$claude_timeout")
+
+  echo "[INFO] model=$MODEL 認証=$AUTH_MODE でメッセージを生成中..." >&2
+  [[ $BACKEND == magnitude ]] && echo "[INFO] ローカル推論は2分前後かかることがあります(タイムアウト${claude_timeout}秒)" >&2
+
+  local response rc=0
+  response="$(
+    printf '%s' "$USER_PROMPT" | env "${CLAUDE_ENV[@]}" "${timeout_cmd[@]}" claude -p \
+      "${BARE_ARGS[@]}" \
+      --restricted \
+      --model "$MODEL" \
+      --output-format json \
+      --system-prompt "$SYSTEM_PROMPT" 2>"$CLAUDE_ERR_FILE"
+  )" || rc=$?
+
+  if [[ $rc -ne 0 ]]; then
+    if [[ $rc -eq 124 ]]; then
+      echo "[ERROR] claude が ${claude_timeout} 秒以内に応答しませんでした(タイムアウト)。" >&2
+    else
+      echo "[ERROR] claude の実行に失敗しました(終了コード: $rc)。" >&2
+    fi
+    [[ -s "$CLAUDE_ERR_FILE" ]] && sed 's/^/[claude] /' "$CLAUDE_ERR_FILE" >&2
+    [[ -n "$response" ]] && printf '%s\n' "$response" >&2
+    return 1
   fi
-  [[ -s "$CLAUDE_ERR_FILE" ]] && sed 's/^/[claude] /' "$CLAUDE_ERR_FILE" >&2
-  [[ -n "$RESPONSE" ]] && printf '%s\n' "$RESPONSE" >&2
-  exit 1
-fi
 
-COMMIT_MSG_RC=0
-COMMIT_MSG="$(
-  printf '%s' "$RESPONSE" | python3 -c '
+  local parse_rc=0
+  COMMIT_MSG="$(
+    printf '%s' "$response" | python3 -c '
 import json, sys
 data = json.load(sys.stdin)
 if data.get("is_error"):
@@ -384,18 +404,50 @@ if text.startswith("```"):
     text = "\n".join(lines).strip()
 print(text)
 '
-)" || COMMIT_MSG_RC=$?
+  )" || parse_rc=$?
 
-if [[ $COMMIT_MSG_RC -ne 0 ]]; then
-  echo "[ERROR] claude の応答を解釈できませんでした。応答:" >&2
-  printf '%s\n' "$RESPONSE" >&2
-  exit 1
-fi
+  if [[ $parse_rc -ne 0 ]]; then
+    echo "[ERROR] claude の応答を解釈できませんでした。応答:" >&2
+    printf '%s\n' "$response" >&2
+    return 1
+  fi
 
-if [[ -z "$COMMIT_MSG" ]]; then
-  echo "[ERROR] メッセージの生成に失敗しました(resultが空)。claudeの応答:" >&2
-  printf '%s\n' "$RESPONSE" >&2
-  exit 1
+  if [[ -z "$COMMIT_MSG" ]]; then
+    echo "[ERROR] メッセージの生成に失敗しました(resultが空)。claudeの応答:" >&2
+    printf '%s\n' "$response" >&2
+    return 1
+  fi
+}
+
+# 既定モデルが失敗したときの切り替え先を BACKEND / MODEL などに設定する。
+# 切り替えない場合は 1 を返す。
+use_haiku_fallback() {
+  [[ $MODEL_SPECIFIED -eq 1 || "${GEN_COMMIT_MSG_NO_FALLBACK:-0}" == "1" ]] && return 1
+  [[ $BACKEND == oauth ]] && return 1   # 既定が haiku のため、やり直しても同じ
+
+  CLAUDE_ENV=()
+  if [[ $BACKEND == magnitude ]]; then
+    echo "[WARN] ローカルのモデルを使えないため haiku に切り替えます。diff は Anthropic API へ送信されます。" >&2
+  else
+    echo "[WARN] 既定モデルを使えないため haiku に切り替えます。" >&2
+  fi
+  if [[ -n "${ANTHROPIC_API_KEY:-}" ]]; then
+    BACKEND="api"
+    BARE_ARGS=(--bare)
+    AUTH_MODE="API key (--bare)"
+    MODEL="claude-haiku-5-5"
+  else
+    BACKEND="oauth"
+    BARE_ARGS=()
+    AUTH_MODE="OAuth login"
+    MODEL="haiku"
+  fi
+}
+
+COMMIT_MSG=""
+if ! generate_message; then
+  use_haiku_fallback || exit 1
+  generate_message || exit 1
 fi
 
 echo "----------------------------------------"

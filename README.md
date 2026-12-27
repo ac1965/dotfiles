@@ -285,6 +285,8 @@ build-emacs-macos.sh
 
 [.local/bin/gen-commit-msg.sh](.local/bin/gen-commit-msg.sh) は、ステージ済みの diff から Conventional Commits 形式(`type(scope): 要約`)のコミットメッセージを Claude Code(`claude -p --bare`)で生成する。推論エンジンは既定でローカルの Magnitude(`MAGNITUDE_BASE_URL` / `MAGNITUDE_API_KEY` / `MAGNITUDE_MODEL_ID` で上書き可)、`--api` で Anthropic API、`--oauth` で OAuth ログインに切り替えられる。
 
+`--model` を指定せず、既定モデルが見つからないかエラーになった場合は、haiku で 1 回だけやり直す。`ANTHROPIC_API_KEY` があれば API キー、なければ OAuth ログインを使う。**既定の Magnitude から切り替わると、diff は Anthropic API へ送信される。** 送信したくない場合は `GEN_COMMIT_MSG_NO_FALLBACK=1` を付ける。
+
 ```bash
 git add -A
 gen-commit-msg.sh                  # メッセージを表示するだけ
@@ -303,11 +305,11 @@ gen-commit-msg.sh --api --model claude-haiku-5-5     # API キー認証(--bare�
 gen-commit-msg.sh --oauth --model claude-haiku-5-5   # OAuth ログイン(API キー不要)
 ```
 
-`--model` だけを指定すると既定の Magnitude(ローカル)へ `claude-haiku-5-5` を要求して失敗するため、必ず `--api` か `--oauth` と組み合わせる。どちらも diff は Anthropic API へ送信される。
+`--model` だけを指定すると既定の Magnitude(ローカル)へ `claude-haiku-5-5` を要求して失敗する(`--model` 指定時は切り替えない)ため、必ず `--api` か `--oauth` と組み合わせる。どちらも diff は Anthropic API へ送信される。
 
 > **Note — 事前準備** `claude` コマンドと、環境変数 `ANTHROPIC_API_KEY`(または `apiKeyHelper`)が必要。`--bare` は通常の OAuth/キーチェーンログインを使えず API キー認証に限られる。API キーはこのリポジトリには含めず、`private/` アーカイブ側の秘匿情報として用意し、シェルに環境変数として読み込まれる状態にしておく。未設定の場合はスクリプトが実行前にエラーで案内する。
 
-> **Note — `--api` / `--oauth` では diff は Anthropic API へ送信される**(既定の Magnitude は完全にローカル)。以前はローカルの Ollama を使い完全にオフラインで完結していたが、メモリ不足による空応答などの不安定さから Claude Code に置き換えた。そのため、コミット対象の diff(最大8000文字に切り詰め)が外部へ送信される。機密を含む変更をステージしている場合は使用しないこと。生成結果の1行目が規約形式でない場合は、`--commit` を付けてもコミットせずエラー終了する。
+> **Note — `--api` / `--oauth` では diff は Anthropic API へ送信される**(既定の Magnitude はローカルだが、失敗して haiku に切り替わった場合は送信される)。以前はローカルの Ollama を使い完全にオフラインで完結していたが、メモリ不足による空応答などの不安定さから Claude Code に置き換えた。そのため、コミット対象の diff(最大8000文字に切り詰め)が外部へ送信される。機密を含む変更をステージしている場合は使用しないこと。生成結果の1行目が規約形式でない場合は、`--commit` を付けてもコミットせずエラー終了する。
 
 ### git-bundle-create.zsh(Git bundle の作成)
 

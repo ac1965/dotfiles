@@ -8,9 +8,7 @@
 # 先頭の "/" はリポジトリルート直下限定を意味する。これが無いと
 # 例えば "!README.md" は .config/emacs/README.md のような、同期
 # 対象ディレクトリの奥深くにある同名ファイルにもマッチしてしまう。
-!/.zshrc
 !/.zshenv
-!/.zstyles
 !/.gitconfig
 !/.gitconfig_global
 !/.gitignore
@@ -18,8 +16,6 @@
 !/.gitmodules
 !/.latexmkrc
 !/.vimrc
-!/.vimperatorrc
-!/.vimperatorrc.js
 !/.docker-alias
 !/.hammerspoon/init.lua
 !/.hammerspoon/config/*.lua
@@ -32,17 +28,8 @@
 !/AGENTS.md
 !/dotfiles.zsh
 !/bootstrap.zsh
-!/diffs.jsonl
-!/messages.json
 
 # ===== .config 配下 =====
-!.config/Brewfiles/
-!.config/Brewfiles/*.Brewfiles
-!.config/fish/
-!.config/fish/conf.d/
-!.config/fish/conf.d/*.fish
-!.config/nix/
-!.config/nix/nix.conf
 !.config/zsh/
 !.config/zsh/.zshenv
 !.config/zsh/.zshrc
@@ -55,8 +42,6 @@
 !.config/zsh/.zfunctions/*
 !.config/zsh/.zshrc.d/
 !.config/zsh/.zshrc.d/*.zsh
-!.config/kew/
-!.config/kew/kewrc
 !.config/macos-defaults/
 !.config/macos-defaults/domains.txt
 
@@ -74,16 +59,12 @@
 !.local/bin/encrypt
 !.local/bin/decrypt
 !.local/bin/localllm
-!.local/bin/markup-editor
 !.local/bin/*.sh
 !.local/bin/*.zsh
 !.local/bin/*.py
-# ===== .local/share (favorite-repos.json と commit-rewrite/ のみ) =====
+# ===== .local/share (favorite-repos.json のみ) =====
 .local/share/*
 !.local/share/favorite-repos.json
-# コミット履歴書き換え用の一回限りのパイプライン(PATH に置かない)
-!.local/share/commit-rewrite/
-!.local/share/commit-rewrite/*
 
 # ===== iterm2-colors =====
 !iterm2-colors/
@@ -92,11 +73,6 @@
 # ===== .vim =====
 !.vim/
 !.vim/dein.toml
-
-# ===== .vimperator (設定ファイルのみ、動的生成物は除外) =====
-!.vimperator/
-!.vimperator/colors/
-!.vimperator/colors/*.vimp
 
 # ============================================
 # 明示的に除外(allow-list内でも念のため二重ブロック)
@@ -124,7 +100,6 @@
 .local/bin/hugo.bak
 .viminfo
 .markdown-preview.html
-.vimperator/.vimperator*
 .config/cagent/user-uuid
 .config/cagent/.cagent_first_run
 .config/iterm2/AppSupport

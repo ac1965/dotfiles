@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 # dotfiles.zsh — deploy: repo→HOME / reverse: HOME→repo
 #
-# Directory entries (.config, .local, .vim, .vimperator) are walked
+# Directory entries (.config, .local, .vim) are walked
 # file-by-file and filtered through this repo's .gitignore *before*
 # copying, in both directions. Without this, a bulk directory rsync
 # would pull untracked app data (e.g. ~/.config/emacs, ~/.local/share)
@@ -18,9 +18,6 @@ readonly DOTFILES=(
   .latexmkrc
   .local
   .vim
-  .vimperator
-  .vimperatorrc
-  .vimperatorrc.js
   .vimrc
   .zshenv
   Brewfile

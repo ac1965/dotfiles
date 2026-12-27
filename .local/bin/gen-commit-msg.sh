@@ -15,7 +15,7 @@
 #       接続先・モデルは環境変数で上書き可能:
 #         MAGNITUDE_BASE_URL (既定 http://127.0.0.1:10100/inference/anthropic)
 #         MAGNITUDE_API_KEY  (既定 magnitude-local)
-#         MAGNITUDE_MODEL_ID (既定 gemma-4-12b-it-qat:gguf:q4)
+#         MAGNITUDE_MODEL_ID (既定 hf:unsloth/gemma-4-E4B-it-qat-GGUF/gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf)
 #     - --api 指定: Anthropic API。ANTHROPIC_API_KEY 必須、--bare で軽量実行、
 #       既定モデルは Sonnet 5.5。
 #     - --oauth 指定: 通常の OAuth/キーチェーンログインで実行、既定モデルは haiku。
@@ -202,7 +202,7 @@ case "$BACKEND" in
   magnitude)
     MAGNITUDE_BASE_URL="${MAGNITUDE_BASE_URL:-http://127.0.0.1:10100/inference/anthropic}"
     MAGNITUDE_API_KEY="${MAGNITUDE_API_KEY:-magnitude-local}"
-    MAGNITUDE_MODEL_ID="${MAGNITUDE_MODEL_ID:-gemma-4-12b-it-qat:gguf:q4}"
+    MAGNITUDE_MODEL_ID="${MAGNITUDE_MODEL_ID:-hf:unsloth/gemma-4-E4B-it-qat-GGUF/gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf}"
     # diff を外部へ送らないため、接続先がループバック以外なら起動しない
     if [[ ! "$MAGNITUDE_BASE_URL" =~ '^https?://(127\.0\.0\.1|localhost|\[::1\])([:/]|$)' ]]; then
       echo "[ERROR] MAGNITUDE_BASE_URL がローカルではありません: $MAGNITUDE_BASE_URL" >&2

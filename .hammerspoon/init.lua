@@ -10,9 +10,10 @@
 --   1 2 3      左から数えたモニターへ送る
 --   N          次のモニターへ送る *
 --   0          アプリを定位置に並べる
---   A          アプリ起動。続けて E Emacs / S Safari / T iTerm / M Music
+--   A          アプリ起動。続けて E Emacs / S Safari / T iTerm / M Music / C Claude
 --   W          デスクトップ 1 で仕事を開く (Safari / iTerm / Emacs の gtd.org)
 --   H          デスクトップ 2 で趣味を開く (Music / Emacs の hobby.org)
+--              W と H で開いたウィンドウは、画面いっぱいに広げる
 --   E          Emacs。続けて A アジェンダ / C キャプチャ / J 日誌 / R org-roam /
 --              P プロジェクト / D org の Dired
 --   O          音声の出力先を選ぶ

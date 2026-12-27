@@ -14,6 +14,7 @@ return {
     { key = "s", name = "Safari",  bundleID = "com.apple.Safari" },
     { key = "t", name = "iTerm",   bundleID = "com.googlecode.iterm2" },
     { key = "m", name = "Music",   bundleID = "com.apple.Music" },
+    { key = "c", name = "Claude",  bundleID = "com.anthropic.claudefordesktop" },
   },
 
   -- 呼び出し → key でまとめて開く。items は上から順に開き、最後のものが前面になる
@@ -36,6 +37,7 @@ return {
   },
   workspaceDelay = 1.0,       -- 次のアプリを開くまでの秒数
   spaceSwitchDelay = 0.6,     -- デスクトップを 1 つ移るたびに待つ秒数
+  maximizeTries = 20,         -- 最大化するウィンドウが出るのを 0.5 秒おきに確認する回数
 
   emacs = {
     client = HOME .. "/.local/bin/emacsclient",

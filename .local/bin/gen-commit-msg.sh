@@ -26,6 +26,8 @@
 #     - magnitude / --oauth: ANTHROPIC_API_KEY があれば API(--bare)、
 #       無ければ OAuth ログインで実行する(--oauth は元が haiku のため対象外)。
 #     - --api: API(--bare)のまま claude-haiku-5-5 を使う。
+#     - magnitude からの切り替えで API が失敗した場合(キーが無効など)は、
+#       OAuth ログインの haiku でもう1回やり直す。
 #   magnitude からの切り替えでは diff が Anthropic API へ送信される。
 #   送信したくない場合は GEN_COMMIT_MSG_NO_FALLBACK=1 を付ける。
 #   API key はこのdotfilesリポジトリには含めない方針のため、private/ アーカイブ
@@ -233,6 +235,8 @@ case "$BACKEND" in
     [[ -z "$MODEL" ]] && MODEL="claude-sonnet-5-5"
     ;;
   oauth)
+    # 環境に ANTHROPIC_API_KEY があると claude -p はキーを優先するため外す
+    CLAUDE_ENV=(-u ANTHROPIC_API_KEY)
     AUTH_MODE="OAuth login"
     [[ -z "$MODEL" ]] && MODEL="haiku"
     ;;
@@ -437,17 +441,28 @@ use_haiku_fallback() {
     AUTH_MODE="API key (--bare)"
     MODEL="claude-haiku-5-5"
   else
-    BACKEND="oauth"
-    BARE_ARGS=()
-    AUTH_MODE="OAuth login"
-    MODEL="haiku"
+    use_oauth_haiku
   fi
 }
 
+use_oauth_haiku() {
+  BACKEND="oauth"
+  CLAUDE_ENV=(-u ANTHROPIC_API_KEY)
+  BARE_ARGS=()
+  AUTH_MODE="OAuth login"
+  MODEL="haiku"
+}
+
 COMMIT_MSG=""
+ORIGINAL_BACKEND="$BACKEND"
 if ! generate_message; then
   use_haiku_fallback || exit 1
-  generate_message || exit 1
+  if ! generate_message; then
+    [[ $ORIGINAL_BACKEND == magnitude && $BACKEND == api ]] || exit 1
+    echo "[WARN] API キーで実行できないため OAuth ログインに切り替えます。" >&2
+    use_oauth_haiku
+    generate_message || exit 1
+  fi
 fi
 
 echo "----------------------------------------"

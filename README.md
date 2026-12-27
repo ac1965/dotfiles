@@ -285,7 +285,7 @@ build-emacs-macos.sh
 
 [.local/bin/gen-commit-msg.sh](.local/bin/gen-commit-msg.sh) は、ステージ済みの diff から Conventional Commits 形式(`type(scope): 要約`)のコミットメッセージを Claude Code(`claude -p --bare`)で生成する。推論エンジンは既定でローカルの Magnitude(`MAGNITUDE_BASE_URL` / `MAGNITUDE_API_KEY` / `MAGNITUDE_MODEL_ID` で上書き可)、`--api` で Anthropic API、`--oauth` で OAuth ログインに切り替えられる。
 
-`--model` を指定せず、既定モデルが見つからないかエラーになった場合は、haiku で 1 回だけやり直す。`ANTHROPIC_API_KEY` があれば API キー、なければ OAuth ログインを使う。**既定の Magnitude から切り替わると、diff は Anthropic API へ送信される。** 送信したくない場合は `GEN_COMMIT_MSG_NO_FALLBACK=1` を付ける。
+`--model` を指定せず、既定モデルが見つからないかエラーになった場合は、haiku で 1 回だけやり直す。`ANTHROPIC_API_KEY` があれば API キー、なければ OAuth ログインを使う。Magnitude からの切り替えで API キーが使えない場合(無効など)は、OAuth ログインでもう 1 回やり直す。**既定の Magnitude から切り替わると、diff は Anthropic API へ送信される。** 送信したくない場合は `GEN_COMMIT_MSG_NO_FALLBACK=1` を付ける。
 
 ```bash
 git add -A

@@ -10,7 +10,7 @@
 #   通常インストール済み)。
 #   推論バックエンドは次の3つから選ぶ(既定は magnitude)。
 #     - 既定(magnitude): ローカルの Magnitude 推論エンジンを Anthropic 互換
-#       エンドポイント経由で使う。diff は外部へ送信されない(失敗時の切り替えは下記)。
+#       エンドポイント経由で使う。diff は外部へ送信されない。
 #       Magnitude サービスが起動し、モデルが取得済みであること。
 #       接続先・モデルは環境変数で上書き可能:
 #         MAGNITUDE_BASE_URL (既定 http://127.0.0.1:10100/inference/anthropic)
@@ -23,13 +23,14 @@
 # haiku への切り替え:
 #   --model を指定せず、既定モデルが見つからないかエラー(接続失敗・タイムアウト・
 #   空応答を含む)になった場合は、haiku で1回だけやり直す。
-#     - magnitude / --oauth: ANTHROPIC_API_KEY があれば API(--bare)、
-#       無ければ OAuth ログインで実行する(--oauth は元が haiku のため対象外)。
+#     - magnitude: GEN_COMMIT_MSG_ALLOW_FALLBACK=1 を付けたときだけ切り替える。
+#       ANTHROPIC_API_KEY があれば API(--bare)、無ければ OAuth ログインで実行する。
+#     - --oauth: 元が haiku のため対象外。
 #     - --api: API(--bare)のまま claude-haiku-5-5 を使う。
 #     - magnitude からの切り替えで API が失敗した場合(キーが無効など)は、
 #       OAuth ログインの haiku でもう1回やり直す。
-#   magnitude からの切り替えでは diff が Anthropic API へ送信される。
-#   送信したくない場合は GEN_COMMIT_MSG_NO_FALLBACK=1 を付ける。
+#   magnitude からの切り替えでは diff が Anthropic API へ送信されるため、既定では
+#   切り替えない。GEN_COMMIT_MSG_NO_FALLBACK=1 はすべての切り替えを止める。
 #   API key はこのdotfilesリポジトリには含めない方針のため、private/ アーカイブ
 #   側の秘匿情報として別途用意すること(README.md「プライベートファイルの管理」
 #   参照)。
@@ -149,27 +150,28 @@ fi
 # api/oauth では diff が Anthropic API へ送信されるため(magnitude でも
 # 一貫して適用する)、秘密情報を含みやすいファイルは内容を送らない(ファイル名だけ「内容は送信せず」として伝える)。
 EXCLUDE_PATHSPECS=(
-  ':(exclude,glob)**/.env' ':(exclude,glob)**/.env.*'
-  ':(exclude,glob)**/*.pem' ':(exclude,glob)**/*.key'
-  ':(exclude,glob)**/*.enc' ':(exclude,glob)**/id_rsa*' ':(exclude,glob)**/id_ed25519*'
-  ':(exclude,glob)private/**' ':(exclude,glob)**/*secret*' ':(exclude,glob)**/*credential*'
+  ':(top,exclude,glob)**/.env' ':(top,exclude,glob)**/.env.*'
+  ':(top,exclude,glob)**/*.pem' ':(top,exclude,glob)**/*.key'
+  ':(top,exclude,glob)**/*.enc' ':(top,exclude,glob)**/id_rsa*' ':(top,exclude,glob)**/id_ed25519*'
+  ':(top,exclude,glob)private/**' ':(top,exclude,glob)**/*secret*' ':(top,exclude,glob)**/*credential*'
 )
 
-if [[ -z "$(git diff --cached --name-only)" ]]; then
+if [[ -z "$(git -c core.quotepath=false diff --cached --name-only)" ]]; then
   echo "[ERROR] ステージされた変更がありません。先に 'git add' してください" >&2
   exit 1
 fi
 
-# 追加行に秘密情報らしき文字列が含まれていたら送信前に中止する。
+# 送る可能性がある diff 全体(追加・削除・前後の行)に秘密情報らしき文字列が
+# 含まれていたら、送信前に中止する。切り詰める前の全文を調べる。
 # 誤検出で止まる場合は GEN_COMMIT_MSG_ALLOW_SECRETS=1 で明示的に回避できる。
 SECRET_RE='-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|sk-ant-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|gh[pousr]_[A-Za-z0-9]{30,}|xox[abprs]-[A-Za-z0-9-]{10,}|(api[_-]?key|secret|token|passw(or)?d)[A-Za-z0-9_]*["'"'"' ]*[:=]["'"'"' ]*[A-Za-z0-9/+_=.-]{16,}'
 if [[ "${GEN_COMMIT_MSG_ALLOW_SECRETS:-0}" != "1" ]]; then
-  ADDED_LINES="$(git diff --cached -U0 -- . "${EXCLUDE_PATHSPECS[@]}" | { grep -E -e '^\+[^+]' || true; })"
+  SCAN_TEXT="$(git -c core.quotepath=false diff --cached -- ':(top)' "${EXCLUDE_PATHSPECS[@]}")"
   # 終了コード 0=検出 / 1=なし / 2以上=grep自体の失敗(安全側に倒して中止)
   SECRET_RC=0
-  printf '%s\n' "$ADDED_LINES" | grep -qiE -e "$SECRET_RE" || SECRET_RC=$?
+  printf '%s\n' "$SCAN_TEXT" | grep -qiE -e "$SECRET_RE" || SECRET_RC=$?
   if [[ $SECRET_RC -eq 0 ]]; then
-    echo "[ERROR] ステージ済みの変更に秘密情報らしき文字列が含まれています。API へ送信せず中止します。" >&2
+    echo "[ERROR] ステージ済みの diff に秘密情報らしき文字列が含まれています。API へ送信せず中止します。" >&2
     echo "[ERROR] 問題なければ GEN_COMMIT_MSG_ALLOW_SECRETS=1 を付けて再実行してください。" >&2
     exit 1
   elif [[ $SECRET_RC -ne 1 ]]; then
@@ -179,9 +181,9 @@ if [[ "${GEN_COMMIT_MSG_ALLOW_SECRETS:-0}" != "1" ]]; then
 fi
 
 # 送信対象ファイル(除外後)と、内容を送らないファイル(除外分)
-INCLUDED_FILES=("${(@f)$(git diff --cached --name-only -- . "${EXCLUDE_PATHSPECS[@]}")}")
+INCLUDED_FILES=("${(@f)$(git -c core.quotepath=false diff --cached --name-only -- ':(top)' "${EXCLUDE_PATHSPECS[@]}")}")
 INCLUDED_FILES=("${(@)INCLUDED_FILES:#}")
-ALL_FILES=("${(@f)$(git diff --cached --name-only)}")
+ALL_FILES=("${(@f)$(git -c core.quotepath=false diff --cached --name-only)}")
 EXCLUDED_FILES=("${(@)ALL_FILES:|INCLUDED_FILES}")
 
 if ! command -v claude >/dev/null 2>&1; then
@@ -242,7 +244,7 @@ case "$BACKEND" in
     ;;
 esac
 
-FILES_CHANGED="$(git diff --cached --name-status)"
+FILES_CHANGED="$(git -c core.quotepath=false diff --cached --name-status)"
 if [[ ${#EXCLUDED_FILES[@]} -gt 0 ]]; then
   FILES_CHANGED+="
 (以下のファイルは機密保護のため内容を送信していません: ${(j:, :)EXCLUDED_FILES})"
@@ -291,14 +293,14 @@ SYSTEM_PROMPT='あなたはgitコミット履歴の整理を行うアシスタ�
 # 上限で個別に切り詰める。
 MAX_DIFF_CHARS=8000
 MAX_FILE_CHARS=2000
-STAT="$(git diff --cached --stat=120 -- . "${EXCLUDE_PATHSPECS[@]}")"
+STAT="$(git -c core.quotepath=false diff --cached --stat=120 -- ':(top)' "${EXCLUDE_PATHSPECS[@]}")"
 DIFF=""
 if [[ ${#INCLUDED_FILES[@]} -gt 0 ]]; then
   per_file=$(( MAX_DIFF_CHARS / ${#INCLUDED_FILES[@]} ))
   (( per_file > MAX_FILE_CHARS )) && per_file=$MAX_FILE_CHARS
   (( per_file < 300 )) && per_file=300
   for f in "${INCLUDED_FILES[@]}"; do
-    fdiff="$(git diff --cached -- "$f")"
+    fdiff="$(git -c core.quotepath=false diff --cached -- ":(top,literal)$f")"
     if [[ ${#fdiff} -gt $per_file ]]; then
       fdiff="${fdiff:0:$per_file}
 (このファイルのdiffは長いため途中で切り詰めています)"
@@ -428,6 +430,11 @@ print(text)
 use_haiku_fallback() {
   [[ $MODEL_SPECIFIED -eq 1 || "${GEN_COMMIT_MSG_NO_FALLBACK:-0}" == "1" ]] && return 1
   [[ $BACKEND == oauth ]] && return 1   # 既定が haiku のため、やり直しても同じ
+  # ローカルから外部への切り替えは、明示的に許可されたときだけ行う
+  if [[ $BACKEND == magnitude && "${GEN_COMMIT_MSG_ALLOW_FALLBACK:-0}" != "1" ]]; then
+    echo "[INFO] diff は外部へ送信していません。haiku で実行するには GEN_COMMIT_MSG_ALLOW_FALLBACK=1 を付けてください。" >&2
+    return 1
+  fi
 
   CLAUDE_ENV=()
   if [[ $BACKEND == magnitude ]]; then

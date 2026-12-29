@@ -10,8 +10,11 @@
 #   通常インストール済み)。
 #   推論バックエンドは次の3つから選ぶ(既定は magnitude)。
 #     - 既定(magnitude): ローカルの Magnitude 推論エンジンを Anthropic 互換
-#       エンドポイント経由で使う。diff は外部へ送信されない。
-#       Magnitude サービスが起動し、モデルが取得済みであること。
+#       エンドポイント経由で使う。下記の haiku への切り替えがなければ、diff は
+#       外部へ送信されない。
+#       モデルが取得済みであること。サービスが起動していなければ Magnitude
+#       アプリを起動し、モデルがロードされていなければロードしてから生成する。
+#       応答の上限は200秒(GEN_COMMIT_MSG_TIMEOUT で上書き可)。
 #       接続先・モデルは環境変数で上書き可能:
 #         MAGNITUDE_BASE_URL (既定 http://127.0.0.1:10100/inference/anthropic)
 #         MAGNITUDE_API_KEY  (既定 magnitude-local)
@@ -20,17 +23,18 @@
 #       既定モデルは Sonnet 5.5。
 #     - --oauth 指定: 通常の OAuth/キーチェーンログインで実行、既定モデルは haiku。
 #
-# haiku への切り替え:
+# haiku への切り替え(既定では切り替えない。GEN_COMMIT_MSG_NO_FALLBACK=0 を
+# 付けたときだけ有効。未設定のときは 1 として扱う):
 #   --model を指定せず、既定モデルが見つからないかエラー(接続失敗・タイムアウト・
 #   空応答を含む)になった場合は、haiku で1回だけやり直す。
-#     - magnitude: GEN_COMMIT_MSG_ALLOW_FALLBACK=1 を付けたときだけ切り替える。
+#     - magnitude: 応答が上限(200秒)を超えたときは自動で切り替える。それ以外の
+#       エラーは GEN_COMMIT_MSG_ALLOW_FALLBACK=1 を付けたときだけ切り替える。
 #       ANTHROPIC_API_KEY があれば API(--bare)、無ければ OAuth ログインで実行する。
 #     - --oauth: 元が haiku のため対象外。
 #     - --api: API(--bare)のまま claude-haiku-5-5 を使う。
 #     - magnitude からの切り替えで API が失敗した場合(キーが無効など)は、
 #       OAuth ログインの haiku でもう1回やり直す。
-#   magnitude からの切り替えでは diff が Anthropic API へ送信されるため、既定では
-#   切り替えない。GEN_COMMIT_MSG_NO_FALLBACK=1 はすべての切り替えを止める。
+#   magnitude からの切り替えでは diff が Anthropic API へ送信される。
 #   API key はこのdotfilesリポジトリには含めない方針のため、private/ アーカイブ
 #   側の秘匿情報として別途用意すること(README.md「プライベートファイルの管理」
 #   参照)。
@@ -193,7 +197,8 @@ fi
 
 # バックエンドで実行モードを切り替える。既定は magnitude(ローカル)。
 #   既定(magnitude): --bare + ローカルの Anthropic 互換エンドポイント。
-#                    モデルは MAGNITUDE_MODEL_ID。外部通信なし(失敗時は haiku へ切り替え)。
+#                    モデルは MAGNITUDE_MODEL_ID。GEN_COMMIT_MSG_NO_FALLBACK=0
+#                    のときだけ haiku へ切り替え、diff を外部へ送信する。
 #   --api          : --bare(軽量・低コスト)+ 既定モデル Sonnet 5.5。
 #                    ANTHROPIC_API_KEY が必須。未設定ならエラーで止める。
 #   --oauth        : 通常呼び出し(OAuth/キーチェーンログイン)+ 既定モデル haiku
@@ -219,7 +224,7 @@ case "$BACKEND" in
       ANTHROPIC_BASE_URL="$MAGNITUDE_BASE_URL"
       ANTHROPIC_API_KEY="$MAGNITUDE_API_KEY"
       MAX_THINKING_TOKENS=0
-      # サービス停止時に再試行で長く待たず、早めに haiku へ切り替える
+      # サービス停止時に再試行で長く待たず、早めに失敗させる
       CLAUDE_CODE_MAX_RETRIES=2
     )
     BARE_ARGS=(--bare)
@@ -357,12 +362,62 @@ fi
 CLAUDE_ERR_FILE="$(mktemp)"
 trap 'rm -f -- "$CLAUDE_ERR_FILE"' EXIT
 
+# Magnitude の推論 API が応答するか
+magnitude_up() {
+  curl -sf -o /dev/null -m 5 "${MAGNITUDE_BASE_URL%/anthropic}/v1/models"
+}
+
+# MODEL の読み込み状態(Ready / Unloaded など)を表示する。分からなければ何も出さない。
+magnitude_model_state() {
+  magnitude models list --json 2>/dev/null | python3 -c '
+import json, sys
+for m in json.load(sys.stdin)["models"]:
+    if sys.argv[1] in [m["modelId"], *m.get("legacyAliases", [])]:
+        print(m["acquisitionState"].get("residencyState", {}).get("_tag", ""))
+' "$MODEL" 2>/dev/null
+}
+
+# サービスが止まっていれば起動し、モデルが未ロードならロードして待つ。
+# 用意できなければ理由を表示して 1 を返す。
+ensure_magnitude() {
+  local i
+  if ! magnitude_up; then
+    echo "[INFO] Magnitude サービスを起動します..." >&2
+    if ! open -g -j -a Magnitude; then
+      echo "[ERROR] Magnitude アプリを起動できませんでした。" >&2
+      return 1
+    fi
+    for (( i = 0; i < 60; i++ )); do
+      magnitude_up && break
+      sleep 1
+    done
+    if ! magnitude_up; then
+      echo "[ERROR] Magnitude サービスが60秒以内に応答しませんでした。" >&2
+      return 1
+    fi
+  fi
+
+  [[ "$(magnitude_model_state)" == Ready ]] && return 0
+  echo "[INFO] モデルをロードします: $MODEL" >&2
+  if ! magnitude models load "$MODEL" >&2; then
+    echo "[ERROR] モデルのロードを開始できませんでした。" >&2
+    return 1
+  fi
+  # load は完了を待たずに戻るため、Ready になるまで確認する
+  for (( i = 0; i < 60; i++ )); do
+    [[ "$(magnitude_model_state)" == Ready ]] && return 0
+    sleep 2
+  done
+  echo "[ERROR] モデルのロードが完了しませんでした。" >&2
+  return 1
+}
+
 # 現在の BACKEND / MODEL で claude を1回呼び、COMMIT_MSG を設定する。
 # 失敗した場合は理由を表示して 1 を返す(set -e に任せず自分で扱う)。
 generate_message() {
-  # ローカルモデルは遅いので magnitude は長め(300秒)にする。
+  # ローカルモデルは遅いので magnitude は長め(200秒)にする。
   local default_timeout=90
-  [[ $BACKEND == magnitude ]] && default_timeout=300
+  [[ $BACKEND == magnitude ]] && default_timeout=200
   local claude_timeout="${GEN_COMMIT_MSG_TIMEOUT:-$default_timeout}"
   local -a timeout_cmd
   [[ -n "$TIMEOUT_BIN" ]] && timeout_cmd=("$TIMEOUT_BIN" "$claude_timeout")
@@ -371,6 +426,7 @@ generate_message() {
   [[ $BACKEND == magnitude ]] && echo "[INFO] ローカル推論は2分前後かかることがあります(タイムアウト${claude_timeout}秒)" >&2
 
   local response rc=0
+  TIMED_OUT=0
   response="$(
     printf '%s' "$USER_PROMPT" | env "${CLAUDE_ENV[@]}" "${timeout_cmd[@]}" claude -p \
       "${BARE_ARGS[@]}" \
@@ -382,6 +438,7 @@ generate_message() {
 
   if [[ $rc -ne 0 ]]; then
     if [[ $rc -eq 124 ]]; then
+      TIMED_OUT=1
       echo "[ERROR] claude が ${claude_timeout} 秒以内に応答しませんでした(タイムアウト)。" >&2
     else
       echo "[ERROR] claude の実行に失敗しました(終了コード: $rc)。" >&2
@@ -428,10 +485,15 @@ print(text)
 # 既定モデルが失敗したときの切り替え先を BACKEND / MODEL などに設定する。
 # 切り替えない場合は 1 を返す。
 use_haiku_fallback() {
-  [[ $MODEL_SPECIFIED -eq 1 || "${GEN_COMMIT_MSG_NO_FALLBACK:-0}" == "1" ]] && return 1
+  [[ $MODEL_SPECIFIED -eq 1 ]] && return 1
   [[ $BACKEND == oauth ]] && return 1   # 既定が haiku のため、やり直しても同じ
-  # ローカルから外部への切り替えは、明示的に許可されたときだけ行う
-  if [[ $BACKEND == magnitude && "${GEN_COMMIT_MSG_ALLOW_FALLBACK:-0}" != "1" ]]; then
+  # 切り替えは GEN_COMMIT_MSG_NO_FALLBACK=0 を付けたときだけ(未設定は 1 扱い)
+  if [[ "${GEN_COMMIT_MSG_NO_FALLBACK:-1}" != "0" ]]; then
+    echo "[INFO] haiku には切り替えません。切り替えるには GEN_COMMIT_MSG_NO_FALLBACK=0 を付けてください。" >&2
+    return 1
+  fi
+  # ローカルから外部への切り替えは、タイムアウトしたときか、明示的に許可されたときだけ行う
+  if [[ $BACKEND == magnitude && $TIMED_OUT -eq 0 && "${GEN_COMMIT_MSG_ALLOW_FALLBACK:-0}" != "1" ]]; then
     echo "[INFO] diff は外部へ送信していません。haiku で実行するには GEN_COMMIT_MSG_ALLOW_FALLBACK=1 を付けてください。" >&2
     return 1
   fi
@@ -461,8 +523,9 @@ use_oauth_haiku() {
 }
 
 COMMIT_MSG=""
+TIMED_OUT=0
 ORIGINAL_BACKEND="$BACKEND"
-if ! generate_message; then
+if ! { { [[ $BACKEND != magnitude ]] || ensure_magnitude; } && generate_message; }; then
   use_haiku_fallback || exit 1
   if ! generate_message; then
     [[ $ORIGINAL_BACKEND == magnitude && $BACKEND == api ]] || exit 1

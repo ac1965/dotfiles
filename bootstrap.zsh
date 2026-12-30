@@ -58,6 +58,15 @@ else
   zsh "${REPO_ROOT}/.local/bin/init-setup.zsh"
 fi
 
+# init-setup.zsh は別プロセスのため、そこで通した PATH はここに引き継がれない。
+# 以降のステップで brew を使えるように読み込む(Apple Silicon / Intel)。
+for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  if [[ -x "$brew_bin" ]]; then
+    eval "$("$brew_bin" shellenv)"
+    break
+  fi
+done
+
 log_step "2/6 Brewfile 一括インストール"
 if (( SKIP_BREW )); then
   print -- "  skip (--skip-brew)"

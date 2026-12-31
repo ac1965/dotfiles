@@ -348,3 +348,5 @@ UTM 5.0.9、macOS 27.3.1 の仮想マシンで、手順 4 から 7 を通しま�
 
 - 手順 4 は、Command Line Tools がないと `git clone` で止まります。`step4.command` が、インストールの完了を待つように直しました。
 - 新しいシェルを開くと、antidote のプラグインで `no such file or directory` が出ます。antidote が作る `.zsh_plugins.zsh` をリポジトリに入れていたためです。リポジトリから外しました。
+
+修正した後にもう一度手順 7 を実行し、NG は `claude` の 1 件だけになりました。シェルの起動エラーは出ず、配置した dotfiles の 78 件はすべてリポジトリと一致しました。

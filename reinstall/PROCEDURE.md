@@ -47,17 +47,30 @@ Time Machine にはログインキーチェーンも入りますが、入れ直�
 ## 2. 消去の前の準備(現在の Mac)
 
 1. 未コミット・未 push の作業を片付けます。
-2. 設定を取り込んで、private アーカイブを作り直します。
+2. macOS の設定を書き出します。
 
 ```bash
 zsh ~/.local/bin/defaults.zsh backup-all
 ```
 
+最後の行で、失敗した件数を確認します。読み取れないドメイン(Safari など)は失敗になり、前回のバックアップがあれば、それが残ります。
+
+次に、`$HOME` の内容を `private` に取り込みます。**このコマンドに dry-run はありません**。`-n` を付けても、そのままコピーされます。取り込み前の内容は、`private.tar.xz.enc` に残っています。
+
 ```bash
-cd ~/Projects/private && zsh dotfiles.zsh reverse -n
+cd ~/Projects/private && zsh dotfiles.zsh reverse
 ```
 
-内容を確認してから、`-n` を外して実行し、`~/Projects` で `private-archive.zsh` を実行します。
+出力で次の 2 点を確認します。
+
+- 最後の行が `0 failed` であること。
+- `skip` の行は、`$HOME` に無いため取り込まなかった項目です。無いはずのものかを確かめます(`private` には、前の内容が残ります)。
+
+問題がなければ、アーカイブを作り直します。
+
+```bash
+cd ~/Projects && private-archive.zsh
+```
 
 3. 確認スクリプトを実行し、NG を 0 件にします。
 

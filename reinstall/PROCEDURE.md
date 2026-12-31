@@ -255,5 +255,5 @@ cmp ~/Projects/private.tar.xz.enc ~/utm-share/private.tar.xz.enc && echo same
 - `emacsclient` がなく、デーモンも応答しません。`build-emacs-macos.sh` が `emacsclient` を `~/.local/bin` に置いていなかったことが原因です。実機にあるのは、以前のビルドの残りでした。リンクを作るように直しました。
 - 配置した dotfiles が 5 件、リポジトリと一致しません。`decrypt` と `Brewfile`(`.Brewfile` を含む)は、配置の後に `git pull` をしたためです。`aliases.zsh` は、private アーカイブの古い内容で上書きされました。`.zsh_plugins.zsh` は、antidote が作り直したものです。
 - `~/.emacs.d/.git` がありません。ビルドで `~/.emacs.d` ができていたため、clone の前で止まりました。手順 6 を直しました。
-- 新しいシェルを開くと、`.zsh_plugins.zsh` の読み込みで `no such file or directory` が出ます。作り直された内容に原因があると考えられます(調査中です)。
+- 新しいシェルを開くと、`.zsh_plugins.zsh` の読み込みで `no such file or directory` が出ます。新しい antidote が `path:ファイル名` をフォルダとして扱うためです。`.zsh_plugins.txt` をファイルのパスを直接書く形に直しました。
 

@@ -99,6 +99,30 @@ ln -sf "$WORK/outside" "$HOME/.config/app/new.conf"
 run reverse
 check "HOME 側のリンクは repo に取り込まない" test ! -L "$REPO/.config/app/new.conf"
 
+# シンボリックリンクの rollback。リンク先の内容は変えず、リンク自体を戻す。
+A="$REPO/.config/app/x.conf" B="$REPO/.config/app/y.conf" L="$REPO/.config/app/link.conf"
+points_to() { [[ -L "$1" && "$(readlink "$1")" == "$2" ]] }
+print X > "$A"; print Y > "$B"; ln -s x.conf "$L"
+g add -A && g commit -qm link1
+ln -sfn y.conf "$L" && g commit -qam link2
+run deploy
+run rollback .config/app/link.conf
+check "リンクの rollback が成功する" test $rc -eq 0
+check "repo のリンクを前の指し先に戻す" points_to "$L" x.conf
+check "HOME のリンクも戻す" points_to "$HOME/.config/app/link.conf" x.conf
+check "リンク先の内容は変えない" is "$B" Y
+check "元のリンク先の内容も変えない" is "$A" X
+
+# 通常のファイルとリンクが入れ替わった履歴
+command rm -f "$L" && print plain > "$L" && g commit -qam plain
+run rollback .config/app/link.conf
+check "通常のファイルからリンクに戻す" points_to "$L" x.conf
+check "そのときもリンク先の内容は変えない" is "$A" X
+run rollback .config/app/link.conf
+check "リンクから通常のファイルに戻す" test ! -L "$L" -a "$(<"$L")" = plain
+check "HOME も通常のファイルになる" test ! -L "$HOME/.config/app/link.conf" -a "$(<"$HOME/.config/app/link.conf")" = plain
+check "通常のファイルに戻してもリンク先は変えない" is "$A" X
+
 mv "$REPO/.git" "$WORK/git-off"
 print keep > "$HOME/.vimrc"
 run deploy

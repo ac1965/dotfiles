@@ -688,7 +688,7 @@ rm ~/Library/LaunchAgents/com.ac1965.dotfiles-autosync.plist ~/.local/bin/dotfil
 
 `$HOME` 側で直接変えた内容があっても、過去の版で上書きします(控えは残ります)。
 
-> **Warning** シンボリックリンクの `.Brewfile` には `rollback` を使わないでください。過去の内容が、リンク先の `Brewfile` に書き込まれます。代わりに `./dotfiles.zsh rollback Brewfile` を使います。
+シンボリックリンクは、リンク自体(指し先や、通常のファイルとの違い)を過去の版に戻します。リンク先のファイルの内容は変えません。`.Brewfile` はリンクなので、内容を戻すときは `./dotfiles.zsh rollback Brewfile` を使います。
 
 > **Note** 対象パスは、`$HOME` からでもリポジトリの直下からでも指定できます。`n` は、そのファイルを変更したコミットを何個さかのぼるかです。未コミットの変更があるファイルは戻せません。改名より前の版にも戻せません。push はしないので、必要なら `git push` を実行してください。
 

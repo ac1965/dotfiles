@@ -321,7 +321,7 @@ do_reverse() {
 }
 
 do_rollback() {
-  local rel=$1 n=$2 target meta tmp
+  local rel=$1 n=$2 target meta tmp entry dest
   local -a hashes
   [[ $n == <1-> ]] || die "n は 1 以上の整数を指定してください: ${n}"
   rel="${rel#${HOME}/}"
@@ -351,7 +351,19 @@ do_rollback() {
     command rm -f -- "$tmp"
     die "${meta} には ${rel} がありません(改名前の版は戻せません)"
   fi
-  cat -- "$tmp" > "${REPO_ROOT}/${rel}"
+  # 先頭の 6 桁が種類(120000 = シンボリックリンク、100755 = 実行ファイル)。
+  entry="$(repo_git ls-tree "$target" -- "$rel")"
+  dest="${REPO_ROOT}/${rel}"
+  # 今がリンクなら先に消す(そのまま書くと、リンク先の内容が変わるため)。
+  if [[ -L $dest || $entry == 120000* ]]; then
+    command rm -f -- "$dest"
+  fi
+  if [[ $entry == 120000* ]]; then
+    ln -s -- "$(<"$tmp")" "$dest"
+  else
+    cat -- "$tmp" > "$dest"
+    [[ $entry != 100755* ]] || chmod +x "$dest"
+  fi
   command rm -f -- "$tmp"
 
   if ! same_file "${REPO_ROOT}/${rel}" "${HOME}/${rel}"; then

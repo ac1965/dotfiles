@@ -28,7 +28,7 @@ macOS 用の個人 dotfiles です。直すのはリポジトリ側のファイ�
 - 知らないオプションはエラーにします。`--new` と `--force` は reverse だけで使えます。
 - deploy は、未コミットの変更や未追跡の許可ファイルも配置し、`$HOME` 側のリンクは通常のファイルに置き換えます。
 - prune は、今の `.gitignore` の許可ルールに合わないパスを削除しません。
-- rollback はシンボリックリンク（`.Brewfile`）を正しく扱えません（リンク先に書き込みます）。
+- rollback はシンボリックリンク（`.Brewfile`）をリンクのまま戻し、リンク先には書き込みません。
 - reverse は追跡中で許可リストに合うファイルだけを上書きします。`git add -f` した固定ファイル（`.local/bin/proj-archive`）は上書きしません。`$HOME` にだけある新しいファイルは `--new` を付けたときだけ取り込みます。
 - 管理ファイルの一覧が必要なスクリプトは `dotfiles.zsh list` を使います（`reinstall/verify.zsh`）。dry-run の表示を解析しないでください。
 - 変更したら `zsh tests/dotfiles_test.zsh` を実行します（一時フォルダの中の仮の repo と `$HOME` だけを使います）。

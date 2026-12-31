@@ -11,7 +11,11 @@ macOS 用の個人 dotfiles です。直すのはリポジトリ側のファイ�
 ./dotfiles.zsh deploy -n   # dry-run
 ./dotfiles.zsh deploy      # repo → $HOME
 ./dotfiles.zsh reverse -n  # $HOME → repo の dry-run
+./dotfiles.zsh prune -n    # repo から削除したファイルの削除の dry-run
+./dotfiles.zsh list        # 管理ファイルの一覧
 ```
+
+`rollback` は過去の版に戻して commit するので、指示がないときは `-n` を付けます（例: `./dotfiles.zsh rollback .zshenv 1 -n`）。
 
 **自動で同期する仕組みは置きません。** 以前の `dotfiles-autosync.zsh`（launchd で reverse → commit → push）は廃止しました。定期実行や、双方向の同期を追加しないでください。
 
@@ -21,6 +25,10 @@ macOS 用の個人 dotfiles です。直すのはリポジトリ側のファイ�
 
 - 上書き・削除の前に `~/.local/state/dotfiles/backup/` へ控えを残します。
 - `git` の判定に失敗したら終了します（判定できないままコピーしません）。
+- 知らないオプションはエラーにします。`--new` と `--force` は reverse だけで使えます。
+- deploy は、未コミットの変更や未追跡の許可ファイルも配置し、`$HOME` 側のリンクは通常のファイルに置き換えます。
+- prune は、今の `.gitignore` の許可ルールに合わないパスを削除しません。
+- rollback はシンボリックリンク（`.Brewfile`）を正しく扱えません（リンク先に書き込みます）。
 - reverse は追跡中で許可リストに合うファイルだけを上書きします。`git add -f` した固定ファイル（`.local/bin/proj-archive`）は上書きしません。`$HOME` にだけある新しいファイルは `--new` を付けたときだけ取り込みます。
 - 管理ファイルの一覧が必要なスクリプトは `dotfiles.zsh list` を使います（`reinstall/verify.zsh`）。dry-run の表示を解析しないでください。
 - 変更したら `zsh tests/dotfiles_test.zsh` を実行します（一時フォルダの中の仮の repo と `$HOME` だけを使います）。

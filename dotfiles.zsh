@@ -12,6 +12,7 @@
 #                                          - $HOME → repo(管理中のファイルだけ)
 #       --new    $HOME にだけある新しいファイルも取り込む
 #       --force  repo 側の未コミットの変更があっても上書きする
+#     deploy と reverse はファイルの新旧を見ません。-n で向きを確かめてから実行します。
 #   dotfiles.zsh rollback <relpath> [n] [-n] - n 個前の版に戻して commit(既定 1)
 #   dotfiles.zsh prune    [-n]             - repo から削除したファイルを $HOME からも削除
 #   dotfiles.zsh list                      - 管理しているファイルの一覧
@@ -19,7 +20,8 @@
 #
 # 上書き・削除する前のファイルは ~/.local/state/dotfiles/backup/<日時>/ に残ります。
 #
-# 対象は DOTFILES 配列の範囲のうち、.gitignore の許可リストに合うファイルです。
+# 対象は DOTFILES 配列の範囲のうち、.gitignore の許可リストに合うファイルと、
+# 追跡中のファイルです(reverse が上書きするのは、許可リストに合うものだけです)。
 # 範囲全体をコピーすると、管理していないアプリのデータ(~/.config/emacs など)や
 # 認証情報がリポジトリに混ざるため、必ずファイル単位で判定します。
 

@@ -149,7 +149,7 @@ Time Machine にはログインキーチェーンも入りますが、入れ直�
 cd ~/Projects/dotfiles && ./dotfiles.zsh status
 ```
 
-`differ` と `new` の行があれば、残す内容を [README.md](../README.md#dotfiles-の配置と取り込み) の手順(`reverse`)で取り込むか、リポジトリ側を直して `deploy` します。`git diff` で確認してから、コミットして push します。
+`differ` と `new` の行があれば、[README.md](../README.md#dotfiles-の配置と取り込み) の使い分けに従います。`$HOME` 側の内容を残すときは `reverse`(`new` のファイルは `reverse --new`)で取り込み、リポジトリ側の内容が新しいときは `deploy` します。`reverse` は新旧を判定しないので、先に `-n` で確かめます。`git diff` で確認してから、コミット(新しいファイルは `git add` も必要)して push します。
 2. macOS の設定を書き出します。
 
 ```bash

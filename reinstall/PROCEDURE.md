@@ -212,7 +212,7 @@ cmp ~/Projects/private.tar.xz.enc ~/utm-share/private.tar.xz.enc && echo same
 
 ### B. 仮想マシンの作成
 
-状態: **作成と設定は済み、macOS のインストールは未実施**です。
+状態: **作成、設定、macOS のインストールまで済み**です。初期設定から先は未実施です。
 
 1. 「新規仮想マシンを作成」→「仮想化」→「macOS 12+」を選びます。IPSW は指定せず、UTM に最新の macOS をダウンロードさせます。
 2. ダウンロードには 1 時間半ほどかかりました。終わると、`utmctl list` に `macOS`(停止中)が表示されます。
@@ -225,7 +225,8 @@ cmp ~/Projects/private.tar.xz.enc ~/utm-share/private.tar.xz.enc && echo same
 
 「サイズを変更...」は使いません。スナップショットがなくても「A drive cannot be resized once a snapshot has been taken of it.」と表示されて、変更できませんでした(原因は分かっていません)。
 一覧に表示されるディスクの容量(4MB)は、実際に使っている量です。
-入れ替えたディスクにインストールできるかは、まだ確かめていません。
+入れ替えた 128GB のディスクに、macOS をインストールできました。▷ を押して確認の画面で「OK」を押すと始まり、3〜4 分で初期設定の画面が表示されました。
+初期設定の「このMacにデータを転送」では、「新しいMacとして設定」を選びます。
 
 ### C. 通し実行の結果
 

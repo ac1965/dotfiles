@@ -4,7 +4,7 @@ macOS を入れ直して、このリポジトリのツールが使えること�
 
 ## 0. 予行演習(推奨)
 
-先に [UTM](https://docs.getutm.app/guest-support/macos/) の macOS 仮想マシンで、手順 4 から 7 を通します。実機を消去する前に失敗を見つけられます。UTM は無料です。仮想マシンでの通し実行は、まだ試していません。
+先に [UTM](https://docs.getutm.app/guest-support/macos/) の macOS 仮想マシンで、手順 4 から 7 を通します。実機を消去する前に失敗を見つけられます。UTM は無料です。仮想マシンでの通し実行は、まだ終わっていません。
 
 ### 仮想マシンを作る(実機)
 
@@ -27,18 +27,10 @@ mkdir -p ~/utm-share && cp -p ~/Projects/private.tar.xz.enc ~/utm-share/
 
 ### 共有ディレクトリで渡す(仮想マシン内)
 
-macOS の共有ディレクトリは、[実機と仮想マシンの両方が macOS 13 以降](https://docs.getutm.app/guest-support/sharing/directory/)である必要があります。ターミナルでマウントします。
+macOS の共有ディレクトリは、[実機と仮想マシンの両方が macOS 13 以降](https://docs.getutm.app/guest-support/sharing/directory/)である必要があります。macOS 27.3.1 では、起動すると `/Volumes/My Shared Files/utm-share` に自動で取り込まれました。`mount_virtiofs` は実行しません。
 
 ```bash
-mkdir -p ~/share && mount_virtiofs share ~/share
-```
-
-```bash
-mkdir -p ~/Projects && cp -p ~/share/private.tar.xz.enc ~/Projects/
-```
-
-```bash
-umount ~/share
+mkdir -p ~/Projects && cp -p "/Volumes/My Shared Files/utm-share/private.tar.xz.enc" ~/Projects/
 ```
 
 コピーしたら、UTM の設定で共有ディレクトリを外し、実機の `~/utm-share` を削除します。UTM の文書には読み取り専用の設定が見当たらないので、共有は必要な間だけにします。
@@ -212,7 +204,7 @@ cmp ~/Projects/private.tar.xz.enc ~/utm-share/private.tar.xz.enc && echo same
 
 ### B. 仮想マシンの作成
 
-状態: **作成、設定、macOS のインストールまで済み**です。初期設定から先は未実施です。
+状態: **作成、設定、macOS のインストールまで済み**です。初期設定も済み、共有ディレクトリの中に `private.tar.xz.enc` が表示されることを確かめました。手順 4 から先は未実施です。
 
 1. 「新規仮想マシンを作成」→「仮想化」→「macOS 12+」を選びます。IPSW は指定せず、UTM に最新の macOS をダウンロードさせます。
 2. ダウンロードには 1 時間半ほどかかりました。終わると、`utmctl list` に `macOS`(停止中)が表示されます。

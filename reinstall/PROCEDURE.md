@@ -350,3 +350,5 @@ UTM 5.0.9、macOS 27.3.1 の仮想マシンで、手順 4 から 7 を通しま�
 - 新しいシェルを開くと、antidote のプラグインで `no such file or directory` が出ます。antidote が作る `.zsh_plugins.zsh` をリポジトリに入れていたためです。リポジトリから外しました。
 
 修正した後にもう一度手順 7 を実行し、NG は `claude` の 1 件だけになりました。シェルの起動エラーは出ず、配置した dotfiles の 78 件はすべてリポジトリと一致しました。
+
+iTerm2 の表示、Hammerspoon、Emacs の日本語入力、システム環境設定は、画面で確認しました。GitHub への SSH 接続は、手順 6 の clone で確認しました。`gh` のログインは引き継がれないので、実機では `gh auth login` を実行します。

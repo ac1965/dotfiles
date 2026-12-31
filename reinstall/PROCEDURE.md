@@ -57,7 +57,7 @@ zsh ~/Projects/dotfiles/reinstall/vm-ipsw.zsh
 
 | 順 | 操作 | 手で入力するもの |
 |---|---|---|
-| 1 | `step4.command`。途中の Command Line Tools の画面では「インストール」を押します | 管理者パスワード |
+| 1 | `step4.command`。最初に出る Command Line Tools の画面では「インストール」を押します。スクリプトは、インストールが終わるまで待ちます | 管理者パスワード |
 | 2 | `step5.command` | private アーカイブのパスフレーズ、管理者パスワード |
 | 3 | `step6.command` | SSH 鍵のパスフレーズ |
 | 4 | ログアウトしてログインし直し、2〜3 分待ちます | ログインのパスワード |

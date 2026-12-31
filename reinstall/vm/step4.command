@@ -3,6 +3,13 @@
 share="${0:A:h}"
 [[ "$(sysctl -n hw.model)" == VirtualMac* ]] || { print -u2 -- "仮想マシンではないため、中止します。"; exit 1 }
 
+# git を使うので、先にコマンドラインデベロッパツールを入れて、終わるまで待つ
+if ! xcode-select -p >/dev/null 2>&1; then
+  xcode-select --install 2>/dev/null
+  print -- "「インストール」を押して、使用許諾に同意してください。終わるまで待ちます(中止は Ctrl+C)。"
+  until xcode-select -p >/dev/null 2>&1; do sleep 10; done
+fi
+
 mkdir -p ~/Projects
 [[ -f ~/Projects/private.tar.xz.enc ]] || cp -p "$share/private.tar.xz.enc" ~/Projects/ || exit 1
 [[ -x ~/Projects/dotfiles/bootstrap.zsh ]] || git clone https://github.com/ac1965/dotfiles.git ~/Projects/dotfiles || exit 1

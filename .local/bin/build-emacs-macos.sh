@@ -556,11 +556,9 @@ if [[ "$INSTALL_STATUS" -ne 0 ]]; then
 	exit "$INSTALL_STATUS"
 fi
 
-# 注意: "make install" は既に $BUILD_DIR/bin に
-# emacs / emacsclient (バージョン付き実体 + シンボリックリンク) を
-# インストール済みだが、self-contained NS ビルドの emacs は
-# バンドル外では動作しない(後段の CLI wrapper セクションを参照)。
-# emacsclient はバンドル相対パスに依存しないため、そのまま利用できる。
+# 注意: self-contained NS ビルドの emacs はバンドル外では動作せず、
+# emacsclient は Emacs.app/Contents/MacOS/bin にだけインストールされる。
+# どちらも後段の CLI wrapper セクションで $BUILD_DIR/bin に用意する。
 
 heading "Installing Emacs.app to $APP_DST"
 
@@ -640,6 +638,10 @@ exec "$APP_BIN" "\$@"
 WRAPPER
 
 chmod 755 "$BUILD_DIR/bin/emacs"
+
+# emacsclient はバンドル内の実体へのシンボリックリンクにする(古いビルドの
+# 実体が残っていても置き換える)。
+ln -sf "$APP_DST/Contents/MacOS/bin/emacsclient" "$BUILD_DIR/bin/emacsclient"
 
 # 生成したラッパーが実際に起動できることを確認する。
 # ここで失敗するなら .app 側の配置(lisp/etc/native-lisp)が壊れている。

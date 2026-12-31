@@ -4,7 +4,50 @@ macOS を入れ直して、このリポジトリのツールが使えること�
 
 ## 0. 予行演習(推奨)
 
-先に Parallels などの macOS 仮想マシンで、手順 4 から 6 を通します。実機を消去する前に失敗を見つけられます。仮想マシンでは App Store のアプリ(`mas`)が入らないことがあります。
+先に [UTM](https://docs.getutm.app/guest-support/macos/) の macOS 仮想マシンで、手順 4 から 7 を通します。実機を消去する前に失敗を見つけられます。UTM は無料です。仮想マシンでの通し実行は、まだ試していません。
+
+### 仮想マシンを作る(実機)
+
+1. UTM を入れます。
+
+```bash
+brew install --cask utm
+```
+
+2. 共有用のフォルダを作り、`private.tar.xz.enc` だけをコピーします。ホームフォルダは共有しません。
+
+```bash
+mkdir -p ~/utm-share && cp -p ~/Projects/private.tar.xz.enc ~/utm-share/
+```
+
+3. UTM の「+」から「Virtualization」→「macOS 12+」を選びます。IPSW は指定しなければ、対応する最新版が自動でダウンロードされます。
+4. ディスクは 128GB を目安にします。APFS では使った分だけ実機の容量を使うので、実機の空き容量に注意します。
+5. 仮想マシンの詳細画面の下部、または設定の「Sharing」で、共有ディレクトリに `~/utm-share` を追加します。
+6. 起動して初期設定を進めます。移行アシスタントは使いません。
+
+### 共有ディレクトリで渡す(仮想マシン内)
+
+macOS の共有ディレクトリは、[実機と仮想マシンの両方が macOS 13 以降](https://docs.getutm.app/guest-support/sharing/directory/)である必要があります。ターミナルでマウントします。
+
+```bash
+mkdir -p ~/share && mount_virtiofs share ~/share
+```
+
+```bash
+mkdir -p ~/Projects && cp -p ~/share/private.tar.xz.enc ~/Projects/
+```
+
+```bash
+umount ~/share
+```
+
+コピーしたら、UTM の設定で共有ディレクトリを外し、実機の `~/utm-share` を削除します。UTM の文書には読み取り専用の設定が見当たらないので、共有は必要な間だけにします。
+
+### 実機と違う点
+
+- 手順 4 の「`private.tar.xz.enc` を `~/Projects` に置く」は、上の共有ディレクトリで行います。
+- 仮想マシンでは App Store へのサインインが失敗することがあります。`mas` の項目の失敗は想定内です。
+- 仮想マシンには SSH 鍵などの秘密情報が入ります。確認が終わったら、仮想マシンを削除します。
 
 ## 1. フルバックアップ(消去の前に必須)
 

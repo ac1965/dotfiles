@@ -104,7 +104,7 @@ mv ~/Library/LaunchAgents/com.ac1965.emacs-daemon.plist ~/Library/LaunchAgents/c
 - `type(scope): 要約` の Conventional Commits 風（例: `feat(bin): ...`, `fix(zsh): ...`, `chore(gitignore): ...`, `docs: ...`）。scope はディレクトリ名や機能名（`bin`, `zsh`, `dotfiles`, `gitignore` など）。
 - 本文（任意）は `- ` の箇条書きで変更点を列挙することが多い。
 
-`.local/bin/gen-commit-msg.sh` は Claude Code（`claude -p --bare`）を使ってステージ済み diff からこの形式のメッセージを生成するツール（要 `claude` コマンド。既定はローカルの Magnitude 推論エンジンで diff は外部へ送信されない。`GEN_COMMIT_MSG_NO_FALLBACK=0` を付けた場合に限り、応答が 200 秒を超えたとき（`GEN_COMMIT_MSG_ALLOW_FALLBACK=1` も付ければ他の失敗でも）haiku へ切り替わり Anthropic API へ送信される。`--api` 指定時のみ `ANTHROPIC_API_KEY` が必要で diff は Anthropic API へ送信される）。エージェントはこれを実行する必要はなく、同じ規約に沿って自分でメッセージを書けばよい。
+`.local/bin/gen-commit-msg.sh` は Claude Code（`claude -p --bare`）を使ってステージ済み diff からこの形式のメッセージを生成するツール（要 `claude` コマンド。既定はローカルの Magnitude 推論エンジンで diff は外部へ送信されない。`GEN_COMMIT_MSG_ALLOW_FALLBACK=1` を付け、かつ応答が 200 秒を超えた場合に限り、`--api`（それもタイムアウトしたら `--oauth`）の動きへ切り替わり Anthropic API へ送信される。`--api` / `--oauth` 指定時は diff が Anthropic API へ送信される。`--api` で `ANTHROPIC_API_KEY` が未設定なら `--oauth` の動きになる）。エージェントはこれを実行する必要はなく、同じ規約に沿って自分でメッセージを書けばよい。
 
 ## 変更後の確認
 

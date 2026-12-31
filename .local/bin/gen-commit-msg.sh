@@ -19,8 +19,8 @@
 #         MAGNITUDE_BASE_URL (既定 http://127.0.0.1:10100/inference/anthropic)
 #         MAGNITUDE_API_KEY  (既定 magnitude-local)
 #         MAGNITUDE_MODEL_ID (既定 hf:unsloth/gemma-4-E4B-it-qat-GGUF/gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf)
-#     - --api 指定: Anthropic API。ANTHROPIC_API_KEY 必須、--bare で軽量実行、
-#       既定モデルは Sonnet 5.5。
+#     - --api 指定: Anthropic API。--bare で軽量実行、既定モデルは Sonnet 5.5。
+#       実行時に ANTHROPIC_API_KEY が未設定なら --oauth の動きにする。
 #     - --oauth 指定: 通常の OAuth/キーチェーンログインで実行、既定モデルは haiku。
 #
 # 外部(Anthropic API)への切り替え(既定では切り替えない):
@@ -199,9 +199,13 @@ fi
 #                    モデルは MAGNITUDE_MODEL_ID。タイムアウトし、かつ
 #                    GEN_COMMIT_MSG_ALLOW_FALLBACK=1 のときだけ外部へ切り替える。
 #   --api          : --bare(軽量・低コスト)+ 既定モデル Sonnet 5.5。
-#                    ANTHROPIC_API_KEY が必須。未設定ならエラーで止める。
+#                    ANTHROPIC_API_KEY が未設定なら --oauth にする。
 #   --oauth        : 通常呼び出し(OAuth/キーチェーンログイン)+ 既定モデル haiku
 # --model 指定時はどちらの場合もそれを優先する。
+if [[ $BACKEND == api && -z "${ANTHROPIC_API_KEY:-}" ]]; then
+  echo "[INFO] ANTHROPIC_API_KEY が設定されていないため、--oauth で実行します。" >&2
+  BACKEND="oauth"
+fi
 BARE_ARGS=()
 CLAUDE_ENV=()   # claude 実行時にだけ付与する環境変数(親シェルは汚さない)
 case "$BACKEND" in
@@ -231,11 +235,6 @@ case "$BACKEND" in
     [[ -z "$MODEL" ]] && MODEL="$MAGNITUDE_MODEL_ID"
     ;;
   api)
-    if [[ -z "${ANTHROPIC_API_KEY:-}" ]]; then
-      echo "[ERROR] ANTHROPIC_API_KEY が設定されていません(--api には必須です)。" >&2
-      echo "[ERROR] private/ 側の秘匿情報を配置してシェルを再読み込みするか、--oauth を付けて再実行してください。" >&2
-      exit 1
-    fi
     BARE_ARGS=(--bare)
     AUTH_MODE="API key (--bare)"
     [[ -z "$MODEL" ]] && MODEL="claude-sonnet-5-5"

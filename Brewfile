@@ -326,12 +326,12 @@ cask "keycastr"
 cask "libreoffice"
 # Full TeX Live distribution without GUI applications
 cask "mactex-no-gui"
-# Desktop virtualization software
-cask "parallels"
 # Limitless clipboard
 cask "paste"
 # Quicklook extension for source files
 cask "syntax-highlight"
+# Virtual machines UI using QEMU
+cask "utm"
 # Multimedia player
 cask "vlc"
 # Virtual pet MMO

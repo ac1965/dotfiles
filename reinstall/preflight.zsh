@@ -81,7 +81,7 @@ print -- "\n== 6. 手で確認すること"
 warn "Time Machine からファイルを 1 つ復元できた"
 warn "private.tar.xz.enc と bundle を、外付けディスクなど Mac の外にコピーした"
 warn "iCloud Drive の同期が完了している(bundles / proj-archive)"
-warn "Apple ID と 2 段階認証の手段、Parallels などのライセンスがある"
+warn "Apple ID と 2 段階認証の手段、有料アプリのライセンスがある"
 warn "Git に無いデータ(書類・写真・仮想マシン・DB・Docker ボリューム)を退避した"
 
 print -- "\nNG: $NG 件"

@@ -22,7 +22,8 @@ readonly DOTFILES=(
   .zshenv
   Brewfile
 )
-readonly REPO_ROOT="$(git rev-parse --show-toplevel)"
+# カレントディレクトリではなく、このスクリプトの場所を基準にする。
+readonly REPO_ROOT="${0:A:h}"
 readonly USAGE="usage: ${0:t} [d|deploy|r|reverse] [-n|--dry-run]
        ${0:t} rb|rollback <relpath> [n] [-n|--dry-run]
        ${0:t} p|prune [-n|--dry-run]"

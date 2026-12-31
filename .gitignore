@@ -28,6 +28,8 @@
 !/AGENTS.md
 !/dotfiles.zsh
 !/bootstrap.zsh
+!/reinstall/PROCEDURE.md
+!/reinstall/*.zsh
 
 # ===== .config 配下 =====
 !.config/zsh/

@@ -9,6 +9,7 @@ Personal dotfiles for macOS (Apple Silicon / Intel), managed with Homebrew and G
 - [クイックスタート](#クイックスタート)
 - [macOS のセットアップ](#macos-のセットアップ)
 - [リカバリ後のフルセットアップ](#リカバリ後のフルセットアップ)
+  - [入れ直しによるツールの確認](#入れ直しによるツールの確認)
 - [Homebrew](#homebrew)
 - [Zsh 環境](#zsh-環境)
 - [ツール別セットアップ](#ツール別セットアップ)
@@ -129,9 +130,13 @@ cd dotfiles
 
 > **Note** ステップ4・5は**既定でスキップ**され、`--with-private` を付けたときだけ実行される。ステップ4は `private.tar.xz.enc` が **`dotfiles` リポジトリの親ディレクトリ**(上記の例では `cd dotfiles` する前にいた場所)に存在する場合のみ実行される。リポジトリの中には置かない([プライベートファイルの管理](#プライベートファイルの管理)参照)。iCloud Drive / NAS 等からまだ配置していない新規マシンでは自動的にスキップされるので、後から配置して `./bootstrap.zsh --with-private --skip-brew --skip-dotfiles --skip-emacs` のように private だけ個別に再実行すればよい(ステップ5も続けて実行され、private アーカイブに含まれる macOS 設定バックアップが復元される)。
 
-> **Note** ステップ5はステップ4で `~/.local/state/mac-defaults-backup/` にバックアップが実際に配置された場合のみ実行される(private 未配置・復号失敗時は中断せず自動スキップ)。詳細は[macOS システム環境設定(defaults)の永続化](#macos-システム環境設定defaultsの永続化)参照。
+> **Note** ステップ5はステップ4で `~/.local/state/mac-defaults-backup/` にバックアップが実際に配置された場合のみ実行される(private 未配置・復号失敗時は中断せず自動スキップ)。詳細は[macOS システム環境設定(defaults)の永続化](#macos-システム環境設定defaultsの永続化)参照。復元が一部失敗しても、ステップ6(Emacs ビルド)まで進み、最後に警告を表示して終了コード 1 で終わる。
 
 > **Note** `-n`/`--dry-run` で副作用のあるコマンドを実行せず対象を確認できる。個別のステップを飛ばしたい場合は `--skip-brew` / `--skip-dotfiles` / `--skip-defaults` / `--skip-emacs` を組み合わせる(`-h`/`--help` で一覧表示)。`brew bundle` は mas(App Store)未サインイン等で一部パッケージが失敗しても、後続のステップは続行する。
+
+### 入れ直しによるツールの確認
+
+macOS を入れ直して、このリポジトリのツールが使えることを確かめる手順は、[reinstall/PROCEDURE.md](reinstall/PROCEDURE.md) にまとめています。消去の前にフルバックアップを取ります。消去の前は `reinstall/preflight.zsh`、入れ直した後は `reinstall/verify.zsh` で確認します。
 
 ---
 

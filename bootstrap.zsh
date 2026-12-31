@@ -26,7 +26,8 @@
 # 再実行すること。
 set -euo pipefail
 
-readonly REPO_ROOT="$(git rev-parse --show-toplevel)"
+# カレントディレクトリではなく、このスクリプトの場所を基準にする。
+readonly REPO_ROOT="${0:A:h}"
 readonly USAGE="usage: ${0:t} [-n|--dry-run] [--skip-brew] [--skip-dotfiles] [--with-private] [--skip-defaults] [--skip-emacs] [-h|--help]"
 
 # private アーカイブ(4)・defaults 復元(5)は既定でスキップし、--with-private で有効化する。
@@ -104,7 +105,7 @@ elif (( DRYRUN )); then
   print -- "  (dry-run) decrypt ${ARCHIVE} | tar -xJ  (展開先: ${ARCHIVE_DIR})"
   print -- "  (dry-run) (cd ${PRIVATE_DIR} && zsh dotfiles.zsh deploy)"
   PRIVATE_DEPLOYED=1
-elif ! ( cd -- "$ARCHIVE_DIR" && decrypt "$ARCHIVE" | tar -xJ ); then
+elif ! ( cd -- "$ARCHIVE_DIR" && "${REPO_ROOT}/.local/bin/decrypt" "$ARCHIVE" | tar -xJ ); then
   # decrypt はパスフレーズ未登録・改ざん検知いずれの場合もここで失敗する。
   # クリーンインストール直後は Keychain が空なのが通常なので、bootstrap
   # 全体を中断せずスキップし、後で該当ステップだけ再実行できるようにする。
@@ -120,6 +121,7 @@ fi
 readonly -i PRIVATE_DEPLOYED
 
 log_step "5/6 macOS システム環境設定(defaults)の復元"
+integer DEFAULTS_FAILED=0
 # 復元対象は private アーカイブに含まれる .local/state/mac-defaults-backup
 # (ステップ4で $HOME に配置される)なので、ステップ4が実際にデータを
 # 配置しなかった場合(未配置/スキップ/パスフレーズ未登録による復号失敗)
@@ -131,7 +133,11 @@ elif (( ! PRIVATE_DEPLOYED )); then
 elif (( DRYRUN )); then
   print -- "  (dry-run) zsh ${REPO_ROOT}/.local/bin/defaults.zsh restore-all"
 else
-  zsh "${REPO_ROOT}/.local/bin/defaults.zsh" restore-all
+  # 一部のドメインは復元できないことがある。失敗しても Emacs のビルドは続ける。
+  if ! zsh "${REPO_ROOT}/.local/bin/defaults.zsh" restore-all; then
+    DEFAULTS_FAILED=1
+    print -u2 -- "  ⚠️ 一部の設定を復元できませんでした。後続ステップは続行します。"
+  fi
 fi
 
 log_step "6/6 Emacs ビルド"
@@ -143,4 +149,8 @@ else
   zsh "${REPO_ROOT}/.local/bin/build-emacs-macos.sh"
 fi
 
+if (( DEFAULTS_FAILED )); then
+  print -u2 -- "\n⚠️ bootstrap は最後まで実行しましたが、ステップ5で失敗がありました。上のログを確認してください。"
+  exit 1
+fi
 print -- "\n✅ bootstrap 完了"

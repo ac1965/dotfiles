@@ -19,20 +19,10 @@ brew "aspell"
 brew "dbus"
 # Core application library for C
 brew "glib"
-# X.Org: Core X11 protocol client library
-brew "libx11"
-# X.Org: Library for common extensions to the X11 protocol
-brew "libxext"
 # Tool for generating GNU Standards-compliant Makefiles
 brew "automake"
 # Generate compilation database for clang tooling
 brew "bear"
-# X.Org: Library for the Render Extension to the X11 protocol
-brew "libxrender"
-# C library for multiple-precision floating-point computations
-brew "mpfr"
-# C library for the arithmetic of high precision complex numbers
-brew "libmpc"
 # GNU compiler collection
 brew "gcc"
 # Package compiler and linker metadata toolkit
@@ -63,8 +53,6 @@ brew "expat"
 brew "fd"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
-# Free lossless audio codec
-brew "flac"
 # CLI application for interacting with a Cloudflare account
 brew "flarectl"
 # Command-line fuzzy finder written in Go
@@ -113,22 +101,16 @@ brew "jansson"
 brew "kind"
 # CD paranoia on top of libcdio
 brew "libcdio-paranoia"
-# Portable Foreign Function Interface library
-brew "libffi"
 # JIT library for the GNU compiler collection
 brew "libgccjit"
 # Conversion library
 brew "libiconv"
-# C library for files containing sampled sound
-brew "libsndfile"
 # GNOME XML library
 brew "libxml2"
 # X.Org: X Toolkit Intrinsics library
 brew "libxt"
 # Linux virtual machines
 brew "lima"
-# Text-based UI library
-brew "ncurses"
 # Generic machine emulator and virtualizer
 brew "qemu"
 # Additional guest agents for Lima
@@ -187,8 +169,6 @@ brew "pyenv-virtualenv"
 brew "pyright"
 # Python Language Server for the Language Server Protocol
 brew "python-lsp-server"
-# Tool Command Language
-brew "tcl-tk"
 # Python interface to Tcl/Tk
 brew "python-tk@3.14"
 # Reverse engineering framework

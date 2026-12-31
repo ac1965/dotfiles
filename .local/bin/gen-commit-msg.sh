@@ -10,7 +10,7 @@
 #   通常インストール済み)。
 #   推論バックエンドは次の3つから選ぶ(既定は magnitude)。
 #     - 既定(magnitude): ローカルの Magnitude 推論エンジンを Anthropic 互換
-#       エンドポイント経由で使う。下記の haiku への切り替えがなければ、diff は
+#       エンドポイント経由で使う。下記の外部への切り替えがなければ、diff は
 #       外部へ送信されない。
 #       モデルが取得済みであること。サービスが起動していなければ Magnitude
 #       アプリを起動し、モデルがロードされていなければロードしてから生成する。
@@ -23,18 +23,17 @@
 #       既定モデルは Sonnet 5.5。
 #     - --oauth 指定: 通常の OAuth/キーチェーンログインで実行、既定モデルは haiku。
 #
-# haiku への切り替え(既定では切り替えない。GEN_COMMIT_MSG_NO_FALLBACK=0 を
-# 付けたときだけ有効。未設定のときは 1 として扱う):
-#   --model を指定せず、既定モデルが見つからないかエラー(接続失敗・タイムアウト・
-#   空応答を含む)になった場合は、haiku で1回だけやり直す。
-#     - magnitude: 応答が上限(200秒)を超えたときは自動で切り替える。それ以外の
-#       エラーは GEN_COMMIT_MSG_ALLOW_FALLBACK=1 を付けたときだけ切り替える。
-#       ANTHROPIC_API_KEY があれば API(--bare)、無ければ OAuth ログインで実行する。
-#     - --oauth: 元が haiku のため対象外。
-#     - --api: API(--bare)のまま claude-haiku-5-5 を使う。
-#     - magnitude からの切り替えで API が失敗した場合(キーが無効など)は、
-#       OAuth ログインの haiku でもう1回やり直す。
-#   magnitude からの切り替えでは diff が Anthropic API へ送信される。
+# 外部(Anthropic API)への切り替え(既定では切り替えない):
+#   次のすべてを満たすときだけ切り替える。
+#     - --api / --oauth / --model を指定していない
+#     - Magnitude の応答が上限(200秒)を超えた(タイムアウト)
+#     - GEN_COMMIT_MSG_ALLOW_FALLBACK=1 を付けた(未設定のときは 0 として扱う)
+#   切り替え先は --api と同じ動き(ANTHROPIC_API_KEY を使い、モデルは
+#   Sonnet 5.5)。それもタイムアウトした場合は、--oauth と同じ動き(モデルは
+#   haiku)でもう1回やり直す。ANTHROPIC_API_KEY が無ければ、最初から
+#   --oauth と同じ動きにする。
+#   切り替えると diff は Anthropic API へ送信される。
+#   接続失敗やモデルのロード失敗など、タイムアウト以外では切り替えない。
 #   API key はこのdotfilesリポジトリには含めない方針のため、private/ アーカイブ
 #   側の秘匿情報として別途用意すること(README.md「プライベートファイルの管理」
 #   参照)。
@@ -102,7 +101,7 @@ MODEL=""   # 空ならバックエンドに応じて後段で決定(magnitude: M
 DO_COMMIT=0
 DO_EDIT=0
 BACKEND="magnitude"   # magnitude | api | oauth
-MODEL_SPECIFIED=0     # --model 指定時は haiku へ切り替えない
+MODEL_SPECIFIED=0     # --model 指定時は切り替えない
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -197,8 +196,8 @@ fi
 
 # バックエンドで実行モードを切り替える。既定は magnitude(ローカル)。
 #   既定(magnitude): --bare + ローカルの Anthropic 互換エンドポイント。
-#                    モデルは MAGNITUDE_MODEL_ID。GEN_COMMIT_MSG_NO_FALLBACK=0
-#                    のときだけ haiku へ切り替え、diff を外部へ送信する。
+#                    モデルは MAGNITUDE_MODEL_ID。タイムアウトし、かつ
+#                    GEN_COMMIT_MSG_ALLOW_FALLBACK=1 のときだけ外部へ切り替える。
 #   --api          : --bare(軽量・低コスト)+ 既定モデル Sonnet 5.5。
 #                    ANTHROPIC_API_KEY が必須。未設定ならエラーで止める。
 #   --oauth        : 通常呼び出し(OAuth/キーチェーンログイン)+ 既定モデル haiku
@@ -482,55 +481,54 @@ print(text)
   fi
 }
 
-# 既定モデルが失敗したときの切り替え先を BACKEND / MODEL などに設定する。
-# 切り替えない場合は 1 を返す。
-use_haiku_fallback() {
-  [[ $MODEL_SPECIFIED -eq 1 ]] && return 1
-  [[ $BACKEND == oauth ]] && return 1   # 既定が haiku のため、やり直しても同じ
-  # 切り替えは GEN_COMMIT_MSG_NO_FALLBACK=0 を付けたときだけ(未設定は 1 扱い)
-  if [[ "${GEN_COMMIT_MSG_NO_FALLBACK:-1}" != "0" ]]; then
-    echo "[INFO] haiku には切り替えません。切り替えるには GEN_COMMIT_MSG_NO_FALLBACK=0 を付けてください。" >&2
-    return 1
-  fi
-  # ローカルから外部への切り替えは、タイムアウトしたときか、明示的に許可されたときだけ行う
-  if [[ $BACKEND == magnitude && $TIMED_OUT -eq 0 && "${GEN_COMMIT_MSG_ALLOW_FALLBACK:-0}" != "1" ]]; then
-    echo "[INFO] diff は外部へ送信していません。haiku で実行するには GEN_COMMIT_MSG_ALLOW_FALLBACK=1 を付けてください。" >&2
-    return 1
-  fi
-
+# --api と同じ設定にする(--api の指定時と、外部への切り替えで共通)。
+use_api() {
+  BACKEND="api"
   CLAUDE_ENV=()
-  if [[ $BACKEND == magnitude ]]; then
-    echo "[WARN] ローカルのモデルを使えないため haiku に切り替えます。diff は Anthropic API へ送信されます。" >&2
-  else
-    echo "[WARN] 既定モデルを使えないため haiku に切り替えます。" >&2
-  fi
-  if [[ -n "${ANTHROPIC_API_KEY:-}" ]]; then
-    BACKEND="api"
-    BARE_ARGS=(--bare)
-    AUTH_MODE="API key (--bare)"
-    MODEL="claude-haiku-5-5"
-  else
-    use_oauth_haiku
-  fi
+  BARE_ARGS=(--bare)
+  AUTH_MODE="API key (--bare)"
+  MODEL="claude-sonnet-5-5"
 }
 
-use_oauth_haiku() {
+# --oauth と同じ設定にする。
+use_oauth() {
   BACKEND="oauth"
+  # 環境に ANTHROPIC_API_KEY があると claude -p はキーを優先するため外す
   CLAUDE_ENV=(-u ANTHROPIC_API_KEY)
   BARE_ARGS=()
   AUTH_MODE="OAuth login"
   MODEL="haiku"
 }
 
+# Magnitude が失敗したときに、外部へ切り替えるなら切り替え先を設定する。
+# 切り替えない場合は 1 を返す。
+use_external_fallback() {
+  [[ $BACKEND == magnitude && $MODEL_SPECIFIED -eq 0 ]] || return 1
+  if [[ $TIMED_OUT -eq 0 ]]; then
+    echo "[INFO] タイムアウト以外の失敗のため、diff は外部へ送信していません。" >&2
+    return 1
+  fi
+  if [[ "${GEN_COMMIT_MSG_ALLOW_FALLBACK:-0}" != "1" ]]; then
+    echo "[INFO] diff は外部へ送信していません。タイムアウト時に Anthropic API で実行するには GEN_COMMIT_MSG_ALLOW_FALLBACK=1 を付けてください。" >&2
+    return 1
+  fi
+
+  echo "[WARN] ローカルのモデルがタイムアウトしたため切り替えます。diff は Anthropic API へ送信されます。" >&2
+  if [[ -n "${ANTHROPIC_API_KEY:-}" ]]; then
+    use_api
+  else
+    use_oauth
+  fi
+}
+
 COMMIT_MSG=""
 TIMED_OUT=0
-ORIGINAL_BACKEND="$BACKEND"
 if ! { { [[ $BACKEND != magnitude ]] || ensure_magnitude; } && generate_message; }; then
-  use_haiku_fallback || exit 1
+  use_external_fallback || exit 1
   if ! generate_message; then
-    [[ $ORIGINAL_BACKEND == magnitude && $BACKEND == api ]] || exit 1
-    echo "[WARN] API キーで実行できないため OAuth ログインに切り替えます。" >&2
-    use_oauth_haiku
+    [[ $BACKEND == api && $TIMED_OUT -eq 1 ]] || exit 1
+    echo "[WARN] API キーでの実行もタイムアウトしたため OAuth ログインに切り替えます。" >&2
+    use_oauth
     generate_message || exit 1
   fi
 fi

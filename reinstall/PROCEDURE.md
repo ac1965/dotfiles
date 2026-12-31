@@ -116,6 +116,56 @@ zsh ~/Projects/dotfiles/reinstall/preflight.zsh
 4. `private.tar.xz.enc` を Mac の外(外付けディスクなど)にコピーします。コピー先で `shasum -a 256` の値を照合します。このリポジトリは push しておきます(入れ直した後に clone して、この手順書とスクリプトを使います)。手順書は、別の端末でも読めるようにしておきます。
 5. パスフレーズがパスワードマネージャーにあることを確認します。
 
+### 消去の直前の確認
+
+#### パスフレーズを控える
+
+コマンドは、iTerm2 で直接実行します。チャットや、画面を共有するツールの中では実行しません。
+
+private アーカイブのパスフレーズは、次のコマンドで表示し、パスワード管理アプリに登録します。表示した後は、`clear` で画面を消します。
+
+```bash
+security find-generic-password -s com.encrypt.aes256gcm -a private-archive -w
+```
+
+控えた値が正しいかは、パスワード管理アプリから貼り付けて照合します(入力した文字は表示されません)。
+
+```bash
+read -rs "p?パスフレーズ: "; echo; [[ "$p" == "$(security find-generic-password -s com.encrypt.aes256gcm -a private-archive -w)" ]] && echo 一致 || echo 不一致; unset p
+```
+
+SSH 鍵のパスフレーズは、次のコマンドに控えた値を入力して確かめます。何も表示されずに終われば正しい値です。`incorrect passphrase` と出たら、値が違います。分からない場合は、消去の前に新しい鍵を作り、公開鍵を GitHub などに登録し直して、アーカイブを作り直します。
+
+```bash
+ssh-keygen -y -f ~/.ssh/github > /dev/null
+```
+
+#### アーカイブを Mac の外にコピーする
+
+アーカイブを最後に作り直した後で、コピーします。`ディスク名` は実際の名前に置き換えます。
+
+```bash
+cp -p ~/Projects/private.tar.xz.enc "/Volumes/ディスク名/"
+```
+
+2 つの値が同じことを確かめます。
+
+```bash
+shasum -a 256 ~/Projects/private.tar.xz.enc "/Volumes/ディスク名/private.tar.xz.enc"
+```
+
+iCloud Drive にもコピーする場合は、`~/Library/Mobile Documents/com~apple~CloudDocs/` に置き、Finder でアップロードが終わったことを確かめます。
+
+#### 未コミット・未 push の作業を片付ける
+
+`~/Projects` の下と `~/.emacs.d-stable` を確かめます。`git status` で内容を見て、残すものをコミットして push します。
+
+```bash
+for d in ~/Projects/*/ ~/Projects/blog/mysite/ ~/.emacs.d-stable/; do [[ -e $d/.git ]] || continue; echo "== $d"; git -C $d status -sb; git -C $d log --branches --not --remotes --oneline; git -C $d stash list; done
+```
+
+`.gitignore` の対象のファイルと、Git で管理していないフォルダ(`~/Projects/backup`、`~/Projects/scripts` など)は、push しても残りません。Time Machine か、別のディスクへのコピーで残します。
+
 ## 3. 消去
 
 [README.md](../README.md#macos-のセットアップ) の「macOS のセットアップ」の手順で「すべてのコンテンツと設定を消去」を実行します。移行アシスタントは使いません(使うと、古い設定が残り、確認になりません)。

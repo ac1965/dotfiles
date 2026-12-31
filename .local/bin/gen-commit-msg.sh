@@ -126,6 +126,11 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+if [[ $DO_EDIT -eq 1 && $DO_COMMIT -eq 0 ]]; then
+  echo "[ERROR] --edit は --commit と一緒に指定してください" >&2
+  exit 1
+fi
+
 # --- 前提チェック -----------------------------------------------------
 
 if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
@@ -152,11 +157,22 @@ fi
 # --- 機密情報の除外・検出 -------------------------------------------------
 # api/oauth では diff が Anthropic API へ送信されるため(magnitude でも
 # 一貫して適用する)、秘密情報を含みやすいファイルは内容を送らない(ファイル名だけ「内容は送信せず」として伝える)。
+# 大文字と小文字は区別しない(icase)。ディレクトリ名が該当する場合は配下も除外する。
 EXCLUDE_PATHSPECS=(
-  ':(top,exclude,glob)**/.env' ':(top,exclude,glob)**/.env.*'
-  ':(top,exclude,glob)**/*.pem' ':(top,exclude,glob)**/*.key'
-  ':(top,exclude,glob)**/*.enc' ':(top,exclude,glob)**/id_rsa*' ':(top,exclude,glob)**/id_ed25519*'
-  ':(top,exclude,glob)private/**' ':(top,exclude,glob)**/*secret*' ':(top,exclude,glob)**/*credential*'
+  ':(top,exclude,glob,icase)**/.env'
+  ':(top,exclude,glob,icase)**/.env.*'
+  ':(top,exclude,glob,icase)**/.envrc'
+  ':(top,exclude,glob,icase)**/.netrc'
+  ':(top,exclude,glob,icase)**/*.pem'
+  ':(top,exclude,glob,icase)**/*.key'
+  ':(top,exclude,glob,icase)**/*.enc'
+  ':(top,exclude,glob,icase)**/id_rsa*'
+  ':(top,exclude,glob,icase)**/id_ed25519*'
+  ':(top,exclude,glob,icase)**/private/**'
+  ':(top,exclude,glob,icase)**/*secret*'
+  ':(top,exclude,glob,icase)**/*secret*/**'
+  ':(top,exclude,glob,icase)**/*credential*'
+  ':(top,exclude,glob,icase)**/*credential*/**'
 )
 
 if [[ -z "$(git -c core.quotepath=false diff --cached --name-only)" ]]; then
@@ -552,7 +568,7 @@ fi
 
 if [[ $FIRST_LINE_VALID -eq 0 ]]; then
   echo "[ERROR] 生成されたメッセージがConventional Commits形式("'<type>(<scope>): <summary>'")に従っていません。安全のためコミットは行いません。" >&2
-  echo "[ERROR] --edit を付けて再実行するか、コミットメッセージを手動で作成してください。" >&2
+  echo "[ERROR] 再実行するか、git commit でコミットメッセージを手動で作成してください。" >&2
   exit 1
 fi
 

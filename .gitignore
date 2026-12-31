@@ -41,7 +41,6 @@
 !.config/zsh/.zstyles
 !.config/zsh/.p10k.zsh
 !.config/zsh/.zsh_plugins.txt
-!.config/zsh/.zsh_plugins.zsh
 !.config/zsh/.zfunctions/
 !.config/zsh/.zfunctions/*
 !.config/zsh/.zshrc.d/
@@ -82,6 +81,8 @@
 # 明示的に除外(allow-list内でも念のため二重ブロック)
 # ============================================
 .config/zsh/.zsh_history
+# antidote が .zsh_plugins.txt から作るファイル。入れると、新しい Mac でプラグインが取得されない
+.config/zsh/.zsh_plugins.zsh
 .config/zsh/.zcompdump
 .config/zsh/.zcompcache/
 .config/zsh/.zsh_sessions/

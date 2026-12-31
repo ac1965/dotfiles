@@ -332,3 +332,19 @@ UTM 5.0.9、macOS 27.3.1 の仮想マシンで、手順 4 から 7 を通しま�
 - 新しいシェルを開くと、`.zsh_plugins.zsh` の読み込みで `no such file or directory` が出ます。新しい antidote が `path:ファイル名` をフォルダとして扱うためです。`.zsh_plugins.txt` をファイルのパスを直接書く形に直しました。
 
 修正後の `verify.zsh` の NG は 4 件でした。`Brewfile`(App Store のアプリ)と `claude` は、仮想マシンでは想定内です。`.zsh_plugins.zsh` の不一致は、新しい antidote がファイルを作り直すためと考えられます。Emacs デーモンは、ログインし直した後に起動し、`emacsclient` に応答しました。GitHub へは、`~/.ssh/github` の鍵で接続できました。
+
+### 2 回目(2026-12-31)
+
+UTM 5.0.9、macOS 27.3.1 の仮想マシンで、手順 4 から 7 を通しました。復元イメージは、`vm-ipsw.zsh` で先にダウンロードしました。
+
+| 手順 | 結果 |
+|---|---|
+| 4 | 終了コード 0。`Brewfile` の 177 件が入り、`mas` の 23 件は飛ばしました。`aider-chat` 0.86.2 も入りました |
+| 5 | 終了コード 0。控えのパスフレーズで復号でき、private の 19 件と、システム環境設定の 15 件を復元しました。Emacs のビルドも完了しました |
+| 6 | 控えのパスフレーズで、`.emacs.d` を clone できました |
+| 7 | NG は 2 件です。`claude`(想定どおり)と、シェルの起動エラーです |
+
+見つかった不具合と対応は、次のとおりです。
+
+- 手順 4 は、Command Line Tools がないと `git clone` で止まります。`step4.command` が、インストールの完了を待つように直しました。
+- 新しいシェルを開くと、antidote のプラグインで `no such file or directory` が出ます。antidote が作る `.zsh_plugins.zsh` をリポジトリに入れていたためです。リポジトリから外しました。

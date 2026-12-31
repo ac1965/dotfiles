@@ -16,6 +16,8 @@
 # will no longer decrypt; re-encrypt them with the current encrypt first.
 #
 # Safety: refuse to write binary to a terminal (STDOUT must be piped or redirected).
+# 出力先は指定せず、標準出力に書く。macOS 付属の openssl(LibreSSL)は `-out -` を
+# 「-」という名前のファイルと解釈し、エラーなく何も出力しない。
 
 set -euo pipefail
 
@@ -61,5 +63,5 @@ if [ "$tag_actual" != "$tag_expected" ]; then
   exit 1
 fi
 
-head -c "$ct_size" "$in" | PASSPHRASE="$pass" openssl aes-256-cbc -d -pbkdf2 -iter "$iter" -pass env:PASSPHRASE -out -
+head -c "$ct_size" "$in" | PASSPHRASE="$pass" openssl aes-256-cbc -d -pbkdf2 -iter "$iter" -pass env:PASSPHRASE
 unset pass PASSPHRASE mac_key

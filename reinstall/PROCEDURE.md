@@ -222,7 +222,7 @@ cmp ~/Projects/private.tar.xz.enc ~/utm-share/private.tar.xz.enc && echo same
 
 ### C. 通し実行の結果
 
-状態: **手順 4 は終了(終了コード 0)、手順 5 から 7 は未実施**です。初期設定(使用許諾への同意とユーザーの作成)、管理者パスワードの入力、private アーカイブのパスフレーズの入力は、手で行います。
+状態: **手順 4 は終了(終了コード 0)、手順 5 は不具合を直して再実行する段階**です。手順 6 と 7 は未実施です。初期設定(使用許諾への同意とユーザーの作成)、管理者パスワードの入力、private アーカイブのパスフレーズの入力は、手で行います。
 
 #### 手順 4(2026-12-31)
 
@@ -231,3 +231,9 @@ cmp ~/Projects/private.tar.xz.enc ~/utm-share/private.tar.xz.enc && echo same
 - `mas` の 23 件: 仮想マシンでは App Store にサインインできませんでした。サインインの画面が繰り返し表示され、「キャンセル」で進みました。Amphetamine も入らないので、仮想マシンでは `disablesleep` を使えません。
 - `npm "@mermaid-js/mermaid-cli"`: `brew "mermaid-cli"` が先に `/opt/homebrew/bin/mmdc` を作るため、失敗しました。実機の入れ直しでも起きると考えられます。`Brewfile` から `npm` の行を削除して直しました。
 - `uv "aider-chat"`: 依存する `tiktoken` のビルドに失敗しました(Python 3.15 が使われ、「can't find Rust compiler」と表示されました)。実機の aider は Python 3.12 で動いています。
+
+#### 手順 5(2026-12-31)
+
+1 回目は終了コード 1 で、`~/Projects/private` がないというエラーになりました。原因は `.local/bin/decrypt` の `openssl ... -out -` です。macOS 付属の `openssl`(LibreSSL 3.3.6)は `-` という名前のファイルに書き出すので、`tar` に何も渡らず、エラーにもなりませんでした。Homebrew の `openssl` が使える実機では起きていませんが、クリーンインストール直後は付属の `openssl` が使われるので、実機の入れ直しでも起きます。`-out -` を削除して直し、両方の `openssl` で、ダミーのデータが元どおりに戻ることを確かめました。
+
+失敗した場合は、`~/Projects/-` に復号されたアーカイブ(秘密情報を含みます)が残るので、削除します。

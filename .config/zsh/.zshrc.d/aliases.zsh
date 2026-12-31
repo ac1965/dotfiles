@@ -86,8 +86,29 @@ if is_macos; then
 fi
 
 # ac1965
-alias disablesleep='sudo pmset -a disablesleep 1'
-alias enablesleep='sudo  pmset -a disablesleep 0'
+# ふたを閉じてもスリープしない状態を、Amphetamine で切り替える。
+# disablesleep [時間]  指定した時間(既定: 2)だけ、スリープを止める
+# enablesleep          元に戻す
+if is_macos; then
+    unalias disablesleep enablesleep 2>/dev/null
+    function disablesleep {
+        local hours=${1:-2}
+        [[ $hours == <1-> ]] || { print -u2 "usage: disablesleep [時間(1以上の整数)]"; return 1; }
+        osascript -e "tell application \"Amphetamine\" to start new session with options {duration:$hours, interval:hours, displaySleepAllowed:true}" \
+                  -e 'tell application "Amphetamine" to enable closed display mode' >/dev/null || return 1
+        if [[ $(osascript -e 'tell application "Amphetamine" to closed display mode enabled') == true ]]; then
+            print "スリープを止めました(${hours} 時間)。ふたを閉じても起きています。戻すには enablesleep"
+        else
+            print -u2 "ふたを閉じると、スリープします。Amphetamine の設定を確認してください。"
+            return 1
+        fi
+    }
+    function enablesleep {
+        osascript -e 'tell application "Amphetamine" to disable closed display mode' \
+                  -e 'tell application "Amphetamine" to end session' >/dev/null || return 1
+        print "スリープの設定を元に戻しました。"
+    }
+fi
 alias dev='rm -f ~/.emacs.d && ln -s ~/.emacs.d-develop ~/.emacs.d'
 alias prd='rm -f ~/.emacs.d && ln -s ~/.emacs.d-stable ~/.emacs.d'
 alias em='open -a Emacs.app'

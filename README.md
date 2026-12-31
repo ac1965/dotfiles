@@ -313,6 +313,29 @@ gen-commit-msg.sh --oauth --model claude-haiku-5-5   # OAuth ログイン(API �
 
 > **Note — `--api` / `--oauth` では diff は Anthropic API へ送信される**(既定の Magnitude はローカルだが、`GEN_COMMIT_MSG_ALLOW_FALLBACK=1` を付け、タイムアウトで切り替わった場合は送信される)。以前はローカルの Ollama を使い完全にオフラインで完結していたが、メモリ不足による空応答などの不安定さから Claude Code に置き換えた。そのため、コミット対象の diff(最大8000文字に切り詰め)が外部へ送信される。機密を含む変更をステージしている場合は使用しないこと。生成結果の1行目が規約形式でない場合は、`--commit` を付けてもコミットせずエラー終了する。
 
+#### 長期トークンの作成・バックアップ・更新
+
+トークンはチャットやリポジトリに書かない。作成して表示されたトークンを、次のコマンドの入力に貼り付けて保存する(入力は画面に表示されない)。
+
+```bash
+claude setup-token
+(umask 077; read -rs 't?token: '; print -r -- "$t" > ~/.claude/oauth-token)
+chmod 600 ~/.claude/oauth-token
+```
+
+保存後は、`private/` に取り込んで再アーカイブする。`private/dotfiles.zsh` の `HOME_FILES` は `.claude` をフォルダごと登録しているため、行の追加は不要。`private/dotfiles.zsh reverse` はほかのファイルも `$HOME` の内容で上書きするので、トークンだけを更新する場合は直接コピーする。`private-archive.zsh` はパスフレーズの入力が必要で、成功すると最も古い世代が消える。
+
+```bash
+cd ~/Projects
+cp -p ~/.claude/oauth-token private/.claude/oauth-token
+private-archive.zsh
+decrypt private.tar.xz.enc | tar -tJf - private/.claude/oauth-token   # ファイル名が出れば取り込み済み
+```
+
+- 復元は `cd private && zsh dotfiles.zsh deploy`、または `bootstrap.zsh --with-private` で行う。
+- 有効期限は1年。期限の前に、同じ手順で作り直して再アーカイブする(2026-12-31 に作成したトークンは、2027-12-31 ごろに期限切れになる)。
+- 使わなくなったトークンは <https://claude.ai/settings/claude-code> で無効にする。
+
 ### git-bundle-create.zsh(Git bundle の作成)
 
 [.local/bin/git-bundle-create.zsh](.local/bin/git-bundle-create.zsh) は、指定した Git リポジトリ(複数可)の全ブランチ・全タグを 1 つの `.bundle` ファイルにまとめるバックアップ用スクリプト。作成直後に `git bundle verify` で検証し、失敗したファイルは削除する。

@@ -43,6 +43,10 @@ else
              private/Library/LaunchAgents/com.ac1965.emacs-daemon.plist; do
       if grep -q -- "^$p" $list; then ok "含まれています: $p"; else ng "含まれていません: $p"; fi
     done
+    # 公開の dotfiles で管理するファイルが private にもあると、復元で古い内容に戻る
+    if grep -q -- '^private/\.zshrc\.d/' $list; then
+      ng "private/.zshrc.d があります(公開の .config/zsh/.zshrc.d を上書きします)"
+    fi
   else
     ng "復号または展開の確認に失敗しました"
   fi

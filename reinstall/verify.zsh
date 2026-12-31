@@ -60,10 +60,16 @@ for c in brew git jq gh fzf rg pandoc pdftohtml pv gdu xz uv emacs emacsclient \
     ng "$c が PATH にありません"
   fi
 done
+errs=$(env -i HOME=$HOME USER=$USER TERM=xterm-256color PATH=/usr/bin:/bin:/usr/sbin:/sbin zsh -i -c exit 2>&1 </dev/null |
+  grep -E 'no such file or directory|command not found|parse error')
+if [[ -z $errs ]]; then ok "新しい対話シェルの起動でエラーが出ない"
+else ng "新しい対話シェルの起動でエラーが出る"; print -r -- "$errs" | head -5 | tee -a $LOG; fi
 
 say $'\n'"== 3. dotfiles の配置が、リポジトリと一致するか"
 typeset -a rels diffs
 rels=(${(f)"$(cd $REPO && zsh ./dotfiles.zsh deploy -n 2>/dev/null | sed -n 's/^  would copy  //p')"})
+# .zsh_plugins.zsh は antidote が作り直すので、比較しない
+rels=(${rels:#.config/zsh/.zsh_plugins.zsh})
 for r in $rels; do cmp -s -- $REPO/$r $HOME/$r || diffs+=($r); done
 if (( ${#rels} == 0 )); then ng "対象ファイルを 1 件も取得できません"
 elif (( ${#diffs} == 0 )); then ok "${#rels} 件すべて一致"

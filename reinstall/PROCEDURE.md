@@ -230,7 +230,7 @@ cmp ~/Projects/private.tar.xz.enc ~/utm-share/private.tar.xz.enc && echo same
 
 ### C. 通し実行の結果
 
-状態: **手順 4 と 5 は終了(終了コード 0)**しました。手順 6 と 7 は実行し、NG を調べている段階です。初期設定(使用許諾への同意とユーザーの作成)、管理者パスワードの入力、private アーカイブのパスフレーズの入力は、手で行います。
+状態: **手順 4 と 5 は終了(終了コード 0)**しました。手順 6 と 7 も終わり、予行演習は完了しました。初期設定(使用許諾への同意とユーザーの作成)、管理者パスワードの入力、private アーカイブのパスフレーズの入力は、手で行います。
 
 #### 手順 4(2026-12-31)
 
@@ -259,3 +259,4 @@ cmp ~/Projects/private.tar.xz.enc ~/utm-share/private.tar.xz.enc && echo same
 - `~/.emacs.d/.git` がありません。ビルドで `~/.emacs.d` ができていたため、clone の前で止まりました。手順 6 を直しました。
 - 新しいシェルを開くと、`.zsh_plugins.zsh` の読み込みで `no such file or directory` が出ます。新しい antidote が `path:ファイル名` をフォルダとして扱うためです。`.zsh_plugins.txt` をファイルのパスを直接書く形に直しました。
 
+修正後の `verify.zsh` の NG は 4 件でした。`Brewfile`(App Store のアプリ)と `claude` は、仮想マシンでは想定内です。`.zsh_plugins.zsh` の不一致は、新しい antidote がファイルを作り直すためと考えられます。Emacs デーモンは、ログインし直した後に起動し、`emacsclient` に応答しました。GitHub へは、`~/.ssh/github` の鍵で接続できました。

@@ -363,7 +363,6 @@ go "github.com/projectdiscovery/httpx/cmd/httpx"
 go "github.com/golang-migrate/migrate/v4/cmd/migrate"
 uv "aider-chat", with: ["pip"]
 npm "@magnitudedev/cli"
-npm "@mermaid-js/mermaid-cli"
 npm "@openai/codex"
 npm "@zed-industries/claude-agent-acp"
 npm "flow-bin"

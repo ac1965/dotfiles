@@ -229,5 +229,5 @@ cmp ~/Projects/private.tar.xz.enc ~/utm-share/private.tar.xz.enc && echo same
 `bootstrap.zsh --skip-emacs` は完了し、公開 dotfiles の配置は 12 件すべて成功しました。`brew bundle` は 25 件が失敗しました。
 
 - `mas` の 23 件: 仮想マシンでは App Store にサインインできませんでした。サインインの画面が繰り返し表示され、「キャンセル」で進みました。Amphetamine も入らないので、仮想マシンでは `disablesleep` を使えません。
-- `npm "@mermaid-js/mermaid-cli"`: `brew "mermaid-cli"` が先に `/opt/homebrew/bin/mmdc` を作るため、失敗しました。実機の入れ直しでも起きると考えられます。
+- `npm "@mermaid-js/mermaid-cli"`: `brew "mermaid-cli"` が先に `/opt/homebrew/bin/mmdc` を作るため、失敗しました。実機の入れ直しでも起きると考えられます。`Brewfile` から `npm` の行を削除して直しました。
 - `uv "aider-chat"`: 依存する `tiktoken` のビルドに失敗しました(Python 3.15 が使われ、「can't find Rust compiler」と表示されました)。実機の aider は Python 3.12 で動いています。

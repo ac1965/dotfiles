@@ -1,7 +1,4 @@
-tap "anomalyco/tap"
-tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
-tap "jorgelbg/tap"
-tap "laishulu/homebrew"
+tap "anthropics/tap"
 # GNU multiple precision arithmetic library
 brew "gmp"
 # Static analysis and lint tool, for (ba)sh scripts
@@ -32,8 +29,6 @@ brew "automake"
 brew "bear"
 # X.Org: Library for the Render Extension to the X11 protocol
 brew "libxrender"
-# Record CDs in Disk-At-Once mode
-brew "cdrdao"
 # C library for multiple-precision floating-point computations
 brew "mpfr"
 # C library for the arithmetic of high precision complex numbers
@@ -42,8 +37,6 @@ brew "libmpc"
 brew "gcc"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
-# Prevent cloud misconfigurations during build-time for IaC tools
-brew "checkov"
 # Cross-platform make
 brew "cmake"
 # GNU File, Shell, and Text utilities
@@ -52,8 +45,6 @@ brew "coreutils"
 brew "cppcheck"
 # Tool for browsing source code
 brew "cscope"
-# Utilities for .cue and .toc files
-brew "cuetools"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
 # Library and utilities for processing GIFs
@@ -72,8 +63,6 @@ brew "expat"
 brew "fd"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
-# Fast web fuzzer written in Go
-brew "ffuf"
 # Free lossless audio codec
 brew "flac"
 # CLI application for interacting with a Cloudflare account
@@ -110,12 +99,6 @@ brew "gopls"
 brew "librsvg"
 # Graph visualization software from AT&T and Bell Labs
 brew "graphviz"
-# Vulnerability scanner for container images and filesystems
-brew "grype"
-# Toolkit for creating graphical user interfaces
-brew "gtk+3"
-# Smarter Dockerfile linter to validate best practices
-brew "hadolint"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
 # Cryptography and SSL/TLS Toolkit
@@ -128,8 +111,6 @@ brew "isync"
 brew "jansson"
 # Run local Kubernetes cluster in Docker
 brew "kind"
-# LaTeX to XML/HTML/MathML Converter
-brew "latexml"
 # CD paranoia on top of libcdio
 brew "libcdio-paranoia"
 # Portable Foreign Function Interface library
@@ -144,8 +125,6 @@ brew "libsndfile"
 brew "libxml2"
 # X.Org: X Toolkit Intrinsics library
 brew "libxt"
-# Music engraving system
-brew "lilypond"
 # Linux virtual machines
 brew "lima"
 # Text-based UI library
@@ -182,18 +161,10 @@ brew "mu"
 brew "mupdf"
 # Incremental parsing library
 brew "tree-sitter"
-# Ambitious Vim-fork focused on extensibility and agility
-brew "neovim"
 # Network Kanji code conversion Filter (NKF)
 brew "nkf"
-# Port scanning utility for large networks
-brew "nmap"
-# HTTP/DNS scanner configurable via YAML templates
-brew "nuclei"
 # Adds an OCR text layer to scanned PDF files
 brew "ocrmypdf"
-# Open source computer vision library
-brew "opencv"
 # Development kit for the Java programming language
 brew "openjdk"
 # Development kit for the Java programming language
@@ -202,10 +173,6 @@ brew "openjdk@21"
 brew "pandoc"
 # Pinentry for GPG on Mac
 brew "pinentry-mac"
-# Python dependency management tool
-brew "pipenv"
-# Execute binaries from Python packages in isolated environments
-brew "pipx"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # Cross-platform library for audio I/O
@@ -220,18 +187,10 @@ brew "pyenv-virtualenv"
 brew "pyright"
 # Python Language Server for the Language Server Protocol
 brew "python-lsp-server"
-# Python interface to Tcl/Tk
-brew "python-tk@3.10"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.11"
-# Python interface to Tcl/Tk
-brew "python-tk@3.11"
 # Tool Command Language
 brew "tcl-tk"
 # Python interface to Tcl/Tk
 brew "python-tk@3.14"
-# Cross-platform application and UI framework
-brew "qt"
 # Reverse engineering framework
 brew "radare2"
 # Ruby version manager
@@ -244,8 +203,6 @@ brew "rsync"
 brew "ruff"
 # Safe, concurrent, practical language
 brew "rust"
-# Rust toolchain installer
-brew "rustup"
 # Easily detect and prevent bugs and anti-patterns in your codebase
 brew "semgrep"
 # 7-Zip is a file archiver with a high compression ratio
@@ -256,22 +213,12 @@ brew "shfmt"
 brew "sox"
 # Tool to create intelligent and beautiful documentation
 brew "sphinx-doc"
-# Penetration testing for SQL injection and database servers
-brew "sqlmap"
-# Subdomain discovery tool
-brew "subfinder"
-# CLI for generating a Software Bill of Materials from container images
-brew "syft"
 # Enables extra languages support for Tesseract
 brew "tesseract-lang"
-# Tool which checks for the support of TLS/SSL ciphers and flaws
-brew "testssl"
 # Official documentation format of the GNU project
 brew "texinfo"
 # Parser generator tool
 brew "tree-sitter-cli"
-# Vulnerability scanner for container images, file systems, and Git repos
-brew "trivy"
 # Language Server Protocol implementation for TypeScript wrapping tsserver
 brew "typescript-language-server"
 # Maintained ctags implementation
@@ -288,6 +235,8 @@ brew "xcodegen"
 brew "yamllint"
 # General-purpose lossless data-compression library
 brew "zlib"
+# CLI for the Claude Platform
+cask "anthropics/tap/ant", trusted: true
 # Utility that prevents the system from going to sleep
 cask "caffeine"
 # Monospaced coding typeface with ligatures and Nerd Fonts icons
@@ -322,6 +271,8 @@ cask "hammerspoon"
 cask "iterm2"
 # Open-source keystroke visualiser
 cask "keycastr"
+# Find shortcuts for any installed application
+cask "keyclu"
 # Free cross-platform office suite, fresh version
 cask "libreoffice"
 # Full TeX Live distribution without GUI applications
@@ -359,7 +310,6 @@ mas "Slack", id: 803453959
 mas "Spark", id: 1176895641
 mas "Userscripts", id: 1463298887
 mas "Xcode", id: 497799835
-go "github.com/projectdiscovery/httpx/cmd/httpx"
 go "github.com/golang-migrate/migrate/v4/cmd/migrate"
 npm "@magnitudedev/cli"
 npm "@openai/codex"

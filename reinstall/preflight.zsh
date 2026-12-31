@@ -69,7 +69,7 @@ print -- "\n== 4. Brewfile に無いアプリ(入れ直されません)"
 if command -v brew >/dev/null; then
   repo="$PROJECTS/dotfiles"
   comm -23 <(HOMEBREW_NO_AUTO_UPDATE=1 brew list --cask 2>/dev/null | sort) \
-           <(sed -nE 's/^cask "([^"]*)".*/\1/p' $repo/Brewfile | sort) | sed 's/^/確認  cask: /'
+           <(sed -nE 's/^cask "([^"]*\/)?([^"\/]*)".*/\2/p' $repo/Brewfile | sort) | sed 's/^/確認  cask: /'
 fi
 
 print -- "\n== 5. フルバックアップ(Time Machine)"

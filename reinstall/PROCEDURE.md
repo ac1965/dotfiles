@@ -63,7 +63,7 @@ zsh ~/Projects/dotfiles/reinstall/vm-ipsw.zsh
 
 - 手順 4 の「`private.tar.xz.enc` を `~/Projects` に置く」は、`step4.command` が共有ディレクトリから行います。
 - 仮想マシンでは Apple ID で App Store を使えないので、`bootstrap.zsh` と `verify.zsh` は、仮想マシンだと判定したときに `Brewfile` の `mas` の項目を飛ばします(`HOMEBREW_BUNDLE_MAS_SKIP`)。実機では、手順 4 の最初にサインインします。
-- 仮想マシンでは iCloud キーチェーンも使えません。private アーカイブと SSH 鍵のパスフレーズは、実機や iPhone で確認して、仮想マシンに手で入力します。パスフレーズをファイルにして `~/utm-share` に置かないでください。
+- 仮想マシンでは iCloud キーチェーンも使えません。private アーカイブのパスフレーズは、実機のログインキーチェーンだけにあり、iCloud でサインインしても引き継がれません。実機を消去すると読めなくなるので、「消去の直前の確認」の手順でパスワード管理アプリに控えます。仮想マシンには、そのパスフレーズと SSH 鍵のパスフレーズを、手で入力します。パスフレーズをファイルにして `~/utm-share` に置かないでください。
 
 ## 1. フルバックアップ(消去の前に必須)
 

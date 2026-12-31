@@ -309,6 +309,8 @@ gen-commit-msg.sh --oauth --model claude-haiku-5-5   # OAuth ログイン(API �
 
 > **Note — 事前準備** `claude` コマンドが必要。`--api` を API キーで実行するには、環境変数 `ANTHROPIC_API_KEY` を設定する。`--bare` は通常の OAuth/キーチェーンログインを使えず API キー認証に限られるため、実行時にキーが未設定なら `--oauth` の動き(モデルは haiku、`--model` 指定時はそのモデル)に切り替える。API キーはこのリポジトリには含めず、`private/` アーカイブ側の秘匿情報として用意し、シェルに環境変数として読み込まれる状態にしておく。
 
+> **Note — `--oauth` の長期トークン** `claude setup-token` で作ったトークン(有効期限1年)を `~/.claude/oauth-token`(権限 600)に置くと、`--oauth` の動きのときだけ読み込んで使う。環境変数 `CLAUDE_CODE_OAUTH_TOKEN` が設定されていれば、そちらを使う。ファイルがなければ、通常のログイン情報を使う。`~/.claude` は自動同期の対象外で、このリポジトリには含めない。
+
 > **Note — `--api` / `--oauth` では diff は Anthropic API へ送信される**(既定の Magnitude はローカルだが、`GEN_COMMIT_MSG_ALLOW_FALLBACK=1` を付け、タイムアウトで切り替わった場合は送信される)。以前はローカルの Ollama を使い完全にオフラインで完結していたが、メモリ不足による空応答などの不安定さから Claude Code に置き換えた。そのため、コミット対象の diff(最大8000文字に切り詰め)が外部へ送信される。機密を含む変更をステージしている場合は使用しないこと。生成結果の1行目が規約形式でない場合は、`--commit` を付けてもコミットせずエラー終了する。
 
 ### git-bundle-create.zsh(Git bundle の作成)

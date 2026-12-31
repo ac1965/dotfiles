@@ -23,6 +23,8 @@
 #     - --api 指定: Anthropic API。--bare で軽量実行、既定モデルは Sonnet 5.5。
 #       実行時に ANTHROPIC_API_KEY が未設定なら --oauth の動きにする。
 #     - --oauth 指定: 通常の OAuth/キーチェーンログインで実行、既定モデルは haiku。
+#       ~/.claude/oauth-token(claude setup-token で作る長期トークン。権限は600)が
+#       あれば、それを使う。環境変数 CLAUDE_CODE_OAUTH_TOKEN があれば、そちらが先。
 #
 # 外部(Anthropic API)への切り替え(既定では切り替えない):
 #   次のすべてを満たすときだけ切り替える。
@@ -225,6 +227,7 @@ if [[ $BACKEND == api && -z "${ANTHROPIC_API_KEY:-}" ]]; then
 fi
 BARE_ARGS=()
 CLAUDE_ENV=()   # claude 実行時にだけ付与する環境変数(親シェルは汚さない)
+OAUTH_TOKEN_FILE="${HOME}/.claude/oauth-token"
 case "$BACKEND" in
   magnitude)
     MAGNITUDE_BASE_URL="${MAGNITUDE_BASE_URL:-http://127.0.0.1:10100/inference/anthropic}"
@@ -268,8 +271,8 @@ case "$BACKEND" in
     [[ -z "$MODEL" ]] && MODEL="claude-sonnet-5-5"
     ;;
   oauth)
-    # 環境に ANTHROPIC_API_KEY があると claude -p はキーを優先するため外す
-    CLAUDE_ENV=(-u ANTHROPIC_API_KEY)
+    # 環境の API キーや認証トークンは OAuth より優先されるため外す
+    CLAUDE_ENV=(-u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN)
     AUTH_MODE="OAuth login"
     [[ -z "$MODEL" ]] && MODEL="haiku"
     ;;
@@ -454,6 +457,11 @@ generate_message() {
   local response rc=0
   TIMED_OUT=0
   response="$(
+    # トークンは OAuth の呼び出しにだけ渡す。このサブシェル内で export し、
+    # コマンドの引数(ps で見える)には載せない。
+    if [[ $BACKEND == oauth && -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" && -s "$OAUTH_TOKEN_FILE" ]]; then
+      export CLAUDE_CODE_OAUTH_TOKEN="$(tr -d '[:space:]' < "$OAUTH_TOKEN_FILE")"
+    fi
     printf '%s' "$USER_PROMPT" | env "${CLAUDE_ENV[@]}" "${timeout_cmd[@]}" claude -p \
       "${BARE_ARGS[@]}" \
       --restricted \
@@ -520,8 +528,8 @@ use_api() {
 # --oauth と同じ設定にする。
 use_oauth() {
   BACKEND="oauth"
-  # 環境に ANTHROPIC_API_KEY があると claude -p はキーを優先するため外す
-  CLAUDE_ENV=(-u ANTHROPIC_API_KEY)
+  # 環境の API キーや認証トークンは OAuth より優先されるため外す
+  CLAUDE_ENV=(-u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN)
   BARE_ARGS=()
   AUTH_MODE="OAuth login"
   MODEL="haiku"

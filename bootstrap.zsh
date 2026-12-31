@@ -73,11 +73,17 @@ if (( SKIP_BREW )); then
   print -- "  skip (--skip-brew)"
 elif (( DRYRUN )); then
   print -- "  (dry-run) brew bundle --file=${REPO_ROOT}/Brewfile"
+  print -- "  (dry-run) uv tool install --python 3.12 --with pip aider-chat"
 else
   # mas (App Store) 未サインイン等で一部パッケージが失敗しても、
   # dotfiles/private/emacs の後続ステップは価値があるので続行する。
   if ! brew bundle --file="${REPO_ROOT}/Brewfile"; then
     print -u2 -- "  ⚠️ brew bundle で一部失敗しました(mas 未サインイン等の可能性)。後続ステップは続行します。"
+  fi
+  # aider は Brewfile に書かず、Python の版を指定して入れる。版を指定しないと
+  # 新しい Python が使われ、依存の tiktoken のビルドに失敗する。
+  if ! uv tool install --python 3.12 --with pip aider-chat; then
+    print -u2 -- "  ⚠️ aider-chat を入れられませんでした。後続ステップは続行します。"
   fi
 fi
 

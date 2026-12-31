@@ -361,7 +361,6 @@ mas "Userscripts", id: 1463298887
 mas "Xcode", id: 497799835
 go "github.com/projectdiscovery/httpx/cmd/httpx"
 go "github.com/golang-migrate/migrate/v4/cmd/migrate"
-uv "aider-chat", with: ["pip"]
 npm "@magnitudedev/cli"
 npm "@openai/codex"
 npm "@zed-industries/claude-agent-acp"

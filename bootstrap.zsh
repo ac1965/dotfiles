@@ -132,8 +132,8 @@ elif ! ( cd -- "$ARCHIVE_DIR" && "${REPO_ROOT}/.local/bin/decrypt" "$ARCHIVE" | 
   print -u2 -- "        'zsh ${REPO_ROOT}/.local/bin/keychain_store.sh private-archive' で登録してから、"
   print -u2 -- "        ${0:t} --with-private --skip-brew --skip-dotfiles --skip-emacs で該当ステップのみ再実行してください)"
 else
-  # private/dotfiles.zsh は $(pwd) を基準に相対解決するため、展開先
-  # ディレクトリ自身に cd してから呼び出す必要がある。
+  # 古いアーカイブの private/dotfiles.zsh は $(pwd) を基準にするため、展開先
+  # ディレクトリ自身に cd してから呼び出す。
   ( cd -- "$PRIVATE_DIR" && zsh dotfiles.zsh deploy )
   PRIVATE_DEPLOYED=1
 fi

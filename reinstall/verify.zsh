@@ -72,7 +72,7 @@ else ng "新しい対話シェルの起動でエラーが出る"; print -r -- "$
 
 say $'\n'"== 3. dotfiles の配置が、リポジトリと一致するか"
 typeset -a rels diffs
-rels=(${(f)"$(cd $REPO && zsh ./dotfiles.zsh deploy -n 2>/dev/null | sed -n 's/^  would copy  //p')"})
+rels=(${(f)"$(zsh $REPO/dotfiles.zsh list 2>/dev/null)"})
 for r in $rels; do cmp -s -- $REPO/$r $HOME/$r || diffs+=($r); done
 if (( ${#rels} == 0 )); then ng "対象ファイルを 1 件も取得できません"
 elif (( ${#diffs} == 0 )); then ok "${#rels} 件すべて一致"

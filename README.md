@@ -25,7 +25,7 @@ Personal dotfiles for macOS (Apple Silicon / Intel), managed with Homebrew and G
   - [md2org.sh(Markdown を Org に変換)](#md2orgshmarkdown-を-org-に変換)
 - [プライベートファイルの管理](#プライベートファイルの管理)
   - [macOS システム環境設定(defaults)の永続化](#macos-システム環境設定defaultsの永続化)
-- [dotfiles の自動同期とロールバック](#dotfiles-の自動同期とロールバック)
+- [dotfiles の配置と取り込み](#dotfiles-の配置と取り込み)
 
 ---
 
@@ -35,7 +35,7 @@ macOS primitive(macOS が標準で持つウィンドウ・Space・Mission Contro
 
 ### ウィンドウ操作(Hammerspoon)
 
-ウィンドウの配置や隣のデスクトップへの移動、クリップボード履歴は [Hammerspoon](https://www.hammerspoon.org/) で行います。`Ctrl+Cmd+;` を 1 回押してから、矢印などのキーを単独で押します(隣のデスクトップへの移動だけは `Ctrl+Cmd+左右矢印`)。キーの一覧は [.hammerspoon/init.lua](.hammerspoon/init.lua) の冒頭にあります。`Ctrl+Cmd+;` → `A` のあとに `E` `S` `T` `M` `C` を押すと、Emacs・Safari・iTerm・ミュージック・Claude Desktop を開きます(起動するアプリは `config/settings.lua` で変えられます)。`W` は仕事(Safari・iTerm・`gtd.org`)、`H` は趣味(ミュージック・`hobby.org`)をまとめて開きます。開いたウィンドウは画面いっぱいに広げます(macOS の全画面表示ではありません)。起動済みのアプリは二重に起動せず、前面に出します。仕事はデスクトップ 1、趣味はデスクトップ 2 に開き、Emacs はそれぞれ専用のウィンドウを使います。Safari と iTerm は、別のデスクトップにしかウィンドウがなければ新しく作ります(初回は macOS の許可の確認が出ます)。ミュージックは場所を知らせるだけです。デスクトップの順番が変わらないように、システム設定の「デスクトップとDock」→ Mission Control で「最新の使用状況に基づいて操作スペースを自動的に並べ替える」をオフにしてください。`P` は定型文の一覧です。文面は `config/snippets.lua` で変えられます。個人情報を含む文は `~/.hammerspoon/snippets_local.lua`(Git と自動同期の対象外)に書きます。`E` のあとに `A`(アジェンダ)、`C`(キャプチャ)、`J`(日誌)、`R`(org-roam)、`P`(プロジェクト)、`D`(org の Dired)を押すと、Emacs でそのコマンドを実行します。`O` は音声の出力先の切り替えです。
+ウィンドウの配置や隣のデスクトップへの移動、クリップボード履歴は [Hammerspoon](https://www.hammerspoon.org/) で行います。`Ctrl+Cmd+;` を 1 回押してから、矢印などのキーを単独で押します(隣のデスクトップへの移動だけは `Ctrl+Cmd+左右矢印`)。キーの一覧は [.hammerspoon/init.lua](.hammerspoon/init.lua) の冒頭にあります。`Ctrl+Cmd+;` → `A` のあとに `E` `S` `T` `M` `C` を押すと、Emacs・Safari・iTerm・ミュージック・Claude Desktop を開きます(起動するアプリは `config/settings.lua` で変えられます)。`W` は仕事(Safari・iTerm・`gtd.org`)、`H` は趣味(ミュージック・`hobby.org`)をまとめて開きます。開いたウィンドウは画面いっぱいに広げます(macOS の全画面表示ではありません)。起動済みのアプリは二重に起動せず、前面に出します。仕事はデスクトップ 1、趣味はデスクトップ 2 に開き、Emacs はそれぞれ専用のウィンドウを使います。Safari と iTerm は、別のデスクトップにしかウィンドウがなければ新しく作ります(初回は macOS の許可の確認が出ます)。ミュージックは場所を知らせるだけです。デスクトップの順番が変わらないように、システム設定の「デスクトップとDock」→ Mission Control で「最新の使用状況に基づいて操作スペースを自動的に並べ替える」をオフにしてください。`P` は定型文の一覧です。文面は `config/snippets.lua` で変えられます。個人情報を含む文は `~/.hammerspoon/snippets_local.lua`(Git の対象外)に書きます。`E` のあとに `A`(アジェンダ)、`C`(キャプチャ)、`J`(日誌)、`R`(org-roam)、`P`(プロジェクト)、`D`(org の Dired)を押すと、Emacs でそのコマンドを実行します。`O` は音声の出力先の切り替えです。
 
 キー操作のほかに、`JPRiDE QUEST` がつながると出力先を自動で切り替え、設定の Lua ファイルが変わると自動で再読み込みします(書き間違いがあるときは読み込みません。再読み込みするとクリップボード履歴は消えます)。どちらも `config/settings.lua` の `automation` で変えたり止めたりできます。
 
@@ -58,18 +58,7 @@ git clone https://github.com/ac1965/dotfiles.git
 dotfiles/dotfiles.zsh deploy
 ```
 
-> **Note** `dotfiles.zsh` は `deploy`(repo→HOME)/ `reverse`(HOME→repo)の2モードを取る。引数省略時は使用方法を表示して終了する。
-
-> **Note — 実行結果の `(N copied, M ignored)` は件数のみで、個別ファイル名は記録されない**
-> `.config`/`.local` 等のディレクトリ項目は `.gitignore` でファイル単位に事前フィルタしてからコピーする(トップコメント参照)が、実行時に出る集計(例: `.config (118 copied, 140 ignored)`)は件数のみで、どのファイルが対象/除外だったかはログに残らない。dry-run(`-n`)なら「コピーされる側」のファイル名だけは個別表示されるが、ignore側は出ない。
->
-> ignore対象を個別に確認したい場合、**対象ディレクトリを間違えやすい**点に注意。`deploy` はリポジトリ内の `dotfiles/.config` を走査するのであって、実際の `~/.config`(アプリのキャッシュ等を含む遥かに大きいツリー)ではない。後者に対して `git check-ignore -v ~/.config` のように**ディレクトリそのもの**を渡しても、`.config` 自体はignore対象ではないため何も表示されない(除外はその配下の個別ファイル単位でのみ発生する)。正しくは:
->
-> ```bash
-> find dotfiles/.config -type f | sed "s|^dotfiles/||" | git -C dotfiles check-ignore --stdin
-> ```
->
-> さらに、`-v`(verbose)を付けると**入れ子になったgitリポジトリ**(例: `.config/zsh/.antidote/.git/` のようなgit管理下のツール)の内部パスまで `.gitignore` の全部除外パターン(`*`)にマッチしたとして余分に報告される、という`git check-ignore`自体の癖がある。`dotfiles.zsh`が実際に使っているのは`-v`無しの判定なので、正確な件数を再現したいときは`-v`を外すこと。
+直すのはリポジトリ側のファイルです。直したら `deploy` で `$HOME` に反映します。使い方は [dotfiles の配置と取り込み](#dotfiles-の配置と取り込み) を参照してください。
 
 ---
 
@@ -314,7 +303,7 @@ gen-commit-msg.sh --oauth --model claude-haiku-5-5   # OAuth ログイン(API �
 
 > **Note — 事前準備** `claude` コマンドが必要。`--api` を API キーで実行するには、環境変数 `ANTHROPIC_API_KEY` を設定する。`--bare` は通常の OAuth/キーチェーンログインを使えず API キー認証に限られるため、実行時にキーが未設定なら `--oauth` の動き(モデルは haiku、`--model` 指定時はそのモデル)に切り替える。API キーはこのリポジトリには含めず、`private/` アーカイブ側の秘匿情報として用意し、シェルに環境変数として読み込まれる状態にしておく。
 
-> **Note — `--oauth` の長期トークン** `claude setup-token` で作ったトークン(有効期限1年)を `~/.claude/oauth-token`(権限 600)に置くと、`--oauth` の動きのときだけ読み込んで使う。環境変数 `CLAUDE_CODE_OAUTH_TOKEN` が設定されていれば、そちらを使う。ファイルがなければ、通常のログイン情報を使う。`~/.claude` は自動同期の対象外で、このリポジトリには含めない。
+> **Note — `--oauth` の長期トークン** `claude setup-token` で作ったトークン(有効期限1年)を `~/.claude/oauth-token`(権限 600)に置くと、`--oauth` の動きのときだけ読み込んで使う。環境変数 `CLAUDE_CODE_OAUTH_TOKEN` が設定されていれば、そちらを使う。ファイルがなければ、通常のログイン情報を使う。`~/.claude` は `dotfiles.zsh` の対象外で、このリポジトリには含めない。
 
 > **Note — `--api` / `--oauth` では diff は Anthropic API へ送信される**(既定の Magnitude はローカルだが、`GEN_COMMIT_MSG_ALLOW_FALLBACK=1` を付け、タイムアウトで切り替わった場合は送信される)。以前はローカルの Ollama を使い完全にオフラインで完結していたが、メモリ不足による空応答などの不安定さから Claude Code に置き換えた。そのため、コミット対象の diff(最大8000文字に切り詰め)が外部へ送信される。機密を含む変更をステージしている場合は使用しないこと。生成結果の1行目が規約形式でない場合は、`--commit` を付けてもコミットせずエラー終了する。
 
@@ -596,26 +585,76 @@ zsh .local/bin/keychain_store.sh -f ...   # 既存エントリを確認なしで
 
 ---
 
-## dotfiles の自動同期とロールバック
+## dotfiles の配置と取り込み
 
-`dotfiles.zsh` の deploy/reverse は手動実行が前提だが、公開リポジトリ側(`.config` 等の非機密ファイルのみ、[プライベートファイルの管理](#プライベートファイルの管理)で扱う暗号化アーカイブは対象外)に限り、以下の2つの補助機能を用意している。
+`dotfiles.zsh` は、公開リポジトリのファイル(機密でないもの)を扱います。暗号化アーカイブ側は [プライベートファイルの管理](#プライベートファイルの管理) を参照してください。
 
-### 自動同期(`dotfiles-autosync.zsh`)
+直すのはリポジトリ側のファイルです。自動で同期する仕組みはなく、反映も取り込みも手で実行します。
 
-[.local/bin/dotfiles-autosync.zsh](.local/bin/dotfiles-autosync.zsh) は launchd 経由で定期的に `reverse`(`$HOME`→repo)→`git commit`→`git push` を行う準自動同期。常駐監視プロセスは使わず、`StartInterval` による定期実行のみで完結する。
+### ふだんの流れ
+
+リポジトリでファイルを直し、違いを確かめてから反映します。
 
 ```bash
-~/.local/bin/dotfiles-autosync.zsh run -n     # dry-run: 何が起きるか確認のみ
-~/.local/bin/dotfiles-autosync.zsh install     # launchd に登録して有効化(既定: 1時間間隔)
-~/.local/bin/dotfiles-autosync.zsh status      # 登録状態とログ末尾を確認
-~/.local/bin/dotfiles-autosync.zsh uninstall   # 登録解除
+./dotfiles.zsh deploy -n
 ```
 
-> **Note** commit/push の対象は `dotfiles.zsh` の `DOTFILES` 配列に列挙された範囲のみ(`git add` もこの範囲に限定)。リポジトリ内で進行中の他の作業(スクリプト開発やドキュメント編集など)を誤って自動コミット・自動 push してしまわないための安全策。
+```bash
+./dotfiles.zsh deploy
+```
 
-> **Note** push はリモートが自分より先行している場合、`git pull --rebase --autostash` を試みる。コンフリクトした場合は rebase を中断して push をスキップし、ログにエラーを残すのみ(強制上書き・強制pushは行わない)。upstream 未設定のブランチでは commit のみ行い push はスキップする。
+確かめたら、`git commit` と `git push` を手で実行します。ほかの Mac では、`git pull` のあとに `deploy` を実行します。
 
-> **Note** ログは `~/.local/state/dotfiles-autosync/autosync.log` に蓄積される(`.local/state/` は `.gitignore` で除外済みのためリポジトリには含まれない)。実行間隔は `DOTFILES_AUTOSYNC_INTERVAL` 環境変数(秒)で `install` 時のみ変更できる。
+### コマンド
+
+| コマンド | 内容 |
+|---|---|
+| `status` | リポジトリと `$HOME` の違いを表示します。何も書き込みません。 |
+| `deploy` | リポジトリ → `$HOME`。違いのあるファイルだけをコピーします。 |
+| `reverse` | `$HOME` → リポジトリ。管理しているファイルだけを取り込みます。 |
+| `rollback` | 1 つのファイルを過去の版に戻して commit します。 |
+| `prune` | リポジトリから削除したファイルを、`$HOME` からも削除します。 |
+| `list` | 管理しているファイルの一覧を表示します。 |
+
+`deploy`・`reverse`・`rollback`・`prune` は、`-n`(`--dry-run`)を付けると何も書き込まずに対象を表示します。知らないオプションはエラーになります。
+
+対象は、`dotfiles.zsh` の `DOTFILES` 配列の範囲のうち、`.gitignore` の許可リストに合うファイルです。
+
+### 上書き前の控え
+
+`deploy`・`reverse`・`rollback`・`prune` は、ファイルを上書き・削除する前に、今の内容を `~/.local/state/dotfiles/backup/<日時>/` に残します(`reverse` で上書きしたリポジトリ側の分は、その下の `repo/`)。古い控えは自動では消えないので、不要になったら手で削除してください。
+
+### `$HOME` の変更を取り込む(`reverse`)
+
+アプリが設定を書き換えた場合などに使います。
+
+```bash
+./dotfiles.zsh reverse -n
+```
+
+```bash
+./dotfiles.zsh reverse
+```
+
+- リポジトリ側に未コミットの変更があるファイルは、上書きせずに保留します。上書きするときは `--force` を付けます。
+- `$HOME` にだけある新しいファイルは、一覧に表示するだけです。取り込むときは `--new` を付けます。このリポジトリは公開しているので、`-n --new` で一覧を確かめてから実行してください。
+- `$HOME` 側がシンボリックリンクに置き換わっているファイルは、取り込みません。
+- リポジトリから削除したファイルと同じ名前のファイルは、`--new` を付けても取り込まず、`removed` と表示します。`prune` を実行すると削除されます。残したいときは、手でリポジトリにコピーしてください。
+- `--new` は、表示された新しいファイルをすべて取り込みます。取り込んだファイルは未追跡なので、コミットするときは `git add` してください。
+- 取り込んだあと、コミットする前にもう一度 `reverse` を実行すると、そのファイルは保留になります。
+- リポジトリ側でコミット済みで、まだ `deploy` していない変更は、`reverse` で `$HOME` の古い内容に戻ります。取り込んだあとは、`git diff` で内容を確かめてください。
+
+### 以前の自動同期を使っていた Mac
+
+以前は `dotfiles-autosync.zsh` が 1 時間ごとに取り込みと push を行っていましたが、廃止しました。登録が残っている Mac では、次を順に実行して解除します。
+
+```bash
+launchctl bootout gui/$(id -u)/com.ac1965.dotfiles-autosync
+```
+
+```bash
+rm ~/Library/LaunchAgents/com.ac1965.dotfiles-autosync.plist ~/.local/bin/dotfiles-autosync.zsh
+```
 
 ### ロールバック(`dotfiles.zsh rollback`)
 
@@ -627,15 +666,16 @@ zsh .local/bin/keychain_store.sh -f ...   # 既存エントリを確認なしで
 ./dotfiles.zsh rollback .zshenv 1 -n   # dry-run: 戻す対象のコミットを確認するだけ
 ```
 
-> **Note** 対象パスは `$HOME` 起点・リポジトリルート起点のどちらで渡しても解決する。`n` はそのファイルの `git log --follow` 上で現在から何コミット前かを指定する(範囲外を指定するとエラーで終了し、何も変更しない)。push は行わないため、リモートに反映するには通常の `git push` を別途実行するか、自動同期が次回実行時に拾う。
+> **Note** 対象パスは、`$HOME` からでもリポジトリの直下からでも指定できます。`n` は、そのファイルを変更したコミットを何個さかのぼるかです。未コミットの変更があるファイルは戻せません。改名より前の版にも戻せません。push はしないので、必要なら `git push` を実行してください。
 
 ### 孤立ファイルの削除(`dotfiles.zsh prune`)
 
-`deploy` はコピーするだけで削除は行わないため、リポジトリ側でスクリプト等を削除しても `$HOME`側の古いコピーは残り続ける。`prune` は、リポジトリの全履歴上で一度でも削除されたパスのうち、現在のリポジトリには無く `$HOME` にはまだ残っているものを検出し、削除する。
+`deploy` はコピーするだけで削除はしないため、リポジトリからファイルを削除しても `$HOME` には残ります。`prune` は、git の履歴で削除されたことのあるパスのうち、今のリポジトリに無く `$HOME` に残っているものを削除します。
 
 ```bash
 ./dotfiles.zsh prune -n   # dry-run: 削除対象を一覧表示するだけ
 ./dotfiles.zsh prune      # 実際に $HOME から削除する
 ```
 
-> **Note** 「`$HOME`にあってrepoに無い」だけでは判定に使えない(git管理外の個人ファイルと、repoから消したファイルを区別できない)ため、必ずgit履歴に基づいて判定する。さらに、削除されたパスが**現在`.gitignore`にマッチする場合は対象外**にする — 一度誤って追跡してしまい、後から`.gitignore`に追加して追跡だけ外した実行時データ(zshヒストリ、認証情報キャッシュ等)まで削除してしまう事故を防ぐため(実機検証で発覚した問題への対応)。
+> **Note** 「`$HOME` にあってリポジトリに無い」だけでは、個人のファイルと区別できないため、git の履歴で判定します。また、削除されたパスが今の `.gitignore` の除外に当たる場合は、対象にしません。誤って追跡してから外した実行時のデータ(zsh の履歴、認証情報のキャッシュなど)を消さないためです。
+

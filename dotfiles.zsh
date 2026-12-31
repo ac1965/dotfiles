@@ -1,13 +1,32 @@
 #!/usr/bin/env zsh
-# dotfiles.zsh — deploy: repo→HOME / reverse: HOME→repo
+# dotfiles.zsh — リポジトリの内容を $HOME へ配置する
 #
-# Directory entries (.config, .local, .vim) are walked
-# file-by-file and filtered through this repo's .gitignore *before*
-# copying, in both directions. Without this, a bulk directory rsync
-# would pull untracked app data (e.g. ~/.config/emacs, ~/.local/share)
-# and mode-600 credential files into the repo working tree, even
-# though git itself would never track them.
-set -euo pipefail
+# 直すのはリポジトリ側のファイルです。$HOME へは deploy で反映します。
+# $HOME 側で変わった内容は、reverse で確認しながら手動で取り込みます。
+# 自動で同期する仕組みはありません。
+#
+# 使い方:
+#   dotfiles.zsh status                    - リポジトリと $HOME の違いを表示(書き込みなし)
+#   dotfiles.zsh deploy   [-n]             - repo → $HOME(違いのあるファイルだけ)
+#   dotfiles.zsh reverse  [-n] [--new] [--force]
+#                                          - $HOME → repo(管理中のファイルだけ)
+#       --new    $HOME にだけある新しいファイルも取り込む
+#       --force  repo 側の未コミットの変更があっても上書きする
+#   dotfiles.zsh rollback <relpath> [n] [-n] - n 個前の版に戻して commit(既定 1)
+#   dotfiles.zsh prune    [-n]             - repo から削除したファイルを $HOME からも削除
+#   dotfiles.zsh list                      - 管理しているファイルの一覧
+#   (d / r / rb / p は deploy / reverse / rollback / prune の省略形)
+#
+# 上書き・削除する前のファイルは ~/.local/state/dotfiles/backup/<日時>/ に残ります。
+#
+# 対象は DOTFILES 配列の範囲のうち、.gitignore の許可リストに合うファイルです。
+# 範囲全体をコピーすると、管理していないアプリのデータ(~/.config/emacs など)や
+# 認証情報がリポジトリに混ざるため、必ずファイル単位で判定します。
+
+set -o errexit
+set -o nounset
+set -o pipefail
+
 readonly DOTFILES=(
   .Brewfile
   .config
@@ -22,234 +41,411 @@ readonly DOTFILES=(
   .zshenv
   Brewfile
 )
+
+readonly SCRIPT_NAME="${0:t}"
 # カレントディレクトリではなく、このスクリプトの場所を基準にする。
 readonly REPO_ROOT="${0:A:h}"
-readonly USAGE="usage: ${0:t} [d|deploy|r|reverse] [-n|--dry-run]
-       ${0:t} rb|rollback <relpath> [n] [-n|--dry-run]
-       ${0:t} p|prune [-n|--dry-run]"
-readonly MODE=${1:?${USAGE}}
-local -i _dryrun=0
-local _a=""
-for _a in "$@"; do
-  case $_a in
-    -n|--dry-run) _dryrun=1 ;;
-  esac
-done
-readonly -i DRYRUN=$_dryrun
+readonly BACKUP_DIR="${HOME}/.local/state/dotfiles/backup/$(date +%Y%m%d-%H%M%S)-$$"
+readonly USAGE="usage: ${SCRIPT_NAME} status|list
+       ${SCRIPT_NAME} deploy|d   [-n|--dry-run]
+       ${SCRIPT_NAME} reverse|r  [-n|--dry-run] [--new] [--force]
+       ${SCRIPT_NAME} rollback|rb <relpath> [n] [-n|--dry-run]
+       ${SCRIPT_NAME} prune|p    [-n|--dry-run]"
 
-# rollback: <relpath> を n 個前(既定 1)にコミットされたバージョンへ戻し、
-# repo と $HOME 両方に反映して commit する。deploy/reverse の一括コピーとは
-# 独立した単一ファイル操作なので、下の DOTFILES ループには合流させない。
-do_rollback() {
-  local relpath=$1
-  local -i n=${2:-1}
-  relpath="${relpath#${HOME}/}"
-  relpath="${relpath#${REPO_ROOT}/}"
-  relpath="${relpath#./}"
-  local repo_path="${REPO_ROOT}/${relpath}"
-  local home_path="${HOME}/${relpath}"
+typeset -i DRYRUN=0 ADD_NEW=0 FORCE=0 BACKED_UP=0
 
-  if (( n < 1 )); then
-    print -u2 "rollback: n は 1 以上を指定してください"
-    return 1
-  fi
-  if [[ ! -e "$repo_path" ]]; then
-    print -u2 "rollback: リポジトリ内に見つかりません: ${relpath}"
-    return 1
-  fi
+log_error() { print -u2 -r -- "❌ [${SCRIPT_NAME}] $*" }
+die()       { log_error "$*"; exit 1 }
 
-  local -a hashes
-  hashes=(${(f)"$(git -C "${REPO_ROOT}" log --follow --format=%H -- "${relpath}")"})
-  if (( ${#hashes} == 0 )); then
-    print -u2 "rollback: git 履歴が見つかりません: ${relpath}"
-    return 1
-  fi
-  if (( n > ${#hashes} - 1 )); then
-    print -u2 "rollback: n は 1〜$(( ${#hashes} - 1 )) の範囲で指定してください(${relpath} の履歴は ${#hashes} コミット)"
-    return 1
-  fi
+repo_git() { git -C "${REPO_ROOT}" -c core.quotepath=false "$@" }
 
-  local target_hash=${hashes[$(( 1 + n ))]}
-  local meta
-  meta="$(git -C "${REPO_ROOT}" show -s --format='%h %ad %s' --date=short "${target_hash}")"
+# ---------------------------------------------------------------------------
+# ファイル一覧
+# 各関数は、結果を配列 reply に入れる。git が失敗したときは、そこで終了する
+# (判定できないまま「対象外なし」とみなしてコピーしないため)。
+# ---------------------------------------------------------------------------
 
-  if (( DRYRUN )); then
-    print -- "-- DRY RUN: ${relpath} を ${n} 個前のバージョン(${meta})に戻します(何も書き込みません) --"
-    return 0
+# git の NUL 区切りの出力を reply に読み込む。
+git_list() {
+  local out
+  out="$(mktemp)"
+  if ! repo_git "$@" > "$out"; then
+    command rm -f -- "$out"
+    die "git $1 が失敗しました"
   fi
-
-  git -C "${REPO_ROOT}" show "${target_hash}:${relpath}" > "${repo_path}"
-  mkdir -p -- "${home_path:h}"
-  rsync -ah --no-perms -- "${repo_path}" "${home_path}"
-  git -C "${REPO_ROOT}" add -- "${relpath}"
-  if git -C "${REPO_ROOT}" diff --cached --quiet -- "${relpath}"; then
-    print -- "rollback: ${relpath} は既に ${meta} の内容と同じです(変更なし)"
-    git -C "${REPO_ROOT}" reset -q -- "${relpath}"
-    return 0
-  fi
-  git -C "${REPO_ROOT}" commit -q -m "revert(rollback): ${relpath} を ${meta} の内容に戻す"
-  print -- "✅ rollback: ${relpath} を ${meta} の内容に戻し、\$HOME にも反映してコミットしました"
+  reply=(${(0)"$(<"$out")"})
+  command rm -f -- "$out"
 }
 
-if [[ $MODE == rb || $MODE == rollback ]]; then
-  do_rollback "${2:?${USAGE}}" "${3:-1}"
-  exit $?
-fi
+# 引数の相対パスから、.gitignore の許可リストに合うものだけを残す。
+# 追跡済みかどうかは見ない(--no-index)。
+allowed_only() {
+  reply=()
+  (( $# )) || return 0
+  local in out
+  local -i rc=0
+  local -a ignored
+  in="$(mktemp)"
+  out="$(mktemp)"
+  printf '%s\0' "$@" > "$in"
+  repo_git check-ignore --no-index -z --stdin < "$in" > "$out" || rc=$?
+  ignored=(${(0)"$(<"$out")"})
+  command rm -f -- "$in" "$out"
+  # 0 = 除外あり、1 = 除外なし、それ以外は判定そのものの失敗
+  (( rc <= 1 )) || die "git check-ignore が失敗しました(exit ${rc})"
+  reply=("${(@)@:|ignored}")
+}
 
-# prune: deploy はコピーするだけで削除はしない(repo からファイルを消しても
-# $HOME 側の古いコピーは残り続ける)ため、リポジトリの全履歴上で一度でも
-# 削除されたパスのうち、今の repo には無く $HOME にはまだ残っているものを
-# 検出して削除する。「$HOME にあって repo に無い」だけでは判定に使えない
-# ("git 管理外の個人ファイル" と "repo から消したファイル" を区別できない)
-# ため、必ず git 履歴に基づいて判定する。
-#
-# 重要: 履歴上「削除」されたパスには、(a) 廃止されたスクリプト等の意図的な
-# 削除と、(b) 誤って一度追跡してしまい、後から .gitignore に追加して
-# 追跡だけ外した実行時データ(zshヒストリ、認証情報キャッシュ等)の2種類が
-# 混在する。後者は $HOME 側にあり続けるべき現役データなので、現在
-# .gitignore にマッチするパスは「今後も追跡しない」という明示的な意思表示
-# とみなし、prune 対象から除外する(除外しないと .zsh_history や
-# keychain_passwords.org のような実データを消してしまう事故になる。
-# 実機検証で発覚)。
-do_prune() {
-  print -- "-- prune: repo から削除済みだが \$HOME に残っているファイルを検出 --"
-  (( DRYRUN )) && print -- "-- DRY RUN: 削除は行いません --"
+# repo 側の管理ファイル(追跡中のもの、許可リストに合う未追跡のもの)。
+managed_files() {
+  git_list ls-files -z --cached --others --exclude-standard -- "${DOTFILES[@]}"
+  local rel
+  local -a files=()
+  for rel in "${reply[@]}"; do
+    [[ -f "${REPO_ROOT}/${rel}" || -L "${REPO_ROOT}/${rel}" ]] && files+=("$rel")
+  done
+  reply=("${files[@]}")
+}
 
-  local -a deleted_paths
-  deleted_paths=(${(f)"$(git -C "${REPO_ROOT}" log --all --diff-filter=D --name-only --format= -- "${DOTFILES[@]}" 2>/dev/null | sort -u)"})
+# repo 側で、まだコミットしていない変更があるファイル。
+uncommitted_files() {
+  git_list diff --name-only --no-renames -z HEAD --
+  local -a changed=("${reply[@]}")
+  git_list ls-files -z --others --exclude-standard
+  reply=("${changed[@]}" "${reply[@]}")
+}
 
-  integer orphan=0 ignored=0
-  local p=""
-  for p in "${deleted_paths[@]}"; do
-    [[ -z "$p" ]] && continue
-    [[ -e "${REPO_ROOT}/${p}" ]] && continue   # 復活済み(再追加された)
-    [[ -e "${HOME}/${p}" ]] || continue        # $HOME側に無ければ対象外
-    if git -C "${REPO_ROOT}" check-ignore -q -- "${p}"; then
-      (( ignored++ )) || true                  # 今も追跡しない方針の実行時データ
+# 過去にリポジトリから削除したパス。
+deleted_files() {
+  local out
+  out="$(repo_git log --all --diff-filter=D --name-only --format= -- "${DOTFILES[@]}")" \
+    || die "git log が失敗しました"
+  reply=(${(u)${(f)out}})
+}
+
+# $HOME にだけある、許可リストに合うファイル。引数は repo 側の管理ファイル。
+# 新しいファイルは reply に、repo から削除したパスは removed に入れる。
+# 削除したパスは、--new で repo に戻らないように分ける。
+typeset -a removed=()
+home_only_files() {
+  local -a known=("$@") found=()
+  local entry file
+  for entry in "${DOTFILES[@]}"; do
+    if [[ -d "${HOME}/${entry}" && ! -L "${HOME}/${entry}" ]]; then
+      while IFS= read -r -d '' file; do
+        found+=("${file#${HOME}/}")
+      done < <(find "${HOME}/${entry}" -name .git -prune -o -type f -print0)
+    elif [[ -f "${HOME}/${entry}" ]]; then
+      found+=("$entry")
+    fi
+  done
+  found=("${(@)found:|known}")
+  allowed_only "${found[@]}"
+  found=("${reply[@]}")
+  # 削除は、コミット済みのものと、まだコミットしていないものの両方を見る。
+  git_list diff --name-only --no-renames --diff-filter=D -z HEAD --
+  local -a uncommitted=("${reply[@]}")
+  deleted_files
+  local -a deleted=("${reply[@]}" "${uncommitted[@]}")
+  removed=("${(@)found:*deleted}")
+  reply=("${(@)found:|deleted}")
+}
+
+print_removed() {
+  local rel
+  for rel in "${removed[@]}"; do
+    print -r -- "  removed  ${rel}  (repo から削除済み。コミット後に prune で消せます)"
+  done
+}
+
+# ---------------------------------------------------------------------------
+# ファイル操作
+# ---------------------------------------------------------------------------
+
+same_file() {
+  if [[ -L "$1" || -L "$2" ]]; then
+    [[ -L "$1" && -L "$2" && "$(readlink "$1")" == "$(readlink "$2")" ]]
+  else
+    cmp -s -- "$1" "$2"
+  fi
+}
+
+# 上書き・削除の前に、今のファイルを BACKUP_DIR へ残す。
+# backup <ファイル> <保存先の相対パス>
+backup() {
+  [[ -e "$1" || -L "$1" ]] || return 0
+  local dest="${BACKUP_DIR}/$2"
+  mkdir -p -- "${dest:h}" && command cp -pP -- "$1" "$dest" || return 1
+  BACKED_UP=1
+}
+
+# copy_file <コピー元> <コピー先> <バックアップの相対パス>
+copy_file() {
+  if [[ -d "$2" && ! -L "$2" ]]; then
+    log_error "コピー先がディレクトリです: $2"
+    return 1
+  fi
+  backup "$2" "$3" || { log_error "バックアップできないため上書きしません: $2"; return 1 }
+  # --ignore-times: サイズと更新時刻が同じでも、内容が違えばコピーする。
+  mkdir -p -- "${2:h}" && rsync -ah --no-perms --ignore-times -- "$1" "$2"
+}
+
+report_backup() {
+  (( BACKED_UP )) && print -r -- "上書き・削除前のファイル: ${BACKUP_DIR}"
+  return 0
+}
+
+# ---------------------------------------------------------------------------
+# サブコマンド
+# ---------------------------------------------------------------------------
+
+do_list() {
+  managed_files
+  (( ${#reply} )) && print -rl -- "${reply[@]}"
+  return 0
+}
+
+do_status() {
+  local rel mark
+  local -a files dirty
+  local -i differ=0 missing=0
+  managed_files;     files=("${reply[@]}")
+  uncommitted_files; dirty=("${reply[@]}")
+
+  for rel in "${files[@]}"; do
+    mark=""
+    (( ${dirty[(Ie)$rel]} )) && mark="  (repo に未コミットの変更あり)"
+    if [[ ! -e "${HOME}/${rel}" && ! -L "${HOME}/${rel}" ]]; then
+      print -r -- "  missing  ${rel}${mark}"
+      (( ++missing ))
+    elif ! same_file "${REPO_ROOT}/${rel}" "${HOME}/${rel}"; then
+      print -r -- "  differ   ${rel}${mark}"
+      (( ++differ ))
+    fi
+  done
+
+  home_only_files "${files[@]}"
+  for rel in "${reply[@]}"; do
+    print -r -- "  new      ${rel}"
+  done
+  print_removed
+
+  print -r -- ""
+  print -r -- "管理 ${#files} 件: 内容が違う ${differ} / \$HOME に無い ${missing} / \$HOME にだけある ${#reply}"
+}
+
+do_deploy() {
+  local rel label
+  local -i added=0 updated=0 same=0 failed=0
+  managed_files
+  (( ${#reply} )) || die "対象ファイルがありません: ${REPO_ROOT}"
+
+  for rel in "${reply[@]}"; do
+    if [[ ! -e "${HOME}/${rel}" && ! -L "${HOME}/${rel}" ]]; then
+      label=add
+    elif same_file "${REPO_ROOT}/${rel}" "${HOME}/${rel}"; then
+      (( ++same ))
+      continue
+    else
+      label=update
+    fi
+    if (( ! DRYRUN )) && ! copy_file "${REPO_ROOT}/${rel}" "${HOME}/${rel}" "$rel"; then
+      print -u2 -r -- "  FAILED   ${rel}"
+      (( ++failed ))
       continue
     fi
-    print -- "  orphan   ${p}"
-    (( orphan++ )) || true
-    (( DRYRUN )) || rm -f -- "${HOME}/${p}"
+    print -r -- "  ${(r:8:)label} ${rel}"
+    if [[ $label == add ]]; then (( ++added )); else (( ++updated )); fi
   done
-  (( ignored > 0 )) && print -- "  (.gitignore 対象のため対象外: ${ignored} 件)"
 
-  if (( orphan == 0 )); then
-    print -- "orphan は見つかりませんでした"
-  elif (( DRYRUN )); then
-    print -- "\n${orphan} 件の orphan を検出(dry-run のため削除なし。実削除するには -n を外して実行)"
-  else
-    print -- "\n${orphan} 件の orphan を \$HOME から削除しました"
-  fi
+  print -r -- ""
+  print -r -- "deploy: 追加 ${added} / 更新 ${updated} / 変更なし ${same} / 失敗 ${failed}"
+  report_backup
+  (( failed == 0 ))
 }
 
-if [[ $MODE == p || $MODE == prune ]]; then
-  do_prune
-  exit $?
-fi
+do_reverse() {
+  local rel
+  local -a files tracked dirty
+  local -i updated=0 added=0 same=0 missing=0 blocked=0 failed=0
+  managed_files; files=("${reply[@]}")
+  (( ${#files} )) || die "対象ファイルがありません: ${REPO_ROOT}"
+  # 追跡中でも許可リスト外のファイル(git add -f した固定ファイル。例:
+  # .local/bin/proj-archive)は、$HOME の内容で上書きしない。
+  allowed_only "${files[@]}"; tracked=("${reply[@]}")
+  uncommitted_files;          dirty=("${reply[@]}")
 
-# reverse では --no-index を付け、追跡済みでも .gitignore の許可リスト外なら
-# コピーしない。`git add -f` で置いた固定ファイル(例: .local/bin/proj-archive)を
-# HOME 側の誤変更で上書きさせないため。deploy は従来どおり追跡済みならコピーする。
-local -a ci_opts=()
-case $MODE in
-  d|deploy)  src_base="${REPO_ROOT}" dst_base="${HOME}"     ;;
-  r|reverse) src_base="${HOME}"      dst_base="${REPO_ROOT}" ; ci_opts=(--no-index) ;;
-  *) print -u2 "${USAGE}"; exit 1 ;;
-esac
-(( DRYRUN )) && print -- "-- DRY RUN: no files will be written (${src_base} -> ${dst_base}) --"
+  for rel in "${tracked[@]}"; do
+    if [[ ! -e "${HOME}/${rel}" && ! -L "${HOME}/${rel}" ]]; then
+      print -r -- "  missing  ${rel}  (\$HOME に無いため何もしません)"
+      (( ++missing ))
+    elif same_file "${HOME}/${rel}" "${REPO_ROOT}/${rel}"; then
+      (( ++same ))
+    elif [[ -L "${HOME}/${rel}" && ! -L "${REPO_ROOT}/${rel}" ]]; then
+      # 別の場所(private 側など)を指すリンクを、公開する repo に入れない。
+      print -r -- "  link     ${rel}  (\$HOME 側がリンクのため取り込みません)"
+    elif (( ! FORCE && ${dirty[(Ie)$rel]} )); then
+      print -r -- "  blocked  ${rel}  (repo に未コミットの変更あり)"
+      (( ++blocked ))
+    elif (( ! DRYRUN )) && ! copy_file "${HOME}/${rel}" "${REPO_ROOT}/${rel}" "repo/${rel}"; then
+      print -u2 -r -- "  FAILED   ${rel}"
+      (( ++failed ))
+    else
+      print -r -- "  update   ${rel}"
+      (( ++updated ))
+    fi
+  done
 
-# Batch-classify relative paths against this repo's .gitignore in a single
-# git process (a naive one-`check-ignore`-call-per-file loop takes minutes
-# across the ~60k files under real ~/.config + ~/.local). Prints the subset
-# that IS ignored, NUL-separated; anything git itself can't classify (e.g.
-# a submodule boundary) is silently omitted from that "ignored" output, so
-# treat "not reported as ignored" as the only green light to copy.
-#
-# To manually reproduce the "N ignored" count printed per entry below,
-# check-ignore *without* -v against the exact same relative paths — `-v`
-# additionally reports paths inside a nested repo's .git/ (e.g.
-# .config/zsh/.antidote/.git/*) as matching the catch-all `*` pattern,
-# which this non-verbose call does not, and inflates the count.
-ignored_rels() {
-  git -C "${REPO_ROOT}" check-ignore "${ci_opts[@]}" -z --stdin < "$1" 2>/dev/null || true
+  home_only_files "${files[@]}"
+  for rel in "${reply[@]}"; do
+    if (( ! ADD_NEW )); then
+      print -r -- "  new      ${rel}  (取り込むには --new)"
+    elif (( ! DRYRUN )) && ! copy_file "${HOME}/${rel}" "${REPO_ROOT}/${rel}" "repo/${rel}"; then
+      print -u2 -r -- "  FAILED   ${rel}"
+      (( ++failed ))
+    else
+      print -r -- "  add      ${rel}"
+      (( ++added ))
+    fi
+  done
+  print_removed
+
+  print -r -- ""
+  print -r -- "reverse: 追加 ${added} / 更新 ${updated} / 変更なし ${same} / \$HOME に無い ${missing} / 保留 ${blocked} / 失敗 ${failed}"
+  report_backup
+  (( blocked )) && log_error "保留したファイルは、コミットするか --force を付けて実行し直してください"
+  (( updated + added > 0 && ! DRYRUN )) && print -r -- "取り込んだ内容は git diff で確認してからコミットしてください"
+  (( failed == 0 && blocked == 0 ))
 }
 
-copy_rel() {
-  local rel=$1
-  local dst="${dst_base}/${rel}"
+do_rollback() {
+  local rel=$1 n=$2 target meta tmp
+  local -a hashes
+  [[ $n == <1-> ]] || die "n は 1 以上の整数を指定してください: ${n}"
+  rel="${rel#${HOME}/}"
+  rel="${rel#${REPO_ROOT}/}"
+  rel="${rel#./}"
+
+  managed_files
+  (( ${reply[(Ie)$rel]} )) || die "管理しているファイルではありません: ${rel}"
+  uncommitted_files
+  (( ${reply[(Ie)$rel]} )) && die "未コミットの変更があります。先にコミットするか取り消してください: ${rel}"
+
+  hashes=(${(f)"$(repo_git log --follow --format=%H -- "$rel")"})
+  (( ${#hashes} > 1 )) || die "戻せる過去の版がありません: ${rel}"
+  (( n < ${#hashes} )) || die "n は 1〜$(( ${#hashes} - 1 )) の範囲で指定してください(${rel} の履歴は ${#hashes} コミット)"
+  target=${hashes[$(( n + 1 ))]}
+  meta="$(repo_git show -s --format='%h %ad %s' --date=short "$target")"
+
   if (( DRYRUN )); then
-    print -- "  would copy  ${rel}"
+    print -r -- "-- DRY RUN: ${rel} を ${n} 個前の版(${meta})に戻します(何も書き込みません) --"
     return 0
   fi
-  mkdir -p -- "${dst:h}"
-  rsync -ah --no-perms -- "${src_base}/${rel}" "${dst}"
+
+  # 一時ファイルに取り出してから書き込む(改名前の版などで取り出しに失敗しても、
+  # 今のファイルを空にしないため)。
+  tmp="$(mktemp)"
+  if ! repo_git show "${target}:${rel}" > "$tmp" 2>/dev/null; then
+    command rm -f -- "$tmp"
+    die "${meta} には ${rel} がありません(改名前の版は戻せません)"
+  fi
+  cat -- "$tmp" > "${REPO_ROOT}/${rel}"
+  command rm -f -- "$tmp"
+
+  if ! same_file "${REPO_ROOT}/${rel}" "${HOME}/${rel}"; then
+    copy_file "${REPO_ROOT}/${rel}" "${HOME}/${rel}" "$rel" || die "\$HOME への反映に失敗しました: ${rel}"
+  fi
+
+  if repo_git diff --quiet HEAD -- "$rel"; then
+    print -r -- "rollback: ${rel} は ${meta} と同じ内容です(コミットはありません)"
+  else
+    repo_git commit -q -m "revert(rollback): ${rel} を ${meta} の内容に戻す" -- "$rel"
+    print -r -- "✅ rollback: ${rel} を ${meta} の内容に戻し、\$HOME にも反映してコミットしました(push はしていません)"
+  fi
+  report_backup
 }
 
-local -i ok=0 skip=0 fail=0 ignored=0
-for f in "${DOTFILES[@]}"; do
-  local src="${src_base}/${f}"
-  if [[ ! -e "$src" ]]; then
-    print -- "  skip     ${f}"
-    (( skip++ )) || true
-    continue
-  fi
+# deploy はコピーするだけで削除しないため、repo から消したファイルは $HOME に
+# 残る。「$HOME にあって repo に無い」では個人のファイルと区別できないので、
+# git の履歴で一度削除されたパスだけを対象にする。
+#
+# 現在の .gitignore に合うパスは対象外にする。誤って追跡し、後から追跡を
+# 外した実行時データ(zsh の履歴、認証情報のキャッシュなど)を消さないため。
+do_prune() {
+  local rel
+  local -a candidates=()
+  local -i orphan=0 failed=0 kept=0
+  (( DRYRUN )) && print -r -- "-- DRY RUN: 削除は行いません --"
 
-  local -i entry_ok=0 entry_ignored=0 entry_fail=0
-  if [[ -d "$src" && ! -L "$src" ]]; then
-    local -a rels=()
-    while IFS= read -r -d '' filepath; do
-      rels+=("${filepath#${src_base}/}")
-    done < <(find "$src" -type f -print0)
+  deleted_files
+  for rel in "${reply[@]}"; do
+    [[ -e "${REPO_ROOT}/${rel}" ]] && continue   # 追加し直した
+    [[ -f "${HOME}/${rel}" || -L "${HOME}/${rel}" ]] || continue
+    candidates+=("$rel")
+  done
+  allowed_only "${candidates[@]}"
+  kept=$(( ${#candidates} - ${#reply} ))
 
-    if (( ${#rels} > 0 )); then
-      local relfile="$(mktemp)"
-      printf '%s\0' "${rels[@]}" > "$relfile"
-      local -A ignored_set
-      local rel=""
-      for rel in ${(0)"$(ignored_rels "$relfile")"}; do
-        [[ -n $rel ]] && ignored_set[$rel]=1
-      done
-      command rm -f -- "$relfile"
-
-      for rel in "${rels[@]}"; do
-        if (( ${+ignored_set[$rel]} )); then
-          (( entry_ignored++ )) || true
-        elif copy_rel "$rel"; then
-          (( entry_ok++ )) || true
-        else
-          print -u2 "  FAILED   ${rel} (rsync exit $?)"
-          (( entry_fail++ )) || true
-        fi
-      done
+  for rel in "${reply[@]}"; do
+    if (( ! DRYRUN )) && ! { backup "${HOME}/${rel}" "$rel" && command rm -f -- "${HOME}/${rel}" }; then
+      print -u2 -r -- "  FAILED   ${rel}"
+      (( ++failed ))
+      continue
     fi
-  else
-    local -i rc
-    git -C "${REPO_ROOT}" check-ignore "${ci_opts[@]}" -q -- "${f}" && rc=0 || rc=$?
-    # 0 = ignored, 1 = not ignored, >1 = check-ignore itself errored.
-    # Only copy on a clean 1; everything else skips — fail safe, not open.
-    if (( rc != 1 )); then
-      entry_ignored=1
-    elif copy_rel "$f"; then
-      entry_ok=1
-    else
-      print -u2 "  FAILED   ${f} (rsync exit $?)"
-      entry_fail=1
-    fi
-  fi
+    print -r -- "  orphan   ${rel}"
+    (( ++orphan ))
+  done
 
-  if (( entry_fail > 0 )); then
-    print -u2 "  FAILED   ${f}  (${entry_fail} file(s) failed)"
-    (( fail++ )) || true
+  (( kept )) && print -r -- "  (.gitignore に合うため対象外: ${kept} 件)"
+  if (( DRYRUN )); then
+    print -r -- "prune: 削除対象 ${orphan} 件"
   else
-    print -- "  ok       ${f}  (${entry_ok} copied, ${entry_ignored} ignored)"
-    (( ok++ )) || true
-    (( ignored += entry_ignored )) || true
+    print -r -- "prune: 削除 ${orphan} 件 / 失敗 ${failed} 件"
   fi
+  report_backup
+  (( failed == 0 ))
+}
+
+# ---------------------------------------------------------------------------
+# 引数
+# ---------------------------------------------------------------------------
+
+# 知らないオプションはエラーにする(-n の打ち間違いで本実行しないため)。
+typeset -a args=()
+for arg in "$@"; do
+  case $arg in
+    -n|--dry-run) DRYRUN=1 ;;
+    --new)        ADD_NEW=1 ;;
+    --force)      FORCE=1 ;;
+    -h|--help)    print -r -- "$USAGE"; exit 0 ;;
+    -*)           die "不明なオプション: ${arg}"$'\n'"${USAGE}" ;;
+    *)            args+=("$arg") ;;
+  esac
 done
-if (( DRYRUN )); then
-  print -- "\ndry run: ${ok} would-copy, ${skip} skipped, ${fail} failed, ${ignored} file(s) skipped via .gitignore (nothing written)"
-else
-  print -- "\ndone: ${ok} ok, ${skip} skipped, ${fail} failed, ${ignored} file(s) skipped via .gitignore"
+(( ${#args} )) || { print -u2 -r -- "$USAGE"; exit 1 }
+
+readonly command_name="${args[1]}"
+args=("${(@)args[2,-1]}")
+
+case $command_name in
+  d|deploy|r|reverse|p|prune|status|list)
+    (( ${#args} == 0 )) || die "余分な引数があります: ${args[*]}" ;;
+  rb|rollback)
+    (( ${#args} >= 1 && ${#args} <= 2 )) || die "rollback の引数が正しくありません"$'\n'"${USAGE}" ;;
+  *) die "不明なサブコマンド: ${command_name}"$'\n'"${USAGE}" ;;
+esac
+if (( ADD_NEW || FORCE )) && [[ $command_name != (r|reverse) ]]; then
+  die "--new と --force は reverse だけで使えます"
 fi
-(( fail == 0 ))
+
+(( DRYRUN )) && [[ $command_name == (d|deploy|r|reverse) ]] \
+  && print -r -- "-- DRY RUN: 何も書き込みません --"
+
+case $command_name in
+  status)      do_status ;;
+  list)        do_list ;;
+  d|deploy)    do_deploy ;;
+  r|reverse)   do_reverse ;;
+  rb|rollback) do_rollback "${args[1]}" "${args[2]:-1}" ;;
+  p|prune)     do_prune ;;
+esac

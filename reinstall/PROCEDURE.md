@@ -249,7 +249,7 @@ xcode-select --install
 
 表示された画面で「インストール」を押し、インストールが終わってから次に進みます(終わる前は `git` が使えません)。
 
-3. clone します。場所は `~/Projects/dotfiles` にします(自動同期の既定の場所です)。
+3. clone します。場所は `~/Projects/dotfiles` にします(`verify.zsh` の既定の場所です)。
 
 ```bash
 mkdir -p ~/Projects && git clone https://github.com/ac1965/dotfiles.git ~/Projects/dotfiles
@@ -306,7 +306,7 @@ mkdir -p ~/.emacs.d/.var/log
 zsh ~/Projects/dotfiles/reinstall/verify.zsh --crypto
 ```
 
-NG の項目は、原因を直して実行し直します。最後の「手で確認すること」は、画面を見て記入します。自動同期(`dotfiles-autosync.zsh install`)は、すべて確認した後に有効にします。
+NG の項目は、原因を直して実行し直します。最後の「手で確認すること」は、画面を見て記入します。
 
 ## 付録(Appendix): 実機での予行演習の記録
 

@@ -32,6 +32,8 @@
 !/reinstall/*.zsh
 !/reinstall/vm/
 !/reinstall/vm/*.command
+!/tests/
+!/tests/*.zsh
 
 # ===== .config 配下 =====
 !.config/zsh/

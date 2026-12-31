@@ -62,7 +62,7 @@ zsh ~/Projects/dotfiles/reinstall/vm-ipsw.zsh
 ### 実機と違う点
 
 - 手順 4 の「`private.tar.xz.enc` を `~/Projects` に置く」は、`step4.command` が共有ディレクトリから行います。
-- 仮想マシンでは App Store にサインインできないので、`step4.command` と `step7.command` は `mas` の項目を飛ばします(`HOMEBREW_BUNDLE_MAS_SKIP`)。実機では、手順 4 の最初にサインインします。
+- 仮想マシンでは Apple ID で App Store を使えないので、`bootstrap.zsh` と `verify.zsh` は、仮想マシンだと判定したときに `Brewfile` の `mas` の項目を飛ばします(`HOMEBREW_BUNDLE_MAS_SKIP`)。実機では、手順 4 の最初にサインインします。
 
 ## 1. フルバックアップ(消去の前に必須)
 

@@ -77,6 +77,11 @@ elif (( DRYRUN )); then
 else
   # mas (App Store) 未サインイン等で一部パッケージが失敗しても、
   # dotfiles/private/emacs の後続ステップは価値があるので続行する。
+  # 仮想マシン(UTM など)では Apple ID で App Store を使えないので、mas の項目を飛ばす
+  if [[ "$(sysctl -n hw.model)" == VirtualMac* ]]; then
+    export HOMEBREW_BUNDLE_MAS_SKIP="$(sed -nE 's/^mas .*id: ([0-9]+).*/\1/p' "${REPO_ROOT}/Brewfile" | tr '\n' ' ')"
+    print -- "  仮想マシンのため、Brewfile の mas の項目は飛ばします"
+  fi
   if ! brew bundle --file="${REPO_ROOT}/Brewfile"; then
     print -u2 -- "  ⚠️ brew bundle で一部失敗しました(mas 未サインイン等の可能性)。後続ステップは続行します。"
   fi

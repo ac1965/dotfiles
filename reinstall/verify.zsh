@@ -44,6 +44,11 @@ check() {
 say "== 0. 環境: $(sw_vers -productVersion) $(uname -m) / $(date)"
 
 say $'\n'"== 1. Homebrew と Brewfile"
+# 仮想マシン(UTM など)では Apple ID で App Store を使えないので、mas の項目を飛ばす
+if [[ "$(sysctl -n hw.model)" == VirtualMac* ]]; then
+  export HOMEBREW_BUNDLE_MAS_SKIP="$(sed -nE 's/^mas .*id: ([0-9]+).*/\1/p' "$REPO/Brewfile" | tr '\n' ' ')"
+  print -- "  仮想マシンのため、Brewfile の mas の項目は飛ばします"
+fi
 if command -v brew >/dev/null; then
   ok "brew: $(command -v brew)"
   check "Brewfile をすべて満たしている" env HOMEBREW_NO_AUTO_UPDATE=1 brew bundle check --verbose --no-upgrade --file=$REPO/Brewfile

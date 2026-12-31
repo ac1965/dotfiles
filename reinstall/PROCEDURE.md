@@ -156,7 +156,7 @@ zsh ~/Projects/dotfiles/.local/bin/keychain_store.sh private-archive
 cd ~/Projects/dotfiles && ./bootstrap.zsh --with-private --skip-brew --skip-dotfiles 2>&1 | tee ~/bootstrap-2.log
 ```
 
-「復号に失敗しました」と表示されたときは、パスフレーズを登録し直してから、同じコマンドを実行します。
+「復号に失敗しました」と表示されたときは、パスフレーズを登録し直してから、同じコマンドを実行します。登録済みの項目を上書きするときは、`keychain_store.sh --force private-archive` のように `--force` を付けます。
 
 ## 6. Emacs の設定
 
@@ -222,7 +222,7 @@ cmp ~/Projects/private.tar.xz.enc ~/utm-share/private.tar.xz.enc && echo same
 
 ### C. 通し実行の結果
 
-状態: **手順 4 は終了(終了コード 0)、手順 5 は不具合を直して再実行する段階**です。手順 6 と 7 は未実施です。初期設定(使用許諾への同意とユーザーの作成)、管理者パスワードの入力、private アーカイブのパスフレーズの入力は、手で行います。
+状態: **手順 4 と 5 は終了(終了コード 0)**しました。手順 6 と 7 は未実施です。初期設定(使用許諾への同意とユーザーの作成)、管理者パスワードの入力、private アーカイブのパスフレーズの入力は、手で行います。
 
 #### 手順 4(2026-12-31)
 
@@ -237,3 +237,5 @@ cmp ~/Projects/private.tar.xz.enc ~/utm-share/private.tar.xz.enc && echo same
 1 回目は終了コード 1 で、`~/Projects/private` がないというエラーになりました。原因は `.local/bin/decrypt` の `openssl ... -out -` です。macOS 付属の `openssl`(LibreSSL 3.3.6)は `-` という名前のファイルに書き出すので、`tar` に何も渡らず、エラーにもなりませんでした。Homebrew の `openssl` が使える実機では起きていませんが、クリーンインストール直後は付属の `openssl` が使われるので、実機の入れ直しでも起きます。`-out -` を削除して直し、両方の `openssl` で、ダミーのデータが元どおりに戻ることを確かめました。
 
 失敗した場合は、`~/Projects/-` に復号されたアーカイブ(秘密情報を含みます)が残るので、削除します。
+
+修正を取り込んで再実行し、終了コード 0 で終わりました。private の配置は 20 件、macOS の設定の復元は 15 件がすべて成功し、Emacs 32.0.50(native-comp あり)をビルドできました。デーモンの再起動は、launchd に未登録のため飛ばされました。

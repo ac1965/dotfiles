@@ -14,7 +14,8 @@
 #       外部へ送信されない。
 #       モデルが取得済みであること。サービスが起動していなければ Magnitude
 #       アプリを起動し、モデルがロードされていなければロードしてから生成する。
-#       応答の上限は200秒(GEN_COMMIT_MSG_TIMEOUT で上書き可)。
+#       応答の上限は200秒(GEN_COMMIT_MSG_TIMEOUT で上書き可。
+#       --api / --oauth の上限は90秒で固定)。
 #       接続先・モデルは環境変数で上書き可能:
 #         MAGNITUDE_BASE_URL (既定 http://127.0.0.1:10100/inference/anthropic)
 #         MAGNITUDE_API_KEY  (既定 magnitude-local)
@@ -239,7 +240,18 @@ case "$BACKEND" in
     # MAX_THINKING_TOKENS=0: thinking を無効化する。ローカルの小型モデルは
     # thinking に時間とトークンを使い果たし、応答が数分かかる/textが返らない
     # ことがある(proofread/llm_fix.py と同じ対策)。
+    # クラウド接続などの指定が環境にあると、claude は ANTHROPIC_BASE_URL を使わず
+    # diff を外部へ送るため、すべて外す(env の -u は代入より前に並べる)
     CLAUDE_ENV=(
+      -u CLAUDE_CODE_USE_BEDROCK
+      -u CLAUDE_CODE_USE_VERTEX
+      -u CLAUDE_CODE_USE_FOUNDRY
+      -u CLAUDE_CODE_USE_MANTLE
+      -u CLAUDE_CODE_USE_ANTHROPIC_AWS
+      -u CLAUDE_CODE_USE_ANTHROPIC_GOOGLE_CLOUD
+      -u CLAUDE_CODE_USE_GATEWAY
+      -u CLAUDE_CODE_USE_GATEWAY_AUTH
+      -u ANTHROPIC_UNIX_SOCKET
       ANTHROPIC_BASE_URL="$MAGNITUDE_BASE_URL"
       ANTHROPIC_API_KEY="$MAGNITUDE_API_KEY"
       MAX_THINKING_TOKENS=0
@@ -430,9 +442,9 @@ ensure_magnitude() {
 # 失敗した場合は理由を表示して 1 を返す(set -e に任せず自分で扱う)。
 generate_message() {
   # ローカルモデルは遅いので magnitude は長め(200秒)にする。
-  local default_timeout=90
-  [[ $BACKEND == magnitude ]] && default_timeout=200
-  local claude_timeout="${GEN_COMMIT_MSG_TIMEOUT:-$default_timeout}"
+  # GEN_COMMIT_MSG_TIMEOUT は magnitude だけに使う。API と OAuth は90秒で固定。
+  local claude_timeout=90
+  [[ $BACKEND == magnitude ]] && claude_timeout="${GEN_COMMIT_MSG_TIMEOUT:-200}"
   local -a timeout_cmd
   [[ -n "$TIMEOUT_BIN" ]] && timeout_cmd=("$TIMEOUT_BIN" "$claude_timeout")
 

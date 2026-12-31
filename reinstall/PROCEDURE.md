@@ -247,6 +247,8 @@ for d in ~/Projects/*/ ~/Projects/blog/mysite/ ~/.emacs.d-stable/; do [[ -e $d/.
 xcode-select --install
 ```
 
+表示された画面で「インストール」を押し、インストールが終わってから次に進みます(終わる前は `git` が使えません)。
+
 3. clone します。場所は `~/Projects/dotfiles` にします(自動同期の既定の場所です)。
 
 ```bash

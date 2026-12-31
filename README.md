@@ -119,10 +119,10 @@ cd dotfiles
 ./bootstrap.zsh
 ```
 
-実行順序は以下の通り(各ステップの実体は既存スクリプトへの委譲で、`bootstrap.zsh` 自体は新しい処理を持たない):
+実行順序は以下の通り(各ステップの主な処理は既存スクリプトへの委譲。ステップ2の aider の導入と、仮想マシンで mas の項目を飛ばす処理は `bootstrap.zsh` が行う):
 
 1. Xcode Command Line Tools / Homebrew / iTerm2 インストール(`.local/bin/init-setup.zsh`)
-2. `Brewfile` 一括インストール(`brew bundle`)
+2. `Brewfile` 一括インストール(`brew bundle`)と、aider の導入(`uv tool install`)
 3. 公開 dotfiles の配置(`dotfiles.zsh deploy`)
 4. private アーカイブの復号・配置(`cd private && zsh dotfiles.zsh deploy`)
 5. macOS システム環境設定(defaults)の復元(`.local/bin/defaults.zsh restore-all`)
@@ -132,7 +132,7 @@ cd dotfiles
 
 > **Note** ステップ5はステップ4で `~/.local/state/mac-defaults-backup/` にバックアップが実際に配置された場合のみ実行される(private 未配置・復号失敗時は中断せず自動スキップ)。詳細は[macOS システム環境設定(defaults)の永続化](#macos-システム環境設定defaultsの永続化)参照。復元が一部失敗しても、ステップ6(Emacs ビルド)まで進み、最後に警告を表示して終了コード 1 で終わる。
 
-> **Note** `-n`/`--dry-run` で副作用のあるコマンドを実行せず対象を確認できる。個別のステップを飛ばしたい場合は `--skip-brew` / `--skip-dotfiles` / `--skip-defaults` / `--skip-emacs` を組み合わせる(`-h`/`--help` で一覧表示)。`brew bundle` は mas(App Store)未サインイン等で一部パッケージが失敗しても、後続のステップは続行する。
+> **Note** `-n`/`--dry-run` で副作用のあるコマンドを実行せず対象を確認できる。個別のステップを飛ばしたい場合は `--skip-brew` / `--skip-dotfiles` / `--skip-defaults` / `--skip-emacs` を組み合わせる(`-h`/`--help` で一覧表示)。`brew bundle` は mas(App Store)未サインイン等で一部パッケージが失敗しても、後続のステップは続行する。`brew bundle` か aider の導入が失敗した場合は、最後に警告を表示して終了コード 1 で終わる。
 
 ### 入れ直しによるツールの確認
 

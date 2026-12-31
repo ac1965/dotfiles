@@ -1,10 +1,12 @@
 #!/usr/bin/env zsh
 # bootstrap.zsh — macOS クリーンインストール/リカバリ直後の一括セットアップ
 #
-# このリポジトリ内の既存スクリプトを決まった順序で呼び出すだけの入口。
-# 新しいロジックは持たず、各ステップの実体は以下に委譲する:
+# このリポジトリ内の既存スクリプトを決まった順序で呼び出す入口。
+# 各ステップの主な処理は以下に委譲する:
 #   1) Xcode Command Line Tools / Homebrew / iTerm2  ... .local/bin/init-setup.zsh
 #   2) Brewfile の一括インストール                    ... brew bundle
+#      (このスクリプトで、aider-chat を Python 3.12 を指定して入れ、
+#       仮想マシンでは mas の項目を飛ばす)
 #   3) 公開 dotfiles の配置                           ... dotfiles.zsh deploy
 #   4) private アーカイブの復号・配置(あれば)         ... private/dotfiles.zsh deploy
 #   5) macOS システム環境設定(defaults)の復元(あれば) ... .local/bin/defaults.zsh restore-all
@@ -24,6 +26,9 @@
 # 場合も 4)・5) は中断せず自動的にスキップするので、`zsh .local/bin/
 # keychain_store.sh private-archive` で登録してから --with-private 付きで
 # 再実行すること。
+#
+# ステップ2と5は、失敗しても後続のステップを続ける。失敗があった場合は、
+# 最後に警告を表示して終了コード 1 で終わる。
 set -euo pipefail
 
 # カレントディレクトリではなく、このスクリプトの場所を基準にする。
@@ -69,6 +74,7 @@ for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
 done
 
 log_step "2/6 Brewfile 一括インストール"
+integer BREW_FAILED=0
 if (( SKIP_BREW )); then
   print -- "  skip (--skip-brew)"
 elif (( DRYRUN )); then
@@ -83,11 +89,13 @@ else
     print -- "  仮想マシンのため、Brewfile の mas の項目は飛ばします"
   fi
   if ! brew bundle --file="${REPO_ROOT}/Brewfile"; then
+    BREW_FAILED=1
     print -u2 -- "  ⚠️ brew bundle で一部失敗しました(mas 未サインイン等の可能性)。後続ステップは続行します。"
   fi
   # aider は Brewfile に書かず、Python の版を指定して入れる。版を指定しないと
   # 新しい Python が使われ、依存の tiktoken のビルドに失敗する。
   if ! uv tool install --python 3.12 --with pip aider-chat; then
+    BREW_FAILED=1
     print -u2 -- "  ⚠️ aider-chat を入れられませんでした。後続ステップは続行します。"
   fi
 fi
@@ -160,8 +168,11 @@ else
   zsh "${REPO_ROOT}/.local/bin/build-emacs-macos.sh"
 fi
 
-if (( DEFAULTS_FAILED )); then
-  print -u2 -- "\n⚠️ bootstrap は最後まで実行しましたが、ステップ5で失敗がありました。上のログを確認してください。"
+typeset -a failed_steps=()
+(( BREW_FAILED )) && failed_steps+=("ステップ2")
+(( DEFAULTS_FAILED )) && failed_steps+=("ステップ5")
+if (( ${#failed_steps} )); then
+  print -u2 -- "\n⚠️ bootstrap は最後まで実行しましたが、${(j:、:)failed_steps}で失敗がありました。上のログを確認してください。"
   exit 1
 fi
 print -- "\n✅ bootstrap 完了"

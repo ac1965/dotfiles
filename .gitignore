@@ -30,6 +30,8 @@
 !/bootstrap.zsh
 !/reinstall/PROCEDURE.md
 !/reinstall/*.zsh
+!/reinstall/vm/
+!/reinstall/vm/*.command
 
 # ===== .config 配下 =====
 !.config/zsh/

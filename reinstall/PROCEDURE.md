@@ -35,6 +35,26 @@ mkdir -p ~/Projects && cp -p "/Volumes/My Shared Files/utm-share/private.tar.xz.
 
 コピーしたら、UTM の設定で共有ディレクトリを外し、実機の `~/utm-share` を削除します。UTM の文書には読み取り専用の設定が見当たらないので、共有は必要な間だけにします。
 
+### 仮想マシン用のスクリプト
+
+`reinstall/vm/` のスクリプトは、予行演習の手順 4 から 7 を仮想マシン内で実行するためのものです。仮想マシン以外では中止します。実機で、共有ディレクトリにコピーします。
+
+```bash
+cp -p ~/Projects/dotfiles/reinstall/vm/*.command ~/utm-share/
+```
+
+仮想マシンの Finder で共有ディレクトリを開き、順にダブルクリックします。
+
+| スクリプト | 内容 | 手で入力するもの |
+|---|---|---|
+| `step4.command` | dotfiles を clone して、手順 4 を実行する | 管理者パスワード |
+| `step5.command` | 手順 5(private の復元と Emacs のビルド) | private アーカイブのパスフレーズ、管理者パスワード |
+| `step6.command` | 手順 6(`.emacs.d` の clone)。終わったらログインし直す | SSH 鍵のパスフレーズ |
+| `step7.command` | 手順 7(`verify.zsh --crypto`) | なし |
+| `diag.command` | うまくいかないときに、状態を調べる | SSH 鍵のパスフレーズ |
+
+結果のログは、共有ディレクトリに書き出されます。`step4.command` は、共有ディレクトリに置いた `private.tar.xz.enc` を使います。
+
 ### 実機と違う点
 
 - 手順 4 の「`private.tar.xz.enc` を `~/Projects` に置く」は、上の共有ディレクトリで行います。

@@ -160,6 +160,8 @@ cd ~/Projects/dotfiles && ./bootstrap.zsh --with-private --skip-brew --skip-dotf
 
 ## 6. Emacs の設定
 
+clone は SSH で接続します。SSH 鍵(`~/.ssh/github`)は private アーカイブで戻りますが、キーチェーンに保存したパスフレーズは戻らないので、初回に入力を求められます。パスフレーズは、消去する前にパスワード管理アプリに控えておきます。`gh` のログインもキーチェーンにあるため、`gh auth login` をやり直します。
+
 Emacs のビルドで `~/.emacs.d`(中身は `eln-cache` だけ)ができているときは、先に名前を変えます。残したままだと、リンクが `~/.emacs.d` の中に作られます。
 
 ```bash

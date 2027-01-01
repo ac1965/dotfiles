@@ -124,6 +124,12 @@ else
 fi
 check "Emacs デーモンの応答" emacsclient -e t
 
+if defaults read com.googlecode.iterm2 "Custom Color Presets" 2>/dev/null | grep -qE '^ +"?Untitled"? '; then
+  ok "iTerm2 の Color Presets に Untitled が登録されている"
+else
+  ng "iTerm2 の Color Presets に Untitled がありません(.local/bin/init-setup.zsh を実行)"
+fi
+
 say $'\n'"== 7. 手で確認すること(結果を書き込んでください)"
 for m in "iTerm2: 起動し、プロンプト(p10k)とフォントが崩れない" \
          "Hammerspoon: アクセシビリティを許可し、Ctrl+Cmd+; のメニューが出る" \

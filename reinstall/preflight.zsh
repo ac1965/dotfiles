@@ -72,6 +72,14 @@ if command -v brew >/dev/null; then
            <(sed -nE 's/^cask "([^"]*\/)?([^"\/]*)".*/\2/p' $repo/Brewfile | sort) | sed 's/^/確認  cask: /'
 fi
 
+# aider は bootstrap.zsh が Python の版を指定して入れる。Brewfile にあると、
+# 新しい Mac で brew bundle が失敗する(brew bundle dump で作り直すと行が戻る)
+if grep -q '^uv "aider-chat"' $PROJECTS/dotfiles/Brewfile; then
+  ng 'Brewfile に uv "aider-chat" の行があります。削除してください'
+else
+  ok "Brewfile に aider-chat の行はありません"
+fi
+
 print -- "\n== 5. フルバックアップ(Time Machine)"
 if latest=$(tmutil latestbackup 2>/dev/null) && [[ $latest =~ '([0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{6})' ]]; then
   stamp=$match[1]

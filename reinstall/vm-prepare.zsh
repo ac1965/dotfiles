@@ -17,4 +17,8 @@ chmod 700 $share
 cp -p $archive $src/*.command $share/
 cmp $archive $share/private.tar.xz.enc
 print -- "$share を用意しました。"
-print -- "予行演習が終わったら、仮想マシンと $share を削除してください。"
+# 仮想マシンから読めるので、予定にないファイル(パスワードのメモなど)があれば知らせる
+others=($share/*(ND:t))
+others=(${others:#(private.tar.xz.enc|*.command|*.log|.DS_Store)})
+(( ${#others} == 0 )) || print -u2 -- "確認: 予定にないファイルがあります。不要なら削除してください: ${others[*]}"
+print -- "予行演習が終わったら、仮想マシンをスナップショットの状態に戻し、$share を削除してください(手順は PROCEDURE.md)。"

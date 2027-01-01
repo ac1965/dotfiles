@@ -171,6 +171,26 @@ iTerm2 だけを入れる場合は、次のコマンドを実行します。
 brew install --cask iterm2
 ```
 
+#### 配色とフォントの設定
+
+配色のファイルは [iterm2-colors/](iterm2-colors/) にあります。`dotfiles.zsh` では配置しないので、iTerm2 の画面から読み込みます。
+
+| ファイル | 内容 |
+|---|---|
+| `Untitled.itermcolors` | 実機の `Default` プロファイルから書き出した配色(ライト・ダークの両方) |
+| `Dracula.itermcolors` / `iceberg.itermcolors` / `ayu_light.itermcolors` | ほかの配色 |
+
+実機と同じ配色にする手順は、次のとおりです。
+
+1. iTerm2 の Settings(`⌘ ,`)→ Profiles → Colors を開きます。
+2. Use separate colors for light and dark mode をオンにします。
+3. 右下の Color Presets… → Import… で、`iterm2-colors/Untitled.itermcolors` を選びます。
+4. もう一度 Color Presets… を開き、`Untitled` を選びます(読み込んだだけでは、配色は変わりません)。
+
+実機の配色は、ライトとダークのどちらも Dracula です。
+
+フォントは、Profiles → Text の Font で `HackGen35 Console NF`(サイズ 18)を選びます。このフォントは、`Brewfile` の `font-hackgen-nerd` で入ります。
+
 **参考**
 
 - カラースキーム: <https://iterm2colorschemes.com>

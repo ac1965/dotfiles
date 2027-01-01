@@ -57,6 +57,34 @@ function install_cask_app() {
     fi
 }
 
+# iterm2-colors の配色を、iTerm2 の Color Presets に登録する。
+# 登録するだけで、プロファイルの配色は変えない(選び方は README.md を参照)。
+# 同じ名前の登録があれば、リポジトリのファイルの内容に置き換える。
+function import_iterm2_colors() {
+    # リポジトリの外(~/.local/bin など)から実行した場合は、ファイルがないので飛ばす。
+    local colors_dir="${SCRIPT_DIR:h:h}/iterm2-colors"
+    local domain="com.googlecode.iterm2"
+    local -a files
+    files=("${colors_dir}"/*.itermcolors(N))
+    if (( ${#files} == 0 )); then
+        echo "⚠️ 配色ファイルがないため、読み込みを飛ばします: ${colors_dir}"
+        return 0
+    fi
+
+    local file
+    for file in "${files[@]}"; do
+        if plutil -lint -s "$file" &&
+           defaults write "$domain" "Custom Color Presets" -dict-add "${file:t:r}" "$(<"$file")"; then
+            echo "🎨 配色を登録しました: ${file:t:r}"
+        else
+            echo "⚠️ 配色を登録できませんでした: ${file}" >&2
+        fi
+    done
+    echo "ℹ️ iTerm2 を起動中の場合は、再起動すると Color Presets に表示されます"
+}
+
 # 実行
+SCRIPT_DIR="${0:A:h}"
 install_homebrew
 install_cask_app "iterm2" "iTerm.app"
+import_iterm2_colors

@@ -173,7 +173,7 @@ brew install --cask iterm2
 
 #### 配色とフォントの設定
 
-配色のファイルは [iterm2-colors/](iterm2-colors/) にあります。`dotfiles.zsh` では配置しないので、iTerm2 の画面から読み込みます。
+配色のファイルは [iterm2-colors/](iterm2-colors/) にあります。`dotfiles.zsh` では配置しません。`.local/bin/init-setup.zsh`(`bootstrap.zsh` のステップ 1)が、これらを iTerm2 の Color Presets に登録します。登録するだけなので、配色の選択は iTerm2 の画面で行います。
 
 | ファイル | 内容 |
 |---|---|
@@ -184,8 +184,9 @@ brew install --cask iterm2
 
 1. iTerm2 の Settings(`⌘ ,`)→ Profiles → Colors を開きます。
 2. Use separate colors for light and dark mode をオンにします。
-3. 右下の Color Presets… → Import… で、`iterm2-colors/Untitled.itermcolors` を選びます。
-4. もう一度 Color Presets… を開き、`Untitled` を選びます(読み込んだだけでは、配色は変わりません)。
+3. 右下の Color Presets… を開き、`Untitled` を選びます。
+
+一覧に `Untitled` がない場合は、iTerm2 を再起動します。それでもない場合は、Color Presets… → Import… で `iterm2-colors/Untitled.itermcolors` を読み込みます。
 
 実機の配色は、ライトとダークのどちらも Dracula です。
 

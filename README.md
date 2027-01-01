@@ -649,7 +649,7 @@ zsh .local/bin/keychain_store.sh -f ...   # 既存エントリを確認なしで
 
 `deploy`・`reverse`・`rollback`・`prune` は、`-n`(`--dry-run`)を付けると何も書き込まずに対象を表示します。知らないオプションはエラーになります。
 
-対象は、`dotfiles.zsh` の `DOTFILES` 配列の範囲のうち、`.gitignore` の許可リストに合うファイルと、追跡中のファイルです。配列にないもの(`.gitconfig`、`.user_rc`、`iterm2-colors/`、`reinstall/` など)は、リポジトリにあっても配置しません。どのフォルダから実行しても、`dotfiles.zsh` のあるリポジトリを基準にします。`git` の判定に失敗した場合は、コピーせずに終了します。
+対象は、`dotfiles.zsh` の `DOTFILES` 配列の範囲のうち、`.gitignore` の許可リストに合うファイルと、追跡中のファイルです。配列にないもの(`iterm2-colors/`、`reinstall/` など)は、リポジトリにあっても配置しません。どのフォルダから実行しても、`dotfiles.zsh` のあるリポジトリを基準にします。`git` の判定に失敗した場合は、コピーせずに終了します。
 
 ### `$HOME` へ反映する(`deploy`)
 

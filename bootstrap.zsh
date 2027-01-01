@@ -71,6 +71,13 @@ readonly -i DRYRUN SKIP_BREW SKIP_DOTFILES SKIP_PRIVATE SKIP_DEFAULTS SKIP_EMACS
 (( DRYRUN )) && print -- "-- DRY RUN: 副作用のあるコマンドは実行せず表示のみ --"
 print -- "アーキテクチャ: ${MAC_ARCH} (Homebrew: ${BREW_PREFIX})"
 
+# 長いビルドの途中でスリープしないようにする。-w により、このスクリプトが
+# 終わると(失敗や中断でも)caffeinate も終わる。-i は無操作によるスリープ、
+# -s は電源接続中のスリープを防ぐ。
+if (( ! DRYRUN )); then
+  caffeinate -is -w $$ &
+fi
+
 log_step() { print -- "\n==> $1"; }
 
 log_step "1/6 Xcode Command Line Tools / Homebrew / iTerm2 / Claude Desktop"

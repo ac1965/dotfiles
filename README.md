@@ -121,6 +121,8 @@ cd dotfiles
 
 > **Note** Intel では、Homebrew の公式インストーラーが使えないため、`init-setup.zsh` が Homebrew 本体を `git clone` して `/usr/local` に置きます(管理者のパスワードが必要です)。公式の案内にない方法です。Intel は Homebrew の[サポート対象外](https://docs.brew.sh/Support-Tiers)で、ビルド済みのパッケージが作られないため、`brew bundle` に長い時間がかかったり、一部が失敗したりすることがあります。2027 年 9 月以降は、Intel では Homebrew が動かなくなる予定です。
 
+> **Note** 実行中は `caffeinate` でスリープを防ぎます(スクリプトが終わると解除されます)。ノート型の Mac でふたを閉じるとスリープするので、開けたまま電源につないで実行してください。
+
 > **Note** ステップ4・5は**既定でスキップ**され、`--with-private` を付けたときだけ実行されます。ステップ4は `private.tar.xz.enc` が **`dotfiles` リポジトリの親ディレクトリ**(上記の例では `cd dotfiles` する前にいた場所)に存在する場合のみ実行されます。リポジトリの中には置きません([プライベートファイルの管理](#プライベートファイルの管理)参照)。iCloud Drive / NAS 等からまだ配置していない新規マシンでは自動的にスキップされるので、後から配置して `./bootstrap.zsh --with-private --skip-brew --skip-dotfiles --skip-emacs` のように private だけ個別に再実行してください(ステップ5も続けて実行され、private アーカイブに含まれる macOS 設定バックアップが復元されます)。
 
 > **Note** ステップ5はステップ4で `~/.local/state/mac-defaults-backup/` にバックアップが実際に配置された場合のみ実行されます(private 未配置・復号失敗時は中断せず自動スキップします)。詳細は[macOS システム環境設定(defaults)の永続化](#macos-システム環境設定defaultsの永続化)参照。復元が一部失敗しても、ステップ6(Emacs ビルド)まで進み、最後に警告を表示して終了コード 1 で終わります。

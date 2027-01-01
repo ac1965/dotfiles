@@ -1,4 +1,5 @@
 tap "anthropics/tap"
+tap "laishulu/homebrew"
 # GNU multiple precision arithmetic library
 brew "gmp"
 # Static analysis and lint tool, for (ba)sh scripts
@@ -15,18 +16,18 @@ brew "aria2"
 brew "asciinema"
 # Spell checker with better logic than ispell
 brew "aspell"
-# Message bus system, providing inter-application communication
-brew "dbus"
-# Core application library for C
-brew "glib"
 # Tool for generating GNU Standards-compliant Makefiles
 brew "automake"
 # Generate compilation database for clang tooling
 brew "bear"
-# GNU compiler collection
-brew "gcc"
-# Package compiler and linker metadata toolkit
-brew "pkgconf"
+# Core application library for C
+brew "glib"
+# X.Org: Core X11 protocol client library
+brew "libx11"
+# X.Org: Library for common extensions to the X11 protocol
+brew "libxext"
+# X.Org: Library for the Render Extension to the X11 protocol
+brew "libxrender"
 # Cross-platform make
 brew "cmake"
 # GNU File, Shell, and Text utilities
@@ -37,6 +38,8 @@ brew "cppcheck"
 brew "cscope"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
+# Message bus system, providing inter-application communication
+brew "dbus"
 # Library and utilities for processing GIFs
 brew "giflib"
 # Color management engine supporting ICC profiles
@@ -53,12 +56,20 @@ brew "expat"
 brew "fd"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
+# Free lossless audio codec
+brew "flac"
 # CLI application for interacting with a Cloudflare account
 brew "flarectl"
 # Command-line fuzzy finder written in Go
 brew "fzf"
+# C library for multiple-precision floating-point computations
+brew "mpfr"
 # GNU awk utility
 brew "gawk"
+# C library for the arithmetic of high precision complex numbers
+brew "libmpc"
+# GNU compiler collection
+brew "gcc"
 # GitHub command-line tool
 brew "gh"
 # Multi-platform software reverse engineering framework
@@ -87,10 +98,10 @@ brew "gopls"
 brew "librsvg"
 # Graph visualization software from AT&T and Bell Labs
 brew "graphviz"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.14"
 # Synchronize a maildir with an IMAP server
@@ -101,16 +112,22 @@ brew "jansson"
 brew "kind"
 # CD paranoia on top of libcdio
 brew "libcdio-paranoia"
+# Portable Foreign Function Interface library
+brew "libffi"
 # JIT library for the GNU compiler collection
 brew "libgccjit"
 # Conversion library
 brew "libiconv"
+# C library for files containing sampled sound
+brew "libsndfile"
 # GNOME XML library
 brew "libxml2"
 # X.Org: X Toolkit Intrinsics library
 brew "libxt"
 # Linux virtual machines
 brew "lima"
+# Text-based UI library
+brew "ncurses"
 # Generic machine emulator and virtualizer
 brew "qemu"
 # Additional guest agents for Lima
@@ -141,8 +158,6 @@ brew "msmtp"
 brew "mu"
 # Lightweight PDF and XPS viewer
 brew "mupdf"
-# Incremental parsing library
-brew "tree-sitter"
 # Network Kanji code conversion Filter (NKF)
 brew "nkf"
 # Adds an OCR text layer to scanned PDF files
@@ -151,6 +166,8 @@ brew "ocrmypdf"
 brew "openjdk"
 # Development kit for the Java programming language
 brew "openjdk@21"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Swiss-army knife of markup format conversion
 brew "pandoc"
 # Pinentry for GPG on Mac
@@ -169,6 +186,8 @@ brew "pyenv-virtualenv"
 brew "pyright"
 # Python Language Server for the Language Server Protocol
 brew "python-lsp-server"
+# Tool Command Language
+brew "tcl-tk"
 # Python interface to Tcl/Tk
 brew "python-tk@3.14"
 # Reverse engineering framework
@@ -183,6 +202,8 @@ brew "rsync"
 brew "ruff"
 # Safe, concurrent, practical language
 brew "rust"
+# Incremental parsing library
+brew "tree-sitter"
 # Easily detect and prevent bugs and anti-patterns in your codebase
 brew "semgrep"
 # 7-Zip is a file archiver with a high compression ratio
@@ -215,6 +236,8 @@ brew "xcodegen"
 brew "yamllint"
 # General-purpose lossless data-compression library
 brew "zlib"
+# macOS Input Source Manager
+brew "laishulu/homebrew/macism", trusted: true
 # CLI for the Claude Platform
 cask "anthropics/tap/ant", trusted: true
 # Utility that prevents the system from going to sleep
@@ -291,6 +314,7 @@ mas "Spark", id: 1176895641
 mas "Userscripts", id: 1463298887
 mas "Xcode", id: 497799835
 go "github.com/golang-migrate/migrate/v4/cmd/migrate"
+uv "aider-chat", with: ["pip"]
 npm "@magnitudedev/cli"
 npm "@openai/codex"
 npm "@zed-industries/claude-agent-acp"

@@ -25,22 +25,63 @@ function load_brew_env() {
     fi
 }
 
+# Apple Silicon: 公式のインストーラーで入れる。
+function install_homebrew_arm64() {
+    echo "🧰 Command Line Tools をインストールします..."
+    xcode-select --install || echo "すでにインストール済みかもしれません"
+
+    echo "🍺 Homebrew をインストールします..."
+    # 引数に直接 $(curl ...) を書くと取得の失敗が無視されるため、いったん変数に受ける。
+    local installer
+    if ! installer="$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"; then
+        echo "❌ Homebrew のインストーラーを取得できませんでした" >&2
+        return 1
+    fi
+    /bin/bash -c "$installer"
+}
+
+# Intel: 公式のインストーラーは Apple Silicon 以外を受け付けないので、本体を
+# git clone して /usr/local に置く。公式の案内にない方法で、2027 年 9 月以降は
+# Homebrew が Intel で動かなくなる予定。
+function install_homebrew_intel() {
+    # clone に git が必要。Command Line Tools の導入は別の画面で進むので、
+    # まだない場合はここで終わり、導入後にもう一度実行してもらう。
+    if ! xcode-select -p &>/dev/null; then
+        xcode-select --install || true
+        echo "❌ Command Line Tools の導入が終わってから、もう一度実行してください" >&2
+        return 1
+    fi
+
+    echo "🍺 Homebrew を /usr/local に入れます(Intel。管理者のパスワードが必要です)..."
+    local prefix="/usr/local"
+    local repo="${prefix}/Homebrew"
+    local -a dirs
+    dirs=("$prefix"/{bin,etc,include,lib,sbin,share,var,opt,Cellar,Caskroom,Frameworks,Homebrew}
+          "$prefix"/share/{zsh,zsh/site-functions})
+    sudo mkdir -p "${dirs[@]}"
+    # 中のファイルの持ち主は変えない(-R を付けない)。
+    sudo chown "$(id -un):admin" "${dirs[@]}"
+    # compinit は、他のユーザーが書き込めるフォルダを警告する。
+    chmod go-w "$prefix"/share/zsh "$prefix"/share/zsh/site-functions
+
+    if [[ ! -x "${repo}/bin/brew" ]]; then
+        git clone https://github.com/Homebrew/brew "$repo"
+    fi
+    ln -sfn ../Homebrew/bin/brew "${prefix}/bin/brew"
+    # 最新の安定版に合わせ、formula の情報を取得する。
+    "${prefix}/bin/brew" update --force --quiet
+}
+
 # Homebrew のインストール
 function install_homebrew() {
     load_brew_env
     # PATH にもう一方のアーキテクチャの brew があっても、入っているとみなさない。
     if [[ ! -x "$BREW_BIN" ]]; then
-        echo "🧰 Command Line Tools をインストールします..."
-        xcode-select --install || echo "すでにインストール済みかもしれません"
-
-        echo "🍺 Homebrew をインストールします..."
-        # 引数に直接 $(curl ...) を書くと取得の失敗が無視されるため、いったん変数に受ける。
-        local installer
-        if ! installer="$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"; then
-            echo "❌ Homebrew のインストーラーを取得できませんでした" >&2
-            return 1
+        if [[ "$BREW_BIN" == /opt/homebrew/* ]]; then
+            install_homebrew_arm64
+        else
+            install_homebrew_intel
         fi
-        /bin/bash -c "$installer"
         load_brew_env
         echo "✅ Homebrew のインストール完了"
     else

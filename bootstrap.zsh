@@ -33,6 +33,7 @@
 # Apple Silicon と Intel のどちらでも動く。Homebrew はハードウェアに合う
 # 場所(Apple Silicon は /opt/homebrew、Intel は /usr/local)のものを使う。
 # Apple Silicon で Rosetta のターミナルから実行した場合は、arm64 で実行し直す。
+# Intel の Homebrew の入れ方は init-setup.zsh を参照(公式の案内にない方法)。
 set -euo pipefail
 
 # Rosetta の下では uname -m が x86_64 になり、Intel 版の Homebrew と Emacs が

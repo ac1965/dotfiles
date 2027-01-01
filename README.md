@@ -117,6 +117,8 @@ cd dotfiles
 5. macOS システム環境設定(defaults)の復元(`.local/bin/defaults.zsh restore-all`)
 6. Emacs ビルド(`.local/bin/build-emacs-macos.sh`)
 
+> **Note** Apple Silicon と Intel のどちらでも同じコマンドで実行できます。Homebrew はハードウェアに合う場所(Apple Silicon は `/opt/homebrew`、Intel は `/usr/local`)のものを使います。Apple Silicon で Rosetta のターミナルから実行した場合は、自動で arm64 として実行し直します。
+
 > **Note** ステップ4・5は**既定でスキップ**され、`--with-private` を付けたときだけ実行されます。ステップ4は `private.tar.xz.enc` が **`dotfiles` リポジトリの親ディレクトリ**(上記の例では `cd dotfiles` する前にいた場所)に存在する場合のみ実行されます。リポジトリの中には置きません([プライベートファイルの管理](#プライベートファイルの管理)参照)。iCloud Drive / NAS 等からまだ配置していない新規マシンでは自動的にスキップされるので、後から配置して `./bootstrap.zsh --with-private --skip-brew --skip-dotfiles --skip-emacs` のように private だけ個別に再実行してください(ステップ5も続けて実行され、private アーカイブに含まれる macOS 設定バックアップが復元されます)。
 
 > **Note** ステップ5はステップ4で `~/.local/state/mac-defaults-backup/` にバックアップが実際に配置された場合のみ実行されます(private 未配置・復号失敗時は中断せず自動スキップします)。詳細は[macOS システム環境設定(defaults)の永続化](#macos-システム環境設定defaultsの永続化)参照。復元が一部失敗しても、ステップ6(Emacs ビルド)まで進み、最後に警告を表示して終了コード 1 で終わります。

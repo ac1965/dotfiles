@@ -29,10 +29,26 @@
 #
 # ステップ2と5は、失敗しても後続のステップを続ける。失敗があった場合は、
 # 最後に警告を表示して終了コード 1 で終わる。
+#
+# Apple Silicon と Intel のどちらでも動く。Homebrew はハードウェアに合う
+# 場所(Apple Silicon は /opt/homebrew、Intel は /usr/local)のものを使う。
+# Apple Silicon で Rosetta のターミナルから実行した場合は、arm64 で実行し直す。
 set -euo pipefail
+
+# Rosetta の下では uname -m が x86_64 になり、Intel 版の Homebrew と Emacs が
+# 入ってしまう。子プロセスも arm64 になるように、自分自身を起動し直す。
+if [[ "$(sysctl -n sysctl.proc_translated 2>/dev/null)" == 1 ]]; then
+  exec arch -arm64 /bin/zsh "${0:A}" "$@"
+fi
 
 # カレントディレクトリではなく、このスクリプトの場所を基準にする。
 readonly REPO_ROOT="${0:A:h}"
+# hw.optional.arm64 は Apple Silicon では 1、Intel では項目そのものがない。
+if [[ "$(sysctl -n hw.optional.arm64 2>/dev/null)" == 1 ]]; then
+  readonly MAC_ARCH="Apple Silicon" BREW_PREFIX="/opt/homebrew"
+else
+  readonly MAC_ARCH="Intel" BREW_PREFIX="/usr/local"
+fi
 readonly USAGE="usage: ${0:t} [-n|--dry-run] [--skip-brew] [--skip-dotfiles] [--with-private] [--skip-defaults] [--skip-emacs] [-h|--help]"
 
 # private アーカイブ(4)・defaults 復元(5)は既定でスキップし、--with-private で有効化する。
@@ -52,6 +68,7 @@ for arg in "$@"; do
 done
 readonly -i DRYRUN SKIP_BREW SKIP_DOTFILES SKIP_PRIVATE SKIP_DEFAULTS SKIP_EMACS
 (( DRYRUN )) && print -- "-- DRY RUN: 副作用のあるコマンドは実行せず表示のみ --"
+print -- "アーキテクチャ: ${MAC_ARCH} (Homebrew: ${BREW_PREFIX})"
 
 log_step() { print -- "\n==> $1"; }
 
@@ -65,13 +82,11 @@ else
 fi
 
 # init-setup.zsh は別プロセスのため、そこで通した PATH はここに引き継がれない。
-# 以降のステップで brew を使えるように読み込む(Apple Silicon / Intel)。
-for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
-  if [[ -x "$brew_bin" ]]; then
-    eval "$("$brew_bin" shellenv)"
-    break
-  fi
-done
+# 以降のステップで brew を使えるように読み込む。もう一方のアーキテクチャの
+# Homebrew が残っていても(移行アシスタントなど)、そちらは使わない。
+if [[ -x "${BREW_PREFIX}/bin/brew" ]]; then
+  eval "$("${BREW_PREFIX}/bin/brew" shellenv)"
+fi
 
 log_step "2/6 Brewfile 一括インストール"
 integer BREW_FAILED=0

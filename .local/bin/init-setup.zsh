@@ -4,27 +4,32 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
-# コマンド存在チェック関数
-function is_installed() {
-    command -v "$1" &>/dev/null
-}
+# Rosetta の下では Homebrew のインストーラーが Intel 版を入れるため、
+# arm64 で実行し直す。
+if [[ "$(sysctl -n sysctl.proc_translated 2>/dev/null)" == 1 ]]; then
+    exec arch -arm64 /bin/zsh "${0:A}" "$@"
+fi
 
-# Homebrew の PATH をこのシェルに反映する(Apple Silicon / Intel)。
+# ハードウェアに合う Homebrew の場所(hw.optional.arm64 は Intel にはない)。
+if [[ "$(sysctl -n hw.optional.arm64 2>/dev/null)" == 1 ]]; then
+    readonly BREW_BIN="/opt/homebrew/bin/brew"
+else
+    readonly BREW_BIN="/usr/local/bin/brew"
+fi
+
+# Homebrew の PATH をこのシェルに反映する。
 # インストーラーは実行中のシェルの PATH を変えないため、自分で読み込む。
 function load_brew_env() {
-    local brew_bin
-    for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
-        if [[ -x "$brew_bin" ]]; then
-            eval "$("$brew_bin" shellenv)"
-            return 0
-        fi
-    done
+    if [[ -x "$BREW_BIN" ]]; then
+        eval "$("$BREW_BIN" shellenv)"
+    fi
 }
 
 # Homebrew のインストール
 function install_homebrew() {
     load_brew_env
-    if ! is_installed brew; then
+    # PATH にもう一方のアーキテクチャの brew があっても、入っているとみなさない。
+    if [[ ! -x "$BREW_BIN" ]]; then
         echo "🧰 Command Line Tools をインストールします..."
         xcode-select --install || echo "すでにインストール済みかもしれません"
 

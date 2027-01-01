@@ -88,3 +88,4 @@ SCRIPT_DIR="${0:A:h}"
 install_homebrew
 install_cask_app "iterm2" "iTerm.app"
 import_iterm2_colors
+install_cask_app "claude" "Claude.app"

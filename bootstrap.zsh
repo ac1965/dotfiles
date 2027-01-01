@@ -3,7 +3,7 @@
 #
 # このリポジトリ内の既存スクリプトを決まった順序で呼び出す入口。
 # 各ステップの主な処理は以下に委譲する:
-#   1) Xcode Command Line Tools / Homebrew / iTerm2  ... .local/bin/init-setup.zsh
+#   1) Xcode Command Line Tools / Homebrew / iTerm2 / Claude Desktop  ... .local/bin/init-setup.zsh
 #   2) Brewfile の一括インストール                    ... brew bundle
 #      (このスクリプトで、aider-chat を Python 3.12 を指定して入れ、
 #       仮想マシンでは mas の項目を飛ばす)
@@ -55,7 +55,7 @@ readonly -i DRYRUN SKIP_BREW SKIP_DOTFILES SKIP_PRIVATE SKIP_DEFAULTS SKIP_EMACS
 
 log_step() { print -- "\n==> $1"; }
 
-log_step "1/6 Xcode Command Line Tools / Homebrew / iTerm2"
+log_step "1/6 Xcode Command Line Tools / Homebrew / iTerm2 / Claude Desktop"
 if (( SKIP_BREW )); then
   print -- "  skip (--skip-brew)"
 elif (( DRYRUN )); then

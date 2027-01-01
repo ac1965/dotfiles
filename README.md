@@ -110,7 +110,7 @@ cd dotfiles
 
 実行順序は次のとおりです(各ステップの主な処理は既存スクリプトへの委譲。ステップ2の aider の導入と、仮想マシンで mas の項目を飛ばす処理は `bootstrap.zsh` が行います)。
 
-1. Xcode Command Line Tools / Homebrew / iTerm2 インストール(`.local/bin/init-setup.zsh`)
+1. Xcode Command Line Tools / Homebrew / iTerm2 / Claude Desktop インストール(`.local/bin/init-setup.zsh`)
 2. `Brewfile` 一括インストール(`brew bundle`)と、aider の導入(`uv tool install`)
 3. 公開 dotfiles の配置(`dotfiles.zsh deploy`)
 4. private アーカイブの復号・配置(`cd private && zsh dotfiles.zsh deploy`)

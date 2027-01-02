@@ -94,6 +94,10 @@ utmctl snapshot create macOS --name guest-tools
 
 共有ディレクトリは、起動すると `/Volumes/My Shared Files/utm-share` に自動で取り込まれます(macOS 27.3.1 で確認)。Finder で開き、順にダブルクリックします。
 
+![共有ディレクトリ utm-share の中身。step4.command から step7.command、watch.command、diag.command、ログが並んでいます](images/utm-share.png)
+
+この画面は、途中まで実行した後の例です。`bootstrap-*.log` と `reinstall-verify-*.log` は、実行すると増えます。
+
 | 順 | 操作 | 手で入力するもの |
 |---|---|---|
 | 1 | `step4.command`。最初に出る Command Line Tools の画面では「インストール」を押します。スクリプトは、インストールが終わるまで待ちます | 管理者パスワード |
@@ -325,6 +329,10 @@ cd ~/Projects/dotfiles && ./bootstrap.zsh --later-only 2>&1 | tee ~/bootstrap-3.
 
 「復号に失敗しました」と表示されたときは、パスフレーズを登録し直してから、同じコマンドを実行します。登録済みの項目を上書きするときは、`keychain_store.sh --force private-archive` のように `--force` を付けます。
 
+ビルドした Emacs を起動すると、次の画面になります。この時点では、手順 6 の設定をまだ読み込んでいません。
+
+![ビルドした Emacs 32.0.50 の起動画面](images/emacs-start.png)
+
 ## 6. Emacs の設定
 
 clone は SSH で接続します。SSH 鍵(`~/.ssh/github`)は private アーカイブで戻りますが、キーチェーンに保存したパスフレーズは戻らないので、初回に入力を求められます。パスフレーズは、消去する前にパスワード管理アプリに控えておきます。`gh` のログインもキーチェーンにあるため、`gh auth login` をやり直します。
@@ -360,6 +368,10 @@ zsh ~/Projects/dotfiles/reinstall/verify.zsh --crypto
 ```
 
 NG の項目は、原因を直して実行し直します。dotfiles の不一致は、`./dotfiles.zsh status` で対象を確認できます。最後の「手で確認すること」は、画面を見て記入します。
+
+次は、予行演習で NG が出たときの表示の例です。末尾に NG の件数とログの場所が表示されます。例の `~/.emacs.d/.git がありません` は、手順 6 の clone とリンクができていないときに出ます。
+
+![verify.zsh の結果の例。OK と NG の一覧、手で確認する項目、NG の件数とログの場所が表示されています](images/step7-verify.png)
 
 ## 付録(Appendix): 実機での予行演習の記録
 

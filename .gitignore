@@ -31,6 +31,8 @@
 !/reinstall/*.zsh
 !/reinstall/vm/
 !/reinstall/vm/*.command
+!/reinstall/images/
+!/reinstall/images/*.png
 !/tests/
 !/tests/*.zsh
 

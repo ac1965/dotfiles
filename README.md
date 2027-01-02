@@ -111,11 +111,14 @@ cd dotfiles
 実行順序は次のとおりです(各ステップの主な処理は既存スクリプトへの委譲。ステップ2の aider の導入と、仮想マシンで mas の項目を飛ばす処理は `bootstrap.zsh` が行います)。
 
 1. Xcode Command Line Tools / Homebrew / iTerm2 / Claude Desktop インストール(`.local/bin/init-setup.zsh`)
-2. `Brewfile` 一括インストール(`brew bundle`)と、aider の導入(`uv tool install`)
+2. `Brewfile` のうち優先するもののインストール(`brew bundle`)
 3. 公開 dotfiles の配置(`dotfiles.zsh deploy`)
 4. private アーカイブの復号・配置(`cd private && zsh dotfiles.zsh deploy`)
 5. macOS システム環境設定(defaults)の復元(`.local/bin/defaults.zsh restore-all`)
 6. Emacs ビルド(`.local/bin/build-emacs-macos.sh`)
+7. 後回しにした項目のインストール(`brew bundle`)と、aider の導入(`uv tool install`)
+
+> **Note** 大きいアプリや、なくても作業できるツールは、最後の手順 7 で入れます。後回しにする項目は [`Brewfile.later`](Brewfile.later) に書きます。App Store の項目(`mas`)は、すべて後回しです。手順 7 は `--skip-later` で飛ばせます。後で `./bootstrap.zsh --later-only` を実行すると、手順 7 だけを実行します。`--skip-brew` は、手順 1、2、7 を飛ばします。
 
 > **Note** Apple Silicon と Intel のどちらでも同じコマンドで実行できます。Homebrew はハードウェアに合う場所(Apple Silicon は `/opt/homebrew`、Intel は `/usr/local`)のものを使います。Apple Silicon で Rosetta のターミナルから実行した場合は、自動で arm64 として実行し直します。
 
@@ -127,7 +130,7 @@ cd dotfiles
 
 > **Note** ステップ5はステップ4で `~/.local/state/mac-defaults-backup/` にバックアップが実際に配置された場合のみ実行されます(private 未配置・復号失敗時は中断せず自動スキップします)。詳細は[macOS システム環境設定(defaults)の永続化](#macos-システム環境設定defaultsの永続化)参照。復元が一部失敗しても、ステップ6(Emacs ビルド)まで進み、最後に警告を表示して終了コード 1 で終わります。
 
-> **Note** `-n`/`--dry-run` で副作用のあるコマンドを実行せず対象を確認できます。個別のステップを飛ばしたい場合は `--skip-brew` / `--skip-dotfiles` / `--skip-defaults` / `--skip-emacs` を組み合わせます(`-h`/`--help` で一覧表示)。`brew bundle` は mas(App Store)未サインイン等で一部パッケージが失敗しても、後続のステップは続行します。`brew bundle` か aider の導入が失敗した場合は、最後に警告を表示して終了コード 1 で終わります。
+> **Note** `-n`/`--dry-run` で副作用のあるコマンドを実行せず対象を確認できます。個別のステップを飛ばしたい場合は `--skip-brew` / `--skip-dotfiles` / `--skip-defaults` / `--skip-emacs` / `--skip-later` を組み合わせます(`-h`/`--help` で一覧表示)。`brew bundle` は mas(App Store)未サインイン等で一部パッケージが失敗しても、後続のステップは続行します。`brew bundle` か aider の導入が失敗した場合は、最後に警告を表示して終了コード 1 で終わります。
 
 ### 入れ直しによるツールの確認
 

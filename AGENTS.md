@@ -33,7 +33,7 @@ macOS 用の個人 dotfiles です。直すのはリポジトリ側のファイ�
 - 管理ファイルの一覧が必要なスクリプトは `dotfiles.zsh list` を使います（`reinstall/verify.zsh`）。dry-run の表示を解析しないでください。
 - 変更したら `zsh tests/dotfiles_test.zsh` を実行します（一時フォルダの中の仮の repo と `$HOME` だけを使います）。
 
-macOS クリーンインストール直後のフルセットアップは `bootstrap.zsh` が担います。Homebrew 導入 → `brew bundle` → `dotfiles.zsh deploy` → private アーカイブの復号/`cd private && zsh dotfiles.zsh deploy` → Emacs ビルドを順に呼び出す薄いオーケストレーターで、独自の処理は最小限にします(現状は、aider の導入、仮想マシンで mas の項目を飛ばす処理、失敗の集計)。`private/dotfiles.zsh` はスクリプトのあるフォルダを基準にしますが、古いアーカイブの版は実行した場所を基準にするので、`bootstrap.zsh` は `(cd -- "$PRIVATE_DIR" && zsh dotfiles.zsh deploy)` の形で呼んでいます。セットアップ手順を変更する場合は個々の委譲先スクリプト(`.local/bin/init-setup.zsh` 等)を直すのが基本で、`bootstrap.zsh` 側は呼び出し順序・スキップフラグの調整にとどめます。`private.tar.xz.enc`/展開後の `private/` はリポジトリのディレクトリツリーの外(親ディレクトリ)に置く前提なので、パスをいじる際は `REPO_ROOT` 直下決め打ちにしないでください。
+macOS クリーンインストール直後のフルセットアップは `bootstrap.zsh` が担います。Homebrew 導入 → `brew bundle` → `dotfiles.zsh deploy` → private アーカイブの復号/`cd private && zsh dotfiles.zsh deploy` → Emacs ビルド → 後回しにした項目の `brew bundle` を順に呼び出す薄いオーケストレーターで、独自の処理は最小限にします(現状は、`Brewfile.later` と mas の項目を後回しにする処理、aider の導入、仮想マシンで mas の項目を飛ばす処理、失敗の集計)。`private/dotfiles.zsh` はスクリプトのあるフォルダを基準にしますが、古いアーカイブの版は実行した場所を基準にするので、`bootstrap.zsh` は `(cd -- "$PRIVATE_DIR" && zsh dotfiles.zsh deploy)` の形で呼んでいます。セットアップ手順を変更する場合は個々の委譲先スクリプト(`.local/bin/init-setup.zsh` 等)を直すのが基本で、`bootstrap.zsh` 側は呼び出し順序・スキップフラグの調整にとどめます。`private.tar.xz.enc`/展開後の `private/` はリポジトリのディレクトリツリーの外(親ディレクトリ)に置く前提なので、パスをいじる際は `REPO_ROOT` 直下決め打ちにしないでください。
 
 `reinstall/` は、macOS を入れ直してツールを確かめる手順書と確認スクリプトを置きます。`$HOME` へは配置しないので、`DOTFILES` 配列には追記しません。
 

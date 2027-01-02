@@ -22,3 +22,9 @@ print -- "パスフレーズの控えは正しい値です。"
 rc=${pipestatus[1]}
 print -- "終了コード: $rc" | tee -a ~/bootstrap-2.log
 cp ~/bootstrap-2.log "$share/"
+
+# 後回しにした項目を入れる(手順 5 の後半)
+./bootstrap.zsh --later-only 2>&1 | tee ~/bootstrap-3.log
+rc=${pipestatus[1]}
+print -- "終了コード: $rc" | tee -a ~/bootstrap-3.log
+cp ~/bootstrap-3.log "$share/"

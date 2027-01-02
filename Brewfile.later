@@ -1,0 +1,35 @@
+# 後から入れてもよい項目。bootstrap.zsh は、ここに書いた項目を手順 2 で飛ばし、最後の手順 7 で入れる。
+# 書き方は Brewfile と同じ(brew と cask の行)。Brewfile にある名前を書く。
+# App Store の項目(mas)は、ここに書かなくてもすべて後回しになる。
+
+# 解析・仮想化
+brew "ghidra"
+brew "radare2"
+brew "qemu"
+brew "lima"
+brew "lima-additional-guestagents"
+brew "kind"
+brew "llvm"
+brew "cppcheck"
+brew "semgrep"
+brew "openjdk"
+brew "openjdk@21"
+
+# 音声・動画・OCR
+brew "ffmpeg"
+brew "mpv"
+brew "yt-dlp"
+brew "sox"
+brew "ocrmypdf"
+brew "tesseract-lang"
+brew "asciinema"
+brew "agg"
+
+# 大きいアプリ・なくても作業できるアプリ
+cask "mactex-no-gui"
+cask "libreoffice"
+cask "utm"
+cask "vlc"
+cask "webkinz"
+cask "keycastr"
+cask "keyclu"

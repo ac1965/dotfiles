@@ -22,6 +22,7 @@
 !/.hammerspoon/modules/*.lua
 !/.Brewfile
 !/Brewfile
+!/Brewfile.later
 !/README.md
 !/AGENTS.md
 !/dotfiles.zsh

@@ -72,6 +72,17 @@ if command -v brew >/dev/null; then
            <(sed -nE 's/^cask "([^"]*\/)?([^"\/]*)".*/\2/p' $repo/Brewfile | sort) | sed 's/^/確認  cask: /'
 fi
 
+# Brewfile.later の名前が Brewfile にないと、後回しにできない
+missing=()
+while read -r line; do
+  grep -qF -- "$line" $repo/Brewfile || missing+=($line)
+done < <(sed -nE 's/^((brew|cask) "[^"]+").*/\1/p' $repo/Brewfile.later)
+if (( ${#missing} )); then
+  ng "Brewfile.later に、Brewfile にない項目があります: ${(j:、:)missing}"
+else
+  ok "Brewfile.later の項目はすべて Brewfile にあります"
+fi
+
 # aider は bootstrap.zsh が Python の版を指定して入れる。Brewfile にあると、
 # 新しい Mac で brew bundle が失敗する(brew bundle dump で作り直すと行が戻る)
 if grep -q '^uv "aider-chat"' $PROJECTS/dotfiles/Brewfile; then

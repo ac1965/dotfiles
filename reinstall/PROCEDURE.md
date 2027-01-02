@@ -113,7 +113,7 @@ utmctl snapshot create macOS --name guest-tools
 ### 実機と違う点
 
 - 手順 4 の「`private.tar.xz.enc` を `~/Projects` に置く」は、`step4.command` が共有ディレクトリから行います。
-- 仮想マシンでは Apple ID で App Store を使えないので、`bootstrap.zsh` と `verify.zsh` は、仮想マシンだと判定したときに `Brewfile` の `mas` の項目を飛ばします(`HOMEBREW_BUNDLE_MAS_SKIP`)。実機では、手順 4 の最初にサインインします。
+- 仮想マシンでは Apple ID で App Store を使えないので、`bootstrap.zsh` と `verify.zsh` は、仮想マシンだと判定したときに `Brewfile` の `mas` の項目を飛ばします(`HOMEBREW_BUNDLE_MAS_SKIP`)。仮想マシンでは、`step5.command` が手順 5 の 3 まで実行します。実機では、手順 4 の最初にサインインします。
 - 仮想マシンでは iCloud キーチェーンも使えません。private アーカイブのパスフレーズは、実機のログインキーチェーンだけにあり、iCloud でサインインしても引き継がれません。実機を消去すると読めなくなるので、「消去の直前の確認」の手順でパスワード管理アプリに控えます。仮想マシンには、そのパスフレーズと SSH 鍵のパスフレーズを、手で入力するか、クリップボードの共有で貼り付けます。`step5.command` では、実機の値を見ずに、パスワード管理アプリの控えだけを見て入力します。アーカイブを復号できれば、控えが正しいことを確認できます。復号できないときは、聞き直します。実機を消去する前に、この確認を済ませます。パスフレーズをファイルにして `~/utm-share` に置かないでください。
 
 ## 1. フルバックアップ(消去の前に必須)
@@ -298,8 +298,10 @@ mkdir -p ~/Projects && git clone https://github.com/ac1965/dotfiles.git ~/Projec
 5. 必ず `dotfiles` の中で実行します。
 
 ```bash
-cd ~/Projects/dotfiles && ./bootstrap.zsh --skip-emacs 2>&1 | tee ~/bootstrap-1.log
+cd ~/Projects/dotfiles && ./bootstrap.zsh --skip-emacs --skip-later 2>&1 | tee ~/bootstrap-1.log
 ```
+
+大きいアプリと App Store のアプリは、時間がかかるので手順 5 の後で入れます。
 
 ## 5. private の復元と Emacs のビルド
 
@@ -313,6 +315,12 @@ zsh ~/Projects/dotfiles/.local/bin/keychain_store.sh private-archive
 
 ```bash
 cd ~/Projects/dotfiles && ./bootstrap.zsh --with-private --skip-brew --skip-dotfiles 2>&1 | tee ~/bootstrap-2.log
+```
+
+3. 後回しにした項目(`Brewfile.later` と App Store のアプリ)を入れます。
+
+```bash
+cd ~/Projects/dotfiles && ./bootstrap.zsh --later-only 2>&1 | tee ~/bootstrap-3.log
 ```
 
 「復号に失敗しました」と表示されたときは、パスフレーズを登録し直してから、同じコマンドを実行します。登録済みの項目を上書きするときは、`keychain_store.sh --force private-archive` のように `--force` を付けます。

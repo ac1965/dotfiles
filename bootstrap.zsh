@@ -4,13 +4,18 @@
 # このリポジトリ内の既存スクリプトを決まった順序で呼び出す入口。
 # 各ステップの主な処理は以下に委譲する:
 #   1) Xcode Command Line Tools / Homebrew / iTerm2 / Claude Desktop  ... .local/bin/init-setup.zsh
-#   2) Brewfile の一括インストール                    ... brew bundle
-#      (このスクリプトで、aider-chat を Python 3.12 を指定して入れ、
-#       仮想マシンでは mas の項目を飛ばす)
+#   2) Brewfile のうち優先するもののインストール      ... brew bundle
+#      (Brewfile.later の項目と mas の項目は飛ばし、7 で入れる)
 #   3) 公開 dotfiles の配置                           ... dotfiles.zsh deploy
 #   4) private アーカイブの復号・配置(あれば)         ... private/dotfiles.zsh deploy
 #   5) macOS システム環境設定(defaults)の復元(あれば) ... .local/bin/defaults.zsh restore-all
 #   6) Emacs のビルド                                 ... .local/bin/build-emacs-macos.sh
+#   7) 後回しにした項目のインストール                  ... brew bundle
+#      (このスクリプトで、aider-chat を Python 3.12 を指定して入れ、
+#       仮想マシンでは mas の項目を飛ばす)
+#
+# 7 は --skip-later で飛ばし、後から --later-only で 7 だけを実行できる。
+# --skip-brew は、1、2、7 を飛ばす。
 #
 # 各ステップは元々冪等なので、失敗した/不要なステップだけ --skip-* で
 # 飛ばして途中から再実行してよい。private アーカイブ(private.tar.xz.enc)
@@ -27,7 +32,7 @@
 # keychain_store.sh private-archive` で登録してから --with-private 付きで
 # 再実行すること。
 #
-# ステップ2と5は、失敗しても後続のステップを続ける。失敗があった場合は、
+# ステップ2、5、7は、失敗しても後続のステップを続ける。失敗があった場合は、
 # 最後に警告を表示して終了コード 1 で終わる。
 #
 # Apple Silicon と Intel のどちらでも動く。Homebrew はハードウェアに合う
@@ -50,10 +55,10 @@ if [[ "$(sysctl -n hw.optional.arm64 2>/dev/null)" == 1 ]]; then
 else
   readonly MAC_ARCH="Intel" BREW_PREFIX="/usr/local"
 fi
-readonly USAGE="usage: ${0:t} [-n|--dry-run] [--skip-brew] [--skip-dotfiles] [--with-private] [--skip-defaults] [--skip-emacs] [-h|--help]"
+readonly USAGE="usage: ${0:t} [-n|--dry-run] [--skip-brew] [--skip-dotfiles] [--with-private] [--skip-defaults] [--skip-emacs] [--skip-later] [--later-only] [-h|--help]"
 
 # private アーカイブ(4)・defaults 復元(5)は既定でスキップし、--with-private で有効化する。
-integer DRYRUN=0 SKIP_BREW=0 SKIP_DOTFILES=0 SKIP_PRIVATE=1 SKIP_DEFAULTS=0 SKIP_EMACS=0
+integer DRYRUN=0 SKIP_BREW=0 SKIP_DOTFILES=0 SKIP_PRIVATE=1 SKIP_DEFAULTS=0 SKIP_EMACS=0 SKIP_LATER=0 LATER_ONLY=0
 for arg in "$@"; do
   case $arg in
     -n|--dry-run)     DRYRUN=1 ;;
@@ -63,11 +68,21 @@ for arg in "$@"; do
     --skip-private)   SKIP_PRIVATE=1 ;;  # 既定と同じ(後方互換)
     --skip-defaults)  SKIP_DEFAULTS=1 ;;
     --skip-emacs)     SKIP_EMACS=1 ;;
+    --skip-later)     SKIP_LATER=1 ;;
+    --later-only)     LATER_ONLY=1 ;;
     -h|--help)        print -- "$USAGE"; exit 0 ;;
     *) print -u2 -- "unknown option: $arg"; print -u2 -- "$USAGE"; exit 1 ;;
   esac
 done
-readonly -i DRYRUN SKIP_BREW SKIP_DOTFILES SKIP_PRIVATE SKIP_DEFAULTS SKIP_EMACS
+if (( LATER_ONLY )); then
+  if (( SKIP_LATER || SKIP_BREW )); then
+    print -u2 -- "--later-only は、--skip-later や --skip-brew と一緒に指定できません"
+    exit 1
+  fi
+  SKIP_DOTFILES=1 SKIP_PRIVATE=1 SKIP_DEFAULTS=1 SKIP_EMACS=1
+fi
+(( SKIP_BREW )) && SKIP_LATER=1
+readonly -i DRYRUN SKIP_BREW SKIP_DOTFILES SKIP_PRIVATE SKIP_DEFAULTS SKIP_EMACS SKIP_LATER LATER_ONLY
 (( DRYRUN )) && print -- "-- DRY RUN: 副作用のあるコマンドは実行せず表示のみ --"
 print -- "アーキテクチャ: ${MAC_ARCH} (Homebrew: ${BREW_PREFIX})"
 
@@ -83,8 +98,10 @@ fi
 
 log_step() { print -- "\n==> $1"; }
 
-log_step "1/6 Xcode Command Line Tools / Homebrew / iTerm2 / Claude Desktop"
-if (( SKIP_BREW )); then
+log_step "1/7 Xcode Command Line Tools / Homebrew / iTerm2 / Claude Desktop"
+if (( LATER_ONLY )); then
+  print -- "  skip (--later-only)"
+elif (( SKIP_BREW )); then
   print -- "  skip (--skip-brew)"
 elif (( DRYRUN )); then
   print -- "  (dry-run) zsh ${REPO_ROOT}/.local/bin/init-setup.zsh"
@@ -99,34 +116,43 @@ if [[ -x "${BREW_PREFIX}/bin/brew" ]]; then
   eval "$("${BREW_PREFIX}/bin/brew" shellenv)"
 fi
 
-log_step "2/6 Brewfile 一括インストール"
-integer BREW_FAILED=0
-if (( SKIP_BREW )); then
+# 仮想マシン(UTM など)では Apple ID で App Store を使えない
+integer IS_VM=0
+[[ "$(sysctl -n hw.model)" == VirtualMac* ]] && IS_VM=1
+readonly -i IS_VM
+
+# 指定した種類(brew、cask)の名前を Brewfile.later から取り出す
+later_names() {
+  sed -nE "s/^$1 \"([^\"]+)\".*/\1/p" "${REPO_ROOT}/Brewfile.later" | tr '\n' ' '
+}
+mas_ids() {
+  sed -nE 's/^mas .*id: ([0-9]+).*/\1/p' "${REPO_ROOT}/Brewfile" | tr '\n' ' '
+}
+
+log_step "2/7 Brewfile のインストール(優先するもの)"
+integer BREW_FAILED=0 LATER_FAILED=0
+if (( LATER_ONLY )); then
+  print -- "  skip (--later-only)"
+elif (( SKIP_BREW )); then
   print -- "  skip (--skip-brew)"
 elif (( DRYRUN )); then
   print -- "  (dry-run) brew bundle --file=${REPO_ROOT}/Brewfile"
-  print -- "  (dry-run) uv tool install --python 3.12 --with pip aider-chat"
+  print -- "  (dry-run) 後回し(brew): $(later_names brew)"
+  print -- "  (dry-run) 後回し(cask): $(later_names cask)"
+  print -- "  (dry-run) 後回し: mas の全項目"
 else
-  # mas (App Store) 未サインイン等で一部パッケージが失敗しても、
-  # dotfiles/private/emacs の後続ステップは価値があるので続行する。
-  # 仮想マシン(UTM など)では Apple ID で App Store を使えないので、mas の項目を飛ばす
-  if [[ "$(sysctl -n hw.model)" == VirtualMac* ]]; then
-    export HOMEBREW_BUNDLE_MAS_SKIP="$(sed -nE 's/^mas .*id: ([0-9]+).*/\1/p' "${REPO_ROOT}/Brewfile" | tr '\n' ' ')"
-    print -- "  仮想マシンのため、Brewfile の mas の項目は飛ばします"
-  fi
-  if ! brew bundle --file="${REPO_ROOT}/Brewfile"; then
+  # 一部のパッケージが失敗しても、dotfiles/private/emacs の後続ステップは
+  # 価値があるので続行する。
+  if ! HOMEBREW_BUNDLE_BREW_SKIP="$(later_names brew)" \
+       HOMEBREW_BUNDLE_CASK_SKIP="$(later_names cask)" \
+       HOMEBREW_BUNDLE_MAS_SKIP="$(mas_ids)" \
+       brew bundle --file="${REPO_ROOT}/Brewfile"; then
     BREW_FAILED=1
-    print -u2 -- "  ⚠️ brew bundle で一部失敗しました(mas 未サインイン等の可能性)。後続ステップは続行します。"
-  fi
-  # aider は Brewfile に書かず、Python の版を指定して入れる。版を指定しないと
-  # 新しい Python が使われ、依存の tiktoken のビルドに失敗する。
-  if ! uv tool install --python 3.12 --with pip aider-chat; then
-    BREW_FAILED=1
-    print -u2 -- "  ⚠️ aider-chat を入れられませんでした。後続ステップは続行します。"
+    print -u2 -- "  ⚠️ brew bundle で一部失敗しました。後続ステップは続行します。"
   fi
 fi
 
-log_step "3/6 公開 dotfiles の配置"
+log_step "3/7 公開 dotfiles の配置"
 if (( SKIP_DOTFILES )); then
   print -- "  skip (--skip-dotfiles)"
 elif (( DRYRUN )); then
@@ -135,7 +161,7 @@ else
   zsh "${REPO_ROOT}/dotfiles.zsh" deploy
 fi
 
-log_step "4/6 private アーカイブの復号・配置"
+log_step "4/7 private アーカイブの復号・配置"
 # dotfiles リポジトリの「外」(親ディレクトリ)に置く前提。git 管理外なの
 # はもちろん、リポジトリのディレクトリツリー自体にも実体を持ち込まない。
 readonly ARCHIVE_DIR="${REPO_ROOT:h}"
@@ -165,7 +191,7 @@ else
 fi
 readonly -i PRIVATE_DEPLOYED
 
-log_step "5/6 macOS システム環境設定(defaults)の復元"
+log_step "5/7 macOS システム環境設定(defaults)の復元"
 integer DEFAULTS_FAILED=0
 # 復元対象は private アーカイブに含まれる .local/state/mac-defaults-backup
 # (ステップ4で $HOME に配置される)なので、ステップ4が実際にデータを
@@ -185,7 +211,7 @@ else
   fi
 fi
 
-log_step "6/6 Emacs ビルド"
+log_step "6/7 Emacs ビルド"
 if (( SKIP_EMACS )); then
   print -- "  skip (--skip-emacs)"
 elif (( DRYRUN )); then
@@ -194,9 +220,32 @@ else
   zsh "${REPO_ROOT}/.local/bin/build-emacs-macos.sh"
 fi
 
+log_step "7/7 後回しにした項目のインストール"
+if (( SKIP_LATER )); then
+  print -- "  skip (--skip-later または --skip-brew)"
+elif (( DRYRUN )); then
+  print -- "  (dry-run) brew bundle --no-upgrade --file=${REPO_ROOT}/Brewfile"
+  print -- "  (dry-run) uv tool install --python 3.12 --with pip aider-chat"
+else
+  (( IS_VM )) && print -- "  仮想マシンのため、Brewfile の mas の項目は飛ばします"
+  # 入っているものは飛ばされる。手順 2 で入れたものは更新しない。
+  if ! HOMEBREW_BUNDLE_MAS_SKIP="$( (( IS_VM )) && mas_ids )" \
+       brew bundle --no-upgrade --file="${REPO_ROOT}/Brewfile"; then
+    LATER_FAILED=1
+    print -u2 -- "  ⚠️ brew bundle で一部失敗しました(mas 未サインイン等の可能性)。"
+  fi
+  # aider は Brewfile に書かず、Python の版を指定して入れる。版を指定しないと
+  # 新しい Python が使われ、依存の tiktoken のビルドに失敗する。
+  if ! uv tool install --python 3.12 --with pip aider-chat; then
+    LATER_FAILED=1
+    print -u2 -- "  ⚠️ aider-chat を入れられませんでした。"
+  fi
+fi
+
 typeset -a failed_steps=()
 (( BREW_FAILED )) && failed_steps+=("ステップ2")
 (( DEFAULTS_FAILED )) && failed_steps+=("ステップ5")
+(( LATER_FAILED )) && failed_steps+=("ステップ7")
 if (( ${#failed_steps} )); then
   print -u2 -- "\n⚠️ bootstrap は最後まで実行しましたが、${(j:、:)failed_steps}で失敗がありました。上のログを確認してください。"
   exit 1

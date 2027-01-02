@@ -4,7 +4,7 @@
 
 while true; do
   clear
-  log=(~/bootstrap-[12].log(N.om[1]))
+  log=(~/bootstrap-[123].log(N.om[1]))
   print -- "--- ログ: ${log:-まだありません}  $(date +%H:%M:%S)"
   [[ -n $log ]] && tail -n 8 $log
   print -- "\n--- 動いている処理(経過時間、CPU%)"

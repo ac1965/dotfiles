@@ -13,4 +13,9 @@ fi
 [[ -d ~/.emacs.d-stable/.git ]] || git clone git@github.com:ac1965/.emacs.d.git ~/.emacs.d-stable || exit 1
 [[ -L ~/.emacs.d ]] || ln -s ~/.emacs.d-stable ~/.emacs.d || exit 1
 mkdir -p ~/.emacs.d/.var/log
+# clone した直後は Org 文書しかないので、tangle して init.el や lisp/ を作る
+( cd ~/.emacs.d &&
+/Applications/Emacs.app/Contents/MacOS/Emacs -Q --batch --eval '(require (quote ob-tangle))' \
+  --eval '(dolist (f (append (list "README.org") (directory-files "org" t "[.]org$"))) (org-babel-tangle-file f))' ) || exit 1
+[[ -f ~/.emacs.d/init.el ]] || { print -u2 -- "tangle しても ~/.emacs.d/init.el がありません。"; exit 1 }
 print -- "手順 6 が終わりました。ログアウトして、ログインし直してください。"

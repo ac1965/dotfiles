@@ -343,7 +343,13 @@ git clone git@github.com:ac1965/.emacs.d.git ~/.emacs.d-stable && ln -s ~/.emacs
 mkdir -p ~/.emacs.d/.var/log
 ```
 
-ログアウトして、ログインし直します(デーモンが起動します)。
+clone した直後は Org 文書しかありません。tangle して、`init.el` や `lisp/` を作ります(詳しくは `.emacs.d` の README の「Clone and First Steps」)。
+
+```bash
+cd ~/.emacs.d && /Applications/Emacs.app/Contents/MacOS/Emacs -Q --batch --eval '(require (quote ob-tangle))' --eval '(dolist (f (append (list "README.org") (directory-files "org" t "[.]org$"))) (org-babel-tangle-file f))'
+```
+
+ログアウトして、ログインし直します(デーモンが起動します)。初回の起動では、外部パッケージの取得とコンパイルに時間がかかります。ネットワークにつないで、終わるまで待ちます。
 
 ## 7. 確認
 

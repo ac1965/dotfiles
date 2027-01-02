@@ -114,7 +114,7 @@ fi
 
 say $'\n'"== 6. private の復元と Emacs"
 for p in .gitconfig .ssh .gnupg .local/state/mac-defaults-backup \
-         Library/LaunchAgents/com.ac1965.emacs-daemon.plist .emacs.d/.git; do
+         Library/LaunchAgents/com.ac1965.emacs-daemon.plist .emacs.d/.git .emacs.d/init.el; do
   if [[ -e $HOME/$p ]]; then ok "~/$p"; else ng "~/$p がありません"; fi
 done
 if [[ -x /Applications/Emacs.app/Contents/MacOS/Emacs ]]; then

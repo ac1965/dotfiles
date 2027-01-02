@@ -132,14 +132,6 @@ while [[ $# -gt 0 ]]; do
 	esac
 done
 
-# 長い処理の途中でスリープしないようにする(-i は無操作、-s は電源接続中の
-# スリープを防ぐ)。-w により、このスクリプトが終わると caffeinate も終わる。
-# 呼び出し元がすでに起動していれば(CAFFEINATE_PID)、二重に起動しない。
-if [[ -z "${CAFFEINATE_PID:-}" ]] || ! kill -0 "$CAFFEINATE_PID" 2>/dev/null; then
-	caffeinate -is -w $$ &
-	export CAFFEINATE_PID=$!
-fi
-
 # 相対パス・"~" を含む可能性があるので絶対パスに正規化
 BUILD_DIR="$(mkdir -p "$BUILD_DIR" && cd "$BUILD_DIR" && pwd)"
 

@@ -274,8 +274,6 @@ cask "hammerspoon"
 cask "iterm2"
 # Open-source keystroke visualiser
 cask "keycastr"
-# Find shortcuts for any installed application
-cask "keyclu"
 # Free cross-platform office suite, fresh version
 cask "libreoffice"
 # Full TeX Live distribution without GUI applications
@@ -314,6 +312,7 @@ mas "Spark", id: 1176895641
 mas "Userscripts", id: 1463298887
 mas "Xcode", id: 497799835
 go "github.com/golang-migrate/migrate/v4/cmd/migrate"
+uv "aider-chat", with: ["pip"]
 npm "@magnitudedev/cli"
 npm "@openai/codex"
 npm "@zed-industries/claude-agent-acp"

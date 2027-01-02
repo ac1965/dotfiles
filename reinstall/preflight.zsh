@@ -84,7 +84,7 @@ else
 fi
 
 # aider は bootstrap.zsh が Python の版を指定して入れる。Brewfile にあると、
-# 新しい Mac で brew bundle が失敗する(brew bundle dump で作り直すと行が戻る)
+# 新しい Mac で brew bundle が失敗する(.zshenv の指定がないシェルで brew bundle dump を実行すると行が戻る)
 if grep -q '^uv "aider-chat"' $PROJECTS/dotfiles/Brewfile; then
   ng 'Brewfile に uv "aider-chat" の行があります。削除してください'
 else

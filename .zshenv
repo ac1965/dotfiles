@@ -19,6 +19,12 @@ export BUNDLE_DIR=${BUNDLE_DIR:-"$HOME/Library/Mobile Documents/com~apple~CloudD
 # iCloud Drive 配下に置き、別の Mac へ同期する。値は proj-archive の既定と同じ。
 export ARCHIVE_DIR=${ARCHIVE_DIR:-"$HOME/Library/Mobile Documents/com~apple~CloudDocs/proj-archive"}
 
+# brew bundle dump で Brewfile を作り直すとき、uv のツールを書き出さない。
+# aider は bootstrap.zsh が Python の版を指定して入れるため、Brewfile に
+# 行があると、新しい Mac で brew bundle が失敗する。
+# ほかの uv のツールも書き出されないので、必要な分は手で追記する。
+export HOMEBREW_BUNDLE_DUMP_NO_UV=1
+
 # $ZDOTDIR/.zshenv is never picked up by zsh's own startup sequence
 # (ZDOTDIR isn't known until this file has already been chosen), so
 # chain into it explicitly now that ZDOTDIR is set.

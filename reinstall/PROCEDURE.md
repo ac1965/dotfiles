@@ -379,7 +379,7 @@ UTM 5.0.9、macOS 27.3.1 の仮想マシンで、手順 4 から 7 を通しま�
 
 - `mas` の 23 件: 仮想マシンでは App Store にサインインできませんでした。サインインの画面が繰り返し表示され、「キャンセル」で進みました。Amphetamine も入らないので、仮想マシンでは `disablesleep` を使えません。
 - `npm "@mermaid-js/mermaid-cli"`: `brew "mermaid-cli"` が先に `/opt/homebrew/bin/mmdc` を作るため、失敗しました。実機の入れ直しでも起きると考えられます。`Brewfile` から `npm` の行を削除して直しました。
-- `uv "aider-chat"`: 依存する `tiktoken` のビルドに失敗しました(Python 3.15 が使われ、「can't find Rust compiler」と表示されました)。実機の aider は Python 3.12 で動いています。`Brewfile` の行を削除し、`bootstrap.zsh` の手順 2 で Python 3.12 を指定して入れるように直しました。`brew bundle dump` で `Brewfile` を作り直すと行が戻るので、そのときは削除します。
+- `uv "aider-chat"`: 依存する `tiktoken` のビルドに失敗しました(Python 3.15 が使われ、「can't find Rust compiler」と表示されました)。実機の aider は Python 3.12 で動いています。`Brewfile` の行を削除し、`bootstrap.zsh` の手順 2 で Python 3.12 を指定して入れるように直しました。`brew bundle dump` で行が戻らないように、`.zshenv` で `HOMEBREW_BUNDLE_DUMP_NO_UV=1` を指定しています。
 
 #### 手順 5(2026-12-31)
 

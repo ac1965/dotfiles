@@ -2,10 +2,13 @@
 # 予行演習の手順 6(仮想マシン内で実行する)
 [[ "$(sysctl -n hw.model)" == VirtualMac* ]] || { print -u2 -- "仮想マシンではないため、中止します。"; exit 1 }
 
-# ビルドで作られた ~/.emacs.d(eln-cache だけ)は名前を変える
+# ビルドやデーモンが作った ~/.emacs.d は名前を変える(消さない)。git の clone なら手を付けない
 if [[ -d ~/.emacs.d && ! -L ~/.emacs.d ]]; then
-  [[ "$(ls -A ~/.emacs.d)" == eln-cache ]] || { print -u2 -- "~/.emacs.d の中身を確認してください。"; exit 1 }
-  mv ~/.emacs.d ~/.emacs.d.build || exit 1
+  [[ ! -e ~/.emacs.d/.git ]] || { print -u2 -- "~/.emacs.d は git の clone です。中身を確認してください。"; exit 1 }
+  backup=~/.emacs.d.build-$(date +%Y%m%d-%H%M%S)
+  print -- "~/.emacs.d の中身: $(ls -A ~/.emacs.d | tr '\n' ' ')"
+  mv ~/.emacs.d $backup || exit 1
+  print -- "$backup に名前を変えました。"
 fi
 [[ -d ~/.emacs.d-stable/.git ]] || git clone git@github.com:ac1965/.emacs.d.git ~/.emacs.d-stable || exit 1
 [[ -L ~/.emacs.d ]] || ln -s ~/.emacs.d-stable ~/.emacs.d || exit 1

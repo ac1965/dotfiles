@@ -10,6 +10,14 @@ if [[ "$(sysctl -n sysctl.proc_translated 2>/dev/null)" == 1 ]]; then
     exec arch -arm64 /bin/zsh "${0:A}" "$@"
 fi
 
+# 長い処理の途中でスリープしないようにする(-i は無操作、-s は電源接続中の
+# スリープを防ぐ)。-w により、このスクリプトが終わると caffeinate も終わる。
+# 呼び出し元がすでに起動していれば(CAFFEINATE_PID)、二重に起動しない。
+if [[ -z "${CAFFEINATE_PID:-}" ]] || ! kill -0 "$CAFFEINATE_PID" 2>/dev/null; then
+    caffeinate -is -w $$ &
+    export CAFFEINATE_PID=$!
+fi
+
 # ハードウェアに合う Homebrew の場所(hw.optional.arm64 は Intel にはない)。
 if [[ "$(sysctl -n hw.optional.arm64 2>/dev/null)" == 1 ]]; then
     readonly BREW_BIN="/opt/homebrew/bin/brew"

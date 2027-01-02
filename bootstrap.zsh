@@ -71,11 +71,14 @@ readonly -i DRYRUN SKIP_BREW SKIP_DOTFILES SKIP_PRIVATE SKIP_DEFAULTS SKIP_EMACS
 (( DRYRUN )) && print -- "-- DRY RUN: 副作用のあるコマンドは実行せず表示のみ --"
 print -- "アーキテクチャ: ${MAC_ARCH} (Homebrew: ${BREW_PREFIX})"
 
-# 長いビルドの途中でスリープしないようにする。-w により、このスクリプトが
-# 終わると(失敗や中断でも)caffeinate も終わる。-i は無操作によるスリープ、
-# -s は電源接続中のスリープを防ぐ。
 if (( ! DRYRUN )); then
-  caffeinate -is -w $$ &
+  # 長い処理の途中でスリープしないようにする(-i は無操作、-s は電源接続中の
+  # スリープを防ぐ)。-w により、このスクリプトが終わると caffeinate も終わる。
+  # 呼び出し元がすでに起動していれば(CAFFEINATE_PID)、二重に起動しない。
+  if [[ -z "${CAFFEINATE_PID:-}" ]] || ! kill -0 "$CAFFEINATE_PID" 2>/dev/null; then
+    caffeinate -is -w $$ &
+    export CAFFEINATE_PID=$!
+  fi
 fi
 
 log_step() { print -- "\n==> $1"; }

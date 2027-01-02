@@ -121,7 +121,7 @@ cd dotfiles
 
 > **Note** Intel では、Homebrew の公式インストーラーが使えないため、`init-setup.zsh` が Homebrew 本体を `git clone` して `/usr/local` に置きます(管理者のパスワードが必要です)。公式の案内にない方法です。Intel は Homebrew の[サポート対象外](https://docs.brew.sh/Support-Tiers)で、ビルド済みのパッケージが作られないため、`brew bundle` に長い時間がかかったり、一部が失敗したりすることがあります。2027 年 9 月以降は、Intel では Homebrew が動かなくなる予定です。
 
-> **Note** 実行中は `caffeinate` でスリープを防ぎます(スクリプトが終わると解除されます)。ノート型の Mac でふたを閉じるとスリープするので、開けたまま電源につないで実行してください。
+> **Note** 実行中は `caffeinate` でスリープを防ぎます(スクリプトが終わると解除されます)。`.local/bin/init-setup.zsh` と `.local/bin/build-emacs-macos.sh` は、単独で実行した場合も同じようにスリープを防ぎます。`bootstrap.zsh` から呼ばれた場合は、二重に起動しません。ノート型の Mac でふたを閉じるとスリープするので、開けたまま電源につないで実行してください。
 
 > **Note** ステップ4・5は**既定でスキップ**され、`--with-private` を付けたときだけ実行されます。ステップ4は `private.tar.xz.enc` が **`dotfiles` リポジトリの親ディレクトリ**(上記の例では `cd dotfiles` する前にいた場所)に存在する場合のみ実行されます。リポジトリの中には置きません([プライベートファイルの管理](#プライベートファイルの管理)参照)。iCloud Drive / NAS 等からまだ配置していない新規マシンでは自動的にスキップされるので、後から配置して `./bootstrap.zsh --with-private --skip-brew --skip-dotfiles --skip-emacs` のように private だけ個別に再実行してください(ステップ5も続けて実行され、private アーカイブに含まれる macOS 設定バックアップが復元されます)。
 

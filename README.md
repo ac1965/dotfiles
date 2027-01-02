@@ -201,6 +201,8 @@ brew install --cask iterm2
 
 フォントは、Profiles → Text の Font で `HackGen35 Console NF`(サイズ 18)を選びます。このフォントは、`Brewfile` の `font-hackgen-nerd` で入ります。
 
+private アーカイブに iTerm2 の設定のバックアップがあれば、フォントと配色は `defaults.zsh restore-all`(`bootstrap.zsh` のステップ 5)で戻るので、上の操作は要りません。iTerm2 の起動中に復元すると、終了時に上書きされます。iTerm2 を終了して、ターミナルから実行します。
+
 **参考**
 
 - カラースキーム: <https://iterm2colorschemes.com>

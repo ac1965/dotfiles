@@ -52,3 +52,7 @@ com.apple.WindowManager
 
 # 操作スペース(ディスプレイごとに個別の操作スペース)
 com.apple.spaces
+
+# iTerm2(フォント・配色・プロファイル)。iTerm2 の起動中に復元すると、終了時に
+# 上書きされるので、復元は iTerm2 を終了して別のターミナルから実行する。
+com.googlecode.iterm2
